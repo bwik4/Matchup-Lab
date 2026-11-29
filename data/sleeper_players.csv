@@ -169,7 +169,7 @@ SEA,,Seattle Seahawks,SEA,DEF,,,,
 8125,,Calvin Austin III,NYG,WR,,8,Inactive,IR
 7746,,Austin Trammell,JAX,WR,SWR,6,Active,
 7587,,Dyami Brown,WAS,WR,RWR,8,Inactive,IR
-13422,,Jaren Kanak,TEN,TE,TE,5,Inactive,IR
+13422,,Jaren Kanak,TEN,TE,TE,6,Inactive,IR
 LV,,Las Vegas Raiders,LV,DEF,,,,
 7839,,Evan McPherson,CIN,K,K,1,Active,
 8117,,Jalen Tolbert,MIA,WR,LWR,5,Active,
@@ -536,7 +536,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13281,,Jordyn Tyson,NO,WR,LWR,2,Active,
 11581,,MarShawn Lloyd,GB,RB,RB,2,Active,
 13303,,Cade Klubnik,NYJ,QB,QB,3,Active,
-4080,00-0033891,Zay Jones,ARI,WR,RWR,4,Active,
+4080,00-0033891,Zay Jones,ARI,WR,RWR,3,Active,
 4147,00-0033526,Samaje Perine,CIN,RB,RB,2,Active,
 12538,,Brady Cook,MIA,QB,QB,3,Active,
 13010,,Jordan Waters,LA,RB,,,Active,
@@ -564,11 +564,11 @@ GB,,Green Bay Packers,GB,DEF,,,,
 12217,,Shawn Bowman,ARI,TE,,,Active,
 13804,,Kansei Matsuzawa,LV,K,,,Active,
 6001, 00-0035631,Drew Sample,CIN,TE,TE,2,Active,
-7757,,Ben Skowronek,PIT,WR,RWR,6,Inactive,IR
+7757,,Ben Skowronek,PIT,WR,RWR,7,Inactive,IR
 8583,,Stone Smartt,NO,TE,,,Active,Out
 13343,,Vinny Anthony II,ATL,WR,,,Active,
 12984,,CJ Dippre,TB,TE,,,Active,
-9508,,Tyjae Spears,TEN,RB,RB,4,Inactive,IR
+9508,,Tyjae Spears,TEN,RB,RB,5,Inactive,IR
 11570,,Rasheen Ali,BAL,RB,RB,3,Active,
 12534,,Kyle Monangai,CHI,RB,RB,2,Active,
 8195,,Ronnie Rivers,LA,RB,RB,3,Active,
@@ -597,7 +597,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13425,,Jalon Daniels,TB,QB,QB,3,Active,
 8219,,Jelani Woods,NYJ,TE,TE,4,Active,
 MIA,,Miami Dolphins,MIA,DEF,,,,
-13297,,Reggie Virgil,ARI,WR,RWR,3,Active,
+13297,,Reggie Virgil,ARI,WR,RWR,4,Active,
 7075,,Charlie Woerner,ATL,TE,TE,3,Active,
 12502,,Gunnar Helm,TEN,TE,TE,1,Active,
 7571,,Rashod Bateman,BAL,WR,LWR,2,Active,
@@ -721,7 +721,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 11421,,Ryan Miller,NE,WR,,,Active,
 4144,00-0033858,Jonnu Smith,GB,TE,TE,2,Active,
 13346,,Denzel Boston,CLE,WR,LWR,2,Active,Questionable
-8126,,Wan'Dale Robinson,TEN,WR,,6,Inactive,IR
+8126,,Wan'Dale Robinson,TEN,WR,,7,Inactive,IR
 8249,,Lucas Krull,DEN,TE,,,Active,
 13712,,Hayden Large,CHI,TE,TE,7,Inactive,IR
 13345,,Jonah Coleman,DEN,RB,RB,1,Active,
@@ -832,7 +832,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 7527,,Mac Jones,SF,QB,QB,1,Active,
 13806,,Matt Lauter,NO,TE,,,Active,
 13350,,Joe Fagnano,BAL,QB,QB,5,Active,
-13491,,Kaden Wetjen,PIT,WR,SWR,8,Active,Out
+13491,,Kaden Wetjen,PIT,WR,SWR,11,Active,Out
 13289,,Drew Allar,PIT,QB,QB,3,Active,Out
 11604,,Brock Bowers,LV,TE,TE,1,Active,Questionable
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
