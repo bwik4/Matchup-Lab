@@ -148,7 +148,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 7842,,Luke Farrell,SF,TE,TE,2,Active,
 7048,,Benny LeMay,CLE,RB,,,Active,
 3239,00-0033117,Bronson Kaufusi,GB,TE,,,Active,
-1339,00-0030061,Zach Ertz,PHI,TE,TE,2,Active,
+1339,00-0030061,Zach Ertz,PHI,TE,TE,3,Active,
 11280,,Brady Russell,SEA,RB,RB,3,Active,
 11589,,Trey Benson,ARI,RB,RB,6,Inactive,IR
 13173,,Jimmy Holiday,KC,WR,RWR,9,Inactive,IR
@@ -194,12 +194,12 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 4881,00-0034796,Lamar Jackson,BAL,QB,QB,2,Inactive,IR
 10937,,Jake Moody,ATL,K,K,1,Active,
 13428,,Joey Aguilar,ARI,QB,QB,5,Active,Out
-13349,,Eli Stowers,PHI,TE,TE,3,Active,
+13349,,Eli Stowers,PHI,TE,TE,2,Active,
 11618,,Jalen McMillan,TB,WR,LWR,7,Inactive,IR
 4219,00-0033955,Jeremy McNichols,WAS,RB,RB,4,Inactive,IR
 10983,,Sean Clifford,CIN,QB,,,Active,
 2133,00-0031381,Davante Adams,LA,WR,LWR,5,Inactive,IR
-5872, 00-0035719,Deebo Samuel Sr.,SF,WR,SWR,2,Active,
+5872, 00-0035719,Deebo Samuel Sr.,SF,WR,SWR,2,Active,Questionable
 9480,,Brenton Strange,JAX,TE,TE,1,Active,Out
 12545,,Tyler Shough,NO,QB,QB,1,Active,Questionable
 827,00-0028118,Tyrod Taylor,GB,QB,QB,2,Active,
@@ -322,7 +322,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 10226,,Andrei Iosivas,CIN,WR,SWR,3,Active,
 13116,,Tre Watson,MIA,TE,,,Active,
 12765,,Keleki Latu,BUF,TE,TE,3,Active,
-11617,,Malachi Corley,CLE,WR,SWR,5,Active,
+11617,,Malachi Corley,CLE,WR,SWR,5,Active,Questionable
 TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 4981,00-0034837,Calvin Ridley,TEN,WR,LWR,4,Active,
 7946,,Jack Stoll,LA,TE,TE,4,Active,
@@ -794,7 +794,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 11056,,Jared Wayne,MIA,WR,,,Active,Out
 1466,00-0030506,Travis Kelce,KC,TE,TE,1,Active,
 8214,,Cole Turner,MIA,TE,TE,4,Inactive,IR
-4017,00-0033537,Deshaun Watson,CLE,QB,QB,1,Active,
+4017,00-0033537,Deshaun Watson,CLE,QB,QB,1,Active,Questionable
 4464,00-0033319,Nick Mullens,JAX,QB,,,Active,
 13011,,Brennan Presley,LA,WR,RWR,10,Active,
 13329,,Malik Benson,LV,WR,SWR,5,Active,
