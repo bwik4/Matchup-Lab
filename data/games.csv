@@ -167,46 +167,46 @@ game_id,week,gameday,weekday,gametime,away_team,home_team,away_score,home_score,
 2026_12_PHI_DAL,12,2026-11-26,Thursday,16:30,PHI,DAL,39.0,38.0,8.5,49.5,351.0,-451.0,4,4,1,closed,,-110.0,-109.0,-117.0,-103.0,Joe Milton III,Dak Prescott,PHI @ DAL,Thu Nov 26 16:30,29.0,20.5,DAL -8.5,78.7,21.3,final,"PHI 39, DAL 38",PHI,77.0,OVER
 2026_12_KC_BUF,12,2026-11-26,Thursday,20:20,KC,BUF,10.0,13.0,3.0,46.5,131.0,-156.0,4,4,0,outdoors,,-119.0,-101.0,-105.0,-115.0,Patrick Mahomes,Josh Allen,KC @ BUF,Thu Nov 26 20:20,24.8,21.8,BUF -3,58.5,41.5,final,"KC 10, BUF 13",PUSH,23.0,UNDER
 2026_12_DEN_PIT,12,2026-11-27,Friday,15:00,DEN,PIT,5.0,27.0,-4.5,36.5,-239.0,198.0,5,5,0,outdoors,,-119.0,-101.0,-112.0,-107.0,Bo Nix,Mason Rudolph,DEN @ PIT,Fri Nov 27 15:00,16.0,20.5,DEN -4.5,32.2,67.8,final,"DEN 5, PIT 27",PIT,32.0,UNDER
-2026_12_NO_CIN,12,2026-11-29,Sunday,13:00,NO,CIN,9.0,19.0,9.5,47.5,378.0,-490.0,7,6,0,outdoors,fieldturf,-113.0,-106.0,-112.0,-107.0,Tyler Shough,Joe Burrow,NO @ CIN,Sun Nov 29 13:00,28.5,19.0,CIN -9.5,79.9,20.1,final,"NO 9, CIN 19",CIN,28.0,UNDER
-2026_12_BAL_HOU,12,2026-11-29,Sunday,13:00,BAL,HOU,,,6.5,47.5,246.0,-302.0,7,10,0,,astroturf,-106.0,-113.0,-114.0,-105.0,Jacoby Brissett,C.J. Stroud,BAL @ HOU,Sun Nov 29 13:00,27.0,20.5,HOU -6.5,72.2,27.8,upcoming,,,,
-2026_12_NYG_IND,12,2026-11-29,Sunday,13:00,NYG,IND,34.0,30.0,-4.5,41.5,-232.0,192.0,7,10,0,,fieldturf,-110.0,-110.0,-114.0,-105.0,J.J. McCarthy,Anthony Richardson,NYG @ IND,Sun Nov 29 13:00,18.5,23.0,NYG -4.5,32.9,67.1,final,"NYG 34, IND 30",IND,64.0,OVER
-2026_12_TEN_JAX,12,2026-11-29,Sunday,13:00,TEN,JAX,20.0,37.0,13.5,47.5,670.0,-1040.0,7,7,1,outdoors,grass,-106.0,-113.0,-107.0,-112.0,Cam Ward,Trevor Lawrence,TEN @ JAX,Sun Nov 29 13:00,30.5,17.0,JAX -13.5,87.5,12.5,final,"TEN 20, JAX 37",JAX,57.0,OVER
-2026_12_NYJ_MIA,12,2026-11-29,Sunday,13:00,NYJ,MIA,,,-6.5,39.5,-304.0,246.0,7,7,1,outdoors,grass,-111.0,-108.0,-111.0,-108.0,Geno Smith,Kyle McCord,NYJ @ MIA,Sun Nov 29 13:00,16.5,23.0,NYJ -6.5,27.8,72.2,upcoming,,,,
-2026_12_ATL_MIN,12,2026-11-29,Sunday,13:00,ATL,MIN,14.0,28.0,6.5,41.5,256.0,-316.0,14,7,0,dome,sportturf,-102.0,-118.0,-104.0,-115.0,Michael Penix Jr.,Kirk Cousins,ATL @ MIN,Sun Nov 29 13:00,24.0,17.5,MIN -6.5,73.0,27.0,final,"ATL 14, MIN 28",MIN,42.0,OVER
-2026_12_NE_LAC,12,2026-11-29,Sunday,16:05,NE,LAC,,,-3.0,36.5,-178.0,150.0,14,7,0,dome,matrixturf,-117.0,-102.0,-104.0,-115.0,Drake Maye,DJ Uiagalelei,NE @ LAC,Sun Nov 29 16:05,16.8,19.8,NE -3,38.5,61.5,upcoming,,,,
-2026_12_WAS_ARI,12,2026-11-29,Sunday,16:25,WAS,ARI,,,-6.0,41.5,-310.0,252.0,6,7,0,,grass,-113.0,-106.0,-114.0,-105.0,Jayden Daniels,Josh Johnson,WAS @ ARI,Sun Nov 29 16:25,17.8,23.8,WAS -6,27.3,72.7,upcoming,,,,
-2026_12_SEA_SF,12,2026-11-29,Sunday,16:25,SEA,SF,,,-1.5,40.5,-115.0,-102.0,14,7,1,outdoors,grass,-104.0,-115.0,-108.0,-111.0,Sam Darnold,Mac Jones,SEA @ SF,Sun Nov 29 16:25,19.5,21.0,SEA -1.5,48.6,51.4,upcoming,,,,
-2026_12_LV_CLE,12,2026-11-29,Sunday,20:20,LV,CLE,,,6.0,37.5,208.0,-252.0,7,14,0,outdoors,grass,-110.0,-109.0,-113.0,-106.0,Fernando Mendoza,Deshaun Watson,LV @ CLE,Sun Nov 29 20:20,21.8,15.8,CLE -6,68.8,31.2,upcoming,,,,
-2026_12_CAR_TB,12,2026-11-30,Monday,20:15,CAR,TB,,,3.0,43.5,143.0,-170.0,8,8,1,outdoors,grass,-107.0,-112.0,-110.0,-109.0,Bryce Young,Baker Mayfield,CAR @ TB,Mon Nov 30 20:15,23.2,20.2,TB -3,60.5,39.5,upcoming,,,,
-2026_13_KC_LA,13,2026-12-03,Thursday,20:15,KC,LA,,,-1.5,43.5,-119.0,101.0,7,8,0,dome,matrixturf,-107.0,-112.0,-106.0,-113.0,Patrick Mahomes,Matthew Stafford,KC @ LA,Thu Dec 3 20:15,21.0,22.5,KC -1.5,47.8,52.2,upcoming,,,,
-2026_13_DET_ATL,13,2026-12-06,Sunday,13:00,DET,ATL,,,,,,,10,7,0,,fieldturf,,,,,Jared Goff,Michael Penix Jr.,DET @ ATL,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_JAX_CHI,13,2026-12-06,Sunday,13:00,JAX,CHI,,,,,,,7,10,0,outdoors,grass,,,,,Trevor Lawrence,Caleb Williams,JAX @ CHI,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_CIN_CLE,13,2026-12-06,Sunday,13:00,CIN,CLE,,,,,,,7,7,1,outdoors,grass,,,,,Joe Burrow,Deshaun Watson,CIN @ CLE,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_GB_NO,13,2026-12-06,Sunday,13:00,GB,NO,,,,,,,11,7,0,dome,sportturf,,,,,Jordan Love,Tyler Shough,GB @ NO,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_SF_NYG,13,2026-12-06,Sunday,13:00,SF,NYG,,,,,,,7,7,0,outdoors,fieldturf,,,,,Brock Purdy,J.J. McCarthy,SF @ NYG,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_LAC_TB,13,2026-12-06,Sunday,13:00,LAC,TB,,,,,,,7,6,0,outdoors,grass,,,,,Justin Herbert,Baker Mayfield,LAC @ TB,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_WAS_TEN,13,2026-12-06,Sunday,13:00,WAS,TEN,,,,,,,7,7,0,outdoors,grass,,,,,Jayden Daniels,Cam Ward,WAS @ TEN,Sun Dec 6 13:00,,,,,,upcoming,,,,
-2026_13_PHI_ARI,13,2026-12-06,Sunday,16:05,PHI,ARI,,,,,,,10,7,0,,grass,,,,,Joe Milton III,Carson Beck,PHI @ ARI,Sun Dec 6 16:05,,,,,,upcoming,,,,
-2026_13_MIA_DEN,13,2026-12-06,Sunday,16:05,MIA,DEN,,,,,,,7,9,0,outdoors,grass,,,,,Kyle McCord,Bo Nix,MIA @ DEN,Sun Dec 6 16:05,,,,,,upcoming,,,,
-2026_13_CAR_MIN,13,2026-12-06,Sunday,16:25,CAR,MIN,,,,,,,6,7,0,dome,sportturf,,,,,Bryce Young,Kirk Cousins,CAR @ MIN,Sun Dec 6 16:25,,,,,,upcoming,,,,
-2026_13_BUF_NE,13,2026-12-06,Sunday,16:25,BUF,NE,,,,,,,10,7,1,outdoors,fieldturf,,,,,Josh Allen,Drake Maye,BUF @ NE,Sun Dec 6 16:25,,,,,,upcoming,,,,
-2026_13_HOU_PIT,13,2026-12-06,Sunday,20:20,HOU,PIT,,,,,,,7,9,0,outdoors,grass,,,,,C.J. Stroud,Mason Rudolph,HOU @ PIT,Sun Dec 6 20:20,,,,,,upcoming,,,,
-2026_13_DAL_SEA,13,2026-12-07,Monday,20:15,DAL,SEA,,,,,,,11,8,0,outdoors,fieldturf,,,,,Dak Prescott,Sam Darnold,DAL @ SEA,Mon Dec 7 20:15,,,,,,upcoming,,,,
-2026_14_MIN_NE,14,2026-12-10,Thursday,20:15,MIN,NE,,,,,,,4,4,0,outdoors,fieldturf,,,,,,,MIN @ NE,Thu Dec 10 20:15,,,,,,upcoming,,,,
-2026_14_TB_BAL,14,2026-12-13,Sunday,13:00,TB,BAL,,,,,,,7,14,0,outdoors,grass,,,,,,,TB @ BAL,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_NO_CAR,14,2026-12-13,Sunday,13:00,NO,CAR,,,,,,,7,7,1,outdoors,grass,,,,,,,NO @ CAR,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_ATL_CLE,14,2026-12-13,Sunday,13:00,ATL,CLE,,,,,,,7,7,0,outdoors,grass,,,,,,,ATL @ CLE,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_TEN_DET,14,2026-12-13,Sunday,13:00,TEN,DET,,,,,,,7,7,0,dome,fieldturf,,,,,,,TEN @ DET,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_CHI_MIA,14,2026-12-13,Sunday,13:00,CHI,MIA,,,,,,,7,7,0,outdoors,grass,,,,,,,CHI @ MIA,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_DEN_NYJ,14,2026-12-13,Sunday,13:00,DEN,NYJ,,,,,,,7,14,0,outdoors,fieldturf,,,,,,,DEN @ NYJ,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_IND_PHI,14,2026-12-13,Sunday,13:00,IND,PHI,,,,,,,14,7,0,outdoors,grass,,,,,,,IND @ PHI,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_HOU_WAS,14,2026-12-13,Sunday,13:00,HOU,WAS,,,,,,,7,7,0,outdoors,grass,,,,,,,HOU @ WAS,Sun Dec 13 13:00,,,,,,upcoming,,,,
-2026_14_LAC_LV,14,2026-12-13,Sunday,16:05,LAC,LV,,,,,,,7,14,1,dome,grass,,,,,,,LAC @ LV,Sun Dec 13 16:05,,,,,,upcoming,,,,
-2026_14_KC_CIN,14,2026-12-13,Sunday,16:25,KC,CIN,,,,,,,10,7,0,outdoors,fieldturf,,,,,,,KC @ CIN,Sun Dec 13 16:25,,,,,,upcoming,,,,
-2026_14_NYG_SEA,14,2026-12-13,Sunday,16:25,NYG,SEA,,,,,,,7,6,0,outdoors,fieldturf,,,,,,,NYG @ SEA,Sun Dec 13 16:25,,,,,,upcoming,,,,
-2026_14_LA_SF,14,2026-12-13,Sunday,16:25,LA,SF,,,,,,,10,7,1,outdoors,grass,,,,,,,LA @ SF,Sun Dec 13 16:25,,,,,,upcoming,,,,
-2026_14_BUF_GB,14,2026-12-13,Sunday,20:20,BUF,GB,,,,,,,7,7,0,outdoors,grass,,,,,,,BUF @ GB,Sun Dec 13 20:20,,,,,,upcoming,,,,
-2026_14_PIT_JAX,14,2026-12-14,Monday,20:15,PIT,JAX,,,,,,,8,8,0,outdoors,grass,,,,,,,PIT @ JAX,Mon Dec 14 20:15,,,,,,upcoming,,,,
+2026_12_NO_CIN,12,2026-11-29,Sunday,13:00,NO,CIN,9.0,19.0,9.5,47.5,378.0,-490.0,7,6,0,outdoors,,-113.0,-106.0,-112.0,-107.0,Tyler Shough,Joe Burrow,NO @ CIN,Sun Nov 29 13:00,28.5,19.0,CIN -9.5,79.9,20.1,final,"NO 9, CIN 19",CIN,28.0,UNDER
+2026_12_BAL_HOU,12,2026-11-29,Sunday,13:00,BAL,HOU,23.0,26.0,6.5,47.5,246.0,-302.0,7,10,0,closed,,-106.0,-113.0,-114.0,-105.0,Jacoby Brissett,C.J. Stroud,BAL @ HOU,Sun Nov 29 13:00,27.0,20.5,HOU -6.5,72.2,27.8,final,"BAL 23, HOU 26",BAL,49.0,OVER
+2026_12_NYG_IND,12,2026-11-29,Sunday,13:00,NYG,IND,34.0,30.0,-4.5,41.5,-232.0,192.0,7,10,0,closed,,-110.0,-110.0,-114.0,-105.0,J.J. McCarthy,Anthony Richardson,NYG @ IND,Sun Nov 29 13:00,18.5,23.0,NYG -4.5,32.9,67.1,final,"NYG 34, IND 30",IND,64.0,OVER
+2026_12_TEN_JAX,12,2026-11-29,Sunday,13:00,TEN,JAX,20.0,37.0,13.5,47.5,670.0,-1040.0,7,7,1,outdoors,,-106.0,-113.0,-107.0,-112.0,Cam Ward,Trevor Lawrence,TEN @ JAX,Sun Nov 29 13:00,30.5,17.0,JAX -13.5,87.5,12.5,final,"TEN 20, JAX 37",JAX,57.0,OVER
+2026_12_NYJ_MIA,12,2026-11-29,Sunday,13:00,NYJ,MIA,23.0,12.0,-6.5,39.5,-304.0,246.0,7,7,1,outdoors,,-111.0,-108.0,-111.0,-108.0,Geno Smith,Kyle McCord,NYJ @ MIA,Sun Nov 29 13:00,16.5,23.0,NYJ -6.5,27.8,72.2,final,"NYJ 23, MIA 12",NYJ,35.0,UNDER
+2026_12_ATL_MIN,12,2026-11-29,Sunday,13:00,ATL,MIN,14.0,28.0,6.5,41.5,256.0,-316.0,14,7,0,dome,,-102.0,-118.0,-104.0,-115.0,Michael Penix Jr.,Kirk Cousins,ATL @ MIN,Sun Nov 29 13:00,24.0,17.5,MIN -6.5,73.0,27.0,final,"ATL 14, MIN 28",MIN,42.0,OVER
+2026_12_NE_LAC,12,2026-11-29,Sunday,16:05,NE,LAC,35.0,10.0,-3.0,36.5,-178.0,150.0,14,7,0,dome,,-117.0,-102.0,-104.0,-115.0,Drake Maye,DJ Uiagalelei,NE @ LAC,Sun Nov 29 16:05,16.8,19.8,NE -3,38.5,61.5,final,"NE 35, LAC 10",NE,45.0,OVER
+2026_12_WAS_ARI,12,2026-11-29,Sunday,16:25,WAS,ARI,27.0,17.0,-6.0,41.5,-310.0,252.0,6,7,0,open,,-113.0,-106.0,-114.0,-105.0,Jayden Daniels,Josh Johnson,WAS @ ARI,Sun Nov 29 16:25,17.8,23.8,WAS -6,27.3,72.7,final,"WAS 27, ARI 17",WAS,44.0,OVER
+2026_12_SEA_SF,12,2026-11-29,Sunday,16:25,SEA,SF,17.0,20.0,-1.5,40.5,-115.0,-102.0,14,7,1,outdoors,,-104.0,-115.0,-108.0,-111.0,Sam Darnold,Mac Jones,SEA @ SF,Sun Nov 29 16:25,19.5,21.0,SEA -1.5,48.6,51.4,final,"SEA 17, SF 20",SF,37.0,UNDER
+2026_12_LV_CLE,12,2026-11-29,Sunday,20:20,LV,CLE,16.0,13.0,6.5,37.5,228.0,-279.0,7,14,0,outdoors,,-113.0,-106.0,-101.0,-119.0,Fernando Mendoza,Deshaun Watson,LV @ CLE,Sun Nov 29 20:20,22.0,15.5,CLE -6.5,70.7,29.3,final,"LV 16, CLE 13",LV,29.0,UNDER
+2026_12_CAR_TB,12,2026-11-30,Monday,20:15,CAR,TB,38.0,20.0,3.5,43.5,159.0,-190.0,8,8,1,outdoors,,-116.0,-103.0,-115.0,-104.0,Bryce Young,Baker Mayfield,CAR @ TB,Mon Nov 30 20:15,23.5,20.0,TB -3.5,62.9,37.1,final,"CAR 38, TB 20",CAR,58.0,OVER
+2026_13_KC_LA,13,2026-12-03,Thursday,20:15,KC,LA,,,-2.5,43.5,-128.0,109.0,7,8,0,dome,matrixturf,-106.0,-113.0,-104.0,-115.0,Patrick Mahomes,Matthew Stafford,KC @ LA,Thu Dec 3 20:15,20.5,23.0,KC -2.5,46.0,54.0,upcoming,,,,
+2026_13_DET_ATL,13,2026-12-06,Sunday,13:00,DET,ATL,,,-5.5,54.5,-264.0,216.0,10,7,0,,fieldturf,-110.0,-109.0,-110.0,-109.0,Jared Goff,Michael Penix Jr.,DET @ ATL,Sun Dec 6 13:00,24.5,30.0,DET -5.5,30.4,69.6,upcoming,,,,
+2026_13_JAX_CHI,13,2026-12-06,Sunday,13:00,JAX,CHI,,,3.5,46.5,161.0,-192.0,7,10,0,outdoors,grass,-112.0,-107.0,-117.0,-103.0,Trevor Lawrence,Caleb Williams,JAX @ CHI,Sun Dec 6 13:00,25.0,21.5,CHI -3.5,63.2,36.8,upcoming,,,,
+2026_13_CIN_CLE,13,2026-12-06,Sunday,13:00,CIN,CLE,,,-6.5,43.5,-317.0,257.0,7,7,1,outdoors,grass,-116.0,-103.0,100.0,-120.0,Joe Burrow,Shedeur Sanders,CIN @ CLE,Sun Dec 6 13:00,18.5,25.0,CIN -6.5,26.9,73.1,upcoming,,,,
+2026_13_GB_NO,13,2026-12-06,Sunday,13:00,GB,NO,,,-7.0,43.5,-356.0,285.0,11,7,0,dome,sportturf,-109.0,-110.0,-109.0,-110.0,Jordan Love,Spencer Rattler,GB @ NO,Sun Dec 6 13:00,18.2,25.2,GB -7,25.0,75.0,upcoming,,,,
+2026_13_SF_NYG,13,2026-12-06,Sunday,13:00,SF,NYG,,,-6.5,45.5,-292.0,238.0,7,7,0,outdoors,fieldturf,-107.0,-112.0,-115.0,-104.0,Brock Purdy,J.J. McCarthy,SF @ NYG,Sun Dec 6 13:00,19.5,26.0,SF -6.5,28.4,71.6,upcoming,,,,
+2026_13_LAC_TB,13,2026-12-06,Sunday,13:00,LAC,TB,,,7.0,40.5,304.0,-383.0,7,6,0,outdoors,grass,-107.0,-112.0,-110.0,-109.0,DJ Uiagalelei,Baker Mayfield,LAC @ TB,Sun Dec 6 13:00,23.8,16.8,TB -7,76.2,23.8,upcoming,,,,
+2026_13_WAS_TEN,13,2026-12-06,Sunday,13:00,WAS,TEN,,,-5.5,45.5,-265.0,218.0,7,7,0,outdoors,grass,-109.0,-110.0,-113.0,-106.0,Jayden Daniels,Cam Ward,WAS @ TEN,Sun Dec 6 13:00,20.0,25.5,WAS -5.5,30.2,69.8,upcoming,,,,
+2026_13_PHI_ARI,13,2026-12-06,Sunday,16:05,PHI,ARI,,,-4.5,38.5,-216.0,180.0,10,7,0,,grass,-114.0,-106.0,-104.0,-115.0,Joe Milton III,Carson Beck,PHI @ ARI,Sun Dec 6 16:05,17.0,21.5,PHI -4.5,34.3,65.7,upcoming,,,,
+2026_13_MIA_DEN,13,2026-12-06,Sunday,16:05,MIA,DEN,,,16.5,36.5,900.0,-1580.0,7,9,0,outdoors,grass,-115.0,-105.0,-102.0,-118.0,Kyle McCord,Bo Nix,MIA @ DEN,Sun Dec 6 16:05,26.5,10.0,DEN -16.5,90.4,9.6,upcoming,,,,
+2026_13_CAR_MIN,13,2026-12-06,Sunday,16:25,CAR,MIN,,,6.5,43.5,240.0,-294.0,6,7,0,dome,sportturf,-110.0,-110.0,-122.0,102.0,Bryce Young,Kirk Cousins,CAR @ MIN,Sun Dec 6 16:25,25.0,18.5,MIN -6.5,71.7,28.3,upcoming,,,,
+2026_13_BUF_NE,13,2026-12-06,Sunday,16:25,BUF,NE,,,-9.5,42.5,-506.0,387.0,10,7,1,outdoors,fieldturf,-113.0,-106.0,-118.0,-102.0,Josh Allen,Tommy DeVito,BUF @ NE,Sun Dec 6 16:25,16.5,26.0,BUF -9.5,19.7,80.3,upcoming,,,,
+2026_13_HOU_PIT,13,2026-12-06,Sunday,20:20,HOU,PIT,,,-2.5,39.5,-138.0,118.0,7,9,0,outdoors,grass,-114.0,-105.0,-117.0,-103.0,C.J. Stroud,Mason Rudolph,HOU @ PIT,Sun Dec 6 20:20,18.5,21.0,HOU -2.5,44.2,55.8,upcoming,,,,
+2026_13_DAL_SEA,13,2026-12-07,Monday,20:15,DAL,SEA,,,6.5,51.5,244.0,-299.0,11,8,0,outdoors,fieldturf,-105.0,-115.0,-114.0,-105.0,Dak Prescott,Sam Darnold,DAL @ SEA,Mon Dec 7 20:15,29.0,22.5,SEA -6.5,72.1,27.9,upcoming,,,,
+2026_14_MIN_NE,14,2026-12-10,Thursday,20:15,MIN,NE,,,-6.5,39.5,-274.0,225.0,4,4,0,outdoors,fieldturf,-110.0,-109.0,-110.0,-110.0,Kirk Cousins,Tommy DeVito,MIN @ NE,Thu Dec 10 20:15,16.5,23.0,MIN -6.5,29.6,70.4,upcoming,,,,
+2026_14_TB_BAL,14,2026-12-13,Sunday,13:00,TB,BAL,,,1.5,43.5,109.0,-128.0,7,14,0,outdoors,grass,-105.0,-114.0,-115.0,-104.0,Baker Mayfield,Jacoby Brissett,TB @ BAL,Sun Dec 13 13:00,22.5,21.0,BAL -1.5,54.0,46.0,upcoming,,,,
+2026_14_NO_CAR,14,2026-12-13,Sunday,13:00,NO,CAR,,,6.5,44.5,241.0,-296.0,7,7,1,outdoors,grass,-104.0,-115.0,-104.0,-115.0,Spencer Rattler,Bryce Young,NO @ CAR,Sun Dec 13 13:00,25.5,19.0,CAR -6.5,71.8,28.2,upcoming,,,,
+2026_14_ATL_CLE,14,2026-12-13,Sunday,13:00,ATL,CLE,,,-1.5,40.5,-116.0,-102.0,7,7,0,outdoors,grass,-104.0,-115.0,-110.0,-110.0,Michael Penix Jr.,Shedeur Sanders,ATL @ CLE,Sun Dec 13 13:00,19.5,21.0,ATL -1.5,48.5,51.5,upcoming,,,,
+2026_14_TEN_DET,14,2026-12-13,Sunday,13:00,TEN,DET,,,12.5,54.5,584.0,-850.0,7,7,0,dome,fieldturf,-110.0,-110.0,-110.0,-110.0,Cam Ward,Jared Goff,TEN @ DET,Sun Dec 13 13:00,33.5,21.0,DET -12.5,86.0,14.0,upcoming,,,,
+2026_14_CHI_MIA,14,2026-12-13,Sunday,13:00,CHI,MIA,,,-15.5,44.5,-1240.0,770.0,7,7,0,outdoors,grass,-109.0,-110.0,-110.0,-109.0,Caleb Williams,Kyle McCord,CHI @ MIA,Sun Dec 13 13:00,14.5,30.0,CHI -15.5,11.0,89.0,upcoming,,,,
+2026_14_DEN_NYJ,14,2026-12-13,Sunday,13:00,DEN,NYJ,,,-3.5,42.5,-197.0,165.0,7,14,0,outdoors,fieldturf,-115.0,-104.0,-110.0,-110.0,Bo Nix,Geno Smith,DEN @ NYJ,Sun Dec 13 13:00,19.5,23.0,DEN -3.5,36.3,63.7,upcoming,,,,
+2026_14_IND_PHI,14,2026-12-13,Sunday,13:00,IND,PHI,,,3.5,42.5,158.0,-188.0,14,7,0,outdoors,grass,-109.0,-110.0,-110.0,-110.0,Anthony Richardson,Joe Milton III,IND @ PHI,Sun Dec 13 13:00,23.0,19.5,PHI -3.5,62.7,37.3,upcoming,,,,
+2026_14_HOU_WAS,14,2026-12-13,Sunday,13:00,HOU,WAS,,,-2.5,46.5,-136.0,115.0,7,7,0,outdoors,grass,-110.0,-110.0,-110.0,-110.0,C.J. Stroud,Jayden Daniels,HOU @ WAS,Sun Dec 13 13:00,22.0,24.5,HOU -2.5,44.7,55.3,upcoming,,,,
+2026_14_LAC_LV,14,2026-12-13,Sunday,16:05,LAC,LV,,,3.0,42.5,133.0,-157.0,7,14,1,dome,grass,-110.0,-110.0,-110.0,-109.0,DJ Uiagalelei,Fernando Mendoza,LAC @ LV,Sun Dec 13 16:05,22.8,19.8,LV -3,58.7,41.3,upcoming,,,,
+2026_14_KC_CIN,14,2026-12-13,Sunday,13:00,KC,CIN,,,1.5,49.5,105.0,-124.0,10,7,0,outdoors,fieldturf,-110.0,-110.0,-104.0,-115.0,Patrick Mahomes,Joe Burrow,KC @ CIN,Sun Dec 13 13:00,25.5,24.0,CIN -1.5,53.2,46.8,upcoming,,,,
+2026_14_NYG_SEA,14,2026-12-13,Sunday,16:25,NYG,SEA,,,7.0,42.5,256.0,-316.0,7,6,0,outdoors,fieldturf,-108.0,-111.0,-110.0,-110.0,J.J. McCarthy,Sam Darnold,NYG @ SEA,Sun Dec 13 16:25,24.8,17.8,SEA -7,73.0,27.0,upcoming,,,,
+2026_14_LA_SF,14,2026-12-13,Sunday,16:25,LA,SF,,,3.5,46.5,150.0,-179.0,10,7,1,outdoors,grass,-115.0,-104.0,-115.0,-104.0,Matthew Stafford,Brock Purdy,LA @ SF,Sun Dec 13 16:25,25.0,21.5,SF -3.5,61.6,38.4,upcoming,,,,
+2026_14_BUF_GB,14,2026-12-13,Sunday,20:20,BUF,GB,,,-3.0,46.5,-152.0,128.0,7,7,0,outdoors,grass,-104.0,-115.0,-109.0,-110.0,Josh Allen,Jordan Love,BUF @ GB,Sun Dec 13 20:20,21.8,24.8,BUF -3,42.1,57.9,upcoming,,,,
+2026_14_PIT_JAX,14,2026-12-14,Monday,20:15,PIT,JAX,,,7.0,42.5,258.0,-318.0,8,8,0,outdoors,grass,-107.0,-112.0,-109.0,-110.0,Mason Rudolph,Trevor Lawrence,PIT @ JAX,Mon Dec 14 20:15,24.8,17.8,JAX -7,73.1,26.9,upcoming,,,,
 2026_15_SF_LAC,15,2026-12-17,Thursday,20:15,SF,LAC,,,,,,,4,4,0,dome,matrixturf,,,,,,,SF @ LAC,Thu Dec 17 20:15,,,,,,upcoming,,,,
 2026_15_SEA_PHI,15,2026-12-19,Saturday,17:00,SEA,PHI,,,,,,,6,6,0,outdoors,grass,,,,,,,SEA @ PHI,Sat Dec 19 17:00,,,,,,upcoming,,,,
 2026_15_CHI_BUF,15,2026-12-19,Saturday,20:20,CHI,BUF,,,,,,,6,6,0,outdoors,a_turf,,,,,,,CHI @ BUF,Sat Dec 19 20:20,,,,,,upcoming,,,,

@@ -1,4 +1,4 @@
 season=2026
 through_week=12
-upcoming_week=12
-built_at=2026-11-29T21:25:52+00:00
+upcoming_week=13
+built_at=2026-12-01T21:53:32+00:00
