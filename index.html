@@ -3186,7 +3186,12 @@ function renderFFVs(p, x, base) {
   const fits = (r) => r.season === S.season && r.position === pos && (S.ffDepth === 'all' || pair || r.depth === Number(S.ffDepth));
   const ck = [fp, ...ffCols(pos).map((c) => c.f)];
   const pool = pair ? combineTop2(DATA.logs.filter(fits), ck) : DATA.logs.filter(fits);
-  const rows = pool.filter((r) => r.opp === x.opp).map((r) => ({ ...r, role: pair ? `${pos}1+2` : `${pos}${r.depth}`, fpv: r[fp] }));
+  const isHome = (r) => { const gm = DATA.games.find((g) => g.week === r.week && (g.home_team === r.team || g.away_team === r.team)); return gm ? gm.home_team === r.team : false; };
+  const rows = pool.filter((r) => r.opp === x.opp).map((r) => {
+    const ids = r.pair ? r.pids : [r.player_id], ps = ids.map((id) => projAsOf(id, pos, r.week, x.opp, isHome(r)));
+    const pj = ps.some((v) => v == null) ? null : Math.round(ps.reduce((a, v) => a + v, 0) * 10) / 10;
+    return { ...r, role: pair ? `${pos}1+2` : `${pos}${r.depth}`, fpv: r[fp], proj: pj, vsProj: pj != null && r[fp] != null ? Math.round((r[fp] - pj) * 10) / 10 : null };
+  });
   const lgVals = pool.map((r) => r[fp]).filter((v) => v != null);
   const lgAvg = mean(lgVals);
   const has = rows.length > 0;
@@ -3196,10 +3201,15 @@ function renderFFVs(p, x, base) {
     const b = (t, c) => h('b', { class: c }, t);
     sum.append(`${label} have scored `, b(`${show(av)} ${FMT_NAME[S.fmt]} pts`, av >= lgAvg ? 'g' : 'r'), `${pair ? ' combined' : ''} per game against ${x.opp} (${vals.length} game${vals.length === 1 ? '' : 's'}), versus `,
       b(show(lgAvg)), ` for ${label} against everyone this season. ${p.player} averages `, b(show(base.A)), ` and projects for `, b(show(x.proj)), ` that week.`);
+    const vp = rows.filter((r) => r.vsProj != null);
+    if (vp.length) { const avs = mean(vp.map((r) => r.vsProj)); sum.append(` Against ${x.opp} they've beaten their projection in `, b(`${vp.filter((r) => r.vsProj > 0).length} of ${vp.length}`), ', avg ', b(`${avs > 0 ? '+' : ''}${show(avs)}`, avs >= 0 ? 'g' : 'r'), '.'); }
   }
   table($('.t-ffvs'), 'ffvs', [{ f: 'week', label: 'Wk' }, { f: 'team', label: 'Offense', l: true }, { f: 'player', label: 'Player', l: true },
     ...(S.ffDepth === 'all' ? [{ f: 'role', label: 'Role', l: true }] : []),
-    { f: 'fpv', label: 'Fantasy pts', cls: (v) => (v == null ? 'rk' : v >= lgAvg ? 'g rk' : 'r rk') }, ...ffCols(pos)], rows, {
+    { f: 'proj', label: 'Proj', title: 'His projection going into that week', fmt: (v) => (v == null ? '' : show(v)), cls: () => 'rk' },
+    { f: 'fpv', label: 'Fantasy pts', cls: (v) => (v == null ? 'rk' : v >= lgAvg ? 'g rk' : 'r rk') },
+    { f: 'vsProj', label: '+/- Proj', title: 'Actual fantasy points minus the projection going into that week', fmt: (v) => (v == null ? '' : `${v > 0 ? '+' : ''}${show(v)}`), cls: (v) => (v == null ? '' : v >= 0 ? 'g' : 'r') },
+    ...ffCols(pos)], rows, {
     sort: { f: 'week', dir: 'desc' }, selected: (r) => (r.pair ? r.pids.includes(p.player_id) : r.player_id === p.player_id),
     onClick: (r) => { S.ffPlayer = r.player_id; S.ffWeek = null; render(); $('#ff-player').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   });
