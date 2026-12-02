@@ -3190,7 +3190,7 @@ function renderFFVs(p, x, base) {
   const rows = pool.filter((r) => r.opp === x.opp).map((r) => {
     const ids = r.pair ? r.pids : [r.player_id], ps = ids.map((id) => projAsOf(id, pos, r.week, x.opp, isHome(r)));
     const pj = ps.some((v) => v == null) ? null : Math.round(ps.reduce((a, v) => a + v, 0) * 10) / 10;
-    return { ...r, role: pair ? `${pos}1+2` : `${pos}${r.depth}`, fpv: r[fp], proj: pj, vsProj: pj != null && r[fp] != null ? Math.round((r[fp] - pj) * 10) / 10 : null };
+    return { ...r, role: pair ? `${pos}1+2` : `${pos}${r.depth}`, loc: `${isHome(r) ? 'vs' : '@'} ${x.opp}`, fpv: r[fp], proj: pj, vsProj: pj != null && r[fp] != null ? Math.round((r[fp] - pj) * 10) / 10 : null };
   });
   const lgVals = pool.map((r) => r[fp]).filter((v) => v != null);
   const lgAvg = mean(lgVals);
@@ -3204,7 +3204,7 @@ function renderFFVs(p, x, base) {
     const vp = rows.filter((r) => r.vsProj != null);
     if (vp.length) { const avs = mean(vp.map((r) => r.vsProj)); sum.append(` Against ${x.opp} they've beaten their projection in `, b(`${vp.filter((r) => r.vsProj > 0).length} of ${vp.length}`), ', avg ', b(`${avs > 0 ? '+' : ''}${show(avs)}`, avs >= 0 ? 'g' : 'r'), '.'); }
   }
-  table($('.t-ffvs'), 'ffvs', [{ f: 'week', label: 'Wk' }, { f: 'team', label: 'Offense', l: true }, { f: 'player', label: 'Player', l: true },
+  table($('.t-ffvs'), 'ffvs', [{ f: 'week', label: 'Wk' }, { f: 'team', label: 'Offense', l: true }, { f: 'loc', label: 'Game', l: true }, { f: 'player', label: 'Player', l: true },
     ...(S.ffDepth === 'all' ? [{ f: 'role', label: 'Role', l: true }] : []),
     { f: 'proj', label: 'Proj', title: 'His projection going into that week', fmt: (v) => (v == null ? '' : show(v)), cls: () => 'rk' },
     { f: 'fpv', label: 'Fantasy pts', cls: (v) => (v == null ? 'rk' : v >= lgAvg ? 'g rk' : 'r rk') },
