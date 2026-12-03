@@ -359,6 +359,16 @@
   td.nr-dn { color: var(--bad); }
   td.nr-warn { color: var(--bad); font-size: 0.85em; white-space: nowrap; }
   .nr-league { height: 2rem; }
+  #nf-league .lg-body { margin-top: 12px; }
+  .lg-steps { margin: 6px 0 0 1.2rem; line-height: 1.7; }
+  .lg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 18px; }
+  .lg-pick { display: flex; flex-direction: column; gap: 2px; max-height: 26rem; overflow-y: auto; }
+  .lg-pick label { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+  .lg-pick label:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  .lg-pick label.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .lg-pick .mt { color: var(--muted); font-size: .85em; }
+  .lg-pick .vl { min-width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .lg-pick .vl.nr-up { color: var(--ok); } .lg-pick .vl.nr-dn { color: var(--bad); }
   .tc-price { background: var(--item); border: 1px solid var(--line); }
   .tc-price small { display: inline; color: var(--muted); font-weight: 500; margin: 0 0 0 4px; font-size: .72rem; }
   .tc-est { font-size: .72rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 6px; margin-left: 6px; }
@@ -1037,6 +1047,35 @@
       </div>
     </div>
 
+    <div class="card" id="nf-player">
+      <div class="bar">
+        <h2 class="nfp-title">Player outlook</h2>
+        <div class="controls">
+          <input class="search nf-search" type="search" list="nflist" placeholder="Search player" aria-label="Find player">
+          <datalist id="nflist"></datalist>
+        </div>
+      </div>
+      <p class="note nfp-note"></p>
+      <div class="stats nfp-tiles"></div>
+      <h3>L15</h3>
+      <div class="chart nfp-chart"></div>
+      <h3>Next 10 games</h3>
+      <p class="note">B2B = second night of a back-to-back.</p>
+      <div class="scroll" style="max-height: none"><table class="t-nfsched"><thead></thead><tbody></tbody></table></div>
+      <div class="legend"><span class="lr">Tough matchup (rank 1–8)</span><span class="lg">Easy matchup (23–30)</span></div>
+      <h3>Recent game log</h3>
+      <div class="scroll" style="max-height: 24rem"><table class="t-nflast"><thead></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card" id="nf-league">
+      <div class="bar">
+        <h2 class="lg-title">My League</h2>
+        <div class="controls"><select class="lg-me" aria-label="Your team"></select></div>
+      </div>
+      <nav class="subnav lg-tabs" aria-label="League sections" hidden></nav>
+      <div class="lg-body"></div>
+    </div>
+
     <div class="card" id="nf-rank">
       <div class="bar">
         <h2>Player Rankings</h2>
@@ -1072,26 +1111,6 @@
         <p class="note">Every player at the position who played against them.</p>
         <div class="scroll" style="max-height: 28rem"><table class="t-nfdlog"><thead></thead><tbody></tbody></table></div>
       </div>
-    </div>
-
-    <div class="card" id="nf-player">
-      <div class="bar">
-        <h2 class="nfp-title">Player outlook</h2>
-        <div class="controls">
-          <input class="search nf-search" type="search" list="nflist" placeholder="Search player" aria-label="Find player">
-          <datalist id="nflist"></datalist>
-        </div>
-      </div>
-      <p class="note nfp-note"></p>
-      <div class="stats nfp-tiles"></div>
-      <h3>L15</h3>
-      <div class="chart nfp-chart"></div>
-      <h3>Next 10 games</h3>
-      <p class="note">B2B = second night of a back-to-back.</p>
-      <div class="scroll" style="max-height: none"><table class="t-nfsched"><thead></thead><tbody></tbody></table></div>
-      <div class="legend"><span class="lr">Tough matchup (rank 1–8)</span><span class="lg">Easy matchup (23–30)</span></div>
-      <h3>Recent game log</h3>
-      <div class="scroll" style="max-height: 24rem"><table class="t-nflast"><thead></thead><tbody></tbody></table></div>
     </div>
    </div>
   </section>
@@ -3575,13 +3594,18 @@ function renderNBAHome() {
 // FanDuel / Yahoo: pts 1, reb 1.2, ast 1.5, stl 3, blk 3, TO -1
 // ESPN Points (ESPN's default H2H points league): pts 1, 3PM 1, FGM 2, FGA -1, FTM 1, FTA -1, reb 1, ast 2, stl 4, blk 4, TO -2
 function nbaFP(r, fmt) {
-  if (fmt === 'espn') return r.pts + r.fg3m + 2 * (r.fgm || 0) - (r.fga || 0) + (r.ftm || 0) - (r.fta || 0) + r.reb + 2 * r.ast + 4 * r.stl + 4 * r.blk - 2 * r.tov;
+  if (fmt === 'league' && NBA.lgScore) {
+    const sc = NBA.lgScore, tens = [r.pts, r.reb, r.ast, r.stl, r.blk].filter((v) => v >= 10).length;
+    let t = 0; for (const k in sc) t += sc[k] * (k === 'dd' ? (tens >= 2 ? 1 : 0) : k === 'td' ? (tens >= 3 ? 1 : 0) : r[k] || 0);
+    return t;
+  }
+  if (fmt === 'espn' || fmt === 'league') return r.pts + r.fg3m + 2 * (r.fgm || 0) - (r.fga || 0) + (r.ftm || 0) - (r.fta || 0) + r.reb + 2 * r.ast + 4 * r.stl + 4 * r.blk - 2 * r.tov;
   if (fmt === 'fd') return r.pts + 1.2 * r.reb + 1.5 * r.ast + 3 * r.stl + 3 * r.blk - r.tov;
   const tens = [r.pts, r.reb, r.ast, r.stl, r.blk].filter((v) => v >= 10).length;
   return r.pts + 0.5 * r.fg3m + 1.25 * r.reb + 1.5 * r.ast + 2 * r.stl + 2 * r.blk - 0.5 * r.tov + (tens >= 3 ? 3 : tens === 2 ? 1.5 : 0);
 }
 const NF_POS = { G: 'guards', F: 'forwards', C: 'centers' };
-const NF_NAME = { espn: 'ESPN', dk: 'DraftKings', fd: 'FanDuel' };
+const NF_NAME = { league: 'Your league', espn: 'ESPN', dk: 'DraftKings', fd: 'FanDuel' };
 S.nfFmt = 'espn'; S.nrPos = 'all'; S.nrSort = 'value'; S.nrTeams = 10; S.nfWin = 'season'; S.nfPos = 'G'; S.nfDef = null; S.nfPlayer = null;
 const fp1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
 
@@ -3615,7 +3639,7 @@ const nbaPlayedOn = (team, day) => NBA.games.some((g) => g.gameday === day && (g
 function renderNBAFantasy() {
   const fmt = S.nfFmt, D = nfDefense(fmt, S.nfWin);
   [['.nf-fmt', 'nfFmt'], ['.nf-win', 'nfWin'], ['.nf-pos', 'nfPos']].forEach(([sel, k]) => {
-    document.querySelectorAll(`${sel} button`).forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === S[k])); b.onclick = () => { S[k] = b.dataset.v; render(); }; });
+    document.querySelectorAll(`${sel} button`).forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === S[k])); b.onclick = () => { S[k] = b.dataset.v; if (k === 'nfFmt') S.nfFmtTouched = true; render(); }; });
   });
   const nextOf = (t) => { const g = nbaNextGames(t, 1)[0]; return g ? (g.home_team === t ? `vs ${g.away_team}` : `@ ${g.home_team}`) : '—'; };
   const rows = D.rows.map((r) => ({ ...r, next: nextOf(r.defense) }));
@@ -3633,6 +3657,7 @@ function renderNBAFantasy() {
     onClick: (r) => { S.nfDef = r.defense; render(); $('#nf-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   });
   skewList($('.t-nfdef'), nfNotes);
+  if (typeof renderNFLeague === 'function') renderNFLeague(D);
   renderNFRank(D);
   renderNFDef(D);
   renderNFPlayer(D);
@@ -3672,7 +3697,7 @@ function nfBaseline(logs, fmt) {
 // Expected games = team games left x how often he has played (a player who missed his team's last 3 games sits the next week).
 // Value = (projected pts a game - replacement level) x expected games. Replacement = the player just past the last roster spot
 // (teams x 13 spots), the kind of player you could pick up off waivers. Same idea the paid sites use for trade values.
-const NR_ROSTER = 13;
+let NR_ROSTER = 13;
 function nbaProjections(fmt, D) {
   const key = fmt; NBA.nrCache = NBA.nrCache || {};
   if (NBA.nrCache[key]) return NBA.nrCache[key];
@@ -4777,6 +4802,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 </script>
 <script src="tools.js"></script>
 <script src="views.js"></script>
+<script src="league.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

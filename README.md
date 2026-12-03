@@ -127,3 +127,15 @@ Every player name and team on these pages opens that profile.
 
 - **Player Edges** (player profiles, and the Matchup tab of every game): for each player, the 1–3 spots where a strong part of his game meets a soft spot in the defense. A stat counts when the defense ranks in the easiest ~28% against his position, he's in the top 40% of his position in it, and he isn't trending down. Also counted: a big jump vs the defenses most like this one, and (NBA) a shot zone where he makes 1+ per game at an above-league rate and the defense gives his position some of the most makes there. Players with no edge aren't listed.
 - **Totals Check** (NBA and CBB Matchup tab, and the Totals Board): Ben's over rule, which needs both teams top 10 in offensive efficiency, bottom 10 in defensive efficiency and top 10 in possessions per game. The under is the mirror. CBB uses the top / bottom 10% (about 37 of 366) because a literal top 10 almost never happens. NBA efficiency and pace come from `data/nba/team_eff.csv`, built daily by `nba_shots.py`. Possessions = FGA + 0.44 × FTA − offensive rebounds + turnovers.
+
+## My League (ESPN fantasy basketball)
+
+The NBA Fantasy page can load your private ESPN league: My Team, Matchup, Waivers, Trade, Trade Finder and League tabs.
+
+1. In this repo, go to **Settings → Secrets and variables → Actions** and add three secrets:
+   `ESPN_S2` (the espn_s2 cookie), `ESPN_SWID` (the SWID cookie, braces included) and `ESPN_LEAGUE_ID`.
+2. Go to **Actions → Update ESPN league → Run workflow**. After that it refreshes every 2 hours.
+
+`espn_league.py` writes `data/nba/league/`. `league.js` builds the tabs. Projections and values come from
+`nbaProjections()` / `nbaValues()` in `index.html`, scored with your league's own scoring settings.
+Trade values count starters fully and bench players at half, so a trade that fills a thin position can help both teams.
