@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,13322,1762740,Sam Roush,CHI,TE,,
-add,11562,1053864,Spencer Rattler,NO,QB,,
-add,13285,896130,Malachi Fields,NYG,WR,,
-add,12540,608202,Chimere Dike,TEN,WR,,Questionable
-add,12524,584552,Shedeur Sanders,CLE,QB,,
-add,11557,533848,Joe Milton,PHI,QB,,
-add,1433,502056,Brandon McManus,LA,K,00-0029822,
-add,6783,436662,Jerry Jeudy,CLE,WR,,Questionable
-add,12718,399105,Konata Mumpfield,LA,WR,,
-add,11603,383346,AJ Barner,SEA,TE,,
-add,TB,342325,TB,TB,DEF,,
-add,1264,323454,Justin Tucker,KC,K,00-0029597,
-add,4943,323346,Sam Darnold,SEA,QB,00-0034869,
-add,7553,318465,Kyle Pitts Sr.,ATL,TE,,
-add,12533,268272,Jacory Croskey-Merritt,WAS,RB,,
-add,8135,265678,Treylon Burks,WAS,WR,,Questionable
-add,11577,258660,Will Shipley,PHI,RB,,
-add,DET,216288,DET,DET,DEF,,
-add,13394,213734,Josh Cameron,JAX,WR,,
-add,4039,208794,Cooper Kupp,SEA,WR,00-0033908,
-add,11834,201250,Devaughn Vele,NO,WR,,
-add,9756,198576,Jordan Addison,MIN,WR,,Questionable
-add,7812,183320,Simi Fehoko,ARI,WR,,
-add,13294,176208,Makai Lemon,PHI,WR,,
-add,13968,166988,Drew Stevens,WAS,K,,
-drop,12545,821840,Tyler Shough,NO,QB,,Out
-drop,4017,635784,Deshaun Watson,CLE,QB,00-0033537,IR
-drop,11610,550104,Malik Washington,MIA,WR,,IR
-drop,JAX,496596,JAX,JAX,DEF,,
-drop,WAS,491106,WAS,WAS,DEF,,
-drop,11783,398264,Ryan Flournoy,DAL,WR,,
-drop,NYG,371668,NYG,NYG,DEF,,
-drop,9482,357129,Michael Mayer,LV,TE,,
-drop,10218,347592,Xavier Hutchinson,HOU,WR,,
-drop,2505,329886,Darren Waller,CAR,TE,00-0031610,Questionable
-drop,CLE,297220,CLE,CLE,DEF,,
-drop,5119,289795,Jason Sanders,NYJ,K,00-0034794,
-drop,5012,288414,Mark Andrews,BAL,TE,00-0034753,
-drop,7567,278336,Kenny Gainwell,TB,RB,,Questionable
-drop,6083,237320,Matt Gay,LV,K, 00-0035269,
-drop,NE,225022,NE,NE,DEF,,
-drop,4035,214752,Alvin Kamara,NO,RB,00-0033906,
-drop,3271,213237,Tyler Higbee,LA,TE,00-0033110,
-drop,12491,186690,Corey Kiner,NE,RB,,
-drop,9480,183816,Brenton Strange,JAX,TE,,Questionable
-drop,11631,181145,Brian Thomas Jr.,JAX,WR,,
-drop,13276,175184,Omar Cooper Jr.,NYJ,WR,,Out
-drop,13269,165216,Fernando Mendoza,LV,QB,,
-drop,HOU,162185,HOU,HOU,DEF,,
-drop,10213,160302,Tre Tucker,LV,WR,,
+add,13322,1127637,Sam Roush,CHI,TE,,
+add,11562,590856,Spencer Rattler,NO,QB,,
+add,13285,582745,Malachi Fields,NYG,WR,,
+add,1433,496568,Brandon McManus,LA,K,00-0029822,
+add,12540,479277,Chimere Dike,TEN,WR,,Questionable
+add,12524,364952,Shedeur Sanders,CLE,QB,,
+add,11603,356028,AJ Barner,SEA,TE,,
+add,11557,347144,Joe Milton,PHI,QB,,
+add,6783,341028,Jerry Jeudy,CLE,WR,,Questionable
+add,1264,325452,Justin Tucker,KC,K,00-0029597,
+add,12718,299628,Konata Mumpfield,LA,WR,,
+add,TB,298715,TB,TB,DEF,,
+add,7553,268835,Kyle Pitts Sr.,ATL,TE,,
+add,9506,260244,Sean Tucker,TB,RB,,
+add,4943,242634,Sam Darnold,SEA,QB,00-0034869,
+add,8135,232729,Treylon Burks,WAS,WR,,Questionable
+add,DET,216045,DET,DET,DEF,,
+add,12533,212652,Jacory Croskey-Merritt,WAS,RB,,
+add,4039,204372,Cooper Kupp,SEA,WR,00-0033908,
+add,11834,179459,Devaughn Vele,NO,WR,,
+add,11577,174342,Will Shipley,PHI,RB,,Questionable
+add,9756,168291,Jordan Addison,MIN,WR,,Questionable
+add,13394,155154,Josh Cameron,JAX,WR,,
+add,7812,153768,Simi Fehoko,ARI,WR,,
+add,13968,146696,Drew Stevens,WAS,K,,
+drop,12545,566808,Tyler Shough,NO,QB,,Out
+drop,4017,445424,Deshaun Watson,CLE,QB,00-0033537,IR
+drop,11610,422720,Malik Washington,MIA,WR,,IR
+drop,JAX,397176,JAX,JAX,DEF,,
+drop,WAS,365666,WAS,WAS,DEF,,
+drop,7567,342248,Kenny Gainwell,TB,RB,,IR
+drop,11783,331416,Ryan Flournoy,DAL,WR,,
+drop,9482,323856,Michael Mayer,LV,TE,,
+drop,NYG,279528,NYG,NYG,DEF,,
+drop,10218,278390,Xavier Hutchinson,HOU,WR,,
+drop,2505,278001,Darren Waller,CAR,TE,00-0031610,Questionable
+drop,5119,265570,Jason Sanders,NYJ,K,00-0034794,
+drop,5012,245250,Mark Andrews,BAL,TE,00-0034753,
+drop,6083,243880,Matt Gay,LV,K, 00-0035269,
+drop,CLE,243726,CLE,CLE,DEF,,
+drop,4035,194800,Alvin Kamara,NO,RB,00-0033906,
+drop,NE,192724,NE,NE,DEF,,
+drop,12491,156054,Corey Kiner,NE,RB,,
+drop,13276,152032,Omar Cooper Jr.,NYJ,WR,,Out
+drop,3271,149112,Tyler Higbee,LA,TE,00-0033110,
+drop,9480,147474,Brenton Strange,JAX,TE,,Questionable
+drop,6130,142533,Devin Singletary,NYG,RB, 00-0035250,
+drop,10213,139872,Tre Tucker,LV,WR,,
+drop,11631,137870,Brian Thomas Jr.,JAX,WR,,
+drop,13269,135976,Fernando Mendoza,LV,QB,,
