@@ -1,0 +1,44 @@
+name: Update ESPN league
+
+# Your ESPN fantasy basketball league (rosters, waivers, this week's matchup) for the My League tools.
+# Needs three repo secrets: ESPN_S2, ESPN_SWID, ESPN_LEAGUE_ID. Without them it does nothing.
+on:
+  schedule:
+    # Every 2 hours, so rosters, waivers and matchup scores stay close to live
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [espn_league.py, .github/workflows/league.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: league
+  cancel-in-progress: false
+
+jobs:
+  league:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install espn_api
+      - run: python espn_league.py --out data/nba/league
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+      - name: Commit league data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          [ -d data/nba/league ] || { echo "No league data yet"; exit 0; }
+          git add data/nba/league
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "ESPN league refresh"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

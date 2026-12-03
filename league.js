@@ -1,0 +1,361 @@
+// ===================== MY LEAGUE (ESPN fantasy basketball) =====================
+// Reads data/nba/league/* (written by espn_league.py from your private ESPN league) and builds
+// My Team, This Week's Matchup, Waivers, Trade Analyzer, Trade Finder and League tabs on the NBA Fantasy page.
+// Projections and values come from nbaProjections()/nbaValues() in index.html, scored with your league's own settings.
+
+const LG_TABS = [['team', 'My Team'], ['matchup', 'Matchup'], ['waivers', 'Waivers'], ['trade', 'Trade'], ['finder', 'Trade Finder'], ['league', 'League']];
+const LG_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
+const SLOT_ELIG = { PG: ['PG'], SG: ['SG'], SF: ['SF'], PF: ['PF'], C: ['C'], G: ['PG', 'SG'], F: ['SF', 'PF'], 'SG/SF': ['SG', 'SF'],
+  'G/F': ['PG', 'SG', 'SF'], 'PF/C': ['PF', 'C'], 'F/C': ['SF', 'PF', 'C'], UTIL: LG_POS };
+const SLOT_ORDER = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'SG/SF', 'G/F', 'PF/C', 'F/C', 'UTIL', 'BE', 'IR'];
+const OUT_INJ = new Set(['OUT', 'INJURY_RESERVE', 'SUSPENSION']);
+const INJ_TXT = { OUT: 'Out', INJURY_RESERVE: 'IR', SUSPENSION: 'Suspended', DAY_TO_DAY: 'DTD', QUESTIONABLE: 'Q', DOUBTFUL: 'D', PROBABLE: 'P' };
+S.lgTab = (() => { try { return localStorage.getItem('ml-lg-tab') || 'team'; } catch (e) { return 'team'; } })();
+S.lgWaive = 'week'; S.lgGive = new Set(); S.lgGet = new Set(); S.lgTradeTeam = null; S.lgNeed = 'any'; S.lgMe = null;
+
+function lgLoad() {
+  if (NBA.lg) return NBA.lg;
+  NBA.lg = { state: 'loading' };
+  const b = `?v=${Date.now()}`, dir = 'data/nba/league';
+  Promise.all([
+    d3.json(`${dir}/league.json${b}`),
+    ...['teams', 'rosters', 'free_agents', 'matchups'].map((n) => d3.csv(`${dir}/${n}.csv${b}`).then((rows) => rows.map(clean)).catch(() => [])),
+  ]).then(([info, teams, rosters, fa, matchups]) => {
+    if (!info || !teams.length) throw new Error('no league');
+    NBA.lg = { state: 'ok', info, teams, rosters, fa, matchups };
+    NBA.lgScore = info.scoring && Object.keys(info.scoring).length ? info.scoring : null;
+    const slots = info.slots || {};
+    const size = Object.entries(slots).filter(([k]) => k !== 'IR').reduce((s, [, n]) => s + n, 0);
+    if (size) NR_ROSTER = size;
+    if (info.teams) S.nrTeams = info.teams;
+    if (NBA.lgScore && !S.nfFmtTouched) S.nfFmt = 'league';
+    try { S.lgMe = Number(localStorage.getItem('ml-lg-me')) || null; } catch (e) { /* private mode */ }
+    if (!teams.some((t) => t.team_id === S.lgMe)) S.lgMe = info.my_team_id || teams[0].team_id;
+    NBA.nrCache = {}; NBA.nfCache = {};
+    if (S.view === 'fantasy' && S.sport === 'nba') render();
+  }).catch(() => { NBA.lg = { state: 'none' }; if (S.view === 'fantasy' && S.sport === 'nba') render(); });
+  return NBA.lg;
+}
+
+// ESPN player -> box score player id (by team + name, then name alone)
+function lgPidMap() {
+  if (NBA.lgPid) return NBA.lgPid;
+  const full = new Map(), name = new Map(), short = new Map();
+  NBA.byPid.forEach((logs, pid) => {
+    const l = logs[logs.length - 1], k = nmKey(l.player);
+    full.set(`${l.team}|${k}`, pid);
+    name.set(k, name.has(k) && name.get(k) !== pid ? null : pid);
+    short.set(`${l.team}|${nmShort(l.player)}`, pid);
+  });
+  return (NBA.lgPid = (p) => full.get(`${p.pro_team}|${nmKey(p.player)}`) || name.get(nmKey(p.player)) || short.get(`${p.pro_team}|${nmShort(p.player)}`) || null);
+}
+
+const lgPos = (p) => String(p.positions || '').split('/').filter((x) => LG_POS.includes(x));
+const lgDates = (L) => { const a = []; for (let d = etToday(); d <= (L.info.matchup_end || etToday()); d = dayShift(d, 1)) a.push(d); return a; };
+
+// every player in the league (rostered + free agents) with projections and this matchup's games
+function lgPlayers(D) {
+  const L = NBA.lg, fmt = NBA.lgScore ? 'league' : 'espn';
+  const key = `${fmt}|${S.nrTeams}|${L.info.built_at}`;
+  if (L.cache && L.cache.key === key) return L.cache;
+  const P = nbaProjections(fmt, D), repl = nbaValues(P, S.nrTeams), byPid = new Map(P.rows.map((r) => [r.pid, r]));
+  const pidOf = lgPidMap(), dates = lgDates(L), lastLog = P.lastLog;
+  const mk = (p, fa) => {
+    const pid = pidOf(p), r = pid ? byPid.get(pid) : null, inj = String(p.injury || 'ACTIVE').toUpperCase();
+    const days = [];
+    if (r && r.proj != null && !r.sitting) {
+      NBA.games.forEach((g) => {
+        if (g.status === 'final' || g.gameday <= lastLog || !dates.includes(g.gameday) || (g.away_team !== p.pro_team && g.home_team !== p.pro_team)) return;
+        if (OUT_INJ.has(inj) && (!p.return_date || p.return_date > g.gameday)) return;
+        const home = g.home_team === p.pro_team, opp = home ? g.away_team : g.home_team, dr = D.by.get(opp), pos = r.pos;
+        const raw = dr && D.lg[pos] ? dr[pos] / D.lg[pos] : 1, f = 1 + (raw - 1) * 0.5 * Math.min(1, (dr ? dr.games : 0) / 15);
+        const v = r.proj * f * (home ? 1.01 : 0.99) * (nbaPlayedOn(p.pro_team, dayShift(g.gameday, -1)) ? 0.96 : 1) * (inj === 'DAY_TO_DAY' ? 0.8 : 1);
+        days.push({ date: g.gameday, v });
+      });
+    }
+    const out = OUT_INJ.has(inj) ? INJ_TXT[inj] : r && r.seasonOut ? 'Out for season' : r && r.missed >= 3 ? `Missed L${r.missed}` : INJ_TXT[inj] || '';
+    return { ...p, fa, pid, r, pos: lgPos(p), proj: r ? r.proj : null, value: r && r.value != null ? r.value : 0, games: r ? r.games : 0,
+      days, wkGames: days.length, wkProj: Math.round(days.reduce((s, x) => s + x.v, 0)), status: out };
+  };
+  const rostered = L.rosters.map((p) => mk(p, false)), fa = L.fa.map((p) => mk(p, true));
+  const byTeam = new Map(L.teams.map((t) => [t.team_id, rostered.filter((p) => p.team_id === t.team_id)]));
+  const faVals = fa.map((p) => p.value).sort((a, b) => b - a);
+  const pad = Math.max(0, faVals.length ? mean(faVals.slice(0, 5)) : 0); // what an open roster spot is worth: a top waiver pickup
+  return (L.cache = { key, P, repl, rostered, fa, byTeam, dates, pad, fmt });
+}
+
+// best daily lineups: each day, fill the starting slots with the players who have a game, highest projection first
+function lgPlan(players, slots, dates) {
+  const list = Object.entries(slots || {}).filter(([k]) => k !== 'BE' && k !== 'IR').flatMap(([k, n]) => Array(n).fill(k));
+  return dates.map((date) => {
+    const c = players.filter((p) => p.slot !== 'IR').map((p) => ({ p, v: (p.days.find((x) => x.date === date) || {}).v })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+    const owner = Array(list.length).fill(-1), started = [], sat = [];
+    const can = (x, s) => (SLOT_ELIG[list[s]] || LG_POS).some((q) => x.p.pos.includes(q)) || (list[s] === 'UTIL');
+    const tryPlace = (i, seen) => {
+      for (let s = 0; s < list.length; s += 1) {
+        if (seen[s] || !can(c[i], s)) continue;
+        seen[s] = true;
+        if (owner[s] < 0 || tryPlace(owner[s], seen)) { owner[s] = i; return true; }
+      }
+      return false;
+    };
+    c.forEach((x, i) => { (tryPlace(i, Array(list.length).fill(false)) ? started : sat).push(x); });
+    return { date, games: c.length, started, sat, open: Math.max(0, list.length - started.length), pts: started.reduce((s, x) => s + x.v, 0),
+      var: started.reduce((s, x) => s + (0.3 * x.v) ** 2, 0) };
+  });
+}
+const lgPlanSum = (plan) => ({ pts: plan.reduce((s, d) => s + d.pts, 0), starts: plan.reduce((s, d) => s + d.started.length, 0),
+  games: plan.reduce((s, d) => s + d.games, 0), sd: Math.sqrt(plan.reduce((s, d) => s + d.var, 0)) });
+const normCdf = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+
+// roster strength for trades: fill the starting slots by position with the highest values (starters count in full),
+// then the bench counts at half (bench players fill in on nights starters are off). Open spots are worth a top waiver pickup.
+// Because positions matter, a trade can help both teams: each side fills a thin spot with a surplus player.
+function lgTeamScore(players, slots, pad) {
+  const list = Object.entries(slots || {}).filter(([k]) => k !== 'BE' && k !== 'IR').flatMap(([k, n]) => Array(n).fill(k));
+  const bench = (slots && slots.BE) || 3;
+  const c = players.map((p) => ({ pos: p.pos.length ? p.pos : LG_POS, v: Math.max(p.value || 0, pad) }));
+  for (let i = 0; i < list.length + bench; i += 1) c.push({ pos: LG_POS, v: pad }); // waiver fill-ins
+  c.sort((a, b) => b.v - a.v);
+  const owner = Array(list.length).fill(-1);
+  const tryPlace = (i, seen) => {
+    for (let s = 0; s < list.length; s += 1) {
+      if (seen[s] || !(SLOT_ELIG[list[s]] || LG_POS).some((q) => c[i].pos.includes(q))) continue;
+      seen[s] = true;
+      if (owner[s] < 0 || tryPlace(owner[s], seen)) { owner[s] = i; return true; }
+    }
+    return false;
+  };
+  const start = new Set();
+  c.forEach((x, i) => { if (start.size < list.length && tryPlace(i, Array(list.length).fill(false))) start.add(i); });
+  const inLineup = new Set(owner.filter((i) => i >= 0));
+  const rest = c.filter((_, i) => !inLineup.has(i)).slice(0, bench);
+  return owner.reduce((s, i) => s + (i >= 0 ? c[i].v : 0), 0) + 0.5 * rest.reduce((s, x) => s + x.v, 0);
+}
+function lgTrade(X, give, get, me, them) {
+  const sl = NBA.lg.info.slots, mine = X.byTeam.get(me) || [], theirs = X.byTeam.get(them) || [];
+  const gv = new Set(give.map((p) => p.espn_id)), gt = new Set(get.map((p) => p.espn_id));
+  const before = lgTeamScore(mine, sl, X.pad), tBefore = lgTeamScore(theirs, sl, X.pad);
+  const after = lgTeamScore([...mine.filter((p) => !gv.has(p.espn_id)), ...get], sl, X.pad);
+  const tAfter = lgTeamScore([...theirs.filter((p) => !gt.has(p.espn_id)), ...give], sl, X.pad);
+  return { me: Math.round(after - before), them: Math.round(tAfter - tBefore) };
+}
+
+const lgTeam = (id) => NBA.lg.teams.find((t) => t.team_id === id) || {};
+const lgName = (p) => `${p.player}`;
+const lgClick = (p) => (p.pid ? () => { S.nfPlayer = p.pid; render(); $('#nf-player').scrollIntoView({ behavior: 'smooth', block: 'start' }); } : null);
+const signed = (v) => (v == null ? '—' : v > 0 ? `+${v}` : String(v));
+const valCls = (v) => (v > 0 ? 'nr-up' : v < 0 ? 'nr-dn' : '');
+
+function renderNFLeague(D) {
+  const card = $('#nf-league'), L = lgLoad();
+  if (!card) return;
+  const body = $('.lg-body'), tabs = $('.lg-tabs');
+  $('.lg-me').hidden = L.state !== 'ok';
+  if (L.state === 'loading') { tabs.hidden = true; body.replaceChildren(h('p', { class: 'note' }, 'Loading your league…')); return; }
+  if (L.state !== 'ok') {
+    tabs.hidden = true; $('.lg-title').textContent = 'My League';
+    body.replaceChildren(
+      h('p', { class: 'note' }, 'Connect your ESPN league to see your team, matchup, waivers and trade tools here.'),
+      h('ol', { class: 'lg-steps' },
+        h('li', null, 'In your GitHub repo, go to Settings → Secrets and variables → Actions.'),
+        h('li', null, 'Add three secrets: ', h('b', null, 'ESPN_S2'), ', ', h('b', null, 'ESPN_SWID'), ' and ', h('b', null, 'ESPN_LEAGUE_ID'), '.'),
+        h('li', null, 'Go to Actions → Update ESPN league → Run workflow.')));
+    return;
+  }
+  // scoring button for the league's own settings
+  const seg = $('.nf-fmt');
+  if (NBA.lgScore && !seg.querySelector('[data-v="league"]')) {
+    seg.prepend(h('button', { 'data-v': 'league' }, 'My League'));
+    document.querySelectorAll('.nf-fmt button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === S.nfFmt)); b.onclick = () => { S.nfFmt = b.dataset.v; S.nfFmtTouched = true; render(); }; });
+  }
+  const X = lgPlayers(D), me = S.lgMe;
+  $('.lg-title').textContent = L.info.name || 'My League';
+  tabs.hidden = false;
+  tabs.replaceChildren(...LG_TABS.map(([k, lbl]) => h('button', { type: 'button', 'aria-current': String(S.lgTab === k),
+    onclick: () => { S.lgTab = k; try { localStorage.setItem('ml-lg-tab', k); } catch (e) { /* ignore */ } render(); } }, lbl)));
+  const meSel = $('.lg-me');
+  meSel.replaceChildren(...L.teams.map((t) => h('option', { value: t.team_id }, t.name)));
+  meSel.value = String(me); meSel.onchange = () => { S.lgMe = Number(meSel.value); try { localStorage.setItem('ml-lg-me', meSel.value); } catch (e) { /* ignore */ } render(); };
+  const fn = { team: lgTabTeam, matchup: lgTabMatchup, waivers: lgTabWaivers, trade: lgTabTrade, finder: lgTabFinder, league: lgTabLeague }[S.lgTab] || lgTabTeam;
+  body.replaceChildren(...fn(X, me));
+}
+
+function lgTable(name, cols, rows, opts) { const t = h('table', { class: `t-${name}` }, h('thead'), h('tbody')); table(t, name, cols, rows, { ...opts, rerender: render }); return h('div', { class: 'scroll' }, t); }
+
+// ---------- My Team ----------
+function lgTabTeam(X, me) {
+  const L = NBA.lg, t = lgTeam(me), mine = X.byTeam.get(me) || [];
+  const plan = lgPlan(mine, L.info.slots, X.dates), sum = lgPlanSum(plan);
+  const scores = L.teams.map((x) => ({ id: x.team_id, v: lgTeamScore(X.byTeam.get(x.team_id) || [], L.info.slots, X.pad) })).sort((a, b) => b.v - a.v);
+  const vr = scores.findIndex((s) => s.id === me) + 1;
+  const rows = mine.map((p) => ({ ...p, so: SLOT_ORDER.indexOf(p.slot), posTxt: p.pos.join('/') || '—' }));
+  const out = [
+    h('div', { class: 'stats' },
+      tile(`${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ''}`, `Record · ${ordinal(t.standing)} place`),
+      tile(ordinal(vr), `Roster value, of ${L.teams.length}`),
+      tile(String(Math.round(sum.pts)), 'Projected pts left this matchup'),
+      tile(`${sum.starts} / ${sum.games}`, 'Games you can start / games left')),
+    lgTable('lgroster', [
+      { f: 'slot', label: 'Slot', l: true }, { f: 'player', label: 'Player', l: true }, { f: 'posTxt', label: 'Pos', l: true }, { f: 'pro_team', label: 'Team', l: true },
+      { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'proj', label: 'Proj /g', group: true },
+      { f: 'wkGames', label: 'Games Left' }, { f: 'wkProj', label: 'Week Proj' }, { f: 'value', label: 'ROS Value', group: true, cls: valCls },
+    ], rows, { sort: { f: 'so', dir: 'asc' }, onClick: (p) => { const f = lgClick(p); if (f) f(); } }),
+  ];
+  const lost = plan.filter((d) => d.sat.length);
+  out.push(h('h3', null, 'Daily Lineups'), lgTable('lgdays', [
+    { f: 'day', label: 'Day', l: true }, { f: 'games', label: 'Games' }, { f: 'starts', label: 'Starts' }, { f: 'open', label: 'Open Slots' },
+    { f: 'sit', label: 'Bench (no slot)', l: true }, { f: 'pts', label: 'Proj', group: true },
+  ], plan.map((d) => ({ day: dayLabel(d.date), date: d.date, games: d.games, starts: d.started.length, open: d.open, sit: d.sat.map((x) => x.p.player).join(', '), pts: Math.round(d.pts) })),
+  { sort: { f: 'date', dir: 'asc' } }));
+  if (lost.some((d) => d.sat.length)) out.push(h('p', { class: 'note' }, 'Bench (no slot) = players with a game who don\'t fit in your starting slots that day.'));
+  return out;
+}
+
+// ---------- Matchup ----------
+function lgTabMatchup(X, me) {
+  const L = NBA.lg, m = L.matchups.find((x) => x.home_id === me || x.away_id === me);
+  if (!m) return [h('p', { class: 'note' }, 'No matchup this week.')];
+  const home = m.home_id === me, opp = home ? m.away_id : m.home_id;
+  const now = { me: home ? m.home_score : m.away_score, opp: home ? m.away_score : m.home_score };
+  const pm = lgPlan(X.byTeam.get(me) || [], L.info.slots, X.dates), po = lgPlan(X.byTeam.get(opp) || [], L.info.slots, X.dates);
+  const a = lgPlanSum(pm), b = lgPlanSum(po);
+  const fa = now.me + a.pts, fb = now.opp + b.pts, sd = Math.sqrt(a.sd ** 2 + b.sd ** 2) || 1, win = normCdf((fa - fb) / sd);
+  const days = X.dates.map((d, i) => ({ date: d, day: dayLabel(d), mg: pm[i].started.length, mp: Math.round(pm[i].pts), og: po[i].started.length, op: Math.round(po[i].pts) }));
+  const top = (plan) => { const m2 = new Map(); plan.forEach((d) => d.started.forEach((x) => { const o = m2.get(x.p.espn_id) || { ...x.p, g: 0, pts: 0 }; o.g += 1; o.pts += x.v; m2.set(x.p.espn_id, o); })); return [...m2.values()].map((p) => ({ ...p, pts: Math.round(p.pts) })); };
+  const cols = [{ f: 'player', label: 'Player', l: true }, { f: 'pro_team', label: 'Team', l: true }, { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'g', label: 'Starts Left' }, { f: 'pts', label: 'Proj Left', group: true }];
+  return [
+    h('div', { class: 'stats' },
+      tile(`${Math.round(now.me)} – ${Math.round(now.opp)}`, `So far vs ${lgTeam(opp).name}`),
+      tile(`${Math.round(fa)} – ${Math.round(fb)}`, 'Projected final'),
+      tile(`${Math.round(win * 100)}%`, 'Win chance', win >= 0.5 ? 'g' : 'r'),
+      tile(`${a.starts} / ${b.starts}`, 'Starts left, you / them')),
+    lgTable('lgmdays', [{ f: 'day', label: 'Day', l: true }, { f: 'mg', label: 'Your Starts', group: true }, { f: 'mp', label: 'Your Proj' }, { f: 'og', label: 'Their Starts', group: true }, { f: 'op', label: 'Their Proj' }],
+      days, { sort: { f: 'date', dir: 'asc' } }),
+    h('div', { class: 'lg-two' },
+      h('div', null, h('h3', null, 'Your Players'), lgTable('lgmme', cols, top(pm), { sort: { f: 'pts', dir: 'desc' } })),
+      h('div', null, h('h3', null, lgTeam(opp).name), lgTable('lgmopp', cols, top(po), { sort: { f: 'pts', dir: 'desc' } }))),
+  ];
+}
+
+// ---------- Waivers ----------
+function lgTabWaivers(X, me) {
+  const L = NBA.lg, mine = (X.byTeam.get(me) || []).filter((p) => p.slot !== 'IR');
+  const drops = mine.slice().sort((a, b) => a.value - b.value).slice(0, 3);
+  const base = lgPlanSum(lgPlan(mine, L.info.slots, X.dates)).pts;
+  const week = S.lgWaive === 'week';
+  let list = X.fa.filter((p) => p.proj != null);
+  list = list.sort((a, b) => (week ? b.wkProj - a.wkProj : b.value - a.value)).slice(0, 60);
+  // what each pickup adds to your lineups this matchup if you drop your lowest-value player who isn't playing more
+  if (week) {
+    list.forEach((p) => {
+      let best = -Infinity, who = null;
+      drops.forEach((d) => { const v = lgPlanSum(lgPlan([...mine.filter((x) => x.espn_id !== d.espn_id), p], L.info.slots, X.dates)).pts - base; if (v > best) { best = v; who = d; } });
+      p.net = Math.round(best); p.drop = who ? who.player : '';
+    });
+  }
+  const low = drops.length ? drops[0].value : 0;
+  const rows = list.map((p) => ({ ...p, posTxt: p.pos.join('/') || '—', up: p.value > low ? 'Upgrade' : '' }));
+  const cols = [{ f: 'player', label: 'Player', l: true }, { f: 'posTxt', label: 'Pos', l: true }, { f: 'pro_team', label: 'Team', l: true },
+    { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'proj', label: 'Proj /g', group: true }];
+  if (week) cols.push({ f: 'wkGames', label: 'Games Left', group: true }, { f: 'wkProj', label: 'Week Proj' }, { f: 'net', label: 'Adds to You', cls: valCls, fmt: signed }, { f: 'drop', label: 'Drop', l: true });
+  else cols.push({ f: 'games', label: 'Games', group: true }, { f: 'value', label: 'ROS Value', cls: valCls }, { f: 'up', label: '', l: true, cls: () => 'nr-up' });
+  const seg = h('div', { class: 'seg', role: 'group' }, ...[['week', 'This Week'], ['ros', 'Rest of Season']].map(([k, lbl]) =>
+    h('button', { 'aria-pressed': String(S.lgWaive === k), onclick: () => { S.lgWaive = k; render(); } }, lbl)));
+  return [
+    h('div', { class: 'bar' }, seg, h('p', { class: 'note', style: 'margin:0' },
+      `Lowest values on your roster: ${drops.map((d) => `${d.player} (${d.value})`).join(', ')}.${L.info.matchup_adds ? ` ${L.info.matchup_adds} adds per matchup.` : ''}`)),
+    week ? h('p', { class: 'note' }, 'Adds to You = projected points he adds to your best daily lineups for the rest of this matchup.') : null,
+    lgTable(`lgfa-${S.lgWaive}`, cols, rows, { sort: { f: week ? 'net' : 'value', dir: 'desc' }, onClick: (p) => { const f = lgClick(p); if (f) f(); } }),
+  ];
+}
+
+// ---------- Trade Analyzer ----------
+function lgTabTrade(X, me) {
+  const L = NBA.lg, others = L.teams.filter((t) => t.team_id !== me);
+  if (!S.lgTradeTeam || S.lgTradeTeam === me || !others.some((t) => t.team_id === S.lgTradeTeam)) S.lgTradeTeam = others[0].team_id;
+  const mine = (X.byTeam.get(me) || []).slice().sort((a, b) => b.value - a.value), theirs = (X.byTeam.get(S.lgTradeTeam) || []).slice().sort((a, b) => b.value - a.value);
+  const pick = (list, set) => h('div', { class: 'lg-pick' }, ...list.map((p) => h('label', { class: set.has(p.espn_id) ? 'on' : '' },
+    h('input', { type: 'checkbox', checked: set.has(p.espn_id), onchange: (e) => { if (e.target.checked) set.add(p.espn_id); else set.delete(p.espn_id); render(); } }),
+    h('span', { class: 'nm' }, p.player), h('span', { class: 'mt' }, `${p.pos.join('/')} · ${show(p.proj)} /g`), h('span', { class: `vl ${valCls(p.value)}` }, String(p.value)))));
+  const sel = h('select', { 'aria-label': 'Trade with', onchange: (e) => { S.lgTradeTeam = Number(e.target.value); S.lgGet.clear(); render(); } },
+    ...others.map((t) => h('option', { value: t.team_id }, t.name)));
+  sel.value = String(S.lgTradeTeam);
+  const give = mine.filter((p) => S.lgGive.has(p.espn_id)), get = theirs.filter((p) => S.lgGet.has(p.espn_id));
+  const out = [h('div', { class: 'lg-two' },
+    h('div', null, h('h3', null, 'You Give'), pick(mine, S.lgGive)),
+    h('div', null, h('div', { class: 'bar', style: 'margin:0' }, h('h3', null, 'You Get'), sel), pick(theirs, S.lgGet)))];
+  if (give.length && get.length) {
+    const r = lgTrade(X, give, get, me, S.lgTradeTeam);
+    const pg = (a) => a.reduce((s, p) => s + (p.proj || 0), 0);
+    const verdict = r.me > 0 && r.them >= 0 ? 'Good for both teams. They have a reason to accept.'
+      : r.me > 0 ? `You win this one by ${r.me}. They probably say no unless they need what you're sending.`
+        : r.them > 0 && r.me > -50 ? 'About even, slightly in their favor.' : `They win this one. You'd lose ${-r.me} in value.`;
+    out.push(h('div', { class: 'stats' },
+      tile(signed(r.me), 'Your roster value change', r.me >= 0 ? 'g' : 'r'),
+      tile(signed(r.them), 'Their roster value change', r.them >= 0 ? 'g' : 'r'),
+      tile(`${show(fp1(pg(give)))} → ${show(fp1(pg(get)))}`, 'Proj pts /g, give → get'),
+      tile(`${give.length} for ${get.length}`, give.length > get.length ? 'You open a roster spot' : give.length < get.length ? 'You have to drop a player' : 'Even swap')),
+    h('p', { class: 'note' }, verdict));
+  }
+  out.push(h('p', { class: 'note' }, 'Value change is for your whole roster. Starters count fully and bench players count half, so filling a thin position is worth more. Open spots are filled from waivers.'));
+  return out;
+}
+
+// ---------- Trade Finder ----------
+function lgTabFinder(X, me) {
+  const L = NBA.lg, mine = (X.byTeam.get(me) || []).filter((p) => p.slot !== 'IR' || p.value > 0);
+  const need = S.lgNeed, found = [];
+  const combos = (a) => { const c = a.map((x) => [x]); for (let i = 0; i < a.length; i += 1) for (let j = i + 1; j < a.length; j += 1) c.push([a[i], a[j]]); return c; };
+  const myC = combos(mine.filter((p) => p.value > -200));
+  L.teams.filter((t) => t.team_id !== me).forEach((t) => {
+    const theirs = (X.byTeam.get(t.team_id) || []).filter((p) => p.value > 0);
+    const theirC = combos(theirs).filter((g) => need === 'any' || g.some((p) => p.pos.includes(need)));
+    const best = [];
+    myC.forEach((give) => theirC.forEach((get) => {
+      const r = lgTrade(X, give, get, me, t.team_id);
+      if (r.me > 15 && r.them >= 0) best.push({ team: t, give, get, ...r });
+    }));
+    // best balanced deals first; when two deals score the same, the one with fewer players wins
+    best.sort((a, b) => Math.min(b.me, b.them + 40) - Math.min(a.me, a.them + 40) || b.me - a.me || (a.give.length + a.get.length) - (b.give.length + b.get.length));
+    const seenGive = new Set(), seenGet = new Set();
+    best.forEach((x) => {
+      const kg = x.give.map((p) => p.espn_id).join(','), kt = x.get.map((p) => p.espn_id).join(',');
+      if (seenGive.size < 3 && !seenGive.has(kg) && !seenGet.has(kt)) { seenGive.add(kg); seenGet.add(kt); found.push(x); }
+    });
+  });
+  const rows = found.sort((a, b) => b.me - a.me).slice(0, 20).map((x) => ({
+    team: x.team.name, give: x.give.map((p) => p.player).join(' + '), get: x.get.map((p) => `${p.player} (${p.pos.join('/')})`).join(' + '), me: x.me, them: x.them, x }));
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Position you need' }, ...[['any', 'Any'], ...LG_POS.map((p) => [p, p])].map(([k, lbl]) =>
+    h('button', { 'aria-pressed': String(need === k), onclick: () => { S.lgNeed = k; render(); } }, lbl)));
+  return [
+    h('div', { class: 'bar' }, h('span', { class: 'lbl' }, 'Get a'), seg),
+    rows.length ? lgTable(`lgfind-${need}`, [
+      { f: 'team', label: 'Team', l: true }, { f: 'give', label: 'You Give', l: true }, { f: 'get', label: 'You Get', l: true },
+      { f: 'me', label: 'Your Gain', group: true, cls: valCls, fmt: signed }, { f: 'them', label: 'Their Gain', cls: valCls, fmt: signed },
+    ], rows, { sort: { f: 'me', dir: 'desc' }, onClick: (r) => {
+      S.lgTradeTeam = r.x.team.team_id; S.lgGive = new Set(r.x.give.map((p) => p.espn_id)); S.lgGet = new Set(r.x.get.map((p) => p.espn_id)); S.lgTab = 'trade'; render();
+    } }) : h('p', { class: 'note' }, 'No trades found that help both teams.'),
+    h('p', { class: 'note' }, 'Trades where you gain value and the other team doesn\'t lose any, so they have a reason to accept. Click one to open it in Trade.'),
+  ];
+}
+
+// ---------- League ----------
+function lgTabLeague(X, me) {
+  const L = NBA.lg;
+  // position strength: projected pts /g of each team's best two players eligible at the position
+  const rows = L.teams.map((t) => {
+    const ps = (X.byTeam.get(t.team_id) || []).filter((p) => p.proj != null && !p.status.startsWith('Out'));
+    const o = { id: t.team_id, team: t.name, rec: `${t.wins}-${t.losses}`, pf: t.points_for, val: Math.round(lgTeamScore(X.byTeam.get(t.team_id) || [], L.info.slots, X.pad)) };
+    LG_POS.forEach((q) => { o[q] = fp1(ps.filter((p) => p.pos.includes(q)).map((p) => p.proj).sort((a, b) => b - a).slice(0, 2).reduce((s, v) => s + v, 0)); });
+    return o;
+  });
+  ['val', ...LG_POS].forEach((k) => rows.slice().sort((a, b) => b[k] - a[k]).forEach((r, i) => { r[`${k}_rk`] = i + 1; }));
+  const N = rows.length, rk = (v) => (v <= Math.ceil(N * 0.3) ? 'rk rk-g' : v > N - Math.ceil(N * 0.3) ? 'rk rk-r' : 'rk');
+  const cols = [{ f: 'team', label: 'Team', l: true }, { f: 'rec', label: 'W-L', l: true }, { f: 'pf', label: 'Pts For' }, { f: 'val_rk', label: 'Value Rk', group: true, cls: rk }];
+  LG_POS.forEach((q) => cols.push({ f: `${q}_rk`, label: q, cls: rk, title: `Best two ${q}-eligible players, projected pts /g` }));
+  return [lgTable('lgleague', cols, rows, { sort: { f: 'val_rk', dir: 'asc' }, selected: (r) => r.id === me,
+    onClick: (r) => { if (r.id !== me) { S.lgTradeTeam = r.id; S.lgGet.clear(); S.lgTab = 'trade'; render(); } } }),
+  h('p', { class: 'note' }, 'Position ranks use each team\'s best two players at that spot. Green = strong, red = thin. Click a team to start a trade.')];
+}
