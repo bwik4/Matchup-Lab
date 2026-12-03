@@ -6,7 +6,8 @@ ESPN, refreshed daily on GitHub) and builds the tables behind the NBA side of th
 Every output is a plain CSV in --out (default ./data/nba).
 
   logs.csv   every player game this season + last season (players who got minutes):
-             points, rebounds, assists, threes, steals, blocks, turnovers, minutes
+             points, rebounds, assists, threes, steals, blocks, turnovers, minutes,
+             plus FGM/FGA, FTM/FTA and 3PA for fantasy points scoring
   games.csv  this season's schedule with scores, records and, when ESPN has them,
              the spread, total and moneylines
   dvp.csv    defense vs position: what each defense allows per game to guards,
@@ -31,7 +32,10 @@ import pandas as pd
 REL = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 ET = ZoneInfo("America/New_York")
 STATS = {"points": "pts", "rebounds": "reb", "assists": "ast", "three_point_field_goals_made": "fg3m",
-         "steals": "stl", "blocks": "blk", "turnovers": "tov", "minutes": "min"}
+         "steals": "stl", "blocks": "blk", "turnovers": "tov", "minutes": "min",
+         # shooting, for fantasy points scoring (ESPN points leagues count FGM, FGA, FTM and FTA)
+         "field_goals_made": "fgm", "field_goals_attempted": "fga", "free_throws_made": "ftm",
+         "free_throws_attempted": "fta", "three_point_field_goals_attempted": "fg3a"}
 COMBOS = {"pra": ["pts", "reb", "ast"], "pr": ["pts", "reb"], "pa": ["pts", "ast"], "ra": ["reb", "ast"], "sb": ["stl", "blk"]}
 PROP_STATS = ["pts", "reb", "ast", "fg3m", "pra", "pr", "pa", "ra", "sb"]
 POS_MAP = {"G": "G", "PG": "G", "SG": "G", "G-F": "G", "F": "F", "SF": "F", "PF": "F", "F-C": "F", "F-G": "F", "C": "C", "C-F": "C"}
