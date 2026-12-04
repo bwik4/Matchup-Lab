@@ -563,12 +563,13 @@ const T_ICONS = {
   filter: 'M4 5h16l-6 7v6l-4 2v-8z', compare: 'M7 4v16M17 4v16M3 8h8M13 16h8', cross: 'M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z', games: 'M4 6h16v12H4zM12 6v12M4 12h16',
   player: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6', shield: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z', team: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 3-5 6-5s4 1 4 3',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7', trend: 'M3 17l6-6 4 4 8-8M15 7h6v6', total: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 9.5h4M10 7.5v4M14 15h3',
-  sleeper: 'M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z', home: 'M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5', edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  combine: 'M5 12h6M8 9v6M13 12h6M16 9v6M3 4h18v16H3z', sleeper: 'M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z', home: 'M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5', edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
 };
 const T_TOOLS = [
   { id: 'screener', title: 'Prop research screener', desc: 'Rank every player at any stat against your line: hit rates, projection, matchup and similar-defense results in one table.', cats: ['props', 'research'], route: 'screener', icon: 'filter', color: '#16a34a', featured: true },
   { id: 'compare', title: 'Compare & Start/Sit', desc: 'Put 2 to 4 players side by side and get a start/sit call with the reasons behind it.', cats: ['fantasy', 'research'], route: 'compare', icon: 'compare', color: '#16a34a', featured: true },
   { id: 'edges', title: 'Top Edges', desc: 'The clearest player-vs-defense spots on the next slate, one card at a time, with an estimated line and a one-tap add to your bet slip.', cats: ['props', 'research'], route: 'edges', icon: 'trend', color: '#0d9488', featured: true },
+  { id: 'combine', title: 'Combine Players', desc: 'Add up to 8 players and see their combined stats: averages, hit rate over your line, a combined game log and each defense rank.', cats: ['props', 'research', 'fantasy'], route: 'combine', icon: 'combine', color: '#9333ea', featured: true },
   { id: 'injuries', title: 'Injury report', desc: 'Everyone on the injury report, by position, with status, injury and practice notes.', cats: ['injuries'], route: 'injuries', icon: 'cross', color: '#e11d48', featured: true },
   { id: 'games', title: 'Games & matchup research', desc: 'Every upcoming game with lines. Open a game for odds, defense vs position, players, usage and trends.', cats: ['research', 'props'], route: 'home', icon: 'games', color: '#2563eb', featured: true },
   { id: 'props', title: 'Player prop card', desc: 'One player against any line: hit rates, game log, history vs the opponent and how his position does against them.', cats: ['props', 'research'], route: 'stats/players', icon: 'player', color: '#7c3aed', sports: ['nfl'] },

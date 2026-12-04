@@ -55,6 +55,10 @@ To rebuild the data yourself: install Python from [python.org](https://www.pytho
 
 - Trends = hit rates for the standard sportsbook line steps closest to each player's median over his last 10 games, over and under, across H2H, last 3/5/10 and both seasons. Matchup grade comes from how much the opponent allows for that stat (A = easiest for the bet). No live odds, so check your book for the exact line and price.
 
+## Combine Players
+
+Tools → **Combine Players** (`#combine`, `combine.js`) works for every sport. Add up to 8 players, pick a stat, and see their combined average (Season, L10, L5, L3), next-game projection, median, floor/ceiling, hit rate over your line, a combined game log, and each player's next opponent with its defense rank vs his position (1st = toughest). **Played Together** only counts games where every player played (same date in basketball, same week in football); **All Games** adds up each player's own averages. Picks are saved in this browser.
+
 ## Sportsbook lines and odds (optional)
 
 `props.py` pulls real player prop lines and odds from [The Odds API](https://the-odds-api.com) into `data/props.csv`, which the Trends tab uses for book lines, odds and the Edge sort. It only runs when the repo secret `ODDS_API_KEY` is set, and it pulls the whole week once, on the morning of the week's first game, to stay inside the free plan's 500 credits a month. To pull right away, run the "Update NFL data" workflow by hand with "Pull sportsbook props now" checked.
