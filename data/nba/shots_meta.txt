@@ -2,4 +2,4 @@ season=2027
 games=311
 shots=54841
 through_date=2026-12-01
-built_at=2026-12-03T16:01:05+00:00
+built_at=2026-12-04T21:35:00+00:00
