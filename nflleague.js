@@ -14,8 +14,9 @@ S.nlTab = (() => { try { return localStorage.getItem('ml-nl-tab') || 'team'; } c
 S.nlMe = null;
 
 function nlLoad() {
-  if (DATA.nl) return DATA.nl;
-  DATA.nl = { state: 'loading' };
+  // a failed load tries again after 20 seconds instead of staying empty until the page reloads
+  if (DATA.nl && !(DATA.nl.state === 'none' && Date.now() - DATA.nl.at > 20000)) return DATA.nl;
+  if (!DATA.nl || DATA.nl.state !== 'ok') DATA.nl = { state: 'loading' };
   const b = `?v=${Date.now()}`, dir = 'data/nfl/league';
   Promise.all([
     d3.json(`${dir}/league.json${b}`),
@@ -28,10 +29,13 @@ function nlLoad() {
     if (!S.nlFmtSet) { S.nlFmtSet = true; S.fmt = fmt; }
     try { S.nlMe = Number(localStorage.getItem('ml-nl-me')) || null; } catch (e) { /* private mode */ }
     if (!teams.some((t) => t.team_id === S.nlMe)) S.nlMe = info.my_team_id || teams[0].team_id;
-    if (S.view === 'fantasy' && S.sport === 'nfl') render();
-  }).catch(() => { DATA.nl = { state: 'none' }; if (S.view === 'fantasy' && S.sport === 'nfl') render(); });
+    nlRender();
+  }, (err) => { console.warn('My League (NFL) load failed, retrying', err); DATA.nl = { state: 'none', at: Date.now() }; setTimeout(nlRender, 21000); nlRender(); });
   return DATA.nl;
 }
+
+// re-draw the page outside the loading promise, so a drawing error elsewhere can't mark the league as missing
+function nlRender() { setTimeout(() => { if (S.view === 'fantasy' && S.sport === 'nfl') { try { render(); } catch (e) { console.error(e); } } }, 0); }
 
 // ESPN player -> site player id (team + name, then name alone)
 function nlPid(p) {
@@ -115,10 +119,11 @@ function renderNFLLeague() {
   me.hidden = L.state !== 'ok';
   if (L.state !== 'ok') {
     tabs.hidden = true;
-    body.replaceChildren(h('p', { class: 'note' }, L.state === 'loading' ? 'Loading your league…' : 'Your ESPN football league will show here after the next Update ESPN league run.'));
+    body.replaceChildren(h('p', { class: 'note' }, 'Loading your league…'));
     return;
   }
-  const X = nlPlayers();
+  let X;
+  try { X = nlPlayers(); } catch (e) { console.error(e); body.replaceChildren(h('p', { class: 'note' }, 'Still loading player stats…')); setTimeout(nlRender, 1500); return; }
   card.querySelector('.nl-title').textContent = `${L.info.name} · Week ${L.info.week}`;
   tabs.hidden = false;
   tabs.replaceChildren(...NL_TABS.map(([k, lbl]) => h('button', { type: 'button', 'aria-current': String(S.nlTab === k),
