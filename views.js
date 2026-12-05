@@ -20,7 +20,8 @@ NEW_VIEWS.push(...V_PAGES);
 ['nba', 'cfb', 'cbb'].forEach((sp) => SPORT_VIEWS[sp].push('edges', 'player', 'team', 'tape'));
 SPORT_VIEWS.nba.push('shots', 'tboard');
 SPORT_VIEWS.cbb.push('tboard');
-SWITCH_VIEWS.push('edges', 'shots');
+SPORT_VIEWS.cfb.push('tboard');
+SWITCH_VIEWS.push('edges', 'shots', 'tboard');
 S.vArgs = S.vArgs || [];
 
 // ---------------------------------------------------------------- small helpers
@@ -38,7 +39,7 @@ const vStatLbl = (sp, k) => {
 function vRkColor(rank, n) {
   if (rank == null || !n) return 'var(--muted)';
   const t = Math.max(0, Math.min(1, (rank - 1) / Math.max(1, n - 1)));
-  const [a, b, u] = t < 0.5 ? [[239, 107, 107], [232, 194, 90], t / 0.5] : [[232, 194, 90], [79, 209, 139], (t - 0.5) / 0.5];
+  const [a, b, u] = t < 0.5 ? [[197, 48, 48], [184, 124, 8], t / 0.5] : [[184, 124, 8], [19, 128, 79], (t - 0.5) / 0.5];
   return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',')})`;
 }
 const vRk = (rank, n, txt) => h('span', { class: 'vx-rk', style: `color:${vRkColor(rank, n)}`, title: rank != null ? `${ordinal(rank)} of ${n} (1st = toughest)` : null }, txt != null ? txt : ordinal(rank));
@@ -137,7 +138,7 @@ const vLine = (vals) => tHalf(median(vals.slice(-10)));
 const vSlip = () => tStore.get('ml-slip', []);
 function vSlipAdd(item) {
   const s = vSlip();
-  if (!s.some((x) => x.id === item.id)) s.push({ ...item, odds: item.odds ?? -110 });
+  if (!s.some((x) => x.id === item.id)) s.push({ ...(typeof bStamp === 'function' ? bStamp(item) : item), odds: item.odds ?? -110 });
   tStore.set('ml-slip', s); vSlipBtn(); vToast(`Added to bet slip: ${item.label}`);
 }
 const vInSlip = (id) => vSlip().some((x) => x.id === id);
@@ -178,6 +179,8 @@ function vSlipDraw() {
       h('span', null, s.length > 1 ? `${s.length}-Leg Parlay` : 'Single'), h('b', null, am),
       h('small', null, `$10 pays $${(10 * dec).toFixed(2)}`)),
     h('p', { class: 'note' }, 'Edit each price to match your book.'),
+    h('div', { class: 'vx-slip-save' }, h('label', null, 'Stake $', h('input', { type: 'number', min: '0', step: '1', class: 'vx-stake', value: tStore.get('ml-bets-unit', 10), 'aria-label': 'Stake' })),
+      h('button', { type: 'button', class: 'bt-primary', onclick: () => { bFromSlip(box.querySelector('.vx-stake').value); save([]); $('.vx-slip').close(); if (S.view === 'bets') render(); } }, 'Save to My Bets')),
     h('button', { type: 'button', class: 'vx-clear', onclick: () => save([]) }, 'Clear Slip')]
       : h('p', { class: 'empty' }, 'Tap + Add on any player, prop or total to build a slip.'));
 }
@@ -213,7 +216,7 @@ VX.edges = function () {
   vEdges(sp, root);
 };
 VX.tboard = function () {
-  const sp = S.sport === 'cbb' ? 'cbb' : 'nba', root = vRoot(); if (!root) return;
+  const sp = S.sport, root = vRoot(); if (!root) return;
   if (!tEnsure(sp)) { tLoading(root, sp); return; }
   vTotals(sp, root);
 };
@@ -952,7 +955,7 @@ function vPlayerStats(sp, p, U, nx) {
         : h('p', { class: 'empty' }, 'No games against them in the last two seasons.')));
     cards.push(vPosVsDef(sp, p, U, opp, stat, line, statCols, fill));
   }
-  return { block: h('div', { class: 'joined vx-ps' }, statsCard, ...cards), mount: () => bars(chartBox, chartData, { height: 220, line }) };
+  return { block: h('div', { class: 'joined vx-ps' }, statsCard, ...cards), mount: () => bars(chartBox, chartData, { height: 160, line }) };
 }
 
 // every game a player at his position had against the next opponent (collapsible)
