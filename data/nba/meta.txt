@@ -1,5 +1,5 @@
 season=2027
 season_label=2026-27
-through_date=2026-12-01
+through_date=2026-12-04
 teams=30
-built_at=2026-12-04T21:34:59+00:00
+built_at=2026-12-05T18:25:38+00:00
