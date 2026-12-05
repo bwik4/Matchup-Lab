@@ -14,7 +14,7 @@ S.lgTab = (() => { try { return localStorage.getItem('ml-lg-tab') || 'team'; } c
 S.lgWaive = 'week'; S.lgGive = new Set(); S.lgGet = new Set(); S.lgTradeTeam = null; S.lgNeed = 'any'; S.lgMe = null;
 
 function lgLoad() {
-  if (NBA.lg) return NBA.lg;
+  if (NBA.lg && !(NBA.lg.state === 'none' && Date.now() - NBA.lg.at > 20000)) return NBA.lg;
   NBA.lg = { state: 'loading' };
   const b = `?v=${Date.now()}`, dir = 'data/nba/league';
   Promise.all([
@@ -32,10 +32,12 @@ function lgLoad() {
     try { S.lgMe = Number(localStorage.getItem('ml-lg-me')) || null; } catch (e) { /* private mode */ }
     if (!teams.some((t) => t.team_id === S.lgMe)) S.lgMe = info.my_team_id || teams[0].team_id;
     NBA.nrCache = {}; NBA.nfCache = {};
-    if (S.view === 'fantasy' && S.sport === 'nba') render();
-  }).catch(() => { NBA.lg = { state: 'none' }; if (S.view === 'fantasy' && S.sport === 'nba') render(); });
+    lgRender();
+  }, (err) => { console.warn('My League (NBA) load failed, retrying', err); NBA.lg = { state: 'none', at: Date.now() }; setTimeout(lgRender, 21000); lgRender(); });
   return NBA.lg;
 }
+
+function lgRender() { setTimeout(() => { if (S.view === 'fantasy' && S.sport === 'nba') { try { render(); } catch (e) { console.error(e); } } }, 0); }
 
 // ESPN player -> box score player id (by team + name, then name alone)
 function lgPidMap() {
