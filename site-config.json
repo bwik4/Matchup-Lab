@@ -345,6 +345,18 @@
       "css": {
         "h": 699
       }
+    },
+    {
+      "sp": "",
+      "area": "",
+      "base": "div.nl-body > div.lg-sec",
+      "label": "Piece · \"Bench\"",
+      "css": {
+        "zoom": 100,
+        "pad": 4,
+        "mt": 5,
+        "weight": "600"
+      }
     }
   ],
   "caseOff": false,
