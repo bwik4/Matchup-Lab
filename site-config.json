@@ -6,6 +6,7 @@
   "hidden": [],
   "order": {
     "fantasy:ff-nfl.stack": [
+      "fantasy/nl-title",
       "fantasy/defense-vs-fantasy-positions+group",
       "fantasy/ffp-title+group"
     ]
@@ -342,49 +343,7 @@
       "base": "[data-ek=\"fantasy/lg-title\"]",
       "label": "My League",
       "css": {
-        "h": 699,
-        "border": "#929292",
-        "bw": 4
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "[data-ek=\"fantasy/nfp-title\"]",
-      "label": "Player outlook",
-      "css": {
-        "border": "#aaaaaa",
-        "bw": 4
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "[data-ek=\"fantasy/player-rankings\"]",
-      "label": "Player Rankings",
-      "css": {
-        "border": "#aaaaaa",
-        "bw": 4
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "[data-ek=\"fantasy/defense-vs-fantasy-positions-2\"]",
-      "label": "Defense vs fantasy positions",
-      "css": {
-        "border": "#aaaaaa",
-        "bw": 4
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "[data-ek=\"fantasy/nfd-title\"]",
-      "label": "Pick a defense",
-      "css": {
-        "border": "#aaaaaa",
-        "bw": 4
+        "h": 699
       }
     }
   ],

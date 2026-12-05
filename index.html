@@ -661,6 +661,16 @@
   .vx-wo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .vx-wo .chip { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--tile); color: var(--fg); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
   .vx-wo-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* ---------- Box borders everywhere: grey, 4px. Joined boxes share one 4px line between them (no doubled edge) ---------- */
+  :root { --box-bw: 4px; --box-line: #aaaaaa; }
+  .card, .gcard, .tcard, .joined, .vx-edge { border: var(--box-bw) solid var(--box-line); }
+  .joined > .card, .joined > .grid > .card { border: 0; }
+  .joined > :not([hidden]) ~ :is(.card, .grid):not([hidden]) { border-top: var(--box-bw) solid var(--box-line); }
+  .joined > .grid > .card + .card { border-left: var(--box-bw) solid var(--box-line); }
+  @media (max-width: 760px) { .joined > .grid > .card + .card { border-left: 0; border-top: var(--box-bw) solid var(--box-line); } }
+  .vx-stack > .vx-wocard + .vx-logcard { border-top: 0; }
+  /* a joined box whose boxes are all hidden would show as a thin empty line */
+  .joined:not(:has(> :not([hidden]))) { display: none; }
 </style>
 </head>
 <body>
@@ -978,6 +988,15 @@
         <span class="lbl">Scoring</span>
         <div class="seg ff-fmt" role="group" aria-label="Fantasy scoring"><button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button></div>
       </div>
+    </div>
+
+    <div class="card" id="ff-league">
+      <div class="bar">
+        <h2 class="nl-title">My League</h2>
+        <div class="controls"><select class="nl-me" aria-label="Your team" hidden></select></div>
+      </div>
+      <nav class="subnav nl-tabs" aria-label="League sections" hidden></nav>
+      <div class="nl-body" style="margin-top:12px"></div>
     </div>
 
     <div class="joined">
@@ -3105,6 +3124,7 @@ function renderFantasy() {
   skewList($('.t-ffdef'), ffNotes);
   renderFFDef();
   renderFFPlayer();
+  if (typeof renderNFLLeague === 'function') renderNFLLeague();
 }
 
 function renderFFDef() {
@@ -4807,6 +4827,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 <script src="views.js"></script>
 <script src="combine.js"></script>
 <script src="league.js"></script>
+<script src="nflleague.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

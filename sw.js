@@ -1,8 +1,8 @@
 // Service worker: lets the site install as an app and open offline.
 // Always tries the network first so you see the newest data, and falls back
 // to the last saved copy when there's no connection.
-const CACHE = 'matchup-lab-v51';
-const CORE = ['./', './index.html', './editor.js', './tools.js', './views.js', './combine.js', './league.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'matchup-lab-v52';
+const CORE = ['./', './index.html', './editor.js', './tools.js', './views.js', './combine.js', './league.js', './nflleague.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
