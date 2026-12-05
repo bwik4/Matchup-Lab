@@ -357,6 +357,17 @@
         "mt": 5,
         "weight": "600"
       }
+    },
+    {
+      "sp": "",
+      "area": "",
+      "base": "div.lg-body > div.lg-sec",
+      "label": "Piece · \"Bench\"",
+      "css": {
+        "mt": 6,
+        "weight": "600",
+        "pad": 4
+      }
     }
   ],
   "caseOff": false,
