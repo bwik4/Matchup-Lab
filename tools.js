@@ -168,19 +168,50 @@ function tAvg(logs, stat, n) {
   if (stat === 'ypc') { const g = logs.filter((r) => Number(r.carries) > 0).slice(n ? -n : 0); const c = g.reduce((a, r) => a + Number(r.carries), 0); return c ? g.reduce((a, r) => a + (Number(r.rushing_yards) || 0), 0) / c : null; }
   const v = logs.map((r) => tVal(r, stat)).filter((x) => x != null); return mean(n ? v.slice(-n) : v);
 }
+// this week's availability, from your ESPN leagues first (see lgInjRows): out = no projection, doubtful = 40%.
+// When a teammate at his position is newly out, he picks up part of that work (touches/targets in football, minutes in basketball).
+const T_USE = { QB: (r) => r.attempts || 0, RB: (r) => (r.carries || 0) + (r.targets || 0), WR: (r) => r.targets || 0, TE: (r) => r.targets || 0 };
+const tUsage = (sp, p) => (isBB(sp) ? mean(p.logs.slice(-5).map((r) => r.min || 0)) : T_USE[p.pos] ? mean(p.logs.slice(-5).map(T_USE[p.pos])) : 0) || 0;
+const T_AV = {};
+function tAvail(sp, p) {
+  const inj = tInjRows(sp), ck = `${sp}|${inj.length}`;
+  if (!T_AV[ck]) { Object.keys(T_AV).filter((k) => k.startsWith(`${sp}|`)).forEach((k) => delete T_AV[k]); T_AV[ck] = new Map(); }
+  const C = T_AV[ck];
+  if (C.has(p.pid)) return C.get(p.pid);
+  const find = (x) => inj.find((r) => r.team === x.team && nmKey(r.player) === nmKey(x.name));
+  const me = find(p);
+  let res;
+  if (me && me.status === 'out') res = { out: true, mult: 0, boost: 1, ij: me };
+  else {
+    let outUse = 0, actUse = tUsage(sp, p), gone = [];
+    tUni(sp).players.filter((x) => x.team === p.team && x.pos === p.pos && x.pid !== p.pid).forEach((x) => {
+      const ij = find(x), u = tUsage(sp, x);
+      if (ij && ij.status === 'out') { if (x.missed <= 1 && u > 0) { outUse += u; gone.push(x.name); } } else actUse += u;
+    });
+    const k = isBB(sp) ? 0.5 : 0.7, cap = isBB(sp) ? 1.35 : 1.7;
+    const boost = outUse > 0 && actUse > 0 ? Math.min(cap, 1 + (k * outUse) / actUse) : 1;
+    res = { out: false, mult: (me && me.status === 'doubtful' ? 0.4 : 1) * boost, boost, ij: me, gone };
+  }
+  C.set(p.pid, res);
+  return res;
+}
 function tProject(sp, p, stat) {
   const U = tUni(sp), vals = p.logs.map((r) => tVal(r, stat)).filter((v) => v != null);
   if (!vals.length) return null;
   const seas = tAvg(p.logs, stat), l5 = tAvg(p.logs, stat, 5), l3 = tAvg(p.logs, stat, 3);
   const base = vals.length >= 5 ? 0.6 * seas + 0.4 * l5 : seas;
-  const nx = U.next.get(p.team), { d, f } = tFactor(sp, nx && nx.opp, p.pos, stat);
-  return { proj: base * f, base, f, d, nx, seas, l5, l3, vals, med: median(vals), floor: tQuant(vals, 0.2), ceil: tQuant(vals, 0.8) };
+  const nx = U.next.get(p.team), { d, f } = tFactor(sp, nx && nx.opp, p.pos, stat), av = tAvail(sp, p);
+  let proj = base * f * av.mult;
+  // NFL fantasy points: blend in ESPN's projection for this week from your league (it already knows who's starting)
+  const ep = sp === 'nfl' && /^fp_/.test(stat) && !av.out && typeof LG_PROJ !== 'undefined' && LG_PROJ.nfl ? LG_PROJ.nfl.get(`${p.team}|${nmKey(p.name)}`) : null;
+  if (ep) { const r = stat === 'fp_ppr' ? 1 : (tAvg(p.logs, stat) || 0) / Math.max(1, tAvg(p.logs, 'fp_ppr') || 1); proj = 0.5 * proj + 0.5 * ep * r; }
+  return { proj, espn: ep || null, out: av.out, boost: av.boost, av, base, f, d, nx, seas, l5, l3, vals, med: median(vals), floor: tQuant(vals, 0.2), ceil: tQuant(vals, 0.8) };
 }
 // rest of season: the same base rate run against every game left on his team's schedule
 function tProjectROS(sp, p, stat) {
   const pr = tProject(sp, p, stat);
   if (!pr) return null;
-  const games = (tUni(sp).sched.get(p.team) || []).map((x) => { const { d, f } = tFactor(sp, x.opp, p.pos, stat); return { ...x, d, f, proj: pr.base * f }; });
+  const games = (tUni(sp).sched.get(p.team) || []).map((x, i) => { const { d, f } = tFactor(sp, x.opp, p.pos, stat); return { ...x, d, f, proj: pr.base * f * (i === 0 ? pr.av.mult : 1) }; });
   const total = games.reduce((a, x) => a + x.proj, 0);
   const rk = games.filter((x) => x.d);
   const q = (x) => (x.d.rank - 1) / Math.max(1, x.d.n - 1);
@@ -461,13 +492,14 @@ function tInjRows(sp) {
   if (!T_INJ[sp]) {
     T_INJ[sp] = { rows: null };
     const path = sp === 'nfl' ? 'data/injuries.csv' : `data/${sp}/injuries.csv`;
-    Promise.all([d3.csv(`${path}?v=${Date.now()}`).catch(() => []), d3.csv(`data/manual.csv?v=${Date.now()}`).catch(() => [])]).then(([rows, man]) => {
+    Promise.all([d3.csv(`${path}?v=${Date.now()}`).catch(() => []), d3.csv(`data/manual.csv?v=${Date.now()}`).catch(() => []), lgInjRows(sp)]).then(([feed, man, lg]) => {
+      const rows = lgInjMerge(feed, lg);
       const today = new Date().toLocaleDateString('en-CA');
       const manual = man.filter((r) => r.sport === sp && r.player && (!r.until || r.until >= today) && r.status !== 'starter')
         .map((r) => ({ team: r.team, player: r.player, position: r.position || '', status: String(r.status).toLowerCase(), label: r.status[0].toUpperCase() + r.status.slice(1), detail: r.note || '', source: 'Your manual list', updated: '' }));
       const seen = new Set(manual.map((r) => `${r.team}|${nmKey(r.player)}`));
       T_INJ[sp].rows = [...manual, ...rows.filter((r) => !seen.has(`${r.team}|${nmKey(r.player)}`))];
-      if (['injuries', 'compare', 'home'].includes(S.view)) render();
+      render();
     });
   }
   return [];
