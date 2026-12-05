@@ -151,13 +151,13 @@ function nlTabTeam(X, me) {
   }
   const rows = mine.map((p) => ({ ...p, so: NL_SLOT_ORDER.indexOf(p.slot) * 100 + (99 - Math.min(99, p.now)), oppTxt: nlOpp(p), ease: nlEase(p.oppRank),
     byeTxt: p.byes.filter((w) => w > L.info.week).map((w) => `Wk ${w}`).join(', ') }));
-  res.push(nlTable('nlroster', [
+  res.push(...lgSplit('nlroster', [
     { f: 'slot', label: 'Slot', l: true }, { f: 'player', label: 'Player', l: true }, { f: 'position', label: 'Pos', l: true }, { f: 'pro_team', label: 'Team', l: true },
     { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'oppTxt', label: 'Opp', l: true, group: true },
     { f: 'ease', label: 'Matchup', l: true, cls: (v) => (v === 'Easy' ? 'nr-up' : v === 'Tough' ? 'nr-dn' : '') },
     { f: 'proj', label: 'Proj', group: true }, { f: 'pts', label: 'Pts' }, { f: 'avg', label: 'Avg', group: true }, { f: 'L3', label: 'L3', fmt: show },
     { f: 'next3', label: 'Next 3 Wks', group: true, fmt: show }, { f: 'ros', label: 'ROS Proj' }, { f: 'byeTxt', label: 'Bye', l: true },
-  ], rows, { sort: { f: 'so', dir: 'asc' }, onClick: nlClick }));
+  ], rows, (p) => p.slot === 'BE' || p.slot === 'IR', { sort: { f: 'so', dir: 'asc' }, onClick: nlClick }));
   res.push(h('p', { class: 'note' }, `Proj = ESPN's projection this week. Next 3 Wks and ROS Proj use the site's projection through Week ${NL_LAST_WEEK}: his ${FMT_NAME[S.fmt]} baseline x each opponent's points allowed to his position, with bye weeks as 0. Matchup = this week's opponent vs his position (Easy = top-8 softest).`));
   return res;
 }

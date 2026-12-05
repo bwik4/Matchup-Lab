@@ -360,6 +360,7 @@
   td.nr-warn { color: var(--bad); font-size: 0.85em; white-space: nowrap; }
   .nr-league { height: 2rem; }
   #nf-league .lg-body { margin-top: 12px; }
+  .lg-sec { margin: 16px 0 6px; padding: 7px 12px; border-radius: 8px; background: color-mix(in srgb, var(--fg) 12%, var(--panel)); border-left: 5px solid var(--accent); font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
   .lg-steps { margin: 6px 0 0 1.2rem; line-height: 1.7; }
   .lg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 18px; }
   .lg-pick { display: flex; flex-direction: column; gap: 2px; max-height: 26rem; overflow-y: auto; }
@@ -2709,13 +2710,43 @@ const INJ = {};
 const nmKey = (n) => String(n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.'’`]/g, '').replace(/-/g, ' ')
   .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '').replace(/\s+/g, ' ').trim();
 const nmShort = (n) => { const w = nmKey(n).split(' '); return w.length > 1 ? `${w[0][0]} ${w[w.length - 1]}` : w[0]; };
+// Your ESPN fantasy leagues (data/<sport>/league/rosters + free agents, refreshed every 2 hours) are the
+// first word on injuries: ESPN's fantasy statuses are current for every player in them. Players the leagues
+// list as healthy also clear an older "out" from the other feed.
+const LG_INJ_MAP = { OUT: ['out', 'Out'], IR: ['out', 'Injured Reserve'], INJURY_RESERVE: ['out', 'Injured Reserve'], SUSPENSION: ['out', 'Suspended'],
+  DOUBTFUL: ['doubtful', 'Doubtful'], QUESTIONABLE: ['questionable', 'Questionable'], DAY_TO_DAY: ['questionable', 'Day-To-Day'], PROBABLE: ['probable', 'Probable'] };
+const LG_INJ = {}, LG_PROJ = {};
+function lgInjRows(sp) {
+  if (LG_INJ[sp]) return LG_INJ[sp];
+  if (sp !== 'nfl' && sp !== 'nba') return (LG_INJ[sp] = Promise.resolve([]));
+  const dir = `data/${sp}/league`, v = `?v=${Date.now()}`;
+  return (LG_INJ[sp] = Promise.all(['rosters', 'free_agents'].map((n) => d3.csv(`${dir}/${n}.csv${v}`).catch(() => []))).then(([a, b]) => {
+    const seen = new Set(), out = [];
+    [...a, ...b].forEach((r) => {
+      const team = r.pro_team, key = `${team}|${nmKey(r.player)}`;
+      if (!team || !r.player || seen.has(key) || r.position === 'D/ST') return;
+      seen.add(key);
+      const code = String(r.injury || '').toUpperCase(), m = LG_INJ_MAP[code];
+      out.push({ team, player: r.player, position: r.position || r.positions || '', status: m ? m[0] : 'active', label: m ? m[1] : 'Active',
+        detail: '', return_date: r.return_date || '', season_out: '0', source: 'ESPN league', espn_proj: r.proj });
+    });
+    LG_PROJ[sp] = new Map(out.filter((r) => Number(r.espn_proj) > 0).map((r) => [`${r.team}|${nmKey(r.player)}`, Number(r.espn_proj)]));
+    return out;
+  }));
+}
+// merge: manual overrides > ESPN league > the injury feed
+function lgInjMerge(rows, lg) {
+  const keys = new Set(lg.map((r) => `${r.team}|${nmKey(r.player)}`));
+  return [...lg.filter((r) => r.status !== 'active'), ...rows.filter((r) => !keys.has(`${r.team}|${nmKey(r.player)}`))];
+}
 function loadInj(sp) {
   if (INJ[sp]) return INJ[sp];
   const I = (INJ[sp] = { full: new Map(), short: new Map(), ready: false });
-  d3.csv(`${sp === 'nfl' ? 'data' : `data/${sp}`}/injuries.csv?v=${Date.now()}`).then((rows) => {
+  Promise.all([d3.csv(`${sp === 'nfl' ? 'data' : `data/${sp}`}/injuries.csv?v=${Date.now()}`).catch(() => []), lgInjRows(sp)]).then(([feed, lg]) => {
+    const rows = lgInjMerge(feed, lg);
     rows.forEach((r) => { I.full.set(`${r.team}|${nmKey(r.player)}`, r); const k = `${r.team}|${nmShort(r.player)}`; I.short.set(k, I.short.has(k) ? null : r); });
     I.ready = true; I.n = rows.length;
-    if (S.view === 'game' || S.view === 'xgame') render();
+    render();
   }).catch(() => { I.ready = true; I.n = 0; });
   return I;
 }
@@ -2736,9 +2767,11 @@ const manFor = (sp, team) => loadMan().filter((r) => r.sport === sp && r.team ==
 function injOf(sp, team, name) {
   const m = manFor(sp, team).find((r) => nmKey(r.player) === nmKey(name));
   if (m) return m.status === 'starter' ? null : { ...m, label: m.status === 'out' ? 'Out' : m.status[0].toUpperCase() + m.status.slice(1), detail: m.note };
-  // the ESPN report is only trusted for one thing: players ruled out for the season
   const I = loadInj(sp), r = I.full.get(`${team}|${nmKey(name)}`) || I.short.get(`${team}|${nmShort(name)}`) || null;
-  return r && String(r.season_out) === '1' ? { ...r, status: 'out', label: 'Out for the season' } : null;
+  if (!r) return null;
+  if (String(r.season_out) === '1') return { ...r, status: 'out', label: 'Out for the season' };
+  // your ESPN leagues' statuses are current; the other feed is only trusted for season-ending news
+  return r.source === 'ESPN league' && INJ_TAG[r.status] ? r : null;
 }
 const INJ_TAG = { out: ['OUT', 'inj-o'], doubtful: ['D', 'inj-d'], questionable: ['Q', 'inj-q'], probable: ['P', 'inj-p'] };
 function injTag(inj, missed) {
@@ -3152,10 +3185,12 @@ function renderFFPlayer() {
   if (!S.ffPlayer || !IDX.player.get(S.ffPlayer)) S.ffPlayer = ps.filter((p) => p.games >= 3).sort((a, b) => (b[fp] ?? 0) - (a[fp] ?? 0))[0].player_id;
   const p = IDX.player.get(S.ffPlayer), pos = p.position;
   const base = baseline(p.player_id), sched = remaining(p.team), games = sched.filter((x) => !x.bye);
-  games.forEach((x) => {
+  // this week: ESPN league injury status (out = 0) and extra work when a teammate at his position is out
+  const av = typeof tAvail === 'function' ? tAvail('nfl', tUni('nfl').byPid.get(p.player_id) || { pid: p.player_id, name: p.player, team: p.team, pos, logs: [] }) : { mult: 1 };
+  games.forEach((x, i) => {
     const mr = mrow(x.opp, pos, fp) || {};
     x.allow = mr.per_game; x.rank = mr.rank; x.factor = defFactor(x.opp, pos);
-    x.proj = base.b == null ? null : Math.round(base.b * x.factor * (x.home ? 1.02 : 0.98) * 10) / 10;
+    x.proj = base.b == null ? null : Math.round(base.b * x.factor * (x.home ? 1.02 : 0.98) * (i === 0 ? av.mult : 1) * 10) / 10;
   });
   const sos = sosRanks(pos).get(p.team) || {};
   const projs = games.map((x) => x.proj).filter((v) => v != null);

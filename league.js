@@ -182,6 +182,12 @@ function renderNFLeague(D) {
   body.replaceChildren(...fn(X, me));
 }
 
+// starters and bench as two tables, each under a bar
+const lgSec = (label) => h('div', { class: 'lg-sec' }, label);
+function lgSplit(name, cols, rows, isBench, opts) {
+  const st = rows.filter((r) => !isBench(r)), be = rows.filter(isBench);
+  return [lgSec('Starters'), lgTable(`${name}-s`, cols, st, opts), ...(be.length ? [lgSec('Bench'), lgTable(`${name}-b`, cols, be, opts)] : [])];
+}
 function lgTable(name, cols, rows, opts) { const t = h('table', { class: `t-${name}` }, h('thead'), h('tbody')); table(t, name, cols, rows, { ...opts, rerender: render }); return h('div', { class: 'scroll' }, t); }
 
 // ---------- My Team ----------
@@ -197,11 +203,11 @@ function lgTabTeam(X, me) {
       tile(ordinal(vr), `Roster value, of ${L.teams.length}`),
       tile(String(Math.round(sum.pts)), 'Projected pts left this matchup'),
       tile(`${sum.starts} / ${sum.games}`, 'Games you can start / games left')),
-    lgTable('lgroster', [
+    ...lgSplit('lgroster', [
       { f: 'slot', label: 'Slot', l: true }, { f: 'player', label: 'Player', l: true }, { f: 'posTxt', label: 'Pos', l: true }, { f: 'pro_team', label: 'Team', l: true },
       { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'proj', label: 'Proj /g', group: true },
       { f: 'wkGames', label: 'Games Left' }, { f: 'wkProj', label: 'Week Proj' }, { f: 'value', label: 'ROS Value', group: true, cls: valCls },
-    ], rows, { sort: { f: 'so', dir: 'asc' }, onClick: (p) => { const f = lgClick(p); if (f) f(); } }),
+    ], rows, (p) => p.slot === 'BE' || p.slot === 'IR', { sort: { f: 'so', dir: 'asc' }, onClick: (p) => { const f = lgClick(p); if (f) f(); } }),
   ];
   const lost = plan.filter((d) => d.sat.length);
   out.push(h('h3', null, 'Daily Lineups'), lgTable('lgdays', [
