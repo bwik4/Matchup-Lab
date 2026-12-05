@@ -4,7 +4,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 3,4612826,Ladd McConkey,WR,LAC,RB/WR/TE,,TB,16,0,0,10.8,0,0,0,0,-1
 3,4047365,Josh Jacobs,RB,GB,RB,QUESTIONABLE,NO,29,0,0,13.6,0,0,0,0,-1
 3,4572680,Tucker Kraft,TE,GB,TE,,NO,27,0,0,9.4,0,0,0,0,-1
-3,4568490,RJ Harvey,RB,DEN,IR,IR,MIA,25,0,0,8.7,0,0,0,0,-1
+3,4568490,RJ Harvey,RB,DEN,IR,QUESTIONABLE,MIA,25,0,0,8.7,0,0,0,0,-1
 3,4688813,Josh Downs,WR,KC,BE,,LA,3,0,1,7.2,16.6,0,0,0,-1
 3,3046779,Jared Goff,QB,DET,QB,,ATL,25,0,0,18.7,0,0,0,0,-1
 3,4373626,Tyler Allgeier,RB,ARI,RB,,PHI,12,0,0,12.6,0,0,0,0,-1
@@ -124,7 +124,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,12483,Matthew Stafford,QB,LA,BE,QUESTIONABLE,KC,3,0,1,12.0,10.2,0,0,0,-1
 10,3916148,Tony Pollard,RB,TEN,RB,,WAS,13,0,0,16.9,0,0,0,0,-1
 10,4426338,Bo Nix,QB,DEN,BE,,MIA,13,0,0,15.1,0,0,0,0,-1
-10,4361432,Romeo Doubs,WR,NE,IR,IR,BUF,11,0,0,8.2,0,0,0,0,-1
+10,4361432,Romeo Doubs,WR,NE,IR,QUESTIONABLE,BUF,11,0,0,8.2,0,0,0,0,-1
 10,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,CHI,19,0,0,12.6,0,0,0,0,-1
 10,4635008,Keon Coleman,WR,BUF,BE,,NE,29,0,0,5.7,0,0,0,0,-1
 10,4426388,Jameson Williams,WR,DET,WR,,ATL,27,0,0,12.8,0,0,0,0,-1
@@ -171,7 +171,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4426502,Drake London,WR,ATL,RB/WR/TE,,DET,24,0,0,15.2,0,0,0,0,-1
 2,4428331,Rashee Rice,WR,KC,WR,,LA,3,0,1,10.3,9.2,0,0,0,-1
 2,4567750,Emeka Egbuka,WR,TB,WR,,LAC,22,0,0,11.8,0,0,0,0,-1
-2,4685512,Jadarian Price,RB,SEA,BE,QUESTIONABLE,DAL,28,0,0,10.2,0,0,0,0,-1
+2,4685512,Jadarian Price,RB,SEA,BE,OUT,DAL,28,0,0,10.2,0,0,0,0,-1
 2,3915511,Joe Burrow,QB,CIN,QB,QUESTIONABLE,CLE,9,0,0,19.1,0,0,0,0,-1
 2,3040151,George Kittle,TE,SF,TE,,NYG,14,0,0,13.9,0,0,0,0,-1
 2,4371733,Kenny Gainwell,RB,TB,BE,IR,LAC,27,0,0,0,0,0,0,0,-1
