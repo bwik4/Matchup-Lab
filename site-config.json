@@ -357,6 +357,24 @@
         "mt": 5,
         "weight": "600"
       }
+    },
+    {
+      "sp": "",
+      "area": "",
+      "base": "div.scroll > table.t-nlroster-b",
+      "label": "Table · \"Slot ↑ Player Pos Team Status Op…\"",
+      "css": {
+        "mt": -2
+      }
+    },
+    {
+      "sp": "",
+      "area": "",
+      "base": "div.scroll > table.t-nlroster-s",
+      "label": "Table · \"Slot Player Pos Team Status Opp …\"",
+      "css": {
+        "mt": -2
+      }
     }
   ],
   "caseOff": false,
