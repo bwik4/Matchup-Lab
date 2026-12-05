@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,6130,1068984,Devin Singletary,NYG,RB, 00-0035250,
-add,9506,384525,Sean Tucker,TB,RB,,
-add,13322,132307,Sam Roush,CHI,TE,,
-add,11603,130464,AJ Barner,SEA,TE,,
-add,13285,124495,Malachi Fields,NYG,WR,,
-add,8135,120694,Treylon Burks,WAS,WR,,
-add,12499,113524,Elic Ayomanor,TEN,WR,,
-add,10219,111402,Chris Rodriguez Jr.,JAX,RB,,
-add,11834,97881,Devaughn Vele,NO,WR,,
-add,11557,74344,Joe Milton,PHI,QB,,
-add,7812,70608,Simi Fehoko,ARI,WR,,
-add,7553,70441,Kyle Pitts Sr.,ATL,TE,,
-add,6650,63704,Chase McLaughlin,TB,K, 00-0035358,
-add,DET,61713,DET,DET,DEF,,
-add,9756,60156,Jordan Addison,MIN,WR,,Questionable
-add,12492,58344,Pat Bryant,DEN,WR,,
-add,6783,54297,Jerry Jeudy,CLE,WR,,
-add,9225,53599,Tank Bigsby,PHI,RB,,IR
-add,12524,52328,Shedeur Sanders,CLE,QB,,
-add,WAS,49966,WAS,WAS,DEF,,
-add,13545,49524,Trey Smack,GB,K,,
-add,4943,48138,Sam Darnold,SEA,QB,00-0034869,
-add,4039,46968,Cooper Kupp,SEA,WR,00-0033908,Questionable
-add,11562,44744,Spencer Rattler,NO,QB,,
-add,12489,44164,RJ Harvey,DEN,RB,,IR
-drop,12540,574839,Chimere Dike,TEN,WR,,Out
-drop,9480,158706,Brenton Strange,JAX,TE,,Out
-drop,7567,92968,Kenny Gainwell,TB,RB,,IR
-drop,11610,78120,Malik Washington,MIA,WR,,IR
-drop,9482,75024,Michael Mayer,LV,TE,,
-drop,12545,74400,Tyler Shough,NO,QB,,Out
-drop,JAX,64692,JAX,JAX,DEF,,
-drop,11783,62048,Ryan Flournoy,DAL,WR,,
-drop,4035,57232,Alvin Kamara,NO,RB,00-0033906,
-drop,4017,55720,Deshaun Watson,CLE,QB,00-0033537,IR
-drop,10218,54726,Xavier Hutchinson,HOU,WR,,
-drop,2505,53226,Darren Waller,CAR,TE,00-0031610,
-drop,5012,49806,Mark Andrews,BAL,TE,00-0034753,
-drop,12718,48339,Konata Mumpfield,LA,WR,,
-drop,13276,46432,Omar Cooper Jr.,NYJ,WR,,Out
-drop,6083,45515,Matt Gay,LV,K, 00-0035269,
-drop,9506,43497,Sean Tucker,TB,RB,,
-drop,WAS,40978,WAS,WAS,DEF,,
-drop,12491,40422,Corey Kiner,NE,RB,,
-drop,6130,40365,Devin Singletary,NYG,RB, 00-0035250,
-drop,13322,36785,Sam Roush,CHI,TE,,
-drop,13424,36624,Seth McGowan,IND,RB,,Out
-drop,5995,36549,Justice Hill,BAL,RB, 00-0034975,
-drop,10213,36054,Tre Tucker,LV,WR,,
-drop,11625,35360,Adonai Mitchell,NYJ,WR,,
+add,6130,1273482,Devin Singletary,NYG,RB, 00-0035250,
+add,9506,304875,Sean Tucker,TB,RB,,
+add,8135,130844,Treylon Burks,WAS,WR,,
+add,12499,127508,Elic Ayomanor,TEN,WR,,
+add,10219,122688,Chris Rodriguez Jr.,JAX,RB,,
+add,11603,120366,AJ Barner,SEA,TE,,
+add,13285,113030,Malachi Fields,NYG,WR,,
+add,13322,111629,Sam Roush,CHI,TE,,
+add,11834,94003,Devaughn Vele,NO,WR,,
+add,7812,71560,Simi Fehoko,ARI,WR,,
+add,11557,69736,Joe Milton,PHI,QB,,
+add,7553,61075,Kyle Pitts Sr.,ATL,TE,,
+add,12492,57584,Pat Bryant,DEN,WR,,
+add,9756,56637,Jordan Addison,MIN,WR,,Questionable
+add,6783,54603,Jerry Jeudy,CLE,WR,,
+add,9225,53522,Tank Bigsby,PHI,RB,,IR
+add,6650,51416,Chase McLaughlin,TB,K, 00-0035358,
+add,1479,49516,Keenan Allen,SF,WR,00-0030279,
+add,2359,48084,Ameer Abdullah,JAX,RB,00-0032104,
+add,12524,47616,Shedeur Sanders,CLE,QB,,
+add,12502,46893,Gunnar Helm,TEN,TE,,
+add,DET,46800,DET,DET,DEF,,
+add,4943,45198,Sam Darnold,SEA,QB,00-0034869,
+add,WAS,40376,WAS,WAS,DEF,,
+add,11562,40024,Spencer Rattler,NO,QB,,
+drop,12540,637506,Chimere Dike,TEN,WR,,Out
+drop,9480,170577,Brenton Strange,JAX,TE,,Out
+drop,7567,77368,Kenny Gainwell,TB,RB,,IR
+drop,11610,64736,Malik Washington,MIA,WR,,IR
+drop,9482,64242,Michael Mayer,LV,TE,,
+drop,12545,62352,Tyler Shough,NO,QB,,Out
+drop,JAX,54396,JAX,JAX,DEF,,
+drop,4035,52272,Alvin Kamara,NO,RB,00-0033906,
+drop,11783,51768,Ryan Flournoy,DAL,WR,,
+drop,10218,50946,Xavier Hutchinson,HOU,WR,,
+drop,9506,45306,Sean Tucker,TB,RB,,
+drop,2505,44451,Darren Waller,CAR,TE,00-0031610,
+drop,4017,43808,Deshaun Watson,CLE,QB,00-0033537,IR
+drop,5012,42408,Mark Andrews,BAL,TE,00-0034753,
+drop,13276,42384,Omar Cooper Jr.,NYJ,WR,,Out
+drop,12718,40077,Konata Mumpfield,LA,WR,,
+drop,12491,37914,Corey Kiner,NE,RB,,
+drop,13322,36904,Sam Roush,CHI,TE,,
+drop,5995,34470,Justice Hill,BAL,RB, 00-0034975,
+drop,WAS,34146,WAS,WAS,DEF,,
+drop,6130,33921,Devin Singletary,NYG,RB, 00-0035250,
+drop,13424,33560,Seth McGowan,IND,RB,,Out
+drop,11625,33256,Adonai Mitchell,NYJ,WR,,
+drop,6083,32765,Matt Gay,LV,K, 00-0035269,
+drop,10213,32514,Tre Tucker,LV,WR,,
