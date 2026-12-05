@@ -3,7 +3,7 @@
 // My Team, This Week's Matchup, Waivers, Trade Analyzer, Trade Finder and League tabs on the NBA Fantasy page.
 // Projections and values come from nbaProjections()/nbaValues() in index.html, scored with your league's own settings.
 
-const LG_TABS = [['team', 'My Team'], ['matchup', 'Matchup'], ['waivers', 'Waivers'], ['trade', 'Trade'], ['finder', 'Trade Finder'], ['league', 'League']];
+const LG_TABS = [['team', 'My Team'], ['moves', 'Add / Drop'], ['matchup', 'Matchup'], ['waivers', 'Waivers'], ['trade', 'Trade'], ['finder', 'Trade Finder'], ['league', 'League']];
 const LG_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
 const SLOT_ELIG = { PG: ['PG'], SG: ['SG'], SF: ['SF'], PF: ['PF'], C: ['C'], G: ['PG', 'SG'], F: ['SF', 'PF'], 'SG/SF': ['SG', 'SF'],
   'G/F': ['PG', 'SG', 'SF'], 'PF/C': ['PF', 'C'], 'F/C': ['SF', 'PF', 'C'], UTIL: LG_POS };
@@ -81,7 +81,7 @@ function lgPlayers(D) {
   const byTeam = new Map(L.teams.map((t) => [t.team_id, rostered.filter((p) => p.team_id === t.team_id)]));
   const faVals = fa.map((p) => p.value).sort((a, b) => b - a);
   const pad = Math.max(0, faVals.length ? mean(faVals.slice(0, 5)) : 0); // what an open roster spot is worth: a top waiver pickup
-  return (L.cache = { key, P, repl, rostered, fa, byTeam, dates, pad, fmt });
+  return (L.cache = { key, P, repl, rostered, fa, byTeam, dates, pad, fmt, D });
 }
 
 // best daily lineups: each day, fill the starting slots with the players who have a game, highest projection first
@@ -178,7 +178,7 @@ function renderNFLeague(D) {
   const meSel = $('.lg-me');
   meSel.replaceChildren(...L.teams.map((t) => h('option', { value: t.team_id }, t.name)));
   meSel.value = String(me); meSel.onchange = () => { S.lgMe = Number(meSel.value); try { localStorage.setItem('ml-lg-me', meSel.value); } catch (e) { /* ignore */ } render(); };
-  const fn = { team: lgTabTeam, matchup: lgTabMatchup, waivers: lgTabWaivers, trade: lgTabTrade, finder: lgTabFinder, league: lgTabLeague }[S.lgTab] || lgTabTeam;
+  const fn = { team: lgTabTeam, moves: lgTabMoves, matchup: lgTabMatchup, waivers: lgTabWaivers, trade: lgTabTrade, finder: lgTabFinder, league: lgTabLeague }[S.lgTab] || lgTabTeam;
   body.replaceChildren(...fn(X, me));
 }
 
@@ -210,6 +210,84 @@ function lgTabTeam(X, me) {
   ], plan.map((d) => ({ day: dayLabel(d.date), date: d.date, games: d.games, starts: d.started.length, open: d.open, sit: d.sat.map((x) => x.p.player).join(', '), pts: Math.round(d.pts) })),
   { sort: { f: 'date', dir: 'asc' } }));
   if (lost.some((d) => d.sat.length)) out.push(h('p', { class: 'note' }, 'Bench (no slot) = players with a game who don\'t fit in your starting slots that day.'));
+  return out;
+}
+
+// ---------- Add / Drop ----------
+// Each free agent paired with the player on your roster he should replace. Scored on three things:
+//   This week: points he adds to your best daily lineups for the rest of this matchup (schedule + opponents)
+//   Next 14 days: his games x proj x opponent strength, minus the same for the player you drop
+//   Rest of season: ROS value difference (stats, minutes, role)
+const LG_SPAN = 14;
+function lgAhead(X, p) {
+  const inj = String(p.injury || 'ACTIVE').toUpperCase();
+  if (!p.r || p.proj == null || p.r.sitting || p.r.seasonOut) return { g: 0, pts: 0, f: 1 };
+  const from = etToday(), to = dayShift(from, LG_SPAN), D = X.D;
+  let g = 0, pts = 0, fs = 0;
+  NBA.games.forEach((x) => {
+    if (x.status === 'final' || x.gameday <= X.P.lastLog || x.gameday < from || x.gameday >= to || (x.away_team !== p.pro_team && x.home_team !== p.pro_team)) return;
+    if (OUT_INJ.has(inj) && (!p.return_date || p.return_date > x.gameday)) return;
+    const opp = x.home_team === p.pro_team ? x.away_team : x.home_team, dr = D.by.get(opp), pos = p.r.pos;
+    const raw = dr && D.lg[pos] ? dr[pos] / D.lg[pos] : 1, f = 1 + (raw - 1) * 0.5 * Math.min(1, (dr ? dr.games : 0) / 15);
+    g += 1; fs += f; pts += p.proj * f * (inj === 'DAY_TO_DAY' ? 0.85 : 1);
+  });
+  return { g, pts, f: g ? fs / g : 1 };
+}
+function lgTabMoves(X, me) {
+  const L = NBA.lg, mine = (X.byTeam.get(me) || []).filter((p) => p.slot !== 'IR');
+  const base = lgPlanSum(lgPlan(mine, L.info.slots, X.dates)).pts;
+  const ahead = new Map();
+  const A = (p) => { if (!ahead.has(p.espn_id)) ahead.set(p.espn_id, lgAhead(X, p)); return ahead.get(p.espn_id); };
+  const drops = mine.slice().sort((a, b) => a.value - b.value).slice(0, 5);
+  const pool = X.fa.filter((p) => p.proj != null && !(p.status || '').startsWith('Out') && !OUT_INJ.has(String(p.injury || '').toUpperCase()));
+  const byVal = pool.slice().sort((a, b) => b.value - a.value).slice(0, 40), byWk = pool.slice().sort((a, b) => b.wkProj - a.wkProj).slice(0, 40);
+  const cands = [...new Map([...byVal, ...byWk].map((p) => [p.espn_id, p])).values()];
+  const sched = (f) => (f >= 1.04 ? 'Easy' : f <= 0.96 ? 'Tough' : 'Avg');
+  const rows = [];
+  cands.forEach((p) => {
+    const a = A(p);
+    let best = null;
+    drops.forEach((d) => {
+      const wk = lgPlanSum(lgPlan([...mine.filter((x) => x.espn_id !== d.espn_id), p], L.info.slots, X.dates)).pts - base;
+      const b = A(d), n14 = a.pts - b.pts, ros = (p.value || 0) - (d.value || 0);
+      const score = wk + 0.5 * n14 + 0.3 * ros;
+      if (!best || score > best.score) best = { d, wk, n14, ros, score, b };
+    });
+    if (!best || best.score <= 0) return;
+    const r = p.r || {}, trend = r.l10 != null && r.fpg ? r.l10 - r.fpg : 0;
+    const why = [];
+    if (p.wkGames > best.d.wkGames) why.push(`${p.wkGames} game${p.wkGames === 1 ? '' : 's'} left this week vs ${best.d.wkGames}`);
+    if (a.g > best.b.g) why.push(`${a.g} games in next ${LG_SPAN} days vs ${best.b.g}`);
+    if (a.f >= 1.04) why.push('soft upcoming opponents');
+    if (trend >= 3) why.push(`hot: ${fp1(r.l10)} L10 vs ${fp1(r.fpg)} season`);
+    if (best.ros > 0) why.push('better rest-of-season value');
+    if (best.d.status) why.push(`${best.d.player} is ${best.d.status}`);
+    rows.push({ ...p, posTxt: p.pos.join('/') || '—', l10: r.l10 != null ? fp1(r.l10) : null, g14: a.g, sched: sched(a.f),
+      drop: best.d.player, dropInfo: `${best.d.player} (${best.d.pos.join('/')}, ${show(best.d.proj)} /g)`,
+      wk: Math.round(best.wk), n14: Math.round(best.n14), ros: Math.round(best.ros), score: Math.round(best.score),
+      type: best.ros >= 0 ? 'Keeper' : 'Streamer', why: why.join(' · ') || 'Higher projection' });
+  });
+  rows.sort((a, b) => b.score - a.score);
+  const top = rows.slice(0, 20);
+  const out = [];
+  if (top.length) {
+    const t = top[0];
+    out.push(h('div', { class: 'stats' },
+      tile(t.player, `Best add · ${t.posTxt} · ${t.pro_team}`, 'g'),
+      tile(t.drop, 'Drop for him', 'r'),
+      tile(signed(t.wk), 'Pts added this matchup', t.wk >= 0 ? 'g' : 'r'),
+      tile(signed(t.n14), `Pts added next ${LG_SPAN} days`, t.n14 >= 0 ? 'g' : 'r')),
+    h('p', { class: 'note' }, `Why: ${t.why}.${L.info.matchup_adds != null ? ` Adds used this matchup: ${L.info.matchup_adds}.` : ''}`));
+  }
+  out.push(top.length ? lgTable('lgmoves', [
+    { f: 'player', label: 'Add', l: true }, { f: 'posTxt', label: 'Pos', l: true }, { f: 'pro_team', label: 'Team', l: true },
+    { f: 'status', label: 'Status', l: true, cls: (v) => (v ? 'nr-warn' : '') }, { f: 'proj', label: 'Proj /g', group: true }, { f: 'l10', label: 'L10' },
+    { f: 'wkGames', label: 'Games Wk', group: true }, { f: 'g14', label: `Games ${LG_SPAN}d` }, { f: 'sched', label: 'Sched', l: true, cls: (v) => (v === 'Easy' ? 'nr-up' : v === 'Tough' ? 'nr-dn' : '') },
+    { f: 'drop', label: 'Drop', l: true, group: true }, { f: 'wk', label: 'Wk +', cls: valCls, fmt: signed }, { f: 'n14', label: `${LG_SPAN}d +`, cls: valCls, fmt: signed },
+    { f: 'ros', label: 'ROS +', cls: valCls, fmt: signed }, { f: 'type', label: 'Type', l: true, cls: (v) => (v === 'Keeper' ? 'nr-up' : '') },
+    { f: 'why', label: 'Why', l: true },
+  ], top, { sort: { f: 'score', dir: 'desc' }, onClick: (p) => { const f = lgClick(p); if (f) f(); } }) : h('p', { class: 'note' }, 'No pickups beat anyone on your roster right now.'));
+  out.push(h('p', { class: 'note' }, `Ranked by points added to your lineups this matchup, plus half the points added over the next ${LG_SPAN} days (games × projection × opponent), plus rest-of-season value. Drop candidates are your ${drops.length} lowest-value players not on IR: ${drops.map((d) => d.player).join(', ')}. Keeper = better for the rest of the season too; Streamer = short-term schedule play.`));
   return out;
 }
 
