@@ -69,7 +69,7 @@ NE,,New England Patriots,NE,DEF,,,,
 13273,,Josh Cuevas,BAL,TE,TE,2,Active,
 13282,,Jack Endries,CIN,TE,TE,3,Active,
 7608,,Khalil Herbert,ATL,RB,RB,2,Active,
-4227,00-0033303,Harrison Butker,KC,K,K,2,Active,Out
+4227,00-0033303,Harrison Butker,KC,K,K,1,Active,Out
 8484,,Ko Kieft,TB,TE,TE,4,Active,
 9488,,Jaxon Smith-Njigba,SEA,WR,LWR,1,Active,
 9510,,Lew Nichols,PIT,RB,RB,3,Active,
@@ -196,7 +196,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 10937,,Jake Moody,ATL,K,K,1,Active,
 13428,,Joey Aguilar,ARI,QB,QB,5,Active,
 13349,,Eli Stowers,PHI,TE,TE,1,Active,
-11618,,Jalen McMillan,TB,WR,LWR,7,Inactive,IR
+11618,,Jalen McMillan,TB,WR,LWR,7,Active,IR
 4219,00-0033955,Jeremy McNichols,WAS,RB,RB,5,Inactive,IR
 10983,,Sean Clifford,CIN,QB,,,Active,
 2133,00-0031381,Davante Adams,LA,WR,LWR,6,Inactive,IR
@@ -633,7 +633,7 @@ BUF,,Buffalo Bills,BUF,DEF,,,,
 3333,00-0033112,Temarrick Hemingway,WAS,TE,,,Active,
 8150,,Kyren Williams,LA,RB,RB,2,Active,
 PHI,,Philadelphia Eagles,PHI,DEF,,,,
-8121,,Romeo Doubs,NE,WR,RWR,6,Inactive,IR
+8121,,Romeo Doubs,NE,WR,RWR,6,Active,IR
 8123,,Hassan Haskins,CLE,RB,,,Active,
 3161,00-0032950,Carson Wentz,MIN,QB,QB,2,Active,
 12705,,Graham Mertz,HOU,QB,QB,3,Inactive,IR
