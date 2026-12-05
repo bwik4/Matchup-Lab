@@ -1,7 +1,9 @@
 name: Update ESPN league
 
-# Your ESPN fantasy basketball league (rosters, waivers, this week's matchup) for the My League tools.
-# Needs three repo secrets: ESPN_S2, ESPN_SWID, ESPN_LEAGUE_ID. Without them it does nothing.
+# Your ESPN fantasy leagues (rosters, waivers, this week's matchup) for the My League tools.
+# Basketball needs three repo secrets: ESPN_S2, ESPN_SWID, ESPN_LEAGUE_ID.
+# Football uses the same two cookies plus ESPN_NFL_LEAGUE_ID (falls back to the league id below).
+# Without the cookies it does nothing.
 on:
   schedule:
     # Every 2 hours, so rosters, waivers and matchup scores stay close to live
@@ -9,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [espn_league.py, .github/workflows/league.yml]
+    paths: [espn_league.py, espn_nfl_league.py, .github/workflows/league.yml]
 
 permissions:
   contents: write
@@ -32,12 +34,18 @@ jobs:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
           ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+      - run: python espn_nfl_league.py --out data/nfl/league
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          ESPN_NFL_LEAGUE_ID: ${{ secrets.ESPN_NFL_LEAGUE_ID || '2126136025' }}
       - name: Commit league data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          [ -d data/nba/league ] || { echo "No league data yet"; exit 0; }
-          git add data/nba/league
+          [ -d data/nba/league ] || [ -d data/nfl/league ] || { echo "No league data yet"; exit 0; }
+          for d in data/nba/league data/nfl/league; do [ -d "$d" ] && git add "$d"; done
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "ESPN league refresh"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
