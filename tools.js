@@ -169,7 +169,8 @@ function tAvg(logs, stat, n) {
   const v = logs.map((r) => tVal(r, stat)).filter((x) => x != null); return mean(n ? v.slice(-n) : v);
 }
 // this week's availability, from your ESPN leagues first (see lgInjRows): out = no projection, doubtful = 40%.
-// When a teammate at his position is newly out, he picks up part of that work (touches/targets in football, minutes in basketball).
+// A backup stepping in for an injured QB/RB/TE is projected like the starter: his own per-touch production on the starter's workload.
+// For WRs and basketball the missing targets/minutes spread over everyone left.
 const T_USE = { QB: (r) => r.attempts || 0, RB: (r) => (r.carries || 0) + (r.targets || 0), WR: (r) => r.targets || 0, TE: (r) => r.targets || 0 };
 const tUsage = (sp, p) => (isBB(sp) ? mean(p.logs.slice(-5).map((r) => r.min || 0)) : T_USE[p.pos] ? mean(p.logs.slice(-5).map(T_USE[p.pos])) : 0) || 0;
 const T_AV = {};
@@ -183,14 +184,25 @@ function tAvail(sp, p) {
   let res;
   if (me && me.status === 'out') res = { out: true, mult: 0, boost: 1, ij: me };
   else {
-    let outUse = 0, actUse = tUsage(sp, p), gone = [];
-    tUni(sp).players.filter((x) => x.team === p.team && x.pos === p.pos && x.pid !== p.pid).forEach((x) => {
-      const ij = find(x), u = tUsage(sp, x);
-      if (ij && ij.status === 'out') { if (x.missed <= 1 && u > 0) { outUse += u; gone.push(x.name); } } else actUse += u;
-    });
-    const k = isBB(sp) ? 0.5 : 0.7, cap = isBB(sp) ? 1.35 : 1.7;
-    const boost = outUse > 0 && actUse > 0 ? Math.min(cap, 1 + (k * outUse) / actUse) : 1;
-    res = { out: false, mult: (me && me.status === 'doubtful' ? 0.4 : 1) * boost, boost, ij: me, gone };
+    // teammates at his position who are newly out (played recently, so their work isn't already gone from everyone's logs)
+    const mates = tUni(sp).players.filter((x) => x.team === p.team && x.pos === p.pos && x.pid !== p.pid);
+    const outs = mates.filter((x) => { const ij = find(x); return ij && ij.status === 'out' && x.missed <= 1 && tUsage(sp, x) > 0; });
+    const act = [p, ...mates.filter((x) => { const ij = find(x); return !(ij && ij.status === 'out'); })].sort((a, b) => tUsage(sp, b) - tUsage(sp, a));
+    const my = tUsage(sp, p), outUse = outs.map((x) => tUsage(sp, x)).sort((a, b) => b - a);
+    let boost = 1;
+    if (outUse.length && my > 0) {
+      if (!isBB(sp) && ['QB', 'RB', 'TE'].includes(p.pos)) {
+        // one-starter spots: the next man up takes the starter's workload, projected on his own per-touch production
+        const rank = act.indexOf(p);
+        if (rank < outUse.length && outUse[rank] > my) boost = outUse[rank] / Math.max(my, 1);
+      } else {
+        // WRs / basketball: the missing work spreads over everyone left, by their current share
+        const tot = act.reduce((s, x) => s + tUsage(sp, x), 0), sum = outUse.reduce((s, v) => s + v, 0);
+        boost = tot > 0 ? 1 + ((isBB(sp) ? 0.6 : 0.85) * sum) / tot : 1;
+      }
+      boost = Math.min(boost, isBB(sp) ? 1.5 : 4);
+    }
+    res = { out: false, mult: (me && me.status === 'doubtful' ? 0.4 : 1) * boost, boost, ij: me, gone: outs.map((x) => x.name) };
   }
   C.set(p.pid, res);
   return res;
@@ -201,11 +213,8 @@ function tProject(sp, p, stat) {
   const seas = tAvg(p.logs, stat), l5 = tAvg(p.logs, stat, 5), l3 = tAvg(p.logs, stat, 3);
   const base = vals.length >= 5 ? 0.6 * seas + 0.4 * l5 : seas;
   const nx = U.next.get(p.team), { d, f } = tFactor(sp, nx && nx.opp, p.pos, stat), av = tAvail(sp, p);
-  let proj = base * f * av.mult;
-  // NFL fantasy points: blend in ESPN's projection for this week from your league (it already knows who's starting)
-  const ep = sp === 'nfl' && /^fp_/.test(stat) && !av.out && typeof LG_PROJ !== 'undefined' && LG_PROJ.nfl ? LG_PROJ.nfl.get(`${p.team}|${nmKey(p.name)}`) : null;
-  if (ep) { const r = stat === 'fp_ppr' ? 1 : (tAvg(p.logs, stat) || 0) / Math.max(1, tAvg(p.logs, 'fp_ppr') || 1); proj = 0.5 * proj + 0.5 * ep * r; }
-  return { proj, espn: ep || null, out: av.out, boost: av.boost, av, base, f, d, nx, seas, l5, l3, vals, med: median(vals), floor: tQuant(vals, 0.2), ceil: tQuant(vals, 0.8) };
+  const proj = base * f * av.mult;
+  return { proj, out: av.out, boost: av.boost, av, base, f, d, nx, seas, l5, l3, vals, med: median(vals), floor: tQuant(vals, 0.2), ceil: tQuant(vals, 0.8) };
 }
 // rest of season: the same base rate run against every game left on his team's schedule
 function tProjectROS(sp, p, stat) {
