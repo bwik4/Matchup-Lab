@@ -211,6 +211,245 @@
     h1 { font-size: 1.6rem; }
     .card { padding: 14px; }
   }
+  /* ---------- mockup shell: sport switch in the sidebar, page headers, no top bar on desktop ---------- */
+  .side .sport-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 2px 4px; }
+  .side .sport-sw button { height: 30px; min-width: 0; padding: 0; font-size: .74rem; border-radius: 7px; }
+  @media (min-width: 761px) {
+    .side-nav button svg { display: none; }
+    .side-nav .more-grp { display: none; }
+    .side-nav button { padding: 9px 14px; font-size: .95rem; }
+    .side-h { margin: 18px 10px 6px; }
+    header.bar { display: none; }
+  }
+  @media (max-width: 760px) { .side.open .side-nav button.more-grp:not([hidden]) { display: flex; } .side.open .side-h.more-grp { display: block; } }
+  .pg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; }
+  .pg-head:empty { display: none; }
+  .pg-head .pg-kick { margin: 0 0 2px; font-size: .9rem; color: var(--muted); }
+  .pg-head h1 { font-family: var(--serif); font-size: 2.15rem; font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+  .pg-head .pg-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pg-head .pg-desc { max-width: 46ch; color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 0; }
+  .pg-search .vx-search { width: 320px; max-width: 100%; flex: none; }
+  .pg-search .vx-search input { border-radius: 10px; padding: 10px 14px; }
+  .ml { gap: 22px; padding-top: max(32px, env(safe-area-inset-top)); }
+  .card { border-radius: 16px; }
+  /* pill chips (props / trends / players filters) */
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chips-row .sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 2px; }
+  .chips-row .lbl2 { color: var(--muted); font-size: .85rem; }
+  .pchip { font: inherit; font-size: .85rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; white-space: nowrap; }
+  .pchip:hover { border-color: color-mix(in srgb, var(--fg) 30%, var(--line)); }
+  .pchip[aria-pressed=true] { background: var(--fg); border-color: var(--fg); color: var(--panel); font-weight: 600; }
+  .chips-row .sortlbl { margin-left: auto; color: var(--muted); font-size: .85rem; }
+  .chips-row select.sortsel { font: inherit; font-size: .85rem; color: var(--muted); border: 0; background: none; cursor: pointer; }
+  .btn { font: inherit; font-size: .88rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.soft { background: var(--soft); border-color: var(--soft); }
+  .btn.on { color: var(--ok); }
+  @media (max-width: 760px) {
+    header.bar > div:not(.sport-sw):not(.vx-search) { display: none; }
+    header.bar .sport-sw { order: -1; }
+    .pg-head h1 { font-size: 1.6rem; }
+    .pg-search { display: none; }
+    .ml { gap: 16px; padding-top: max(14px, env(safe-area-inset-top)); }
+  }
+  /* ---------- Today ---------- */
+  .hm-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .hm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .hm-card.dark { background: #1b2230; border-color: #1b2230; color: #fff; }
+  .hm-card h2 { font-family: var(--serif); font-size: 1.5rem; margin: 2px 0 0; line-height: 1.2; }
+  .hm-card h2 a { color: inherit; text-decoration: none; }
+  .hm-k { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .hm-card.dark .hm-k { color: #9db4e8; } .hm-k.g { color: var(--ok); } .hm-k.r { color: var(--bad); }
+  .hm-sub { margin: 0; color: var(--muted); font-size: .92rem; } .hm-card.dark .hm-sub { color: #c9d1de; }
+  .hm-body { margin: 6px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; flex: 1; }
+  .hm-nums { display: flex; gap: 26px; margin: 14px 0 6px; }
+  .hm-nums b { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1; }
+  .hm-nums b.hi { color: #5fd49a; }
+  .hm-nums small { color: #c9d1de; font-size: .78rem; }
+  .hm-acts { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 10px; }
+  .hm-card.dark .btn { background: #fff; color: #1b2230; border-color: #fff; }
+  .hm-more { color: #c9d1de; font-size: .85rem; text-decoration: none; }
+  .hm-bar { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 14px 0 8px; }
+  .hm-bar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+  .hm-note { margin: 0; color: var(--muted); font-size: .85rem; }
+  .hm-link { margin-top: auto; padding-top: 12px; color: var(--accent); font-weight: 700; text-decoration: none; font-size: .92rem; }
+  .hm-h { font-family: var(--serif); font-size: 1.35rem; margin: 6px 0 -6px; }
+  .hm-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .hm-jcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--fg); display: flex; flex-direction: column; gap: 3px; }
+  .hm-jcard:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .hm-jcard small { color: var(--muted); }
+  @media (max-width: 1100px) { .hm-hero { grid-template-columns: 1fr 1fr; } .hm-hero > :first-child { grid-column: 1 / -1; } .hm-jump { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .hm-hero { grid-template-columns: 1fr; } .hm-card { padding: 18px; } .hm-nums b { font-size: 1.6rem; } }
+  /* ---------- Props cards ---------- */
+  .pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .pp-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .pp-card.top { border: 2px solid var(--accent); }
+  .pp-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .pp-nm { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; display: block; }
+  .pp-top small { color: var(--muted); font-size: .82rem; }
+  .pp-rk { font-size: .75rem; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+  .pp-rk.g { background: #d4efdf; color: #0e5c37; } .pp-rk.r { background: #f7d9d9; color: #8f1f1f; }
+  .pp-proj { display: flex; align-items: baseline; gap: 8px; } .pp-proj b { font-family: var(--serif); font-size: 2.1rem; line-height: 1; } .pp-proj span { color: var(--muted); font-size: .9rem; }
+  .pp-bar { height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; } .pp-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .pp-nums { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; } .pp-nums b { display: block; font-size: 1.05rem; } .pp-nums small { color: var(--muted); font-size: .74rem; }
+  .pp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  select.pchip { appearance: none; -webkit-appearance: none; width: auto; padding-right: 14px; }
+  select.pchip.on { background: var(--fg); color: var(--panel); }
+  .chips-row select.sortsel { appearance: none; -webkit-appearance: none; padding: 0; }
+  /* ---------- Player profile ---------- */
+  .pl-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .pl-av { width: 84px; height: 84px; border-radius: 50%; background: var(--tc); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--tc2); flex: none; }
+  .pl-id { flex: 1; min-width: 220px; } .pl-id h1 { font-family: var(--serif); font-size: 2.3rem; margin: 0; letter-spacing: -.02em; }
+  .pl-id p { margin: 4px 0 0; color: var(--muted); font-size: 1rem; } .pl-id p .vx-link { color: inherit; font-weight: 500; } .pl-warn { color: var(--bad); }
+  .pl-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pl-acts .pg-search .vx-search { width: 230px; }
+  .pl-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+  .pl-grid > *, .fx-grid > *, .bt-grid > * { min-width: 0; }
+  @media (max-width: 1050px) { .pl-grid { grid-template-columns: 1fr; } }
+  .pl-ch-hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pl-lab { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .88rem; }
+  .pl-line { width: 90px; font: inherit; font-weight: 700; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--tile); color: var(--fg); }
+  .pl-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
+  .pl-tiles > div { background: var(--tile); border-radius: 12px; padding: 10px 14px; }
+  .pl-tiles b { display: block; font-family: var(--serif); font-size: 1.5rem; } .pl-tiles small { color: var(--muted); font-size: .78rem; }
+  .pl-tiles b.g { color: var(--ok); } .pl-tiles b.r { color: var(--bad); }
+  .pl-bars { position: relative; display: flex; gap: 6px; height: 190px; padding-top: 18px; margin-top: 10px; align-items: stretch; }
+  .pl-lineh { position: absolute; left: 0; right: 0; bottom: calc(34px + (100% - 52px) * var(--line) / 100%); border-top: 2px dashed color-mix(in srgb, var(--fg) 45%, transparent); z-index: 1; pointer-events: none; }
+  .pl-b { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+  .pl-bv { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .pl-bv span { font-size: .72rem; font-weight: 700; margin-bottom: 2px; }
+  .pl-bv i { display: block; width: 100%; max-width: 64px; border-radius: 6px 6px 2px 2px; background: var(--ok); }
+  .pl-bv i.r { background: #dc5a3f; } .pl-bv i.m { background: var(--muted); }
+  .pl-b small { height: 34px; padding-top: 4px; font-size: .66rem; color: var(--muted); text-align: center; line-height: 1.3; white-space: nowrap; }
+  .pl-side h2 { margin-bottom: 10px; }
+  .pl-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; font-size: .93rem; }
+  .pl-pill { font-size: .75rem; font-weight: 800; padding: 3px 8px; border-radius: 7px; background: var(--soft); }
+  .pl-pill.g { background: #d4efdf; color: #0e5c37; } .pl-pill.r { background: #f7d9d9; color: #8f1f1f; }
+  .pl-splits { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl-splits > div { background: var(--tile); border-radius: 12px; padding: 10px 14px; } .pl-splits b { display: block; font-family: var(--serif); font-size: 1.35rem; } .pl-splits small { color: var(--muted); font-size: .78rem; }
+  .pl-role { margin: 0; line-height: 1.55; }
+  .pl-log th.pl-on, .pl-log td.pl-on { font-weight: 700; }
+  @media (max-width: 760px) { .pl-tiles { grid-template-columns: 1fr 1fr; } .pl-av { width: 60px; height: 60px; font-size: 1.05rem; } .pl-id h1 { font-size: 1.6rem; } .pl-bars { height: 150px; gap: 3px; } .pl-bv span { font-size: .6rem; } .pl-b small { font-size: .58rem; } }
+  /* ---------- Teams / trends tweaks ---------- */
+  .dvp-over .bar { margin-bottom: 10px; }
+  .tr-head { display: none; }
+  .tr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .tcard2 { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
+  .tcard2:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .tc2-top { display: flex; justify-content: space-between; gap: 10px; }
+  .tc2-nm { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; display: block; } .tc2-top small { color: var(--muted); font-size: .82rem; }
+  .tc2-pct { font-family: var(--serif); font-size: 2rem; line-height: 1; } .tc2-pct.g, .tc2-pct.hi { color: var(--ok); }
+  .tc2-prop { font-weight: 700; } .tc2-price { color: var(--muted); font-weight: 500; font-size: .85rem; }
+  .tc2-sq { display: flex; align-items: center; gap: 5px; } .tc2-sq i { width: 22px; height: 22px; border-radius: 6px; background: var(--soft); } .tc2-sq i.y { background: var(--ok); } .tc2-sq i.n { background: #f3c4bb; }
+  .tc2-sq small { margin-left: 8px; color: var(--muted); font-size: .82rem; }
+  .tc2-wins { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--tile); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .tc2-wins span { display: block; font-size: .7rem; color: var(--muted); } .tc2-wins b { font-size: .85rem; } .tc2-wins .on b { color: var(--accent); }
+  /* ---------- My Bets ---------- */
+  .bt-hright { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .bt-hright .pg-desc { text-align: right; max-width: 62ch; }
+  .bt-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 0; gap: 14px; }
+  .bt-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .bt-kpi b { font-family: var(--serif); line-height: 1.1; } .bt-kpi small { color: var(--muted); font-size: .75rem; }
+  .bt-kpi b { font-size: 2rem; } .bt-kpi > span { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .bt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  @media (max-width: 1050px) { .bt-grid { grid-template-columns: 1fr; } .bt-hright { align-items: flex-start; } .bt-hright .pg-desc { text-align: left; } }
+  .bt-h { font-family: var(--serif); font-size: 1.3rem; margin: 6px 0 -4px; }
+  .bt-list { display: flex; flex-direction: column; gap: 10px; }
+  .bt-empty { color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; }
+  .bt-row { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; display: grid; align-items: center; gap: 6px 16px; }
+  .bt-row.open { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto auto; }
+  .bt-row.open .bt-note { grid-column: 1 / -1; }
+  .bt-row.done { grid-template-columns: 52px minmax(0, 1fr) 60px 70px 60px auto; padding: 10px 18px; }
+  .bt-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .bt-main small { color: var(--muted); font-size: .8rem; }
+  .bt-ctx { color: var(--muted); font-size: .88rem; min-width: 0; }
+  .bt-legs { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; color: var(--fg); }
+  .bt-odds { font-size: .95rem; } .bt-stake small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+  .bt-date { color: var(--muted); font-size: .85rem; }
+  .bt-pill { font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 7px; background: var(--soft); text-align: center; }
+  .bt-pill.win { background: #d4efdf; color: #0e5c37; } .bt-pill.loss { background: #f7d9d9; color: #8f1f1f; }
+  .bt-u { text-align: right; }
+  .bt-x { font: inherit; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+  .bt-x:hover { background: var(--soft); color: var(--fg); }
+  .bt-grade { align-items: center; }
+  .bt-work { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .bt-wrow { display: grid; grid-template-columns: 96px 1fr 52px; gap: 10px; align-items: center; font-size: .9rem; } .bt-wrow b { text-align: right; }
+  .bt-track, .fx-track { display: block; height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+  .bt-track i, .fx-track i { display: block; height: 100%; border-radius: 999px; background: var(--ok); } .bt-track i.r, .fx-track i.r { background: #dc5a3f; } .fx-track i.b { background: var(--accent); }
+  .bt-by { margin-top: 12px; font-size: .8rem; color: var(--muted); } .bt-by .linkish { font-size: .8rem; padding: 0 4px; } .bt-by .linkish.on { text-decoration: underline; }
+  .bt-notes { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 10px; }
+  .bt-n { background: var(--tile); border-radius: 12px; padding: 12px 14px; } .bt-n p { margin: 4px 0; font-size: .9rem; line-height: 1.45; } .bt-n small { color: var(--muted); font-size: .72rem; }
+  .bt-nhd { display: flex; justify-content: space-between; align-items: center; }
+  .bt-addnote { width: 100%; font: inherit; font-size: .88rem; color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
+  .bt-nform { display: flex; flex-direction: column; gap: 8px; } .bt-ni { font: inherit; font-size: .9rem; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--field); color: var(--fg); resize: vertical; }
+  @media (max-width: 760px) {
+    .bt-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bt-kpi { padding: 12px; } .bt-kpi b { font-size: 1.25rem; }
+    .bt-row.open { grid-template-columns: 1fr auto; } .bt-row.open .bt-ctx { grid-column: 1 / -1; } .bt-row.open .bt-grade { grid-column: 1 / -1; }
+    .bt-row.done { grid-template-columns: 44px minmax(0, 1fr) auto; } .bt-row.done .bt-odds, .bt-row.done .bt-grade { display: none; }
+  }
+  /* ---------- Fantasy (mockup layout) ---------- */
+  .ff-tabs { margin-top: -6px; }
+  .ff-tabs button { font-size: .98rem; padding: 10px 16px; }
+  #ff-league.ff-plain { background: none; border: 0; padding: 0; box-shadow: none; }
+  #ff-league .nl-body { display: flex; flex-direction: column; gap: 14px; }
+  .fx-h { margin: 8px 0 -2px !important; }
+  .fx-tsel { appearance: none; -webkit-appearance: none; }
+  .fx-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; background: #1b2230; color: #fff; border-radius: 20px; padding: 22px 30px; margin-bottom: 18px; }
+  .fx-score small { color: #c9d1de; font-size: .88rem; } .fx-score strong { color: #fff; }
+  .fx-score b { display: block; font-family: var(--serif); font-size: 3.1rem; line-height: 1.05; } .fx-score b.dim { color: #b8c0cc; }
+  .fx-score .fx-r { text-align: right; }
+  .fx-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 200px; } .fx-mid span { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9db4e8; }
+  .fx-bar { width: 220px; height: 10px; border-radius: 999px; background: #3a4456; overflow: hidden; } .fx-bar i { display: block; height: 100%; background: #5fd49a; }
+  .fx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+  @media (max-width: 1050px) { .fx-grid { grid-template-columns: 1fr; } }
+  .fx-left { gap: 8px; }
+  .fx-hbar { background: #1b2230; color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border-radius: 10px; padding: 9px 16px; }
+  .fx-cols, .fx-row { display: grid; grid-template-columns: 56px minmax(0, 1.8fr) 1fr 1fr 60px 60px; gap: 10px; align-items: center; }
+  .fx-cols { padding: 2px 18px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .fx-cols span:nth-child(n+5) { text-align: right; }
+  .fx-rows { display: flex; flex-direction: column; gap: 8px; }
+  .fx-row { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 18px; cursor: pointer; }
+  .fx-row:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .fx-slot { color: var(--accent); } .fx-who { min-width: 0; } .fx-who b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fx-who small { color: var(--muted); font-size: .8rem; }
+  .fx-st { color: var(--bad); font-size: .78rem; }
+  .fx-proj, .fx-pts { text-align: right; } .fx-pts { color: var(--muted); } .fx-pts.g { color: var(--ok); }
+  .fx-pill { justify-self: start; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--soft); color: var(--muted); }
+  .fx-pill.g { background: #d4efdf; color: #0e5c37; } .fx-pill.r { background: #f7d9d9; color: #8f1f1f; }
+  .fx-bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fx-bench { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; display: flex; justify-content: space-between; gap: 10px; cursor: pointer; }
+  .fx-bench small { color: var(--muted); font-size: .85rem; } .fx-bench small.r { color: var(--bad); }
+  .fx-todo { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .fx-todo li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; } .fx-todo li p { margin: 0; line-height: 1.45; font-size: .93rem; }
+  .fx-todo li > span { width: 24px; height: 24px; border-radius: 7px; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-size: .78rem; font-weight: 800; }
+  .fx-todo li.hot > span { background: var(--accent); color: #fff; }
+  .fx-race { display: flex; flex-direction: column; } .fx-race > div { display: flex; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .fx-race > div.me { background: var(--side-active); color: var(--accent); font-weight: 700; border-radius: 9px; border-bottom: 0; }
+  .fx-str { display: flex; flex-direction: column; gap: 8px; margin: 6px 0; } .fx-str > div { display: grid; grid-template-columns: 34px 1fr 78px; gap: 10px; align-items: center; } .fx-str small { color: var(--muted); font-size: .8rem; text-align: right; white-space: nowrap; }
+  .fx-h { font-family: var(--serif); font-size: 1.35rem; margin: 10px 0; }
+  .fx-hrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fx-ssgrid { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 16px; align-items: center; }
+  .fx-ss { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; } .fx-ss.on { border: 2px solid var(--accent); }
+  .fx-ss-top { display: flex; justify-content: space-between; align-items: center; } .fx-ss-top small { color: var(--muted); }
+  .fx-tag { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); } .fx-tag.on { background: var(--accent); color: #fff; }
+  .fx-ss h3 { font-family: var(--serif); font-size: 1.7rem; margin: 10px 0 8px; }
+  .fx-ss-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .fx-ss-nums b { display: block; font-family: var(--serif); font-size: 1.4rem; } .fx-ss-nums small { color: var(--muted); font-size: .74rem; }
+  .fx-ss p { margin: 10px 0 0; line-height: 1.5; font-size: .93rem; }
+  .fx-gap { text-align: center; } .fx-gap b { display: block; font-family: var(--serif); font-size: 2.2rem; color: var(--accent); } .fx-gap small { color: var(--muted); font-size: .8rem; }
+  .fx-wgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .fx-wc { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .fx-wc.dashed { border-style: dashed; justify-content: center; } .fx-wc h3 { font-size: 1.15rem; margin: 4px 0 0; } .fx-wc p { margin: 4px 0; font-size: .88rem; line-height: 1.45; flex: 1; }
+  .fx-wc-top { display: flex; justify-content: space-between; font-size: .8rem; } .fx-wc-top small { color: var(--muted); } .acc { color: var(--accent); }
+  .fx-wc-n { display: flex; gap: 18px; } .fx-wc-n b { display: block; font-family: var(--serif); font-size: 1.45rem; } .fx-wc-n b.g { color: var(--ok); } .fx-wc-n small { color: var(--muted); font-size: .76rem; }
+  .fx-tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fx-k { margin: 0 0 8px; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .fx-tp { display: flex; align-items: center; gap: 10px; background: var(--tile); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; } .fx-tp small { color: var(--muted); margin-left: auto; }
+  .fx-tsel { width: 100%; font: inherit; font-size: .9rem; color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 10px; padding: 11px; cursor: pointer; text-align: center; }
+  .fx-verdict { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; align-items: center; } .fx-verdict h3 { margin: 0; font-size: 1.1rem; line-height: 1.35; }
+  .fx-verdict small { color: var(--muted); font-size: .85rem; } .fx-verdict .fx-track { margin: 6px 0; height: 10px; }
+  @media (max-width: 1100px) { .fx-wgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .fx-score { grid-template-columns: 1fr 1fr; padding: 16px 18px; } .fx-score b { font-size: 2.2rem; } .fx-mid { grid-column: 1 / -1; order: 3; min-width: 0; } .fx-bar { width: 100%; }
+    .fx-cols { display: none; } .fx-row { grid-template-columns: 44px minmax(0, 1fr) 50px 50px; } .fx-row > span:nth-child(3), .fx-row > span:nth-child(4) { display: none; }
+    .fx-bgrid, .fx-tgrid, .fx-wgrid { grid-template-columns: 1fr; } .fx-ssgrid { grid-template-columns: 1fr; } .fx-verdict { grid-template-columns: 1fr; } .fx-ss-nums { grid-template-columns: 1fr 1fr; }
+  }
   /* ---------- page kicker ---------- */
   .pg-kick { margin: 0 0 2px; font-size: .85rem; color: var(--muted); }
   .pg-title { font-family: var(--serif); font-size: 1.6rem; margin: 0; }
@@ -240,46 +479,25 @@
   .hc.b4 { background: #d4efdf; color: #0e5c37; }
   .hc.b5 { background: #13804f; color: #fff; }
   @media (max-width: 760px) { .heat-chips { margin-left: 0; } .hc { min-width: 74px; padding: 6px 7px; gap: 6px; } .heat-t { font-size: .78rem; } }
-  /* ---------- My Bets ---------- */
-  .bt-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .bt-head .note { margin: 0; max-width: 60ch; }
+  /* ---------- My Bets (form, backup, slip save) ---------- */
   .bt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .bt button, .vx-slip-save button { font: inherit; font-size: .85rem; font-weight: 600; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .bt button.bt-primary, .vx-slip-save .bt-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .bt button.linkish { border: 0; padding: 2px 4px; background: none; color: var(--accent); font-weight: 600; }
   .bt button:disabled { opacity: .5; cursor: not-allowed; }
-  .bt-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
-  .bt-kpi { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
-  .bt-kpi b { font-family: var(--serif); font-size: 1.5rem; }
-  .bt-kpi small { color: var(--muted); font-size: .75rem; }
   .bt .g { color: var(--ok); } .bt .r { color: var(--bad); }
   .bt-tabs { margin-bottom: 10px; }
   .bt-tabs button { font: inherit; border: 0; background: none; padding: 8px 12px; color: var(--muted); font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; border-radius: 0; }
   .bt-tabs button[aria-current=true] { color: var(--fg); border-bottom-color: var(--accent); }
-  .bt-list { display: flex; flex-direction: column; }
-  .bt-row { display: flex; gap: 14px; justify-content: space-between; padding: 12px 2px; border-bottom: 1px solid var(--line); }
-  .bt-row:last-child { border-bottom: 0; }
-  .bt-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-  .bt-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .bt-odds { font-weight: 700; color: var(--muted); font-size: .85rem; }
-  .bt-legs { margin: 4px 0 0; padding: 0; list-style: none; font-size: .82rem; display: flex; flex-direction: column; gap: 2px; }
-  .bt-legs small { color: var(--muted); }
   .bt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--line); margin-right: 7px; vertical-align: middle; }
   .bt-dot.win { background: var(--ok); } .bt-dot.loss { background: var(--bad); } .bt-dot.push { background: var(--muted); }
   .bt-note { font: inherit; font-size: .8rem; border: 0; border-bottom: 1px dashed var(--line); background: none; color: var(--fg); padding: 3px 0; margin-top: 4px; max-width: 420px; }
   .bt-note:focus { outline: none; border-bottom-color: var(--accent); }
-  .bt-side { display: flex; align-items: flex-start; gap: 8px; }
-  .bt-grade { display: flex; gap: 6px; }
-  .bt-grade button { padding: 5px 11px; font-size: .78rem; }
-  .bt-grade button.g { color: var(--ok); } .bt-grade button.r { color: var(--bad); }
-  .bt-res { display: flex; align-items: center; gap: 8px; }
   .bt-fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
   .bt-f { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: var(--muted); font-weight: 600; }
   .bt-f:first-child { grid-column: 1 / -1; }
   .bt-f input, .bt-f select, .bt-gh input { font: inherit; font-size: .9rem; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-weight: 400; }
   .bt-fbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
-  .bt-bgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 24px; }
-  .bt-brow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
   .bt-trow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
   .bt-trow .num { width: 80px; }
   .bt-gh summary { cursor: pointer; font-weight: 600; font-size: .85rem; margin-top: 4px; }
@@ -287,7 +505,6 @@
   .vx-slip-save { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 10px; }
   .vx-slip-save label { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
   .vx-slip-save input { width: 80px; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--fg); }
-  @media (max-width: 760px) { .bt-row { flex-direction: column; } .bt-side { justify-content: space-between; } }
   /* ---------- underline tabs ---------- */
   .subnav { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; min-width: 0; }
   .subnav::-webkit-scrollbar { display: none; }
@@ -401,6 +618,8 @@
   td.diff-g { color: var(--ok); font-weight: 600; } td.diff-r { color: var(--bad); font-weight: 600; }
   /* ---------- trends ---------- */
   .tr-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 14px; align-items: start; }
+  .tr-wrap:has(.tr-filters.closed) { grid-template-columns: minmax(0, 1fr); }
+  .tr-filters.closed { display: none; }
   .tr-filters { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; display: flex; flex-direction: column; gap: 4px; }
   .tr-ftoggle { display: none; font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; }
   .tr-fcount { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .72rem; margin-left: 4px; }
@@ -422,7 +641,7 @@
   .tr-head { padding: 12px 14px; }
   .tr-kick { margin-bottom: 0; }
   .tr-head .note { margin: 8px 0 0; }
-  .tr-list { display: flex; flex-direction: column; gap: 12px; }
+  .tr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   .tcard { border: 1px solid var(--line); border-radius: 14px; background: var(--tile); overflow: hidden; cursor: pointer; }
   .tcard:hover { border-color: color-mix(in srgb, var(--fg) 30%, var(--line)); }
   .tcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -800,26 +1019,26 @@
 <div class="app">
 <aside class="side" aria-label="Main">
   <div class="brand-row"><div class="brand" aria-hidden="true">ML</div><b class="brand-nm">Matchup Lab</b></div>
+  <div class="sport-sw" role="group" aria-label="Sport"><button data-s="nfl">NFL</button><button data-s="nba">NBA</button><button data-s="cfb">CFB</button><button data-s="cbb">CBB</button></div>
   <nav class="side-nav">
     <p class="side-h">Betting</p>
     <button data-view="home" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Today</span></button>
     <button data-view="tboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14"/></svg><span>Games</span></button>
     <button data-view="screener" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span>Props</span></button>
-    <button data-view="stats" data-sub="players" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Players</span></button>
-    <button data-view="stats" data-sub="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Teams</span></button>
-    <button data-view="stats" data-sub="dvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg><span>Defense vs Pos</span></button>
+    <button data-view="player" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Players</span></button>
+    <button data-view="stats" data-sub="dvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>Teams</span></button>
     <button data-view="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trends</span></button>
     <button data-view="bets" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>My Bets</span></button>
     <p class="side-h">Fantasy</p>
     <button data-view="fantasy" data-sp="nfl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/></svg><span>Badminton · Bingus</span><small class="ns">Fantasy</small></button>
     <button data-view="fantasy" data-sp="nba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/></svg><span>Fantasy NBA 26'</span><small class="ns">Fantasy</small></button>
-    <p class="side-h">More</p>
-    <button data-view="edges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Edges</span></button>
-    <button data-view="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span>Compare</span></button>
-    <button data-view="injuries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg><span>Injuries</span></button>
-    <button data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All Tools</span></button>
-    <button data-view="shots" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H3z"/><path d="M8 4v6h8V4"/><path d="M4.5 18a7.5 7.5 0 0 1 15 0"/><circle cx="12" cy="6" r="1"/></svg><span>Shot Zones</span></button>
-    <button data-view="totals" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 9.5h4M10 7.5v4M14 15h3"/><path d="M7 17 17 7"/></svg><span>CBB Totals</span></button>
+    <p class="side-h more-grp">More</p>
+    <button data-view="edges" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Edges</span></button>
+    <button data-view="compare" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span>Compare</span></button>
+    <button data-view="injuries" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg><span>Injuries</span></button>
+    <button data-view="tools" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All Tools</span></button>
+    <button data-view="shots" class="more-grp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H3z"/><path d="M8 4v6h8V4"/><path d="M4.5 18a7.5 7.5 0 0 1 15 0"/><circle cx="12" cy="6" r="1"/></svg><span>Shot Zones</span></button>
+    <button data-view="totals" class="more-grp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 9.5h4M10 7.5v4M14 15h3"/><path d="M7 17 17 7"/></svg><span>CBB Totals</span></button>
     <button data-view="fantasy" class="tab mob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/></svg><span>Fantasy</span></button>
     <button data-view="more" class="tab side-more" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button>
   </nav>
@@ -830,11 +1049,13 @@
       <h1>Matchup Lab</h1>
       <p class="sub"><span class="sub-nfl">NFL · <span class="season">—</span> regular season through week <span class="thru">—</span> · week <span class="upwk">—</span> lines</span><span class="sub-nba" hidden>NBA · <span class="nba-season">—</span> season through <span class="nba-thru">—</span></span><span class="sub-cfb" hidden>College football · <span class="cfb-season">—</span> season through week <span class="cfb-thru">—</span> · week <span class="cfb-up">—</span> lines</span><span class="sub-cbb" hidden>Men's college basketball · <span class="cbb-season">—</span> season through <span class="cbb-thru">—</span></span></p>
     </div>
-    <div class="sport-sw" role="group" aria-label="Sport"><button data-s="nfl">NFL</button><button data-s="nba">NBA</button><button data-s="cfb">CFB</button><button data-s="cbb">CBB</button></div>
   </header>
 
   <!-- ================= HOME ================= -->
   <section class="view stack" data-view="home">
+    <div class="pg-head hm-head"></div>
+    <div class="hm-hero"></div>
+    <div hidden>
     <div class="card d-quick">
       <h2>Quick tools</h2>
       <div class="d-quick-body"></div>
@@ -849,6 +1070,7 @@
         <div class="d-best-body"></div>
       </div>
     </div>
+    </div>
     <div class="card">
       <div class="bar">
         <h2>Upcoming games</h2>
@@ -859,6 +1081,8 @@
       <div class="glist"></div>
       <p class="note h-note">Lines are the market consensus and move until kickoff.</p>
     </div>
+    <h2 class="hm-h">Jump back in</h2>
+    <div class="hm-jump"></div>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -966,7 +1190,8 @@
 
   <!-- ================= STATS ================= -->
   <section class="view stack" data-view="stats" hidden>
-    <div class="bar">
+    <div class="pg-head st-head"></div>
+    <div class="bar st-bar">
       <nav class="subnav st-tabs" aria-label="Stats sections">
         <button data-v="teams">Team stats</button><button data-v="dvp">Defense vs position</button><button data-v="players">Player stats</button>
       </nav>
@@ -1114,21 +1339,12 @@
   <!-- ================= FANTASY ================= -->
   <section class="view stack" data-view="fantasy" hidden>
    <div class="ff-nfl stack">
-    <div class="bar">
-      <h2 class="fh">NFL Fantasy</h2>
-      <div class="controls">
-        <span class="lbl">Scoring</span>
-        <div class="seg ff-fmt" role="group" aria-label="Fantasy scoring"><button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button></div>
-      </div>
-    </div>
-
+    <div class="pg-head ff-phead"></div>
+    <div hidden><div class="seg ff-fmt" role="group" aria-label="Fantasy scoring"><button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button></div></div>
+    <nav class="subnav nl-tabs ff-tabs" aria-label="League sections" hidden></nav>
+    <div hidden><select class="nl-me pchip" aria-label="Your team" hidden></select></div>
     <div class="card" id="ff-league">
-      <div class="bar">
-        <h2 class="nl-title">My League</h2>
-        <div class="controls"><select class="nl-me" aria-label="Your team" hidden></select></div>
-      </div>
-      <nav class="subnav nl-tabs" aria-label="League sections" hidden></nav>
-      <div class="nl-body" style="margin-top:12px"></div>
+      <div class="nl-body"></div>
     </div>
 
     <div class="joined">
@@ -1188,18 +1404,12 @@
    </div>
 
    <div class="ff-nba stack" hidden>
-    <div class="bar">
-      <h2 class="fh">NBA Fantasy</h2>
-      <div class="controls">
-        <span class="lbl">Scoring</span>
-        <div class="seg nf-fmt" role="group" aria-label="Fantasy scoring"><button data-v="espn">ESPN Points</button><button data-v="dk">DraftKings</button><button data-v="fd">FanDuel / Yahoo</button></div>
-      </div>
-    </div>
-
+    <div class="pg-head nba-phead"></div>
+    <div hidden><div class="seg nf-fmt" role="group" aria-label="Fantasy scoring"><button data-v="espn">ESPN Points</button><button data-v="dk">DraftKings</button><button data-v="fd">FanDuel / Yahoo</button></div></div>
     <div class="card" id="nf-league">
-      <div class="bar">
+      <div class="bar" hidden>
         <h2 class="lg-title">My League</h2>
-        <div class="controls"><select class="lg-me" aria-label="Your team"></select></div>
+        <div class="controls"><select class="lg-me pchip" aria-label="Your team"></select></div>
       </div>
       <nav class="subnav lg-tabs" aria-label="League sections" hidden></nav>
       <div class="lg-body"></div>
@@ -1392,7 +1602,9 @@
 
   <!-- ================= TRENDS ================= -->
   <section class="view stack" data-view="trends" hidden>
-    <div class="bar">
+    <div class="pg-head tr-phead"></div>
+    <div class="chips-row tr-chiprow"></div>
+    <div class="bar tr-oldbar" hidden>
       <div><p class="pg-kick tr-kick">Trends</p><h2 class="fh tr-title">Streaks this week</h2></div>
       <button class="tr-ftoggle" aria-expanded="false">Filters <span class="tr-fcount"></span></button>
     </div>
@@ -1436,7 +1648,9 @@
 
   <!-- ================= PROP SCREENER ================= -->
   <section class="view stack" data-view="screener" hidden>
-    <div class="card">
+    <div class="pg-head"></div>
+    <div class="pp-root"></div>
+    <div class="card pp-table">
       <h2>Prop research screener</h2>
       <div class="scr-root"></div>
     </div>
@@ -1452,6 +1666,7 @@
 
   <!-- ================= INJURY REPORT ================= -->
   <section class="view stack" data-view="injuries" hidden>
+    <div class="pg-head"></div>
     <div class="card">
       <h2>Injury report</h2>
       <div class="inj-root"></div>
@@ -1469,7 +1684,6 @@
     <div class="card"><h2 class="vx-title">Games</h2><div class="vx-root"></div></div>
   </section>
   <section class="view stack vx-page" data-view="bets" hidden>
-    <h2 class="vx-title pg-title">My Bets</h2>
     <div class="vx-root"></div>
   </section>
   <section class="view stack vx-page" data-view="player" hidden>
@@ -2146,7 +2360,8 @@ function applyRoute() {
   document.querySelectorAll('.side-nav button').forEach((bt) => {
     const d = bt.dataset;
     const on = d.view === 'more' ? false
-      : d.view === 'stats' ? (S.view === 'stats' && d.sub === S.statsSub) || (S.view === 'player' && d.sub === 'players') || (S.view === 'team' && d.sub === 'teams')
+      : d.view === 'stats' ? (S.view === 'stats' && S.statsSub !== 'players') || S.view === 'team' || (S.view === 'injuries' && !bt.classList.contains('more-grp'))
+      : d.view === 'player' ? S.view === 'player' || (S.view === 'stats' && S.statsSub === 'players')
       : d.view === 'fantasy' ? S.view === 'fantasy' && (!d.sp || d.sp === S.sport)
       : d.view === S.view || (d.view === 'home' && (S.view === 'game' || S.view === 'xgame'));
     if (on) bt.setAttribute('aria-current', 'page'); else bt.removeAttribute('aria-current');
@@ -3607,7 +3822,7 @@ function buildTrends() {
         TR_WINS.forEach(([k]) => { const a = sets[k]; const n = a.length, hN = a.filter((r) => hit(val(r))).length; w[k] = { n, h: hN, p: n ? (hN / n) * 100 : 0 }; });
         let gr = null;
         if (rk != null) { const r = side === 'over' ? rk : 33 - rk; gr = GRADES[Math.round(((r - 1) / 31) * 12)]; }
-        out.push({ p, opp, gid, home, st, line, side, w, gr, rk, avg: mean(sets.l10.map(val)),
+        out.push({ p, opp, gid, home, st, line, side, w, gr, rk, avg: mean(sets.l10.map(val)), l5h: sets.l5.map((r) => hit(val(r))),
           real: !!real, price, book: real ? real.book : null, imp: real ? implied(price) : null });
       }));
     });
@@ -3638,7 +3853,7 @@ function renderTrends() {
   const X = trData(), T = S.tr, W = T.win, cbb = S.sport === 'cbb', nba = S.sport === 'nba' || cbb, cfb = S.sport === 'cfb';
   $('.tr-kick').textContent = `Trends · ${{ nfl: 'NFL', nba: 'NBA', cfb: 'College Football', cbb: 'College Basketball' }[S.sport]}${S.sport === 'nfl' && S.upWeek ? ` Week ${S.upWeek}` : ''}`;
   $('.tr-title').textContent = 'Streaks this week';
-  if (S.trOpen == null) S.trOpen = window.innerWidth > 980;
+  if (S.trOpen == null) S.trOpen = false;
   $('.tr-filters').classList.toggle('closed', !S.trOpen);
   $('.tr-ftoggle').setAttribute('aria-expanded', String(S.trOpen));
   // window tabs
@@ -3707,28 +3922,24 @@ function trCard(t, W) {
   const x = t.w[W], p = t.p;
   const open = () => {
     const propK = t.st.k === 'anytime_td' ? null : t.st.k;
-    S.player = p.player_id; S.pStat = propK && propStats(p.position).includes(propK) ? propK : null; S.pLine = S.pStat ? t.line : null;
-    go('stats/players'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (propK && typeof S.plStat === 'object') { S.plStat[`nfl|${p.position}`] = propK; S.plLine[`nfl|${p.player_id}|${propK}`] = t.line; }
+    go(`player/nfl/${encodeURIComponent(p.player_id)}`);
   };
   const grCls = t.gr ? `gr-${t.gr[0].toLowerCase()}` : 'na';
   const prop = t.st.k === 'anytime_td' ? 'Anytime TD' : `${t.side === 'over' ? 'Over' : 'Under'} ${t.line} ${t.st.label}`;
   const openX = () => openLog(S.sport, p.player_id, { st: t.st, line: t.line, side: t.side });
-  return h('div', { class: S.sport !== 'nfl' ? 'tcard nba' : 'tcard', ...pressable(S.sport !== 'nfl' ? openX : open), 'aria-label': `${p.player} ${prop}, ${trPctTxt(x)} ${trWinLabel(W)}` },
-    h('div', { class: 'tc-top' },
-      badge(p.team),
-      h('div', { class: 'tc-who' },
-        h('div', { class: 'tc-name' }, p.player, h('small', null, `${p.position} · ${p.team}`)),
-        h('div', { class: 'tc-prop' }, prop, t.real ? null : h('span', { class: 'tc-est', title: 'Estimated line: the standard book step closest to his recent median' }, 'est.')),
-        h('div', { class: `tc-vs ${grCls}` }, `vs ${t.opp}${t.gr ? ` (${t.gr} matchup)` : ''}`)),
-      h('div', { class: 'tc-hit' },
-        h('span', { class: `tc-pill ${trCls(x)}` }, trPctTxt(x)),
-        h('small', null, `${x.h} of ${x.n} · ${trWinLabel(W)} · L10 avg ${show(t.avg)}`),
-        t.real ? h('div', { class: 'tc-odds' },
-          x.n ? h('span', { class: `tc-edge ${x.p - t.imp >= 0 ? 'pos' : 'neg'}`, title: `Hit rate minus the ${Math.round(t.imp)}% the odds imply` }, `${x.p - t.imp >= 0 ? '+' : ''}${Math.round(x.p - t.imp)}% edge`) : null,
-          h('span', { class: 'tc-price' }, priceTxt(t.price), h('small', null, BOOK_ABBR[t.book] || t.book))) : null)),
-    h('div', { class: 'tc-wins' }, ...trWins().map(([k]) => {
+  const l5 = t.l5h || (() => { const y = t.w.l5 || { h: 0, n: 0 }; return [...Array(y.h).fill(true), ...Array(Math.max(0, y.n - y.h)).fill(false)]; })();
+  const pid = p.player_id, sp = S.sport;
+  return h('div', { class: 'tcard2', ...pressable(sp !== 'nfl' ? openX : open), 'aria-label': `${p.player} ${prop}, ${trPctTxt(x)} ${trWinLabel(W)}` },
+    h('div', { class: 'tc2-top' },
+      h('div', null, h('a', { class: 'tc2-nm', href: `#player/${sp}/${encodeURIComponent(pid)}`, onclick: (e) => e.stopPropagation() }, p.player),
+        h('small', null, `${p.position} · ${p.team} ${t.home ? 'vs' : '@'} ${t.opp}`)),
+      h('b', { class: `tc2-pct ${trCls(x)}` }, trPctTxt(x))),
+    h('div', { class: 'tc2-prop' }, prop, t.real ? h('span', { class: 'tc2-price' }, ` ${priceTxt(t.price)} ${BOOK_ABBR[t.book] || t.book || ''}`) : h('span', { class: 'tc-est', title: 'Estimated line: the standard book step closest to his recent median' }, 'est.')),
+    h('div', { class: 'tc2-sq' }, ...l5.map((v) => h('i', { class: v ? 'y' : 'n' })), h('small', null, `last ${l5.length}${t.gr ? ` · ${t.gr} matchup` : ''}${t.real && x.n ? ` · ${x.p - t.imp >= 0 ? '+' : ''}${Math.round(x.p - t.imp)}% edge` : ''}`)),
+    h('div', { class: 'tc2-wins' }, ...trWins().map(([k]) => {
       const y = t.w[k];
-      return h('div', { class: k === W ? 'on' : null, title: y.n ? `${y.h} of ${y.n} games` : 'No games' }, h('span', null, trWinLabel(k)), h('b', { class: trCls(y) }, trPctTxt(y)));
+      return h('div', { class: k === W ? 'on' : null, title: y.n ? `${y.h} of ${y.n} games` : 'No games' }, h('span', null, trWinLabel(k)), h('b', null, trPctTxt(y)));
     })));
 }
 $('.tr-more').addEventListener('click', () => { S.trShown += 40; render(); });
@@ -5020,7 +5231,7 @@ function render() {
   if (S.view === 'home') { renderHome(); renderDash(); }
   else if (typeof VX !== 'undefined' && VX[S.view]) VX[S.view]();
   else if (S.view === 'tools') renderTools();
-  else if (S.view === 'screener') renderScreener();
+  else if (S.view === 'screener') { if (typeof ppRender === 'function' && S.ppMode !== 'table') ppRender(); else renderScreener(); }
   else if (S.view === 'compare') renderCompare();
   else if (S.view === 'injuries') renderInjuries();
   else if (S.view === 'game') renderGame();
@@ -5030,6 +5241,7 @@ function render() {
   else if (S.view === 'xgame') renderXGame();
   else if (S.view === 'totals') renderCBBTotals();
   teamTint();
+  if (typeof afterRender === 'function') afterRender();
 }
 
 applyRoute();
@@ -5060,6 +5272,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 <script src="tools.js"></script>
 <script src="views.js"></script>
 <script src="bets.js"></script>
+<script src="paper.js"></script>
 <script src="combine.js"></script>
 <script src="league.js"></script>
 <script src="nflleague.js"></script>

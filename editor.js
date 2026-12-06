@@ -375,7 +375,7 @@
       return i < 0 ? w : w.slice(0, i) + w[i].toUpperCase() + w.slice(i + 1);
     }).join('');
   }
-  const isHeadNode = (n) => { const p = n.parentElement; return !!p && !!p.closest(HEADS) && !p.closest('.ed-ui, select, option'); };
+  const isHeadNode = (n) => { const p = n.parentElement; return !!p && !!p.closest(HEADS) && !p.closest('.ed-ui, select, option, .pg-head, .hm-card, .hm-jcard, .pp-card, .pl, .tcard2, .bt, .fx-score, .fx-grid, .fx-ss, .fx-wc, .fx-tgrid, .fx-verdict, .fx-h, .fx-hrow, .dvp-over, .heat-key, .hm-h'); };
   // text node -> { out: what we set, orig: the site's own text, ver } so renames can be redone from the original
   const done = new WeakMap();
   let textVer = 0;

@@ -206,7 +206,7 @@ function vSearchInit() {
   }
   document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) res.hidden = true; });
   wrap.append(inp, res);
-  bar.insertBefore(wrap, $('.sport-sw'));
+  bar.append(wrap);
 }
 
 // ================================================================= TOP EDGES / NBA TOTALS BOARD

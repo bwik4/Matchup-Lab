@@ -4,7 +4,7 @@
 // This week uses ESPN's projections. Later weeks use the site's own projection: each player's baseline
 // (season + recent form) x how many fantasy points the opponent allows to his position, and his bye week.
 
-const NL_TABS = [['team', 'My Team'], ['moves', 'Add / Drop'], ['matchup', 'Matchup'], ['league', 'League']];
+const NL_TABS = [['team', 'My Team'], ['matchup', 'Matchup'], ['moves', 'Waivers'], ['startsit', 'Start / Sit'], ['trades', 'Trades'], ['rankings', 'Rankings'], ['league', 'League']];
 const NL_FLEX = { 'RB/WR/TE': ['RB', 'WR', 'TE'], 'WR/TE': ['WR', 'TE'], 'RB/WR': ['RB', 'WR'], OP: ['QB', 'RB', 'WR', 'TE'] };
 const NL_SLOT_ORDER = ['QB', 'RB', 'WR', 'TE', 'RB/WR/TE', 'RB/WR', 'WR/TE', 'OP', 'D/ST', 'K', 'BE', 'IR'];
 const NL_LAST_WEEK = 17;
@@ -23,6 +23,8 @@ function nlLoad() {
     ...['teams', 'rosters', 'free_agents', 'matchups'].map((n) => d3.csv(`${dir}/${n}.csv${b}`).then((rows) => rows.map(clean)).catch(() => [])),
   ]).then(([info, teams, rosters, fa, matchups]) => {
     if (!info || !teams.length) throw new Error('no league');
+    // 'played' stays a string in clean(): make it a real yes / no
+    [...rosters, ...fa].forEach((p) => { p.played = p.played === true || p.played === 1 || p.played === '1' || String(p.played).toLowerCase() === 'true'; });
     DATA.nl = { state: 'ok', info, teams, rosters, fa, matchups };
     // score the site's projections the way the league does
     const fmt = info.rec >= 1 ? 'ppr' : info.rec > 0 ? 'half' : 'std';
@@ -35,7 +37,7 @@ function nlLoad() {
 }
 
 // re-draw the page outside the loading promise, so a drawing error elsewhere can't mark the league as missing
-function nlRender() { setTimeout(() => { if (S.view === 'fantasy' && S.sport === 'nfl') { try { render(); } catch (e) { console.error(e); } } }, 0); }
+function nlRender() { setTimeout(() => { if ((S.view === 'fantasy' && S.sport === 'nfl') || S.view === 'home') { try { render(); } catch (e) { console.error(e); } } }, 0); }
 
 // ESPN player -> site player id (team + name, then name alone)
 function nlPid(p) {
@@ -107,7 +109,7 @@ function nlLineup(players, slots, val = (p) => p.now, future = false) {
 }
 
 const nlTeam = (id) => DATA.nl.teams.find((t) => t.team_id === id) || {};
-const nlClick = (p) => { if (!p.pid) return; S.ffPlayer = p.pid; S.ffWeek = null; render(); $('#ff-player').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+const nlClick = (p) => { if (!p.pid) return; S.ffPlayer = p.pid; S.ffWeek = null; S.nlTab = 'rankings'; render(); setTimeout(() => $('#ff-player').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
 const nlOpp = (p) => (p.bye ? 'BYE' : p.opp || '—');
 const nlEase = (r) => (r == null ? '' : r >= 25 ? 'Easy' : r <= 8 ? 'Tough' : 'Avg');
 function nlTable(name, cols, rows, opts) { const t = h('table', { class: `t-${name}` }, h('thead'), h('tbody')); table(t, name, cols, rows, { ...opts, rerender: render }); return h('div', { class: 'scroll' }, t); }
@@ -115,24 +117,192 @@ function nlTable(name, cols, rows, opts) { const t = h('table', { class: `t-${na
 function renderNFLLeague() {
   const card = $('#ff-league');
   if (!card) return;
-  const L = nlLoad(), body = card.querySelector('.nl-body'), tabs = card.querySelector('.nl-tabs'), me = card.querySelector('.nl-me');
+  const L = nlLoad(), body = card.querySelector('.nl-body'), tabs = $('.nl-tabs'), me = $('.nl-me');
+  const head = $('.ff-phead');
   me.hidden = L.state !== 'ok';
+  const rk = S.nlTab === 'rankings';
+  document.querySelectorAll('.ff-nfl > .joined').forEach((j) => { j.hidden = !rk; });
+  card.hidden = rk && L.state === 'ok';
   if (L.state !== 'ok') {
     tabs.hidden = true;
-    body.replaceChildren(h('p', { class: 'note' }, 'Loading your league…'));
+    pgHead(head, 'Fantasy', 'NFL Fantasy', $('.ff-fmt'));
+    body.replaceChildren(h('p', { class: 'note' }, L.state === 'loading' ? 'Loading your league…' : 'Your ESPN league will show here after the next data run.'));
+    document.querySelectorAll('.ff-nfl > .joined').forEach((j) => { j.hidden = false; });
     return;
   }
   let X;
   try { X = nlPlayers(); } catch (e) { console.error(e); body.replaceChildren(h('p', { class: 'note' }, 'Still loading player stats…')); setTimeout(nlRender, 1500); return; }
-  card.querySelector('.nl-title').textContent = `${L.info.name} · Week ${L.info.week}`;
+  const t = nlTeam(S.nlMe);
+  me.replaceChildren(...L.teams.map((x) => h('option', { value: x.team_id }, x.name)));
+  me.value = String(S.nlMe);
+  me.onchange = () => { S.nlMe = Number(me.value); try { localStorage.setItem('ml-nl-me', me.value); } catch (e) { /* ignore */ } render(); };
+  const title = { team: t.name, startsit: 'Every decision, one answer each', moves: 'Waiver wire', trades: 'Trade analyzer', matchup: `${t.name} matchup`, rankings: 'Rankings & matchups', league: L.info.name }[S.nlTab] || t.name;
+  pgHead(head, `Fantasy · ${L.info.name} · Week ${L.info.week}`, title, me, $('.ff-fmt'));
   tabs.hidden = false;
   tabs.replaceChildren(...NL_TABS.map(([k, lbl]) => h('button', { type: 'button', 'aria-current': String(S.nlTab === k),
     onclick: () => { S.nlTab = k; try { localStorage.setItem('ml-nl-tab', k); } catch (e) { /* ignore */ } render(); } }, lbl)));
-  me.replaceChildren(...L.teams.map((t) => h('option', { value: t.team_id }, t.name)));
-  me.value = String(S.nlMe);
-  me.onchange = () => { S.nlMe = Number(me.value); try { localStorage.setItem('ml-nl-me', me.value); } catch (e) { /* ignore */ } render(); };
-  const fn = { team: nlTabTeam, moves: nlTabMoves, matchup: nlTabMatchup, league: nlTabLeague }[S.nlTab] || nlTabTeam;
+  if (rk) return;
+  const fn = { team: nlTabTeam2, moves: nlTabMoves, matchup: nlTabMatchup, league: nlTabLeague, startsit: nlTabDecide, trades: (x, m) => [nlTrade(x, m)] }[S.nlTab] || nlTabTeam2;
+  card.classList.toggle('ff-plain', ['team', 'startsit', 'trades'].includes(S.nlTab));
   body.replaceChildren(...fn(X, S.nlMe));
+}
+
+// opponent text with home / away, from the schedule
+function nlHA(p) {
+  if (p.bye) return 'BYE';
+  if (!p.opp) return '—';
+  const g = DATA.games.find((x) => x.week === DATA.nl.info.week && (x.home_team === p.pro_team || x.away_team === p.pro_team));
+  return g ? `${g.home_team === p.pro_team ? 'vs' : '@'} ${p.opp}` : p.opp;
+}
+const nlLeft = (ps) => ps.filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played && !p.bye && !['Out', 'IR'].includes(p.status)).length;
+const NL_SLOT_TXT = { 'RB/WR/TE': 'FLEX', 'WR/TE': 'FLEX', 'RB/WR': 'FLEX', OP: 'OP' };
+const nlEspnAdd = () => `https://fantasy.espn.com/football/players/add?leagueId=${(DATA.nl.info.league_id) || '2126136025'}`;
+
+// ---------- My Team (scoreboard, starters, bench, to-do list) ----------
+function nlTabTeam2(X, me) {
+  const L = DATA.nl, t = nlTeam(me), mine = X.byTeam.get(me) || [], wk = L.info.week;
+  const m = L.matchups.find((x) => x.home_id === me || x.away_id === me);
+  const out = [];
+  if (m) {
+    const home = m.home_id === me, oid = home ? m.away_id : m.home_id, ot = nlTeam(oid);
+    const a = home ? m.home_score : m.away_score, b = home ? m.away_score : m.home_score, pa = home ? m.home_proj : m.away_proj, pb = home ? m.away_proj : m.home_proj;
+    const share = pa + pb > 0 ? pa / (pa + pb) : 0.5, diff = Math.round(Math.abs(pa - pb) * 10) / 10;
+    out.push(h('div', { class: 'fx-score' },
+      h('div', null, h('small', null, `${t.name} · ${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ''} · ${ordinal(t.standing)}`), h('b', null, show(fp1(a))), h('small', null, 'Projected ', h('strong', null, show(pa)), ` · ${nlLeft(mine)} players left`)),
+      h('div', { class: 'fx-mid' }, h('span', null, `Week ${wk}`), h('div', { class: 'fx-bar' }, h('i', { style: `width:${Math.round(share * 100)}%` })), h('small', null, pa >= pb ? `Projected to win by ${diff}` : `Projected to lose by ${diff}`)),
+      h('div', { class: 'fx-r' }, h('small', null, ot.name), h('b', { class: 'dim' }, show(fp1(b))), h('small', null, 'Projected ', h('strong', null, show(pb)), ` · ${nlLeft(X.byTeam.get(oid) || [])} players left`))));
+  }
+  const starters = mine.filter((p) => p.slot !== 'BE' && p.slot !== 'IR').sort((a, b) => NL_SLOT_ORDER.indexOf(a.slot) - NL_SLOT_ORDER.indexOf(b.slot));
+  const bench = mine.filter((p) => p.slot === 'BE' || p.slot === 'IR').sort((a, b) => (a.slot === 'IR') - (b.slot === 'IR') || b.now - a.now);
+  const pill = (e) => (e ? h('span', { class: `fx-pill ${e === 'Easy' ? 'g' : e === 'Tough' ? 'r' : ''}` }, e) : h('span', { class: 'muted' }, '—'));
+  const srow = (p) => h('div', { class: 'fx-row', ...pressable(() => nlClick(p)) },
+    h('b', { class: 'fx-slot' }, NL_SLOT_TXT[p.slot] || p.slot),
+    h('div', { class: 'fx-who' }, h('b', null, p.player, p.status ? h('span', { class: 'fx-st' }, ` ${p.status}`) : null), h('small', null, [p.pro_team, p.avg != null ? `${show(fp1(p.avg))} avg` : null].filter(Boolean).join(' · '))),
+    h('span', null, nlHA(p)), pill(nlEase(p.oppRank)),
+    h('b', { class: 'fx-proj' }, show(fp1(p.proj))),
+    h('b', { class: `fx-pts${p.played ? ' g' : ''}` }, p.played || p.pts ? show(fp1(p.pts)) : '—'));
+  const brow = (p) => { const bad = ['Out', 'IR'].includes(p.status);
+    return h('div', { class: 'fx-bench', ...pressable(() => nlClick(p)) }, h('span', null, h('b', null, p.player), h('small', { class: bad ? 'r' : '' }, ` ${p.position} · ${bad ? p.status.toUpperCase() : p.played ? `played · ${show(fp1(p.pts))}` : nlHA(p)}`)), h('b', null, show(fp1(p.now)))); };
+  const left = h('div', { class: 'stack fx-left' },
+    h('div', { class: 'fx-hbar' }, 'Starters'),
+    h('div', { class: 'fx-cols' }, ...['Slot', 'Player', 'Opp', 'Matchup', 'Proj', 'Pts'].map((x) => h('span', null, x))),
+    h('div', { class: 'fx-rows' }, starters.map(srow)),
+    h('div', { class: 'fx-hbar' }, 'Bench'),
+    h('div', { class: 'fx-bgrid' }, bench.map(brow)));
+  out.push(h('div', { class: 'fx-grid' }, left, h('div', { class: 'stack' }, nlTodo(X, me), nlRace(me), nlStrength(X, me))));
+  out.push(h('p', { class: 'note' }, `Proj = ESPN's projection this week. Matchup = this week's opponent vs his position (Easy = top-8 softest). Tap a player for his outlook under Rankings.`));
+  return out;
+}
+function nlTodo(X, me) {
+  const L = DATA.nl, mine = X.byTeam.get(me) || [], items = [];
+  const best = nlLineup(mine, L.info.slots), curStart = mine.filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played);
+  const benchIn = best.start.filter((x) => !curStart.includes(x.p)), outs = curStart.filter((p) => !best.start.some((x) => x.p === p));
+  benchIn.forEach((x, i) => { const o = outs[i]; if (o) items.push([h('b', null, `Start ${x.p.player}`), ` over ${o.player}`, ` (${show(fp1(x.p.now))} vs ${show(fp1(o.now))} projected).`]); });
+  curStart.filter((p) => ['Q', 'D', 'Out'].includes(p.status) && !outs.includes(p)).forEach((p) => items.push([h('b', null, p.player), ` is ${p.status === 'Q' ? 'questionable' : p.status === 'D' ? 'doubtful' : 'out'}. Have a backup ready before kickoff.`]));
+  try { const r = nlMoveRows(X, me)[0]; if (r && r.n3 > 1) items.push(['Add ', h('b', null, r.player), ` (${r.position}, ${r.pro_team}) for ${r.drop}. +${show(r.n3)} lineup pts over the next 3 weeks.`]); } catch (e) { /* */ }
+  mine.filter((p) => p.slot === 'BE' && ['Out', 'IR'].includes(p.status)).slice(0, 2).forEach((p) => items.push([`${p.player} is ${p.status === 'IR' ? 'on IR' : 'out'}. Free up his bench spot if you need it.`]));
+  if (!items.length) items.push(['Your lineup is set and nobody on the wire would start for you.']);
+  return h('div', { class: 'card' }, h('h2', null, 'To do before kickoff'),
+    h('ol', { class: 'fx-todo' }, items.slice(0, 4).map((x, i) => h('li', { class: i < 2 ? 'hot' : null }, h('span', null, String(i + 1)), h('p', null, ...x)))));
+}
+function nlRace(me) {
+  const L = DATA.nl, ts = L.teams.slice().sort((a, b) => a.standing - b.standing), i = ts.findIndex((t) => t.team_id === me), t = ts[i];
+  const near = ts.slice(Math.max(0, i - 1), i + 2), cut = Math.ceil(ts.length / 2);
+  return h('div', { class: 'card' }, h('h2', null, 'Playoff race'),
+    h('p', { class: 'note' }, `Regular season ends Week ${L.info.reg_weeks || 14}. You're ${ordinal(t.standing)} at ${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ''}${t.standing <= cut ? ', in a playoff spot.' : '.'}`),
+    h('div', { class: 'fx-race' }, near.map((x) => h('div', { class: x.team_id === me ? 'me' : null }, h('span', null, `${ordinal(x.standing)} · ${x.name}`), h('b', null, `${x.wins}-${x.losses}${x.ties ? `-${x.ties}` : ''}`)))));
+}
+function nlStrength(X, me) {
+  const L = DATA.nl, pos = ['QB', 'RB', 'WR', 'TE'];
+  const score = (id) => { const ps = (X.byTeam.get(id) || []).map((p) => ({ ...p, played: false })); const lu = nlLineup(ps, L.info.slots, (p) => (p.base != null ? p.base : p.proj || 0));
+    const o = {}; pos.forEach((k) => { o[k] = lu.start.filter((x) => x.p.position === k).reduce((s, x) => s + (x.p.base != null ? x.p.base : x.p.proj || 0), 0); }); return o; };
+  const all = L.teams.map((t) => ({ id: t.team_id, s: score(t.team_id) })), n = all.length;
+  return h('div', { class: 'card' }, h('h2', null, 'Strength by position'),
+    h('div', { class: 'fx-str' }, pos.map((k) => { const rk = all.slice().sort((a, b) => b.s[k] - a.s[k]).findIndex((x) => x.id === me) + 1, q = (n - rk) / Math.max(1, n - 1);
+      return h('div', null, h('b', null, k), h('span', { class: 'fx-track' }, h('i', { class: q >= 0.66 ? 'g' : q <= 0.33 ? 'r' : 'b', style: `width:${Math.max(6, q * 100)}%` })), h('small', null, `${ordinal(rk)} of ${n}`)); })),
+    h('p', { class: 'note' }, `Your starters' per-game ${FMT_NAME[S.fmt]} baseline at each spot, compared with the other ${n - 1} teams' starters.`));
+}
+
+// ---------- Start / Sit + waivers + trades on one page ----------
+function nlSiteProj(p) { if (!p.pid) return null; try { const up = tUni('nfl').byPid.get(p.pid); const pr = up ? tProject('nfl', up, fpKey()) : null; return pr ? pr.proj : null; } catch (e) { return null; } }
+function nlTabDecide(X, me) {
+  const L = DATA.nl, mine = X.byTeam.get(me) || [], out = [];
+  // the closest call in your lineup: a recommended swap, or else your flex vs the best bench player who could play there
+  const best = nlLineup(mine, L.info.slots), curStart = mine.filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played);
+  const bIn = best.start.find((x) => !curStart.includes(x.p)), bOut = curStart.find((p) => !best.start.some((x) => x.p === p));
+  let start, sit, slot;
+  if (bIn && bOut) { start = bIn.p; sit = bOut; slot = NL_SLOT_TXT[bOut.slot] || bOut.slot; }
+  else {
+    const flex = curStart.find((p) => NL_FLEX[p.slot]) || curStart.filter((p) => ['RB', 'WR', 'TE'].includes(p.position)).sort((a, b) => a.now - b.now)[0];
+    if (flex) {
+      const elig = NL_FLEX[flex.slot] || [flex.position];
+      const alt = mine.filter((p) => p.slot === 'BE' && !p.played && elig.includes(p.position) && !['Out', 'IR'].includes(p.status)).sort((a, b) => b.now - a.now)[0];
+      if (alt) { start = flex.now >= alt.now ? flex : alt; sit = start === flex ? alt : flex; slot = NL_SLOT_TXT[flex.slot] || flex.slot; }
+    }
+  }
+  if (start && sit) {
+    const gap = Math.round((start.now - sit.now) * 10) / 10;
+    const why = (p, on) => { const e = nlEase(p.oppRank), bits = [];
+      try { const up = p.pid && tUni('nfl').byPid.get(p.pid), av = up && tAvail('nfl', up); if (av && av.boost >= 1.2 && av.gone && av.gone.length) bits.push(`${av.gone[0]} is out, so he takes over that workload`); } catch (er) { /* */ }
+      if (p.status) bits.push(`listed ${p.status === 'Q' ? 'questionable' : p.status === 'D' ? 'doubtful' : p.status}`);
+      if (e) bits.push(`${e.toLowerCase()} matchup (${nlHA(p)} is ${ordinal(p.oppRank)} vs ${p.position}s)`);
+      if (p.L3 != null && p.avg != null) bits.push(p.L3 > p.avg + 2 ? `hot lately: ${show(fp1(p.L3))} over his last 3` : p.L3 < p.avg - 2 ? `cooled off: ${show(fp1(p.L3))} over his last 3` : `steady: ${show(fp1(p.L3))} over his last 3`);
+      return `${on ? 'Start him' : 'Sit him'}: ${bits.join(', ') || 'projection edge'}.`; };
+    const card = (p, on) => h('div', { class: `fx-ss${on ? ' on' : ''}` },
+      h('div', { class: 'fx-ss-top' }, h('span', { class: `fx-tag${on ? ' on' : ''}` }, on ? 'Start' : 'Sit'), h('small', null, `${p.position} · ${p.pro_team} ${nlHA(p)}`)),
+      h('h3', null, p.player),
+      h('div', { class: 'fx-ss-nums' }, h('div', null, h('b', null, show(fp1(nlSiteProj(p)))), h('small', null, `Site proj (${FMT_NAME[S.fmt]})`)),
+        h('div', null, h('b', null, show(fp1(p.proj))), h('small', null, 'ESPN proj')), h('div', null, h('b', null, show(fp1(p.L3))), h('small', null, 'Last 3 avg')), h('div', null, h('b', null, show(fp1(p.avg))), h('small', null, 'Season avg'))),
+      h('p', null, why(p, on)));
+    out.push(h('h2', { class: 'fx-h' }, `Start / Sit · ${slot} spot`),
+      h('div', { class: 'fx-ssgrid' }, card(start, true), h('div', { class: 'fx-gap' }, h('b', null, `${gap >= 0 ? '+' : ''}${gap}`), h('small', null, `ESPN proj gap · lean ${start.player.split(' ').slice(-1)[0]}`)), card(sit, false)));
+  } else out.push(h('h2', { class: 'fx-h' }, 'Start / Sit'), h('p', { class: 'note' }, 'No close calls left in your lineup this week.'));
+  // waiver wire
+  let rows = [];
+  try { rows = nlMoveRows(X, me); } catch (e) { /* */ }
+  out.push(h('div', { class: 'fx-hrow' }, h('h2', { class: 'fx-h' }, "Waiver wire · players who'd start for you"), h('small', { class: 'muted' }, 'Ranked by lineup points added')));
+  const top = rows.slice(0, 3);
+  out.push(h('div', { class: 'fx-wgrid' }, ...top.map((r, i) => h('div', { class: 'fx-wc' },
+    h('div', { class: 'fx-wc-top' }, h('b', { class: 'acc' }, `#${i + 1} · ${r.type.toUpperCase()}`), h('small', null, r.owned != null && r.owned >= 0 ? `${Math.round(r.owned)}% rostered` : '')),
+    h('h3', null, r.player), h('small', { class: 'muted' }, `${r.position} · ${r.pro_team} · ${nlHA(r)}`),
+    h('div', { class: 'fx-wc-n' }, h('div', null, h('b', { class: 'g' }, nlSigned(r.n3)), h('small', null, 'Next 3 wks')), h('div', null, h('b', null, show(fp1(r.avg))), h('small', null, 'Avg'))),
+    h('p', null, `${r.why.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())}. Drop ${r.drop}.`),
+    h('a', { class: `btn ${i === 0 ? 'pri' : 'soft'}`, href: nlEspnAdd(), target: '_blank', rel: 'noopener' }, 'Add on ESPN'))),
+  h('div', { class: 'fx-wc dashed' }, h('h3', null, 'Who to drop'),
+    h('p', null, top.length ? `${top[0].drop} (${top[0].dropPos}) is your lowest-value player who hasn't played yet. Byes, injuries and position needs are all counted.` : 'Nobody on the wire would start for you, so keep your roster as is.'))));
+  out.push(h('h2', { class: 'fx-h' }, 'Trade analyzer'), nlTrade(X, me));
+  return out;
+}
+
+// ---------- Trade analyzer ----------
+S.ntGive = S.ntGive || []; S.ntGet = S.ntGet || [];
+function nlTrade(X, me) {
+  const L = DATA.nl, slots = L.info.slots, wk = L.info.week;
+  const all = X.rostered, byId = new Map(all.map((p) => [String(p.espn_id), p]));
+  const give = S.ntGive.map((id) => byId.get(id)).filter((p) => p && p.team_id === me);
+  const get = S.ntGet.map((id) => byId.get(id)).filter((p) => p && p.team_id !== me);
+  const them = get.length ? get[0].team_id : null;
+  const pick = (list, key, ph) => h('select', { class: 'fx-tsel', onchange: (e) => { if (e.target.value) { S[key] = [...S[key], e.target.value]; render(); } } },
+    h('option', { value: '' }, ph), ...list.map((p) => h('option', { value: p.espn_id }, `${p.player} · ${p.position} · ${nlTeam(p.team_id).abbrev || p.pro_team}`)));
+  const chip = (p, key) => h('div', { class: 'fx-tp' }, h('b', null, p.player), h('small', null, `${p.position} · ${p.pro_team}`), h('button', { type: 'button', class: 'bt-x', onclick: () => { S[key] = S[key].filter((x) => x !== String(p.espn_id)); render(); } }, '✕'));
+  const myList = (X.byTeam.get(me) || []).filter((p) => !S.ntGive.includes(String(p.espn_id)));
+  const otherList = all.filter((p) => p.team_id !== me && (them == null || p.team_id === them) && !S.ntGet.includes(String(p.espn_id))).sort((a, b) => b.ros - a.ros);
+  const box = (k, ps, key, list, ph) => h('div', { class: 'card fx-tbox' }, h('p', { class: 'fx-k' }, k), ...ps.map((p) => chip(p, key)), pick(list, key, ph));
+  let verdict = h('p', { class: 'note' }, 'Pick players on both sides to see who wins the trade.');
+  if (give.length && get.length) {
+    const weeks = []; for (let w = wk + 1; w <= NL_LAST_WEEK; w += 1) weeks.push(w);
+    const per = (ps) => (weeks.length ? weeks.reduce((s, w) => s + nlLineup(ps, slots, (p) => (p.weeks[w] ? p.weeks[w].v : 0), true).pts, 0) / weeks.length : 0);
+    const mine = X.byTeam.get(me) || [], theirs = X.byTeam.get(them) || [];
+    const myA = per(mine), myB = per([...mine.filter((p) => !give.includes(p)), ...get]);
+    const thA = per(theirs), thB = per([...theirs.filter((p) => !get.includes(p)), ...give]);
+    const dm = myB - myA, dt = thB - thA, mx = Math.max(1, Math.abs(dm), Math.abs(dt));
+    const say = dm > 0.5 && dt > 0.5 ? `Both teams get better. ${nlTeam(them).name} should say yes.` : dm > 0.5 ? `You win this one. ${nlTeam(them).name} would likely say no, since their lineup gets worse.`
+      : dt > 0.5 ? `They win this one. Your lineup gets worse, so pass.` : 'About even. Neither lineup changes much.';
+    const bar = (d, cls) => h('div', null, h('span', { class: 'fx-track' }, h('i', { class: d >= 0 ? cls : 'r', style: `width:${Math.max(4, (Math.abs(d) / mx) * 100)}%` })), h('small', null, h('b', null, `${d >= 0 ? '+' : ''}${show(fp1(d))} pts`), ' per week'));
+    verdict = h('div', { class: 'card fx-verdict' }, h('div', null, h('p', { class: 'fx-k acc' }, 'Verdict'), h('h3', null, say)),
+      h('div', null, h('small', null, 'Your lineup, rest of season'), bar(dm, 'g')), h('div', null, h('small', null, 'Their lineup, rest of season'), bar(dt, 'b')));
+  }
+  return h('div', { class: 'stack' }, h('div', { class: 'fx-tgrid' }, box('You give', give, 'ntGive', myList, `+ Add a player from ${nlTeam(me).name}`), box('You get', get, 'ntGet', otherList, them ? `+ Add from ${nlTeam(them).name}` : '+ Add from any team')), verdict);
 }
 
 // ---------- My Team ----------
@@ -168,7 +338,10 @@ function nlTabTeam(X, me) {
 }
 
 // ---------- Add / Drop ----------
-function nlTabMoves(X, me) {
+function nlTabMoves(X, me) { return nlMovesView(nlMoveRows(X, me)); }
+function nlMoveRows(X, me) {
+  const key = `${me}|${fpKey()}|${DATA.nl.info.built_at}`;
+  if (DATA.nl.moveCache && DATA.nl.moveCache.key === key) return DATA.nl.moveCache.rows;
   const L = DATA.nl, wk = L.info.week, mine = (X.byTeam.get(me) || []).filter((p) => p.slot !== 'IR');
   const slots = L.info.slots, base = nlLineup(mine, slots).pts;
   const need = {}; Object.entries(slots).forEach(([k, n]) => { if (!NL_FLEX[k] && k !== 'BE' && k !== 'IR') need[k] = n; });
@@ -213,6 +386,10 @@ function nlTabMoves(X, me) {
       score: Math.round(best.score), type: best.ros - best.wkGain - best.n3 >= 0 ? 'Keeper' : 'Streamer', why: why.join(' · ') || 'Higher projection' });
   });
   rows.sort((a, b) => b.score - a.score);
+  DATA.nl.moveCache = { key, rows };
+  return rows;
+}
+function nlMovesView(rows) {
   const top = rows.slice(0, 20), out = [];
   if (top.length) {
     const t = top[0];

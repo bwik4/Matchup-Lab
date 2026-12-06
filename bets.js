@@ -111,51 +111,71 @@ VX.bets = function () {
   const u = bUnit();
   const decs = all.map((b) => Number(b.odds)).filter((o) => o && Math.abs(o) >= 100).map(vDec);
   const avgDec = decs.length ? decs.reduce((a, b) => a + b, 0) / decs.length : null;
-  const kpi = (v, k, cls) => h('div', { class: 'bt-kpi' }, h('b', { class: cls || null }, v), h('small', null, k));
+  const kpi = (v, k, cls, sub) => h('div', { class: 'bt-kpi' }, h('b', { class: cls || null }, v), h('span', null, k), sub ? h('small', null, sub) : null);
+  const head = h('div', { class: 'pg-head' }, h('div', null, h('p', { class: 'pg-kick' }, 'My Bets'), h('h1', null, 'Bet tracker')),
+    h('div', { class: 'bt-hright' }, h('p', { class: 'pg-desc' }, 'Your weekly bet log, built in. Bet slip picks save here, props and totals grade themselves from box scores, and notes sit next to each bet.'),
+      h('div', { class: 'bt-actions' }, h('button', { type: 'button', class: 'btn pri', onclick: () => { S.bAdd = !S.bAdd; render(); } }, S.bAdd ? 'Close' : '+ Add a bet'),
+        h('button', { type: 'button', class: 'btn', onclick: vSlipOpen }, 'Open bet slip'))));
   const kpis = h('div', { class: 'bt-kpis' },
     kpi(`${w}-${l}${p ? `-${p}` : ''}`, 'Record'),
-    kpi(`${profit >= 0 ? '+' : '−'}${Math.abs(profit / u).toFixed(1)}u`, `${bMoney(profit)} · 1u = $${u}`, profit > 0 ? 'g' : profit < 0 ? 'r' : ''),
+    kpi(`${profit >= 0 ? '+' : '−'}${Math.abs(profit / u).toFixed(1)}u`, 'Units', profit > 0 ? 'g' : profit < 0 ? 'r' : '', `${bMoney(profit)} · 1u = $${u}`),
     kpi(risked ? `${profit >= 0 ? '+' : ''}${((profit / risked) * 100).toFixed(1)}%` : '—', 'ROI', profit > 0 ? 'g' : profit < 0 ? 'r' : ''),
-    kpi(String(open.length), `Open · $${open.reduce((s, b) => s + (Number(b.stake) || 0), 0).toFixed(0)} at risk`),
+    kpi(String(open.length), 'Open bets', '', `$${open.reduce((s, b) => s + (Number(b.stake) || 0), 0).toFixed(0)} at risk`),
     kpi(avgDec ? bAm(avgDec) : '—', 'Avg odds'));
-
-  const head = h('div', { class: 'bt-head' },
-    h('p', { class: 'note' }, 'Your bets in one place. Use "Save to My Bets" in the bet slip, or add any bet you placed. Props and totals from Matchup Lab grade themselves from the box scores.'),
-    h('div', { class: 'bt-actions' },
-      h('button', { type: 'button', class: 'bt-primary', onclick: () => { S.bAdd = !S.bAdd; render(); } }, S.bAdd ? 'Close' : '+ Add a Bet'),
-      h('button', { type: 'button', onclick: vSlipOpen }, 'Open Bet Slip')));
-
-  const cards = [h('div', { class: 'card' }, head, kpis), S.bAdd ? bForm() : null];
-  const list = S.bTab === 'open' ? open : done;
-  const tabs = h('nav', { class: 'subnav bt-tabs' }, ...[['open', `Open (${open.length})`], ['settled', `Settled (${done.length})`]].map(([k, t]) => h('button', { type: 'button', 'aria-current': String(S.bTab === k), onclick: () => { S.bTab = k; render(); } }, t)));
-  cards.push(h('div', { class: 'card' }, tabs,
-    list.length ? h('div', { class: 'bt-list' }, list.map(bRow)) : h('p', { class: 'empty' }, S.bTab === 'open' ? 'No open bets. Add one above or save your slip.' : 'Nothing settled yet.')));
-  if (done.length) cards.push(bBreakdown(done));
-  cards.push(bTools());
-  tRC(root, h('div', { class: 'stack bt' }, cards));
+  const left = h('div', { class: 'stack' },
+    S.bAdd ? bForm() : null,
+    h('h2', { class: 'bt-h' }, 'Open'),
+    open.length ? h('div', { class: 'bt-list' }, open.map(bRow)) : h('div', { class: 'bt-empty' }, 'No open bets. Add one with "+ Add a bet" or save your bet slip.'),
+    h('h2', { class: 'bt-h' }, 'Settled'),
+    done.length ? h('div', { class: 'bt-list' }, done.map(bRow)) : h('div', { class: 'bt-empty' }, 'Nothing settled yet.'));
+  const right = h('div', { class: 'stack' }, bBreakdown(done), bNotes(), bTools());
+  tRC(root, h('div', { class: 'stack bt' }, head, kpis, h('div', { class: 'bt-grid' }, left, right)));
 };
 
 function bRow(b) {
   const set = (patch) => { const a = bAll(); const j = a.findIndex((x) => x.id === b.id); if (j < 0) return; Object.assign(a[j], patch, { ts2: Date.now() }); bSave(a); render(); };
-  const legs = (b.legs || []).length > 1 || ((b.legs || [])[0] && b.legs[0].label !== b.label)
-    ? h('ul', { class: 'bt-legs' }, b.legs.map((x) => h('li', null, h('span', { class: `bt-dot ${x.res || ''}`, title: x.res || 'pending' }), x.href ? h('a', { class: 'vx-link', href: x.href }, x.label) : x.label, x.sub ? h('small', null, ` · ${x.sub}`) : null)))
-    : null;
-  const st = b.status;
-  const res = st === 'open' ? h('div', { class: 'bt-grade' },
-    h('button', { type: 'button', class: 'g', onclick: () => set({ status: 'win', auto: false }) }, 'Win'),
-    h('button', { type: 'button', class: 'r', onclick: () => set({ status: 'loss', auto: false }) }, 'Loss'),
-    h('button', { type: 'button', onclick: () => set({ status: 'push', auto: false }) }, 'Push'))
-    : h('div', { class: 'bt-res' }, h('span', { class: `vx-pill ${st === 'win' ? 'g' : st === 'loss' ? 'r' : ''}` }, st.toUpperCase()),
-      h('b', { class: st === 'win' ? 'g' : st === 'loss' ? 'r' : '' }, bMoney(bProfit(b))),
-      h('button', { type: 'button', class: 'linkish', title: 'Move back to open', onclick: () => set({ status: 'open', auto: false, legs: (b.legs || []).map((x) => ({ ...x, res: null })) }) }, 'Undo'));
-  return h('div', { class: `bt-row ${st}` },
-    h('div', { class: 'bt-main' },
-      h('div', { class: 'bt-top' }, h('b', null, b.label), h('span', { class: 'bt-odds' }, bOdds(b.odds))),
-      h('small', { class: 'muted' }, [b.date, (b.sp || '').toUpperCase(), (B_TYPES.find((t) => t[0] === b.type) || [0, ''])[1], b.book, `$${Number(b.stake || 0).toFixed(2)} to win $${(Number(b.stake || 0) * (vDec(Number(b.odds) || -110) - 1)).toFixed(2)}`, b.auto ? 'graded from box score' : ''].filter(Boolean).join(' · ')),
-      legs,
-      h('input', { class: 'bt-note', type: 'text', value: b.note || '', placeholder: 'Add a note…', 'aria-label': 'Note', onchange: (e) => set({ note: e.target.value }) })),
-    h('div', { class: 'bt-side' }, res,
-      h('button', { type: 'button', class: 'vx-x', title: 'Delete bet', onclick: () => { if (!window.confirm('Delete this bet?')) return; const a = bAll(); a.splice(a.findIndex((x) => x.id === b.id), 1); bSave(a); render(); } }, '✕')));
+  const del = h('button', { type: 'button', class: 'bt-x', title: 'Delete bet', onclick: () => { if (!window.confirm('Delete this bet?')) return; const a = bAll(); a.splice(a.findIndex((x) => x.id === b.id), 1); bSave(a); render(); } }, '✕');
+  const st = b.status, legs = b.legs || [];
+  const legTxt = legs.length > 1 ? h('div', { class: 'bt-legs' }, legs.map((x) => h('span', null, h('i', { class: `bt-dot ${x.res || ''}`, title: x.res || 'pending' }), x.label)))
+    : h('span', { class: 'muted' }, legs[0] && legs[0].sub ? legs[0].sub : b.note || '');
+  if (st === 'open') {
+    return h('div', { class: 'bt-row open' },
+      h('div', { class: 'bt-main' }, h('b', null, b.label), h('small', null, [(b.sp || '').toUpperCase(), (B_TYPES.find((t) => t[0] === b.type) || [0, ''])[1], b.book, b.date].filter(Boolean).join(' · '))),
+      h('div', { class: 'bt-ctx' }, legTxt),
+      h('b', { class: 'bt-odds' }, bOdds(b.odds)),
+      h('b', { class: 'bt-stake' }, `$${Number(b.stake || 0).toFixed(0)}`, h('small', null, ` to win $${(Number(b.stake || 0) * (vDec(Number(b.odds) || -110) - 1)).toFixed(2)}`)),
+      h('div', { class: 'bt-grade' },
+        h('button', { type: 'button', class: 'g', onclick: () => set({ status: 'win', auto: false }) }, 'Win'),
+        h('button', { type: 'button', class: 'r', onclick: () => set({ status: 'loss', auto: false }) }, 'Loss'),
+        h('button', { type: 'button', onclick: () => set({ status: 'push', auto: false }) }, 'Push'), del),
+      h('input', { class: 'bt-note', type: 'text', value: b.note || '', placeholder: 'Add a note…', 'aria-label': 'Note', onchange: (e) => set({ note: e.target.value }) }));
+  }
+  const pr = bProfit(b), uu = pr / bUnit();
+  return h('div', { class: 'bt-row done' },
+    h('span', { class: 'bt-date' }, String(b.date || '').slice(5).replace('-', '/')),
+    h('div', { class: 'bt-main' }, h('b', null, b.label), b.note ? h('small', null, b.note) : legs.length > 1 ? legTxt : null),
+    h('span', { class: 'bt-odds muted' }, bOdds(b.odds)),
+    h('span', { class: `bt-pill ${st}` }, st.toUpperCase()),
+    h('b', { class: `bt-u ${pr > 0 ? 'g' : pr < 0 ? 'r' : ''}` }, pr ? `${uu > 0 ? '+' : '−'}${Math.abs(uu).toFixed(1)}u` : '0'),
+    h('div', { class: 'bt-grade' }, h('button', { type: 'button', class: 'linkish', title: 'Move back to open', onclick: () => set({ status: 'open', auto: false, legs: legs.map((x) => ({ ...x, res: null })) }) }, 'Undo'), del));
+}
+
+// weekly notes: teams / players you're watching
+const bNotesAll = () => tStore.get('ml-bet-notes', []);
+function bNotes() {
+  const notes = bNotesAll();
+  const form = S.bNote ? (() => {
+    const t = h('input', { type: 'text', placeholder: 'Game or player (e.g. Rams vs Chiefs)', class: 'bt-ni' });
+    const b = h('textarea', { rows: 3, placeholder: 'What you noticed…', class: 'bt-ni' });
+    return h('div', { class: 'bt-nform' }, t, b, h('div', { class: 'bt-actions' },
+      h('button', { type: 'button', class: 'btn pri', onclick: () => { if (!t.value.trim() && !b.value.trim()) return; const a = bNotesAll(); a.unshift({ id: bId(), date: bToday(), title: t.value.trim(), body: b.value.trim() }); tStore.set('ml-bet-notes', a); S.bNote = false; render(); } }, 'Save note'),
+      h('button', { type: 'button', class: 'btn', onclick: () => { S.bNote = false; render(); } }, 'Cancel')));
+  })() : null;
+  return h('div', { class: 'card' }, h('h2', null, 'Weekly notes'),
+    h('div', { class: 'bt-notes' }, notes.map((n) => h('div', { class: 'bt-n' },
+      h('div', { class: 'bt-nhd' }, h('b', null, n.title || 'Note'), h('button', { type: 'button', class: 'bt-x', title: 'Delete note', onclick: () => { tStore.set('ml-bet-notes', bNotesAll().filter((x) => x.id !== n.id)); render(); } }, '✕')),
+      n.body ? h('p', null, n.body) : null, h('small', null, n.date)))),
+    form || h('button', { type: 'button', class: 'bt-addnote', onclick: () => { S.bNote = true; render(); } }, '+ Add a note to a game or player'));
 }
 
 function bForm() {
@@ -187,21 +207,21 @@ function bForm() {
       } }, 'Save Bet')));
 }
 
+S.bBy = S.bBy || 'type';
 function bBreakdown(done) {
-  const group = (keyFn, names) => {
-    const m = new Map();
-    done.forEach((b) => { const k = keyFn(b); if (!m.has(k)) m.set(k, []); m.get(k).push(b); });
-    return [...m.entries()].map(([k, a]) => {
-      const pr = a.reduce((s, b) => s + bProfit(b), 0), w = a.filter((b) => b.status === 'win').length, l = a.filter((b) => b.status === 'loss').length;
-      return h('div', { class: 'bt-brow' }, h('span', null, names ? names(k) : k), h('small', { class: 'muted' }, `${w}-${l}`), h('b', { class: pr > 0 ? 'g' : pr < 0 ? 'r' : '' }, `${pr >= 0 ? '+' : '−'}${Math.abs(pr / bUnit()).toFixed(1)}u`));
-    }).sort((a, b) => a.textContent.localeCompare(b.textContent));
-  };
   const tName = (k) => (B_TYPES.find((t) => t[0] === k) || [0, 'Other'])[1];
-  return h('div', { class: 'card' }, h('h2', null, "What's Working"),
-    h('div', { class: 'bt-bgrid' },
-      h('div', null, h('h3', null, 'By bet type'), group((b) => b.type || 'other', tName)),
-      h('div', null, h('h3', null, 'By sport'), group((b) => (b.sp || 'other').toUpperCase())),
-      h('div', null, h('h3', null, 'By book'), group((b) => b.book || 'No book'))));
+  const by = { type: [(b) => b.type || 'other', tName], sport: [(b) => (b.sp || 'other').toUpperCase(), (k) => k], book: [(b) => b.book || 'No book', (k) => k] }[S.bBy];
+  const m = new Map();
+  done.forEach((b) => { const k = by[0](b); if (!m.has(k)) m.set(k, []); m.get(k).push(b); });
+  const rows = [...m.entries()].map(([k, a]) => ({ k, u: a.reduce((s, b) => s + bProfit(b), 0) / bUnit(), w: a.filter((b) => b.status === 'win').length, l: a.filter((b) => b.status === 'loss').length }))
+    .sort((a, b) => b.u - a.u);
+  const mx = Math.max(1, ...rows.map((r) => Math.abs(r.u)));
+  return h('div', { class: 'card' }, h('h2', null, "What's working"),
+    rows.length ? h('div', { class: 'bt-work' }, rows.map((r) => h('div', { class: 'bt-wrow', title: `${r.w}-${r.l}` }, h('span', null, by[1](r.k)),
+      h('span', { class: 'bt-track' }, h('i', { class: r.u >= 0 ? 'g' : 'r', style: `width:${Math.max(4, (Math.abs(r.u) / mx) * 100)}%` })),
+      h('b', { class: r.u > 0 ? 'g' : r.u < 0 ? 'r' : '' }, `${r.u >= 0 ? '+' : '−'}${Math.abs(r.u).toFixed(1)}u`))))
+      : h('p', { class: 'note' }, 'Settle a few bets and this shows which kinds are making you money.'),
+    h('div', { class: 'bt-by' }, h('small', null, 'Also by '), ...[['type', 'bet type'], ['sport', 'sport'], ['book', 'book']].map(([k, l]) => h('button', { type: 'button', class: `linkish${S.bBy === k ? ' on' : ''}`, onclick: () => { S.bBy = k; render(); } }, l))));
 }
 
 // ---------------------------------------------------------------- export / import / GitHub backup

@@ -37,7 +37,7 @@ function lgLoad() {
   return NBA.lg;
 }
 
-function lgRender() { setTimeout(() => { if (S.view === 'fantasy' && S.sport === 'nba') { try { render(); } catch (e) { console.error(e); } } }, 0); }
+function lgRender() { setTimeout(() => { if ((S.view === 'fantasy' && S.sport === 'nba') || S.view === 'home') { try { render(); } catch (e) { console.error(e); } } }, 0); }
 
 // ESPN player -> box score player id (by team + name, then name alone)
 function lgPidMap() {
