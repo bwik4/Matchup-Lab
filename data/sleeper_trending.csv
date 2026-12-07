@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,11435,794223,Emanuel Wilson,SEA,RB,,
-add,6130,793224,Devin Singletary,NYG,RB, 00-0035250,
-add,4039,355998,Cooper Kupp,SEA,WR,00-0033908,
-add,11729,288050,Sione Vaki,DET,RB,,
-add,12492,287088,Pat Bryant,DEN,WR,,
-add,11603,235164,AJ Barner,SEA,TE,,
-add,12524,155952,Shedeur Sanders,CLE,QB,,
-add,1479,137148,Keenan Allen,SF,WR,00-0030279,Questionable
-add,9506,129906,Sean Tucker,TB,RB,,
-add,6783,128448,Jerry Jeudy,CLE,WR,,
-add,11834,128016,Devaughn Vele,NO,WR,,
-add,8121,119016,Romeo Doubs,NE,WR,,
-add,6650,113128,Chase McLaughlin,TB,K, 00-0035358,
-add,2747,106745,Jason Myers,SEA,K,00-0031492,
-add,11557,101524,Joe Milton,PHI,QB,,
-add,8135,100583,Treylon Burks,WAS,WR,,
-add,13322,99337,Sam Roush,CHI,TE,,
-add,DET,99036,DET,DET,DEF,,
-add,13545,98228,Trey Smack,GB,K,,
-add,9756,93348,Jordan Addison,MIN,WR,,
-add,7812,91416,Simi Fehoko,ARI,WR,,
-add,10219,90711,Chris Rodriguez Jr.,JAX,RB,,
-add,WAS,84413,WAS,WAS,DEF,,
-add,2359,80244,Ameer Abdullah,JAX,RB,00-0032104,
-add,10226,75033,Andrei Iosivas,CIN,WR,,
-drop,13286,582039,Jadarian Price,SEA,RB,,Out
-drop,12540,450801,Chimere Dike,TEN,WR,,IR
-drop,9480,190836,Brenton Strange,JAX,TE,,Out
-drop,13322,147777,Sam Roush,CHI,TE,,
-drop,9482,123615,Michael Mayer,LV,TE,,
-drop,11637,122580,Keon Coleman,BUF,WR,,Out
-drop,8121,120008,Romeo Doubs,NE,WR,,
-drop,11610,116512,Malik Washington,MIA,WR,,IR
-drop,7567,107696,Kenny Gainwell,TB,RB,,IR
-drop,9506,107379,Sean Tucker,TB,RB,,
-drop,12545,103672,Tyler Shough,NO,QB,,Out
-drop,4035,99152,Alvin Kamara,NO,RB,00-0033906,
-drop,4017,97024,Deshaun Watson,CLE,QB,00-0033537,IR
-drop,10218,89390,Xavier Hutchinson,HOU,WR,,
-drop,11783,86464,Ryan Flournoy,DAL,WR,,
-drop,JAX,84402,JAX,JAX,DEF,,
-drop,5012,84150,Mark Andrews,BAL,TE,00-0034753,
-drop,6083,82970,Matt Gay,LV,K, 00-0035269,
-drop,2505,77364,Darren Waller,CAR,TE,00-0031610,
-drop,WAS,73864,WAS,WAS,DEF,,
-drop,13276,71944,Omar Cooper Jr.,NYJ,WR,,Out
-drop,5995,69471,Justice Hill,BAL,RB, 00-0034975,
-drop,12491,67866,Corey Kiner,NE,RB,,
-drop,5045,67671,Courtland Sutton,DEN,WR,00-0034348,
-drop,11435,67401,Emanuel Wilson,SEA,RB,,
+add,11435,604566,Emanuel Wilson,SEA,RB,,
+add,6130,502677,Devin Singletary,NYG,RB, 00-0035250,
+add,12492,349240,Pat Bryant,DEN,WR,,
+add,11729,329000,Sione Vaki,DET,RB,,
+add,4039,322356,Cooper Kupp,SEA,WR,00-0033908,
+add,11603,198438,AJ Barner,SEA,TE,,
+add,12524,185056,Shedeur Sanders,CLE,QB,,
+add,1479,118280,Keenan Allen,SF,WR,00-0030279,Questionable
+add,11834,112805,Devaughn Vele,NO,WR,,
+add,6783,97470,Jerry Jeudy,CLE,WR,,
+add,2747,95410,Jason Myers,SEA,K,00-0031492,
+add,13421,87731,Eli Raridon,NE,TE,,
+add,6650,87256,Chase McLaughlin,TB,K, 00-0035358,
+add,8121,85048,Romeo Doubs,NE,WR,,
+add,DET,82134,DET,DET,DEF,,
+add,13545,81968,Trey Smack,GB,K,,
+add,11557,79716,Joe Milton,PHI,QB,,
+add,9506,79614,Sean Tucker,TB,RB,,
+add,9756,75231,Jordan Addison,MIN,WR,,
+add,10226,74538,Andrei Iosivas,CIN,WR,,
+add,8205,72992,Isiah Pacheco,DET,RB,,IR
+add,8135,69622,Treylon Burks,WAS,WR,,
+add,2505,69417,Darren Waller,CAR,TE,00-0031610,
+add,13322,69349,Sam Roush,CHI,TE,,
+add,7812,68688,Simi Fehoko,ARI,WR,,
+drop,13286,396396,Jadarian Price,SEA,RB,,Out
+drop,12540,321327,Chimere Dike,TEN,WR,,IR
+drop,13322,173194,Sam Roush,CHI,TE,,
+drop,9480,147114,Brenton Strange,JAX,TE,,Out
+drop,11637,121347,Keon Coleman,BUF,WR,,Out
+drop,9506,113841,Sean Tucker,TB,RB,,
+drop,9482,104652,Michael Mayer,LV,TE,,
+drop,8121,103736,Romeo Doubs,NE,WR,,
+drop,11610,94888,Malik Washington,MIA,WR,,IR
+drop,10219,87309,Chris Rodriguez Jr.,JAX,RB,,
+drop,12545,87304,Tyler Shough,NO,QB,,Out
+drop,4035,87192,Alvin Kamara,NO,RB,00-0033906,
+drop,7567,85048,Kenny Gainwell,TB,RB,,IR
+drop,4017,76936,Deshaun Watson,CLE,QB,00-0033537,IR
+drop,11783,76248,Ryan Flournoy,DAL,WR,,
+drop,11566,72944,Jayden Daniels,WAS,QB,,Out
+drop,WAS,72758,WAS,WAS,DEF,,
+drop,5012,70353,Mark Andrews,BAL,TE,00-0034753,
+drop,6083,69000,Matt Gay,LV,K, 00-0035269,
+drop,10218,68607,Xavier Hutchinson,HOU,WR,,
+drop,13285,65820,Malachi Fields,NYG,WR,,
+drop,JAX,65400,JAX,JAX,DEF,,
+drop,6130,65088,Devin Singletary,NYG,RB, 00-0035250,
+drop,12718,64863,Konata Mumpfield,LA,WR,,
+drop,11435,64755,Emanuel Wilson,SEA,RB,,
