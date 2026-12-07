@@ -1722,7 +1722,7 @@ const STATS = {
 };
 const POS_STATS = {
   QB: ['passing_yards', 'attempts', 'completions', 'passing_tds', 'passing_interceptions', 'long_completion', 'rushing_yards', 'ypc', 'pass_rush_yds'],
-  RB: ['rushing_yards', 'carries', 'ypc', 'rushing_tds', 'long_rush', 'receptions', 'receiving_yards', 'long_reception', 'rush_rec_yds', 'targets', 'rz_carries'],
+  RB: ['rushing_yards', 'carries', 'ypc', 'rushing_tds', 'long_rush', 'receptions', 'receiving_yards', 'targets', 'long_reception', 'rush_rec_yds', 'rz_carries'],
   WR: ['receptions', 'receiving_yards', 'targets', 'receiving_tds', 'long_reception', 'rz_targets'],
   TE: ['receptions', 'receiving_yards', 'targets', 'receiving_tds', 'long_reception', 'rz_targets'],
   K: ['k_pts', 'fg_made', 'fg_att', 'fg_made_50', 'fg_long', 'pat_made'],
@@ -3083,7 +3083,7 @@ function renderTC(g) {
 
 // ---------- matchup: defense vs position for just these two defenses ----------
 const GP_DVP = [['QB', 'QBs', 'passing_yards', 'pass yds'], ['QB', 'QBs', 'passing_tds', 'pass TDs'], ['QB', 'QBs', 'rushing_yards', 'rush yds'],
-  ['RB', 'RBs', 'rushing_yards', 'rush yds'], ['RB', 'RBs', 'carries', 'carries'], ['RB', 'RBs', 'receiving_yards', 'rec yds'], ['RB', 'RBs', 'receptions', 'receptions'],
+  ['RB', 'RBs', 'rushing_yards', 'rush yds'], ['RB', 'RBs', 'carries', 'carries'], ['RB', 'RBs', 'receiving_yards', 'rec yds'], ['RB', 'RBs', 'receptions', 'receptions'], ['RB', 'RBs', 'targets', 'targets'],
   ['WR', 'WRs', 'receiving_yards', 'rec yds'], ['WR', 'WRs', 'receptions', 'receptions'], ['WR', 'WRs', 'targets', 'targets'],
   ['TE', 'TEs', 'receiving_yards', 'rec yds'], ['TE', 'TEs', 'receptions', 'receptions'], ['TE', 'TEs', 'targets', 'targets'],
   ['K', 'Kickers', 'k_pts', 'kicking pts'], ['K', 'Kickers', 'fg_made', 'FGs made'], ['K', 'Kickers', 'fg_att', 'FG attempts']];

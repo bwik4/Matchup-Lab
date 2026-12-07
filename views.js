@@ -57,7 +57,7 @@ const vNum = (v, d = 1) => (v == null || Number.isNaN(v) ? '—' : (Math.round(v
 // positions + the stats shown for each on team / tape pages
 function vPosStats(sp, pos) {
   if (isBB(sp)) return ['pts', 'reb', 'ast', 'fg3m', 'pra'];
-  const fb = { QB: ['passing_yards', 'passing_tds', 'rushing_yards', 'fp_ppr'], RB: ['rushing_yards', 'receptions', 'receiving_yards', 'rush_rec_yds', 'fp_ppr'],
+  const fb = { QB: ['passing_yards', 'passing_tds', 'rushing_yards', 'fp_ppr'], RB: ['rushing_yards', 'receptions', 'receiving_yards', 'targets', 'rush_rec_yds', 'fp_ppr'],
     WR: ['receptions', 'receiving_yards', 'receiving_tds', 'fp_ppr'], TE: ['receptions', 'receiving_yards', 'receiving_tds', 'fp_ppr'] }[pos] || [];
   return fb.filter((k) => vFant(k) && (sp === 'nfl' || k !== 'fp_ppr'));
 }
