@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,12492,412272,Pat Bryant,DEN,WR,,
-add,11729,332458,Sione Vaki,DET,RB,,
-add,11435,183825,Emanuel Wilson,SEA,RB,,
-add,12524,167256,Shedeur Sanders,CLE,QB,,
-add,CLE,90748,CLE,CLE,DEF,,
-add,11603,65436,AJ Barner,SEA,TE,,
-add,13421,61845,Eli Raridon,NE,TE,,
-add,8205,54592,Isiah Pacheco,DET,RB,,IR
-add,2505,46602,Darren Waller,CAR,TE,00-0031610,
-add,1479,44488,Keenan Allen,SF,WR,00-0030279,Questionable
-add,11834,38598,Devaughn Vele,NO,WR,,
-add,4039,36534,Cooper Kupp,SEA,WR,00-0033908,
-add,11648,29848,Kedon Slovis,ARI,QB,,
-add,11579,29688,Audric Estime,NO,RB,,
-add,12489,29384,RJ Harvey,DEN,RB,,
-add,13269,29160,Fernando Mendoza,LV,QB,,
-add,6130,28593,Devin Singletary,NYG,RB, 00-0035250,
-add,CHI,25223,CHI,CHI,DEF,,
-add,1166,23040,Kirk Cousins,MIN,QB,00-0029604,
-add,LV,22488,LV,LV,DEF,,
-add,6083,22255,Matt Gay,LV,K, 00-0035269,
-add,8111,22230,Cade Otton,TB,TE,,
-add,2307,20552,Marcus Mariota,WAS,QB,00-0032268,
-add,11563,20076,Bo Nix,DEN,QB,,
-add,9482,17757,Michael Mayer,LV,TE,,
-drop,13322,139538,Sam Roush,CHI,TE,,
-drop,10219,131472,Chris Rodriguez Jr.,JAX,RB,,
-drop,13286,92664,Jadarian Price,SEA,RB,,Out
-drop,9506,85500,Sean Tucker,TB,RB,,
-drop,12540,60885,Chimere Dike,TEN,WR,,IR
-drop,6130,58275,Devin Singletary,NYG,RB, 00-0035250,
-drop,13285,56425,Malachi Fields,NYG,WR,,
-drop,WAS,53326,WAS,WAS,DEF,,
-drop,11566,51192,Jayden Daniels,WAS,QB,,Out
-drop,12718,45909,Konata Mumpfield,LA,WR,,
-drop,11557,45056,Joe Milton,PHI,QB,,
-drop,7021,38175,Rico Dowdle,PIT,RB,,Out
-drop,1433,36992,Brandon McManus,LA,K,00-0029822,
-drop,4035,36656,Alvin Kamara,NO,RB,00-0033906,
-drop,8121,36464,Romeo Doubs,NE,WR,,
-drop,13281,36424,Jordyn Tyson,NO,WR,,
-drop,11783,36216,Ryan Flournoy,DAL,WR,,
-drop,9502,35984,Tank Dell,HOU,WR,,Questionable
-drop,11435,34515,Emanuel Wilson,SEA,RB,,
-drop,5045,30753,Courtland Sutton,DEN,WR,00-0034348,
-drop,13394,28664,Josh Cameron,JAX,WR,,
-drop,13337,28251,Emmett Johnson,KC,RB,,
-drop,11637,27153,Keon Coleman,BUF,WR,,Out
-drop,12545,26024,Tyler Shough,NO,QB,,Out
-drop,4993,26020,Mike Gesicki,CIN,TE,00-0034829,
+add,12492,1024592,Pat Bryant,DEN,WR,,
+add,11729,923461,Sione Vaki,DET,RB,,
+add,CLE,585200,CLE,CLE,DEF,,
+add,12524,381616,Shedeur Sanders,CLE,QB,,
+add,11435,252369,Emanuel Wilson,SEA,RB,,
+add,6083,236360,Matt Gay,LV,K, 00-0035269,
+add,2505,189297,Darren Waller,CAR,TE,00-0031610,
+add,11579,177963,Audric Estime,NO,RB,,
+add,13269,168216,Fernando Mendoza,LV,QB,,
+add,8205,147864,Isiah Pacheco,DET,RB,,IR
+add,11603,133776,AJ Barner,SEA,TE,,
+add,LV,131400,LV,LV,DEF,,
+add,13421,101024,Eli Raridon,NE,TE,,
+add,CHI,100412,CHI,CHI,DEF,,
+add,11834,81438,Devaughn Vele,NO,WR,,
+add,SEA,73016,SEA,SEA,DEF,,
+add,JAX,69960,JAX,JAX,DEF,,
+add,9482,68418,Michael Mayer,LV,TE,,
+add,1479,68104,Keenan Allen,SF,WR,00-0030279,Questionable
+add,1264,66696,Justin Tucker,KC,K,00-0029597,
+add,9228,66068,Bryce Young,CAR,QB,,
+add,2020,62286,Cairo Santos,CHI,K,00-0031203,
+add,5995,61947,Justice Hill,BAL,RB, 00-0034975,
+add,8111,57834,Cade Otton,TB,TE,,
+add,9480,56457,Brenton Strange,JAX,TE,,Out
+drop,10219,348714,Chris Rodriguez Jr.,JAX,RB,,
+drop,13322,299096,Sam Roush,CHI,TE,,
+drop,6130,255627,Devin Singletary,NYG,RB, 00-0035250,
+drop,WAS,226793,WAS,WAS,DEF,,
+drop,9506,181773,Sean Tucker,TB,RB,,
+drop,13286,159462,Jadarian Price,SEA,RB,,Out
+drop,1433,147760,Brandon McManus,LA,K,00-0029822,
+drop,12540,143982,Chimere Dike,TEN,WR,,IR
+drop,13285,129095,Malachi Fields,NYG,WR,,
+drop,4943,110634,Sam Darnold,SEA,QB,00-0034869,
+drop,11783,104856,Ryan Flournoy,DAL,WR,,
+drop,11533,102956,Brandon Aubrey,DAL,K,,
+drop,11557,100472,Joe Milton,PHI,QB,,
+drop,11566,98920,Jayden Daniels,WAS,QB,,Out
+drop,TB,97825,TB,TB,DEF,,
+drop,4039,96696,Cooper Kupp,SEA,WR,00-0033908,
+drop,4035,87048,Alvin Kamara,NO,RB,00-0033906,
+drop,12718,84267,Konata Mumpfield,LA,WR,,
+drop,13281,82768,Jordyn Tyson,NO,WR,,
+drop,13394,75156,Josh Cameron,JAX,WR,,
+drop,9502,74576,Tank Dell,HOU,WR,,Questionable
+drop,8121,72176,Romeo Doubs,NE,WR,,
+drop,7021,68590,Rico Dowdle,PIT,RB,,Out
+drop,13337,66690,Emmett Johnson,KC,RB,,
+drop,12545,65104,Tyler Shough,NO,QB,,Out
