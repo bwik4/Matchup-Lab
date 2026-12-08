@@ -1,0 +1,374 @@
+/*
+ * Matchup Lab - Notes (betting + fantasy notes with stat lookup)
+ * =============================================================
+ * #notes : write on the left, look up any game / player on the right, and add stats to the notes by
+ *   dragging them, pressing +, or checking games in a game log. One sheet can hold a whole slate.
+ * #fnotes : Fantasy Notes, the same page for NFL / NBA fantasy (players, injuries, minutes). Its sheets have f: 1.
+ * A stat is a small chip: click it for a color (base, green, yellow, red or any color) or to remove it.
+ * Chips keep the numbers from the moment they were added.
+ *
+ * Saved in this browser (localStorage "ml-notes"). With a PRIVATE GitHub repo (the same one My Bets can
+ * use, "ml-bets-repo") notes also sync between devices as notes.json. A public repo is refused.
+ */
+'use strict';
+V_PAGES.push('notes', 'fnotes'); NEW_VIEWS.push('notes', 'fnotes'); SPORT_VIEWS.nba.push('fnotes'); ['nba', 'cfb', 'cbb'].forEach((sp) => SPORT_VIEWS[sp].push('notes')); SWITCH_VIEWS.push('notes');
+
+document.head.append(h('style', null, `
+  .nt { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .nt-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .nt-bar select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); max-width: 100%; }
+  .nt-b { font: inherit; font-size: .85rem; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 9px; padding: 7px 11px; cursor: pointer; } .nt-b:hover { background: var(--item); }
+  .nt-b.pri { background: var(--accent); border-color: var(--accent); color: #fff; } .nt-b:disabled { opacity: .5; cursor: default; }
+  .nt-new { display: flex; flex-wrap: wrap; gap: 8px; } .nt-new[hidden] { display: none; }
+  .nt-top { display: flex; gap: 10px; align-items: center; } .nt-title { flex: 1; min-width: 0; font: 700 1.3rem var(--serif); border: 0; background: none; color: var(--fg); padding: 2px 0; }
+  .nt-st { font-size: .78rem; color: var(--muted); white-space: nowrap; } .nt-st.bad { color: var(--bad); font-weight: 700; }
+  .nt-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 3; } .nt-tools .nt-b { padding: 5px 10px; }
+  .nt-look-btn { display: none; }
+  .nt-ed { min-height: 60vh; padding: 10px 2px 60px; outline: none; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; } .nt-ed:empty::before { content: attr(data-ph); color: var(--muted); }
+  .nt-ed h2 { font-size: 1.12rem; font-weight: 700; margin: 18px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } .nt-ed h3 { font-size: 1rem; font-weight: 700; margin: 12px 0 2px; } .nt-ed > :first-child { margin-top: 0; }
+  .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: 25px; height: 25px; padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: .55rem; font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: 2px; box-sizing: border-box; }
+  .nt-ed ul { margin: 2px 0; padding-left: 22px; white-space: normal; } .nt-ed li { white-space: pre-wrap; } .nt-ed .nt-bet { border-left: 3px solid var(--accent); padding-left: 9px; margin: 4px 0; font-weight: 600; }
+  .nt-chip { --c: var(--muted); display: inline-block; max-width: 100%; line-height: 1.35; margin: 1px 0; vertical-align: baseline; background: color-mix(in srgb, var(--c) 11%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-radius: 6px; padding: 1px 6px; font-size: .84rem; cursor: pointer; white-space: normal; }
+  .nt-chip b { font-weight: 700; } .nt-chip[data-c=g] { --c: #13804f; } .nt-chip[data-c=y] { --c: #d19a00; } .nt-chip[data-c=r] { --c: #c53030; } .nt-chip[data-c]:not([data-c=""]) { background: color-mix(in srgb, var(--c) 20%, transparent); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+  .nt-chip.flash { outline: 2px solid var(--accent); outline-offset: 1px; } .nt-chip:hover { border-color: var(--accent); }
+  .nt-pop { position: absolute; z-index: 80; display: flex; gap: 7px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; box-shadow: 0 8px 26px rgba(15, 23, 42, .22); }
+  .nt-sw { width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; background: var(--c, var(--soft)); } .nt-sw[aria-pressed=true] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+  .nt-any { position: relative; display: inline-grid; background: conic-gradient(#e33, #ea0, #3b3, #2ac, #64d, #e3a, #e33); } .nt-any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .nt-caret { position: fixed; width: 3px; background: var(--accent); border-radius: 2px; z-index: 70; pointer-events: none; } .nt-ed.over { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 8px; }
+  .nt-lk { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; } .nt-lk > .nt-x { display: none; }
+  .nt-q { width: 100%; font: inherit; font-size: 16px; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); }
+  .nt-addas { display: flex; gap: 8px; align-items: center; margin: 10px 0 12px; font-size: .8rem; color: var(--muted); } .nt-addas .nt-sw { width: 22px; height: 22px; }
+  .nt-i { display: flex; width: 100%; align-items: center; gap: 9px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: .9rem; color: var(--fg); text-align: left; cursor: pointer; } .nt-i:hover { background: var(--item); } .nt-i small { margin-left: auto; color: var(--muted); white-space: nowrap; }
+  .nt-h { display: flex; align-items: center; gap: 9px; margin: 10px 0; } .nt-h b { font-size: 1.08rem; } .nt-h small { display: block; color: var(--muted); } .nt-h .nt-b { margin-left: auto; white-space: nowrap; }
+  .nt-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; } .nt-tabs button { font: inherit; font-size: .87rem; border: 0; background: none; color: var(--muted); padding: 8px 9px; cursor: pointer; border-bottom: 2px solid transparent; } .nt-tabs button[aria-pressed=true] { color: var(--fg); font-weight: 700; border-color: var(--fg); }
+  .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; }
+  .nt-r { display: flex; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--line); font-size: .87rem; cursor: grab; } .nt-r:hover { background: var(--item); } .nt-r > span:first-of-type { flex: 1; min-width: 0; } .nt-r > b { text-align: right; }
+  .nt-r input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); } .nt-r small { color: var(--muted); } .nt-p { font: inherit; font-weight: 700; width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: var(--side-active); color: var(--accent); cursor: pointer; }
+  .nt-sel { position: sticky; bottom: -18px; display: flex; gap: 8px; background: var(--panel); padding: 10px 0 16px; } .nt-sel .pri { flex: 1; padding: 10px; } .nt-set { display: grid; gap: 8px; }
+  .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
+  body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
+  .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  @media (max-width: 900px) {
+    .nt { grid-template-columns: minmax(0, 1fr); } .nt-look-btn { display: block; margin-left: auto; } .nt-lk { display: none; }
+    .nt-lk.open { display: block; position: fixed; z-index: 75; left: 0; right: 0; top: auto; bottom: 0; max-height: 78vh; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 100vmax rgba(15, 23, 42, .38); }
+    .nt-lk > .nt-x { display: block; margin: 0 0 8px auto; } .nt-p { width: 36px; height: 34px; } .nt-r { padding: 7px 2px; } .nt-sw { width: 32px; height: 32px; } .nt-addas .nt-sw { width: 28px; height: 28px; }
+  }`));
+
+// ---------------------------------------------------------------- storage
+const NT = { key: 'ml-notes', all: tStore.get('ml-notes', []), open: tStore.get('ml-notes-open', {}), c: '', look: {}, sel: new Map(), shell: null, range: null, drag: null, msg: '', timer: null, busy: false };
+const ntTok = () => { try { return localStorage.getItem('ml-gh-token') || ''; } catch (e) { return ''; } };
+const ntRepo = () => String(tStore.get('ml-bets-repo', '') || '');
+const ntF = () => S.view === 'fnotes', ntOn = () => S.view === 'notes' || ntF(), ntK = () => `${ntF() ? 'f-' : ''}${S.sport}`;
+const ntSheets = (sp) => NT.all.filter((n) => n.sp === sp && !n.del && !!n.f === ntF()).sort((a, b) => b.at - a.at);
+const ntCur = () => { const L = ntSheets(S.sport); return L.find((n) => n.id === NT.open[ntK()]) || L[0] || null; };
+function ntStore() {
+  let ok = true; try { localStorage.setItem(NT.key, JSON.stringify(NT.all)); } catch (e) { ok = false; }
+  tStore.set('ml-notes-open', NT.open); return ok;
+}
+function ntStatus(t, bad) { NT.msg = t; const e = ntQ('.nt-st'); if (e) { e.textContent = t; e.classList.toggle('bad', !!bad); } }
+function ntTouch(n) {
+  n.ts = Date.now();
+  if (!ntStore()) { ntStatus('Not saved: browser storage is off or full', true); return; }
+  ntStatus(ntTok() && ntRepo() ? 'Saving…' : 'Saved On This Device');
+  clearTimeout(NT.timer); NT.timer = setTimeout(ntSync, 3500);
+}
+// what the editor holds -> plain, safe HTML (only the tags and attributes the notes use)
+const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], SPAN: ['class', 'data-c', 'data-x'] };
+function ntClean(src) {
+  const out = document.createDocumentFragment();
+  src.childNodes.forEach((n) => {
+    if (n.nodeType === 3) { out.append(n.data); return; }
+    if (n.nodeType !== 1) return;
+    const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip');
+    if (!ok || (n.tagName === 'SPAN' && !chip)) { out.append(kids); return; }
+    const e = document.createElement(n.tagName); e.append(kids);
+    ok.forEach((a) => { let v = n.getAttribute(a); if (v == null) return; if (a === 'class') v = chip ? 'nt-chip' : v.split(/\s+/).filter((c) => c === 'nt-row' || c === 'nt-bet').join(' '); if (v !== '' || a === 'data-c') e.setAttribute(a, v); });
+    out.append(e);
+  });
+  return out;
+}
+const ntHtml = (ed) => h('div', null, ntClean(ed)).innerHTML;
+function ntColor(c, v) { c.dataset.c = v; if (/^#[0-9a-f]{6}$/i.test(v)) c.style.setProperty('--c', v); else c.style.removeProperty('--c'); }
+function ntHydrate(ed) {
+  ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); });
+  ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
+}
+function ntLoad(ed, html) { const d = new DOMParser().parseFromString(html || '', 'text/html'); ed.replaceChildren(ntClean(d.body)); ntHydrate(ed); }
+
+// ---------------------------------------------------------------- sync (private repo only)
+async function ntSync() {
+  const tok = ntTok(), repo = ntRepo();
+  if (NT.busy || !tok || !/^[\w.-]+\/[\w.-]+$/.test(repo)) return;
+  NT.busy = true; let again = false;
+  const hd = { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' }, api = `https://api.github.com/repos/${repo}`;
+  try {
+    const info = await fetch(api, { headers: hd, cache: 'no-store' });
+    if (!info.ok) throw new Error('Can\'t reach that repo. Check its name and your key');
+    if (!(await info.json()).private) throw new Error('That repo is public, so notes weren\'t sent');
+    const r = await fetch(`${api}/contents/notes.json`, { headers: hd, cache: 'no-store' });
+    if (!r.ok && r.status !== 404) throw new Error(`GitHub error ${r.status}`);
+    const cur = r.ok ? await r.json() : null;
+    const remote = cur ? JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g, ''))))) : [];
+    const byId = new Map(NT.all.map((n) => [n.id, n])); let redraw = false;
+    remote.forEach((x) => {
+      const me = byId.get(x.id);
+      if (!me) { NT.all.push({ ...x, s: x.ts }); redraw = true; return; }
+      if (x.ts <= me.ts) return;
+      // both changed since the last sync: keep this device's version as a copy
+      if (me.ts > (me.s || 0) && !me.del && !x.del && me.html !== x.html) NT.all.push({ ...me, id: `${me.id}c${Date.now().toString(36)}`, title: `${me.title} (Copy)`, s: 0 });
+      Object.assign(me, x, { del: !!x.del, s: x.ts }); redraw = true;
+    });
+    const want = NT.all.map(({ s, ...n }) => n), sent = new Map(want.map((n) => [n.id, n.ts]));
+    const rem = new Map(remote.map((x) => [x.id, x.ts]));
+    if (want.some((n) => rem.get(n.id) !== n.ts)) {
+      const p = await fetch(`${api}/contents/notes.json`, { method: 'PUT', headers: hd, body: JSON.stringify({ message: 'Update notes', content: btoa(unescape(encodeURIComponent(JSON.stringify(want)))), ...(cur ? { sha: cur.sha } : {}) }) });
+      if (p.status === 409) again = true; else if (!p.ok) throw new Error(p.status === 403 || p.status === 404 ? 'Your key can\'t save to that repo' : `GitHub error ${p.status}`);
+    }
+    if (!again) { NT.all.forEach((n) => { if (sent.has(n.id)) n.s = sent.get(n.id); }); if (NT.all.some((n) => n.ts !== n.s)) again = true; else ntStatus('Synced'); }
+    ntStore(); if (redraw && ntOn()) ntMount(true);
+  } catch (e) { ntStatus(/GitHub|repo|key/.test(e.message) ? `${e.message}. Saved on this device` : 'Offline. Saved on this device', true); }
+  NT.busy = false; if (again) { clearTimeout(NT.timer); NT.timer = setTimeout(ntSync, 1500); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && NT.all.some((n) => n.ts !== n.s)) ntSync(); });
+window.addEventListener('online', ntSync);
+
+// ---------------------------------------------------------------- adding stats to the notes
+// item: { l: label, v: value, pid?, name?, team?, pos? }
+const ntQ = (x) => { const r = vRoot(); return ntOn() && r ? r.querySelector(x) : null; }, ntEd = () => ntQ('.nt-ed');
+const ntTxt = (it, named) => `${named && it.name ? `${it.name} ` : ''}${it.l}`;
+function ntChip(it, named) { const c = h('span', { class: 'nt-chip', 'data-c': '' }, `${ntTxt(it, named)} `, h('b', null, it.v)); ntColor(c, NT.c); c.contentEditable = 'false'; c.draggable = true; return c; }
+function ntHeadOf(ed, node) { let e = node; while (e && e.parentNode !== ed) e = e.parentNode; while (e && !/^H[23]$/.test(e.tagName || '')) e = e.previousSibling; return e; }
+function ntSaveEd() { const n = ntCur(), ed = ntEd(); if (n && ed && ed.dataset.id === n.id) { n.html = ntHtml(ed); ntTouch(n); } }
+function ntFlash(cs) { cs.forEach((c) => c.classList.add('flash')); if (cs[0]) cs[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => cs.forEach((c) => c.classList.remove('flash')), 1400); }
+function ntNeed() { if (!ntCur()) ntMake('Notes', ''); return ntEd(); }
+// last block of the section that starts at heading el (stops at the next heading of the same or higher level)
+function ntSecEnd(el, lvl) { let e = el; while (e.nextSibling && !(/^H[23]$/.test(e.nextSibling.tagName || '') && Number(e.nextSibling.tagName[1]) <= lvl)) e = e.nextSibling; return e; }
+function ntGameHead(g, quiet) {
+  const ed = ntNeed(), id = String(g.game_id);
+  let x = [...ed.querySelectorAll('h2[data-g]')].find((e) => e.dataset.g === id);
+  if (!x) { x = h('h2', { 'data-g': id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`); ed.append(x, h('div', null, h('br'))); if (!quiet) ntSaveEd(); }
+  return x;
+}
+function ntPlayerHead(it) {
+  const ed = ntNeed(); let x = [...ed.querySelectorAll('h3[data-pid]')].find((e) => e.dataset.pid === String(it.pid));
+  if (x) return x;
+  x = h('h3', { 'data-pid': it.pid, 'data-t': it.team }, `${it.name} (${it.pos})`);
+  const nx = tUni(S.sport).next.get(it.team), gh = nx && [...ed.querySelectorAll('h2[data-g]')].find((e) => e.dataset.g === String(nx.g.game_id));
+  const gap = h('div', null, h('br'));
+  if (gh) { const e = ntSecEnd(gh, 2); e.after(x, gap); if (e !== gh && e.previousSibling === gh && e.nodeType === 1 && !e.textContent.trim()) e.remove(); } else ed.append(x, gap);
+  ntHydrate(ed); return x;
+}
+function ntRowAfter(head) {
+  const n = head.nextSibling; if (n && n.classList && n.classList.contains('nt-row')) return n;
+  const r = h('div', { class: 'nt-row' }); head.after(r); return r;
+}
+// + button / "Add" button: a player's stats go under his name; game stats go to the cursor, or under the game
+function ntAdd(items) {
+  const ed = ntNeed(); if (!items.length) return;
+  const cs = items.map((it) => ntChip(it));
+  if (items[0].pid) ntRowAfter(ntPlayerHead(items[0])).append(...cs.flatMap((c) => [c, ' ']));
+  else if (NT.range && ed.contains(NT.range.startContainer) && !(NT.range.startContainer.parentElement || ed).closest('.nt-chip')) ntPut(NT.range, cs);
+  else if (NT.look.g) ntRowAfter(ntGameHead(NT.look.g, true)).append(...cs.flatMap((c) => [c, ' ']));
+  else ed.append(h('div', { class: 'nt-row' }, cs.flatMap((c) => [c, ' '])));
+  ntSaveEd(); ntFlash(cs); vToast(items.length > 1 ? `Added ${items.length} stats` : 'Added to notes');
+}
+function ntTag(t, c) {
+  const ed = ntEd(), x = h('span', { class: 'nt-chip', 'data-c': c }, h('b', null, t)); x.contentEditable = 'false'; x.draggable = true;
+  if (NT.range && ed.contains(NT.range.startContainer)) ntPut(NT.range, [x]); else ed.append(h('div', null, x, ' '));
+  ed.focus(); const r = document.createRange(), z = getSelection(); r.selectNode(x.nextSibling || x); r.collapse(false); z.removeAllRanges(); z.addRange(r); ntSaveEd();
+}
+function ntPut(range, cs) {
+  const ed = ntEd(), f = document.createDocumentFragment(), last = document.createTextNode(' ');
+  cs.forEach((c, i) => { if (!i && range.startContainer.nodeType === 3 && /\S$/.test(range.startContainer.data.slice(0, range.startOffset))) f.append(' '); f.append(c, i < cs.length - 1 ? ' ' : last); });
+  range.deleteContents();
+  let at = range.startContainer; // never inside a heading: go to the line under it
+  const hd = (at.nodeType === 1 ? at : at.parentElement).closest('.nt-ed h2, .nt-ed h3');
+  if (hd) ntRowAfter(hd).append(f);
+  else if (at === ed) { const row = h('div', { class: 'nt-row' }, f); ed.insertBefore(row, ed.childNodes[range.startOffset] || null); }
+  else { const br = at.nodeType === 1 && at.childNodes.length === 1 && at.firstChild.tagName === 'BR' ? at.firstChild : null; if (br) br.replaceWith(f); else range.insertNode(f); }
+  const r = document.createRange(); r.setStartAfter(last); r.collapse(true); NT.range = r;
+}
+function ntPoint(x, y) {
+  let r = null;
+  if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } } else if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
+  const ed = ntEd(); if (!r || !ed.contains(r.startContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
+  const c = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.nt-chip'); if (c) { if (c === NT.drag) return null; r.setStartAfter(c); }
+  if (r.startContainer.nodeType === 3) { const t = r.startContainer.data; let i = r.startOffset; if (i && /\S/.test(t[i - 1])) while (i < t.length && /\S/.test(t[i])) i++; r.setStart(r.startContainer, i); } // never split a word
+  r.collapse(true); return r;
+}
+const ntMark = (r) => {
+  let m = document.querySelector('.nt-caret'); if (!r) { if (m) m.remove(); return; }
+  let b = r.getBoundingClientRect(); if (!b.height) { const e = r.startContainer.nodeType === 1 ? r.startContainer.childNodes[r.startOffset] || r.startContainer : r.startContainer.parentElement; b = (e.nodeType === 1 ? e : e.parentElement).getBoundingClientRect(); }
+  if (!m) { m = h('div', { class: 'nt-caret' }); document.body.append(m); }
+  m.style.left = `${b.left - 1}px`; m.style.top = `${b.top}px`; m.style.height = `${Math.min(b.height || 22, 26)}px`;
+};
+
+// ---------------------------------------------------------------- chip menu
+const NT_SW = [['', 'Base'], ['g', 'Green'], ['y', 'Yellow'], ['r', 'Red']], NT_HEX = { '': 'var(--soft)', g: '#13804f', y: '#e0aa10', r: '#c53030' };
+function ntSwatches(cur, on) {
+  const any = /^#/.test(cur);
+  return [...NT_SW.map(([k, l]) => h('button', { type: 'button', class: 'nt-sw', style: `--c:${NT_HEX[k]}`, title: l, 'aria-label': l, 'aria-pressed': String(cur === k), onclick: () => on(k, true) })),
+    h('span', { class: 'nt-sw nt-any', 'aria-pressed': String(any), title: 'Any Color' }, (() => { const i = h('input', { type: 'color', 'aria-label': 'Any color', oninput: (e) => on(e.target.value), onchange: (e) => on(e.target.value, true) }); i.value = any ? cur : '#7c4dbd'; return i; })())];
+}
+const ntPopClose = () => { const p = document.querySelector('.nt-pop'); if (p) p.remove(); };
+function ntPop(c) {
+  ntPopClose();
+  const p = h('div', { class: 'nt-pop', role: 'group', 'aria-label': 'Stat color' }, ntSwatches(c.dataset.c || '', (v, done) => { ntColor(c, v); ntSaveEd(); if (done) ntPopClose(); }),
+    h('button', { type: 'button', class: 'nt-b', onclick: () => { c.remove(); ntSaveEd(); ntPopClose(); } }, 'Remove'));
+  document.body.append(p); const b = c.getBoundingClientRect();
+  p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
+}
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nt-pop, .nt-chip')) ntPopClose(); });
+document.addEventListener('selectionchange', () => { const ed = ntEd(), s = document.getSelection(); if (ed && s.rangeCount && ed.contains(s.anchorNode)) NT.range = s.getRangeAt(0).cloneRange(); });
+
+// ---------------------------------------------------------------- lookup panel
+const ntMatchTxt = (g, t) => `${t} ${TI(t).name || ''} ${TI(t).nick || ''}`.toLowerCase();
+function ntGo(look) { NT.look = look; NT.sel.clear(); ntLook(); const p = ntQ('.nt-lk'); if (p) p.scrollTop = 0; }
+function ntItem(it, txt, val, rk, n, pre) {
+  return h('div', { class: 'nt-r', draggable: 'true', ondragstart: (e) => { const k = it.key, s = k && NT.sel.has(k) ? [...NT.sel.values()] : [it]; NT.drag = s; e.dataTransfer.setData('text/plain', s.map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n')); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
+    pre, h('span', null, txt), h('b', null, val), rk != null ? vRkPill(rk, n) : null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${txt} to notes`, onclick: () => ntAdd([it]) }, '+'));
+}
+const ntStat = (sp, k) => tTitle(vStatLbl(sp, k));
+const ntDay = (sp, r) => (isBB(sp) ? dayLabel(String(r.date)).replace(/^\w+,? /, '') : `Wk ${r.week}`);
+function ntLine(sp, pos, r) {
+  const n = (k) => Number(r[k]) || 0, o = [];
+  if (isBB(sp)) return `${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast, ${n('fg3m')} 3PM, ${Math.round(n('min'))} min`;
+  if (pos === 'QB') { o.push(`${n('completions')}/${n('attempts')}`, `${n('passing_yards')} yds`, `${n('passing_tds')} TD`, `${n('passing_interceptions')} INT`); if (Math.abs(n('rushing_yards')) >= 10 || n('rushing_tds')) o.push(`${n('rushing_yards')} rush yds${n('rushing_tds') ? `, ${n('rushing_tds')} rush TD` : ''}`); return o.join(', '); }
+  if (pos === 'RB' || n('carries') > 1) o.push(`${n('carries')} car, ${n('rushing_yards')} rush yds`);
+  if (pos !== 'RB' || n('receptions')) o.push(`${n('receptions')} rec${r.targets != null ? ` (${n('targets')} tgt)` : ''}, ${n('receiving_yards')} rec yds`);
+  o.push(`${n('rushing_tds') + n('receiving_tds')} TD`); return o.join(', ');
+}
+function ntPlayer(sp, pid) {
+  const U = tUni(sp), p = U.byPid.get(String(pid)); if (!p) return [h('p', { class: 'empty' }, 'No games for this player this season.')];
+  const me = { pid: p.pid, name: p.name, team: p.team, pos: p.pos }, g = NT.look.g, opp = g && (g.home_team === p.team ? g.away_team : g.away_team === p.team ? g.home_team : null) || (U.next.get(p.team) || {}).opp;
+  const st = [...(isBB(sp) ? [['min', 'Minutes']] : []), ...tStats(sp, p.pos).filter(([k]) => ntF() || vFant(k))], ij = injOf(sp, p.team, p.name), ijT = ij && [ij.label || cap(ij.status), ij.detail].filter(Boolean).join(', '), all = sp === 'nfl' ? (IDX.logs.get(p.pid) || []) : SPX[sp]().byPid.get(p.pid) || SPX[sp]().byPid.get(Number(p.pid)) || p.logs;
+  const ord = (r) => (isBB(sp) ? String(r.date) : r.season * 100 + r.week), logs = all.slice().sort((a, b) => (ord(a) < ord(b) ? 1 : -1)), shown = NT.look.all ? logs : logs.filter((r) => r.season === U.season).slice(0, 8);
+  const sel = h('div', { class: 'nt-sel' });
+  const drawSel = () => { const k = NT.sel.size; sel.hidden = !k; tRC(sel, !k ? null : [h('button', { type: 'button', class: 'nt-b pri', onclick: () => { ntAdd([...NT.sel.values()]); NT.sel.clear(); ntLook(); } }, `Add ${k} To ${p.name}`), h('button', { type: 'button', class: 'nt-b', onclick: () => { const t = [...NT.sel.values()].map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => vToast('Copied')).catch(() => vToast('Copy is blocked in this browser')); } }, 'Copy')]); };
+  drawSel();
+  return [g ? h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({ g, tab: NT.look.tab }) }, `‹ ${g.away_team} @ ${g.home_team}`) : null,
+    h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => { ntFlash([ntPlayerHead(me)]); ntSaveEd(); } }, '+ Player')),
+    ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
+    h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
+    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
+    h('h4', null, 'Game Log'), shown.map((r) => {
+      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, p.pos, r) };
+      return ntItem(it, it.l, it.v, null, null, (() => { const i = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); i.checked = NT.sel.has(key); return i; })());
+    }), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null, sel];
+}
+function ntGame(sp, g) {
+  const T = [g.away_team, g.home_team], sl = g.spread_line, U = tUni(sp), tabs = sp === 'nfl' ? ['Odds', 'Matchup', 'Players', 'Usage', 'Lines'] : ['Odds', 'Matchup', 'Players', 'Lines'], tab = tabs.includes(NT.look.tab) ? NT.look.tab : 'Matchup';
+  const hd = (t, x) => h('h4', null, badge(t, 'sm'), `${TI(t).nick || t}${x ? ` ${x}` : ''}`), R = (l, v, o) => ntItem({ l, v }, (o && o.t) || l, (o && o.b) || v, o && o.rk, o && o.n), px = (o) => (o == null ? '' : ` (${oddsTxt(o)})`);
+  const body = { Odds: () => {
+    const out = [];
+    if (sl != null) out.push(R('Spread', `${T[0]} ${spreadTxt(sl)}${px(g.away_spread_odds)}`), R('Spread', `${T[1]} ${spreadTxt(-sl)}${px(g.home_spread_odds)}`));
+    [['away', T[0]], ['home', T[1]]].forEach(([s, t]) => { if (g[`${s}_moneyline`] != null) out.push(R('Moneyline', `${t} ${oddsTxt(g[`${s}_moneyline`])}`)); });
+    if (g.total_line != null) { out.push(R('Total', `O ${show(g.total_line)}${px(g.over_odds)}`), R('Total', `U ${show(g.total_line)}${px(g.under_odds)}`)); if (sl != null) out.push(R('Implied Total', `${T[0]} ${show((g.total_line - sl) / 2)}`), R('Implied Total', `${T[1]} ${show((g.total_line + sl) / 2)}`)); }
+    if (g.proj_total != null) out.push(R('Projected Total', show(g.proj_total)));
+    if (vFinal(sp, g)) out.unshift(R('Final', `${T[0]} ${g.away_score}, ${T[1]} ${g.home_score}`));
+    return out.length ? out : h('p', { class: 'empty' }, 'No odds posted yet.');
+  }, Matchup: () => T.map((t) => {
+    const p = vTeamPts(sp).get(t), n = vTeamPts(sp).size;
+    return [hd(t), p ? [R(`${t} Points Scored`, `${show(p.pfg)}/g (${ordinal(p.pfRank)})`, { t: 'Points Scored', b: show(p.pfg), rk: null }), R(`${t} Points Allowed`, `${show(p.pag)}/g (${ordinal(p.paRank)})`, { t: 'Points Allowed', b: show(p.pag), rk: p.paRank, n })] : null,
+      hd(t, 'Defense Allows'), T_POS[sp].map((pos) => vPosStats(sp, pos).map((k) => { const d = tDv(sp, t, pos, k), l = `${pos} ${ntStat(sp, k)}`; return d ? R(`${t} vs ${pos}s ${ntStat(sp, k)}`, `${show(d.pg)}/g (${ordinal(d.rank)})`, { t: l, b: show(d.pg), rk: d.rank, n: d.n }) : null; }))];
+  }), Players: () => T.map((t) => {
+    const ps = U.players.filter((p) => p.team === t).sort((a, b) => tUsage(sp, b) - tUsage(sp, a)), cap2 = { QB: 2, RB: 3, WR: 5, TE: 2 };
+    const list = isBB(sp) ? ps.slice(0, 10) : T_POS[sp].flatMap((pos) => ps.filter((p) => p.pos === pos).slice(0, cap2[pos]));
+    return [hd(t), list.map((p) => h('button', { type: 'button', class: 'nt-i', onclick: () => ntGo({ g, tab: 'Players', pid: p.pid }) }, h('span', null, `${p.name} (${p.pos})`), h('small', null, `${show(tAvg(p.logs, T_MAIN[p.pos]))} ${ntStat(sp, T_MAIN[p.pos])}`)))];
+  }), Usage: () => T.map((t) => {
+    const keys = teamKeys(t, 'l5'), rows = DATA.logs.filter((r) => r.team === t && keys.has(`${r.season}|${r.week}`));
+    return [['targets', 'Target Share'], ['carries', 'Carry Share']].map(([k, l]) => {
+      const m = new Map(); let tot = 0; rows.forEach((r) => { const v = r[k] || 0; tot += v; m.set(r.player_id, { r, v: ((m.get(r.player_id) || {}).v || 0) + v }); });
+      return [hd(t, `${l} L5`), [...m.values()].filter((x) => x.v).sort((a, b) => b.v - a.v).slice(0, k === 'targets' ? 6 : 4).map(({ r, v }) => { const s = `${Math.round((v / tot) * 100)}%`, pl = U.byPid.get(String(r.player_id)), it = { l: `L5 ${l}`, v: s, ...(pl ? { pid: pl.pid, name: pl.name, team: pl.team, pos: pl.pos } : { l: `${r.player} L5 ${l}` }) }; return ntItem(it, `${r.player} (${r.position})`, s); })];
+    });
+  }), Lines: () => T.map((t) => {
+    let a, rows;
+    if (sp === 'nfl') { const gs = DATA.team_games.filter((x) => x.team === t && x.season === S.season); const A = aggTeam(gs); if (!A.games) return null; a = [['ATS', A.ats], ['O/U', A.ou], ['ATS As Favorite', A.ats_fav], ['ATS As Underdog', A.ats_dog], ['ATS Home', A.ats_home], ['ATS Away', A.ats_away]]; rows = lineRows(gs).sort((x, y) => y.gkey - x.gkey).map((r) => [`Wk ${r.week} ${r.opp}`, `${r.res}, ${r.ats}, ${r.ouTxt}`]); }
+    else { const x = xgAts(t, sp); a = x.n ? [['ATS', `${x.w}-${x.l}${x.p ? `-${x.p}` : ''}`], ['O/U', `${x.o}-${x.u}`]] : []; rows = xgAtsRows(t, sp).reverse().map((r) => [`${ntDay(sp, r)} ${r.opp}`, `${r.score}, ${r.ats}, ${r.oures}`]); }
+    return [hd(t), a.map(([l, v]) => R(`${t} ${l}`, v, { t: l })), rows.slice(0, 5).map(([l, v]) => R(`${t} ${l}`, v, { t: l }))];
+  }) }[tab];
+  return [h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({}) }, '‹ All Games'),
+    h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntFlash([ntGameHead(g)]) }, '+ Game')),
+    h('div', { class: 'nt-tabs' }, tabs.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === tab), onclick: () => { NT.look.tab = x; ntLook(); } }, x))), body()];
+}
+const ntGameBtn = (g) => h('button', { type: 'button', class: 'nt-i', onclick: () => { ntQ('.nt-q').value = ''; ntGo({ g }); } }, badge(g.away_team, 'sm'), badge(g.home_team, 'sm'), h('span', null, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('small', null, dayTxt(kickDate(g))));
+function ntLook() {
+  const el = ntQ('.nt-res'), q = ntQ('.nt-q'); if (!el) return;
+  const sp = S.sport, s = q.value.trim().toLowerCase();
+  if (s.length > 1) {
+    const w = s.split(/\s+/).filter((x) => !['vs', 'v', '@', 'at'].includes(x)), U = tUni(sp);
+    const gs = vGames(sp).filter((g) => { const a = ntMatchTxt(g, g.away_team), b = ntMatchTxt(g, g.home_team); return w.every((x) => a.includes(x) || b.includes(x)) && (w.length < 2 || (w.some((x) => a.includes(x)) && w.some((x) => b.includes(x))) || w.every((x) => a.includes(x)) || w.every((x) => b.includes(x))); });
+    const up = gs.filter((g) => g.status !== 'final').sort((a, b) => (a.gameday < b.gameday ? -1 : 1)), past = gs.filter((g) => g.status === 'final').sort((a, b) => (a.gameday < b.gameday ? 1 : -1));
+    const ps = U.players.filter((p) => { const n = `${nmKey(p.name)} ${p.name.toLowerCase()}`; return w.every((x) => n.includes(x)); }).sort((a, b) => tUsage(sp, b) - tUsage(sp, a)).slice(0, 8);
+    tRC(el, ps.map((p) => h('button', { type: 'button', class: 'nt-i', onclick: () => { q.value = ''; const nx = U.next.get(p.team); ntGo({ pid: p.pid, g: nx ? nx.g : null }); } }, badge(p.team, 'sm'), h('span', null, p.name), h('small', null, `${p.pos}, ${p.team}`))), [...up.slice(0, 4), ...past.slice(0, up.length ? 2 : 4)].map(ntGameBtn), !ps.length && !gs.length ? h('p', { class: 'empty' }, 'No matches') : null);
+  } else if (NT.look.pid) tRC(el, ntPlayer(sp, NT.look.pid)); else if (NT.look.g) tRC(el, ntGame(sp, NT.look.g));
+  else { const sl = vSlate(sp); tRC(el, sl.length ? [h('h4', null, vSlateLabel(sp, sl)), sl.map(({ g }) => ntGameBtn(g))] : h('p', { class: 'empty' }, 'No upcoming games.')); }
+}
+
+// ---------------------------------------------------------------- page
+function ntMake(title, grp, games) {
+  const n = { id: `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, sp: S.sport, title, grp: grp || '', html: '', at: Date.now(), ts: Date.now(), ...(ntF() ? { f: 1 } : {}) };
+  if (games) n.html = games.map((g) => h('div', null, h('h2', { 'data-g': g.game_id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('div', null, h('br'))).innerHTML).join('');
+  NT.all.push(n); NT.open[ntK()] = n.id; NT.range = null; ntMount(true); ntTouch(n);
+}
+function ntNewMenu(box) {
+  const sp = S.sport, td = etToday(), end = dayShift(td, isBB(sp) ? 3 : 8), by = new Map();
+  vGames(sp).filter((g) => g.status !== 'final' && g.gameday >= td && g.gameday <= end).sort((x, y) => (x.gameday < y.gameday ? -1 : 1)).forEach((g) => { if (!by.has(g.gameday)) by.set(g.gameday, []); by.get(g.gameday).push(g); });
+  const b = (t, f) => h('button', { type: 'button', class: 'nt-b', onclick: f }, t), grp = (g) => (isBB(sp) ? new Date().toLocaleDateString([], { month: 'long', year: 'numeric' }) : g ? `Week ${g.week}` : '');
+  if (ntF()) { tRC(box, b('Blank Note', () => ntMake('New Note', '')), b('Injuries', () => ntMake('Injuries', '')), b('Waivers', () => ntMake('Waivers', '')), b('Trades', () => ntMake('Trades', ''))); return; }
+  const first = [...by.values()][0];
+  tRC(box, b('Blank Note', () => ntMake('New Note', grp(first && first[0]))), [...by].slice(0, 6).map(([, gs]) => { const d = dayTxt(kickDate(gs[0])); return b(`${d} (${plural2(gs.length, 'Game')})`, () => ntMake(d, grp(gs[0]), gs.length <= 20 ? gs : null)); }));
+}
+const plural2 = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function ntSettings(box) {
+  const ok = !!ntTok(), rp = h('input', { class: 'nt-q', placeholder: 'yourname/private-repo', 'aria-label': 'Private GitHub repo', value: ntRepo(), autocapitalize: 'off', autocorrect: 'off' });
+  const key = h('input', { class: 'nt-q', type: 'password', placeholder: ok ? 'Key saved. Paste a new one to replace it' : 'GitHub key', 'aria-label': 'GitHub key', autocomplete: 'off' });
+  tRC(box, h('div', { class: 'card nt-set' }, h('h2', null, 'Sync Notes'), h('p', { class: 'note' }, 'Notes save on this device. Add a private GitHub repo to sync your phone and computer. Your key needs access to that repo too.'), rp, key,
+    h('div', { class: 'nt-bar' }, h('button', { type: 'button', class: 'nt-b pri', onclick: () => { if (key.value.trim()) { try { localStorage.setItem('ml-gh-token', key.value.trim()); } catch (e) { /* storage off */ } } tStore.set('ml-bets-repo', rp.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '')); if (!ntTok() || !ntRepo()) { vToast('Add the repo and your key'); return; } ntStatus('Syncing…'); ntSync(); } }, 'Sync Now'))));
+}
+function ntMount(force) {
+  const root = vRoot(), sp = S.sport, n = ntCur(), sig = `${ntK()}|${n ? n.id : ''}`; if (!root) return;
+  if (!force && NT.shell && root.contains(NT.shell) && NT.sig === sig) return; // never redraw under the cursor
+  if (NT.sp !== ntK()) { NT.look = {}; NT.sel.clear(); NT.range = null; NT.sp = ntK(); } NT.sig = sig;
+  ntPopClose(); const keepQ = (ntQ('.nt-q') || {}).value || '', hadFocus = document.activeElement === ntEd();
+  const L = ntSheets(sp), gr = new Map(); L.forEach((x) => { const k = x.grp || 'Notes'; if (!gr.has(k)) gr.set(k, []); gr.get(k).push(x); });
+  const menu = h('div', { class: 'nt-new', hidden: true }), tools = (t, f, l) => h('button', { type: 'button', class: 'nt-b', 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
+  const tog = (f) => () => { const same = menu.dataset.k === f.name && !menu.hidden; menu.hidden = same; menu.dataset.k = f.name; if (!same) f(menu); };
+  const pick = h('select', { 'aria-label': 'Note', onchange: (e) => { NT.open[ntK()] = e.target.value; NT.range = null; ntStore(); ntMount(true); } }, [...gr].map(([k, a]) => h('optgroup', { label: k }, a.map((x) => h('option', { value: x.id, selected: n && x.id === n.id }, x.title || 'Untitled')))));
+  const cmd = (c, v) => () => { ntEd().focus(); document.execCommand(c, false, v); ntSaveEd(); };
+  const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd,
+    onpaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); },
+    onclick: (e) => { const c = e.target.closest('.nt-chip'); if (c) ntPop(c); },
+    ondragstart: (e) => { const c = e.target.closest && e.target.closest('.nt-chip'); if (c) { NT.drag = c; e.dataTransfer.setData('text/plain', c.textContent); ntPopClose(); } },
+    ondragend: () => { NT.drag = null; ntMark(null); ed.classList.remove('over'); },
+    ondragover: (e) => { if (!NT.drag) return; e.preventDefault(); ed.classList.add('over'); ntMark(ntPoint(e.clientX, e.clientY)); },
+    ondragleave: () => { ed.classList.remove('over'); ntMark(null); },
+    ondrop: (e) => {
+      if (!NT.drag) return; e.preventDefault(); ed.classList.remove('over'); ntMark(null);
+      const d = NT.drag, r = ntPoint(e.clientX, e.clientY); NT.drag = null; if (!r) return;
+      const hd = ntHeadOf(ed, r.startContainer), own = hd && hd.dataset.pid, cs = Array.isArray(d) ? d.map((it) => ntChip(it, it.pid && own !== String(it.pid))) : [d];
+      ntPut(r, cs); ntSaveEd(); ntFlash(cs); if (Array.isArray(d) && NT.sel.size) { NT.sel.clear(); ntLook(); }
+    } });
+  if (ed) ntLoad(ed, n.html);
+  const q = h('input', { type: 'search', class: 'nt-q', placeholder: 'Search a game, team or player', 'aria-label': 'Look up stats', oninput: ntLook }); q.value = keepQ;
+  const sw = h('div', { class: 'nt-addas' }), drawSw = () => tRC(sw, 'Add As', ntSwatches(NT.c, (v, done) => { NT.c = v; if (done) drawSw(); })); drawSw();
+  const lk = h('div', { class: 'card nt-lk' }, h('button', { type: 'button', class: 'nt-b nt-x', onclick: () => lk.classList.remove('open') }, 'Done'), q, sw, h('div', { class: 'nt-res' }));
+  if (NT.shell && NT.shell.querySelector('.nt-lk.open')) lk.classList.add('open');
+  const del = h('button', { type: 'button', class: 'nt-b', onclick: () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Delete This Note?'; setTimeout(() => { del.dataset.sure = ''; del.textContent = 'Delete'; }, 3500); return; } n.del = true; n.html = ''; delete NT.open[ntK()]; ntTouch(n); ntMount(true); } }, 'Delete');
+  NT.shell = h('div', { class: 'stack' }, h('div', { class: 'pg-head' }, h('h1', null, ntF() ? 'Fantasy Notes' : 'Notes'), ntF() ? vSeg([['nfl', 'NFL'], ['nba', 'NBA']], sp, (k) => { S.sport = k; tStore.set('ml-fnotes-sp', k); try { localStorage.setItem('ml-sport', k); } catch (e) { /* storage off */ } render(); }, 'Sport') : null),
+    h('div', { class: 'nt-bar' }, L.length ? pick : null, h('button', { type: 'button', class: 'nt-b pri', onclick: tog(ntNewMenu) }, '+ New Note'), n ? del : null, h('button', { type: 'button', class: 'nt-b', onclick: tog(ntSettings) }, 'Sync')), menu,
+    h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible' }, n ? [
+      h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
+      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'),
+        ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
+        ntF() ? [['Injury', 'r'], [isBB(sp) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(sp) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']].map(([t, c]) => tools(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)) : null,
+        h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
+      : h('p', { class: 'empty' }, 'No notes yet. Start one with + New Note.')), lk));
+  tRC(root, NT.shell); ntLook(); if (hadFocus && ed) ed.focus();
+}
+VX.fnotes = VX.notes = function () {
+  if (ntF() && !ntSheets(S.sport).length && !NT.all.some((n) => n.sp === S.sport && n.f)) {
+    // same id on every device, so syncing never makes a second one
+    NT.all.push({ id: `fantasy-${S.sport}`, sp: S.sport, f: 1, title: S.sport === 'nba' ? 'Fantasy Basketball' : 'Fantasy Football', grp: '', html: '', at: 1, ts: 1, s: 1 }); ntStore();
+  }
+  const first = !NT.pulled; ntMount(false); if (first) { NT.pulled = true; try { document.execCommand('defaultParagraphSeparator', false, 'div'); } catch (e) { /* old browser */ } ntSync(); } };
+if (['notes', 'fnotes'].includes(location.hash.slice(1).split('/')[0])) applyRoute();
