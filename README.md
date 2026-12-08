@@ -143,3 +143,7 @@ The NBA Fantasy page can load your private ESPN league: My Team, Matchup, Waiver
 `espn_league.py` writes `data/nba/league/`. `league.js` builds the tabs. Projections and values come from
 `nbaProjections()` / `nbaValues()` in `index.html`, scored with your league's own scoring settings.
 Trade values count starters fully and bench players at half, so a trade that fills a thin position can help both teams.
+
+## Lift Lab
+
+`lift/` is a separate lifting tracker. Workouts are in `lift/data.json`; new ones are saved from the site using the same GitHub key as Edit mode.
