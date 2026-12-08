@@ -46,6 +46,7 @@ document.head.append(h('style', null, `
   .nt-sel { position: sticky; bottom: -18px; display: flex; gap: 8px; background: var(--panel); padding: 10px 0 16px; } .nt-sel .pri { flex: 1; padding: 10px; } .nt-set { display: grid; gap: 8px; }
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
+  .nt-ed .nt-chip[data-c=inj] { background: none; border-color: transparent; padding: 0 1px; margin: 0; font-size: 1em; color: #d31f1f; } .nt-chip[data-c=inj] b, .nt-tools .nt-inj { font-weight: 800; } .nt-tools .nt-inj { color: #d31f1f; }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
   .nt-ll { display: grid; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 4px; } .nt-ll > div { display: flex; align-items: center; gap: 8px; padding: 4px 0; } .nt-ll .nt-b { padding: 4px 9px; } .nt-ll .nt-chip { margin-right: auto; cursor: default; overflow-wrap: anywhere; }
   .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
@@ -184,7 +185,8 @@ function ntPut(range, cs) {
   range.deleteContents();
   let at = range.startContainer; // never inside a heading: go to the line under it
   const hd = (at.nodeType === 1 ? at : at.parentElement).closest('.nt-ed h2, .nt-ed h3');
-  if (hd) ntRowAfter(hd).append(f);
+  if (hd && cs[0].dataset.c === 'inj') range.insertNode(f); // Q, O and IR can sit next to a name
+  else if (hd) ntRowAfter(hd).append(f);
   else if (at === ed) { const row = h('div', { class: 'nt-row' }, f); ed.insertBefore(row, ed.childNodes[range.startOffset] || null); }
   else { const br = at.nodeType === 1 && at.childNodes.length === 1 && at.firstChild.tagName === 'BR' ? at.firstChild : null; if (br) br.replaceWith(f); else range.insertNode(f); }
   const r = document.createRange(); r.setStartAfter(last); r.collapse(true); NT.range = r;
@@ -214,7 +216,7 @@ function ntSwatches(cur, on) {
 const ntPopClose = () => { const p = document.querySelector('.nt-pop'); if (p) p.remove(); };
 function ntPop(c) {
   ntPopClose();
-  const p = h('div', { class: 'nt-pop', role: 'group', 'aria-label': 'Stat color' }, ntSwatches(c.dataset.c || '', (v, done) => { ntColor(c, v); ntSaveEd(); if (done) ntPopClose(); }),
+  const p = h('div', { class: 'nt-pop', role: 'group', 'aria-label': 'Stat color' }, c.dataset.c === 'inj' ? null : ntSwatches(c.dataset.c || '', (v, done) => { ntColor(c, v); ntSaveEd(); if (done) ntPopClose(); }),
     h('button', { type: 'button', class: 'nt-b', onclick: () => { c.remove(); ntSaveEd(); ntPopClose(); } }, 'Remove'));
   document.body.append(p); const b = c.getBoundingClientRect();
   p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
@@ -225,7 +227,7 @@ const ntSame = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const ntLabels = () => NT.all.filter((n) => n.sp === 'lbl' && !n.del && !!n.f === ntF()).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
 function ntLabelBar(box) {
   const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
-  tRC(box, [...ntBase(), ...ntLabels().map((n) => [n.title, n.c])].map(([t, c]) => b(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)), b('New Label', (e) => ntLabelPop(e.currentTarget, box), 'New Label', 'nt-newlb'));
+  tRC(box, [['Q', 'Questionable'], ['O', 'Out'], ['IR', 'Injured Reserve']].map(([t, l]) => { const x = b(t, () => ntTag(t, 'inj'), l, 'nt-inj'); x.title = l; return x; }), [...ntBase(), ...ntLabels().map((n) => [n.title, n.c])].map(([t, c]) => b(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)), b('New Label', (e) => ntLabelPop(e.currentTarget, box), 'New Label', 'nt-newlb'));
 }
 function ntLabelPop(btn, box) {
   ntPopClose(); let c = '', edit = null;
