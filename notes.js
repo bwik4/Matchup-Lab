@@ -47,6 +47,7 @@ document.head.append(h('style', null, `
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
   .nt-ed .nt-chip[data-c=inj] { background: none; border-color: transparent; padding: 0 1px; margin: 0; font-size: 1em; color: #d31f1f; } .nt-chip[data-c=inj] b, .nt-tools .nt-inj { font-weight: 800; } .nt-tools .nt-inj { color: #d31f1f; }
+  .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
   .nt-ll { display: grid; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 4px; } .nt-ll > div { display: flex; align-items: center; gap: 8px; padding: 4px 0; } .nt-ll .nt-b { padding: 4px 9px; } .nt-ll .nt-chip { margin-right: auto; cursor: default; overflow-wrap: anywhere; }
   .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
@@ -164,19 +165,60 @@ function ntRowAfter(head) {
   const n = head.nextSibling; if (n && n.classList && n.classList.contains('nt-row')) return n;
   const r = h('div', { class: 'nt-row' }); head.after(r); return r;
 }
-// + button / "Add" button: a player's stats go under his name; game stats go to the cursor, or under the game
+// where the typing cursor is (or last was) in the open note, else null
+function ntCursor() {
+  const ed = ntEd(), r = NT.range; if (!ed || !r || !ed.contains(r.startContainer)) return null;
+  const o = r.cloneRange(); o.collapse(false); if (!ed.contains(o.startContainer)) return null;
+  const c = (o.startContainer.nodeType === 1 ? o.startContainer : o.startContainer.parentElement).closest('.nt-chip'); if (c) { o.setStartAfter(c); o.collapse(true); }
+  return o;
+}
+// + Player / + Game: the heading goes in at the cursor, with the cursor moved under it
+function ntHeadAt(x, lvl) {
+  const r = ntCursor(), ed = ntEd(); if (!r) return false;
+  let at = r.startContainer === ed ? ed.childNodes[r.startOffset - 1] || null : r.startContainer; while (at && at.parentNode !== ed) at = at.parentNode;
+  const gap = h('div', null, h('br')), inl = (n) => n && (n.nodeType === 3 || /^(SPAN|B|I|U|EM|STRONG|BR)$/.test(n.tagName));
+  if (!at) ed.prepend(x, gap);
+  else {
+    const blank = !inl(at) && !/^H[23]$/.test(at.tagName) && !at.textContent.trim();
+    if (/^H[23]$/.test(at.tagName || '')) { if (at.tagName === 'H2' && lvl === 3) { const n = at.nextSibling; if (n && n.classList && n.classList.contains('nt-row')) at = n; } else at = ntSecEnd(at, lvl); }
+    while (inl(at) && inl(at.nextSibling)) at = at.nextSibling;
+    at.after(x, gap); if (blank) at.remove();
+  }
+  NT.range = document.createRange(); NT.range.setStart(gap, 0); ntHydrate(ed); return true;
+}
+function ntAddHead(x, lvl, other) {
+  const ed = ntNeed(), r = ntCursor(); let cur = r && ntHeadOf(ed, r.startContainer === ed ? ed.childNodes[Math.max(0, r.startOffset - 1)] : r.startContainer);
+  if (lvl === 2) while (cur && cur.tagName !== 'H2') cur = cur.previousSibling;
+  if (cur && ((x.dataset.pid && cur.dataset.pid === x.dataset.pid) || (x.dataset.g && cur.dataset.g === x.dataset.g))) x = cur; // already in that section
+  else if (!ntHeadAt(x, lvl)) x = other();
+  ntSaveEd(); ntFlash([x]); ntHere();
+}
+// + button / "Add" button: stats go in at the cursor. With no cursor yet, under the player or the game
 function ntAdd(items) {
   const ed = ntNeed(); if (!items.length) return;
-  const cs = items.map((it) => ntChip(it));
-  if (items[0].pid) ntRowAfter(ntPlayerHead(items[0])).append(...cs.flatMap((c) => [c, ' ']));
-  else if (NT.range && ed.contains(NT.range.startContainer) && !(NT.range.startContainer.parentElement || ed).closest('.nt-chip')) ntPut(NT.range, cs);
+  const r = ntCursor(), hd = r && ntHeadOf(ed, r.startContainer === ed ? ed.childNodes[Math.max(0, r.startOffset - 1)] : r.startContainer), own = hd && hd.dataset.pid;
+  const cs = items.map((it) => ntChip(it, !!r && it.pid && own !== String(it.pid)));
+  if (r) ntPut(r, cs);
+  else if (items[0].pid) ntRowAfter(ntPlayerHead(items[0])).append(...cs.flatMap((c) => [c, ' ']));
   else if (NT.look.g) ntRowAfter(ntGameHead(NT.look.g, true)).append(...cs.flatMap((c) => [c, ' ']));
   else ed.append(h('div', { class: 'nt-row' }, cs.flatMap((c) => [c, ' '])));
-  ntSaveEd(); ntFlash(cs); vToast(items.length > 1 ? `Added ${items.length} stats` : 'Added to notes');
+  ntSaveEd(); ntFlash(cs); ntHere(); vToast(items.length > 1 ? `Added ${items.length} stats` : 'Added to notes');
 }
+// keeps the spot marked while you're searching
+function ntHere() {
+  const ed = ntEd(); document.querySelectorAll('.nt-here').forEach((x) => x.remove()); const r = ntCursor(); if (!r || document.activeElement === ed) return;
+  const a = r.startContainer; let b = r.getClientRects()[0];
+  if (!b || !b.height) { const e = a.nodeType === 1 ? a.childNodes[r.startOffset] || a.lastChild || a : a.parentElement, k = (e.nodeType === 1 && e.tagName !== 'BR' ? e : e.parentElement).getBoundingClientRect(); b = { left: k.left, top: k.top, height: k.height }; }
+  const m = h('div', { class: 'nt-here' }), p = ed.parentElement.getBoundingClientRect(); ed.parentElement.append(m);
+  m.style.left = `${b.left - p.left - 1}px`; m.style.top = `${b.top - p.top}px`; m.style.height = `${Math.max(16, Math.min(b.height || 20, 24))}px`;
+}
+window.addEventListener('resize', () => { if (ntOn()) ntHere(); });
+// cursor position as child numbers, so it survives a redraw
+const ntPath = (ed, r) => { ed.normalize(); const p = [r.startOffset]; for (let e = r.startContainer; e !== ed; e = e.parentNode) p.unshift([...e.parentNode.childNodes].indexOf(e)); return p; };
+function ntUnpath(ed, p) { let e = ed; p.slice(0, -1).forEach((i) => { e = e && e.childNodes[i]; }); if (!e) return null; const r = document.createRange(); try { r.setStart(e, p[p.length - 1]); } catch (x) { return null; } return r; }
 function ntTag(t, c) {
   const ed = ntEd(), x = h('span', { class: 'nt-chip', 'data-c': c }, h('b', null, t)); x.contentEditable = 'false'; x.draggable = true;
-  if (NT.range && ed.contains(NT.range.startContainer)) ntPut(NT.range, [x]); else ed.append(h('div', null, x, ' '));
+  const at = ntCursor(); if (at) ntPut(at, [x]); else ed.append(h('div', null, x, ' '));
   ed.focus(); const r = document.createRange(), z = getSelection(); r.selectNode(x.nextSibling || x); r.collapse(false); z.removeAllRanges(); z.addRange(r); ntSaveEd();
 }
 function ntPut(range, cs) {
@@ -189,7 +231,7 @@ function ntPut(range, cs) {
   else if (hd) ntRowAfter(hd).append(f);
   else if (at === ed) { const row = h('div', { class: 'nt-row' }, f); ed.insertBefore(row, ed.childNodes[range.startOffset] || null); }
   else { const br = at.nodeType === 1 && at.childNodes.length === 1 && at.firstChild.tagName === 'BR' ? at.firstChild : null; if (br) br.replaceWith(f); else range.insertNode(f); }
-  const r = document.createRange(); r.setStartAfter(last); r.collapse(true); NT.range = r;
+  const r = document.createRange(); r.setStart(last, 1); r.collapse(true); NT.range = r;
 }
 function ntPoint(x, y) {
   let r = null;
@@ -275,10 +317,10 @@ function ntPlayer(sp, pid) {
   const st = [...(isBB(sp) ? [['min', 'Minutes']] : []), ...tStats(sp, p.pos).filter(([k]) => ntF() || vFant(k))], ij = injOf(sp, p.team, p.name), ijT = ij && [ij.label || cap(ij.status), ij.detail].filter(Boolean).join(', '), all = sp === 'nfl' ? (IDX.logs.get(p.pid) || []) : SPX[sp]().byPid.get(p.pid) || SPX[sp]().byPid.get(Number(p.pid)) || p.logs;
   const ord = (r) => (isBB(sp) ? String(r.date) : r.season * 100 + r.week), logs = all.slice().sort((a, b) => (ord(a) < ord(b) ? 1 : -1)), shown = NT.look.all ? logs : logs.filter((r) => r.season === U.season).slice(0, 8);
   const sel = h('div', { class: 'nt-sel' });
-  const drawSel = () => { const k = NT.sel.size; sel.hidden = !k; tRC(sel, !k ? null : [h('button', { type: 'button', class: 'nt-b pri', onclick: () => { ntAdd([...NT.sel.values()]); NT.sel.clear(); ntLook(); } }, `Add ${k} To ${p.name}`), h('button', { type: 'button', class: 'nt-b', onclick: () => { const t = [...NT.sel.values()].map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => vToast('Copied')).catch(() => vToast('Copy is blocked in this browser')); } }, 'Copy')]); };
+  const drawSel = () => { const k = NT.sel.size; sel.hidden = !k; tRC(sel, !k ? null : [h('button', { type: 'button', class: 'nt-b pri', onclick: () => { ntAdd([...NT.sel.values()]); NT.sel.clear(); ntLook(); } }, `Add ${k} To Notes`), h('button', { type: 'button', class: 'nt-b', onclick: () => { const t = [...NT.sel.values()].map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => vToast('Copied')).catch(() => vToast('Copy is blocked in this browser')); } }, 'Copy')]); };
   drawSel();
   return [g ? h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({ g, tab: NT.look.tab }) }, `‹ ${g.away_team} @ ${g.home_team}`) : null,
-    h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => { ntFlash([ntPlayerHead(me)]); ntSaveEd(); } }, '+ Player')),
+    h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, `${me.name} (${me.pos})`), 3, () => ntPlayerHead(me)) }, '+ Player')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
@@ -319,7 +361,7 @@ function ntGame(sp, g) {
     return [hd(t), a.map(([l, v]) => R(`${t} ${l}`, v, { t: l })), rows.slice(0, 5).map(([l, v]) => R(`${t} ${l}`, v, { t: l }))];
   }) }[tab];
   return [h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({}) }, '‹ All Games'),
-    h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntFlash([ntGameHead(g)]) }, '+ Game')),
+    h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h2', { 'data-g': String(g.game_id) }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), 2, () => ntGameHead(g, true)) }, '+ Game')),
     h('div', { class: 'nt-tabs' }, tabs.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === tab), onclick: () => { NT.look.tab = x; ntLook(); } }, x))), body()];
 }
 const ntGameBtn = (g) => h('button', { type: 'button', class: 'nt-i', onclick: () => { ntQ('.nt-q').value = ''; ntGo({ g }); } }, badge(g.away_team, 'sm'), badge(g.home_team, 'sm'), h('span', null, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('small', null, dayTxt(kickDate(g))));
@@ -361,13 +403,13 @@ function ntMount(force) {
   const root = vRoot(), sp = S.sport, n = ntCur(), sig = `${ntK()}|${n ? n.id : ''}`; if (!root) return;
   if (!force && NT.shell && root.contains(NT.shell) && NT.sig === sig) return; // never redraw under the cursor
   if (NT.sp !== ntK()) { NT.look = {}; NT.sel.clear(); NT.range = null; NT.sp = ntK(); } NT.sig = sig;
-  ntPopClose(); const keepQ = (ntQ('.nt-q') || {}).value || '', hadFocus = document.activeElement === ntEd();
+  ntPopClose(); const keepQ = (ntQ('.nt-q') || {}).value || '', hadFocus = document.activeElement === ntEd(), old = ntEd(), was = old && n && old.dataset.id === n.id && ntHtml(old) === n.html && ntCursor() ? ntPath(old, ntCursor()) : null;
   const L = ntSheets(sp), gr = new Map(); L.forEach((x) => { const k = x.grp || 'Notes'; if (!gr.has(k)) gr.set(k, []); gr.get(k).push(x); });
   const menu = h('div', { class: 'nt-new', hidden: true }), tools = (t, f, l) => h('button', { type: 'button', class: 'nt-b', 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
   const tog = (f) => () => { const same = menu.dataset.k === f.name && !menu.hidden; menu.hidden = same; menu.dataset.k = f.name; if (!same) f(menu); };
   const pick = h('select', { 'aria-label': 'Note', onchange: (e) => { NT.open[ntK()] = e.target.value; NT.range = null; ntStore(); ntMount(true); } }, [...gr].map(([k, a]) => h('optgroup', { label: k }, a.map((x) => h('option', { value: x.id, selected: n && x.id === n.id }, x.title || 'Untitled')))));
   const cmd = (c, v) => () => { ntEd().focus(); document.execCommand(c, false, v); ntSaveEd(); };
-  const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd,
+  const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd, onblur: () => setTimeout(ntHere), onfocus: () => document.querySelectorAll('.nt-here').forEach((x) => x.remove()),
     onpaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); },
     onclick: (e) => { const c = e.target.closest('.nt-chip'); if (c) ntPop(c); },
     ondragstart: (e) => { const c = e.target.closest && e.target.closest('.nt-chip'); if (c) { NT.drag = c; e.dataTransfer.setData('text/plain', c.textContent); ntPopClose(); } },
@@ -388,14 +430,14 @@ function ntMount(force) {
   const del = h('button', { type: 'button', class: 'nt-b', onclick: () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Delete This Note?'; setTimeout(() => { del.dataset.sure = ''; del.textContent = 'Delete'; }, 3500); return; } n.del = true; n.html = ''; delete NT.open[ntK()]; ntTouch(n); ntMount(true); } }, 'Delete');
   NT.shell = h('div', { class: 'stack' }, h('div', { class: 'pg-head' }, h('h1', null, ntF() ? 'Fantasy Notes' : 'Notes'), ntF() ? vSeg([['nfl', 'NFL'], ['nba', 'NBA']], sp, (k) => { S.sport = k; tStore.set('ml-fnotes-sp', k); try { localStorage.setItem('ml-sport', k); } catch (e) { /* storage off */ } render(); }, 'Sport') : null),
     h('div', { class: 'nt-bar' }, L.length ? pick : null, h('button', { type: 'button', class: 'nt-b pri', onclick: tog(ntNewMenu) }, '+ New Note'), n ? del : null, h('button', { type: 'button', class: 'nt-b', onclick: tog(ntSettings) }, 'Sync')), menu,
-    h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible' }, n ? [
+    h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible; position: relative' }, n ? [
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
       h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
       : h('p', { class: 'empty' }, 'No notes yet. Start one with + New Note.')), lk));
-  tRC(root, NT.shell); ntLook(); if (hadFocus && ed) ed.focus();
+  tRC(root, NT.shell); ntLook(); if (was && ed) NT.range = ntUnpath(ed, was); if (hadFocus && ed) { const r = NT.range; ed.focus(); if (was && r) { const z = getSelection(); z.removeAllRanges(); z.addRange(r); } } else ntHere();
 }
 VX.fnotes = VX.notes = function () {
   if (ntF() && !ntSheets(S.sport).length && !NT.all.some((n) => n.sp === S.sport && n.f)) {
