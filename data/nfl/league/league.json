@@ -1,7 +1,7 @@
 {
  "name": "Badminton",
  "season": 2026,
- "week": 13,
+ "week": 14,
  "teams": 12,
  "scoring_type": "H2H_POINTS",
  "slots": {
@@ -18,5 +18,5 @@
  "rec": 1.0,
  "my_team_id": 11,
  "reg_weeks": 14,
- "built_at": "2026-12-08T05:24:48+00:00"
+ "built_at": "2026-12-08T19:00:15+00:00"
 }

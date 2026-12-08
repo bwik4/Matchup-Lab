@@ -1,13 +1,13 @@
 team_id,name,abbrev,wins,losses,ties,points_for,points_against,standing,streak,mine
-1,imyourhuckleberry,evan,2,10,0,1252.2,1475.6,11,W1,0
-2,Kneel Before Freel,TURK,7,5,0,1443.7,1300.3,5,W4,0
-3,Bowser,HHT,5,7,0,1345.9,1436.7,8,L5,0
-4,Team Jay ,TJAy,4,8,0,1291.2,1340.8,10,L6,0
-5,T-Law and Order,BBC,6,6,0,1390.6,1412.1,7,L2,0
-6,Ashton,BUTT,5,7,0,1259.4,1327.4,9,W1,0
-7,Smiggiums B. Balls,TRUK,9,3,0,1679.4,1351.2,2,W6,0
-8,Revenge of Shubbs,ROs,1,11,0,1223.7,1480.0,12,L1,0
-9,Njigbas in Paris,NIP,9,3,0,1505.5,1414.5,3,W1,0
-10,Poo,FFT,8,4,0,1314.2,1416.3,4,L1,0
-11,Bingus,POo,6,6,0,1549.3,1532.9,6,L1,1
-12,P Diddy,Frk,10,2,0,1559.4,1326.7,1,W5,0
+1,imyourhuckleberry,evan,3,10,0,1342.4,1549.0,11,W2,0
+2,Kneel Before Freel,TURK,8,5,0,1571.5,1418.0,4,W5,0
+3,Bowser,HHT,5,8,0,1468.0,1585.8,9,L6,0
+4,Team Jay ,TJAy,4,9,0,1390.6,1489.6,10,L7,0
+5,T-Law and Order,BBC,7,6,0,1488.5,1488.7,6,W1,0
+6,Ashton,BUTT,6,7,0,1360.4,1399.9,8,W2,0
+7,Smiggiums B. Balls,TRUK,10,3,0,1828.5,1473.3,1,W7,0
+8,Revenge of Shubbs,ROs,2,11,0,1372.6,1579.4,12,W1,0
+9,Njigbas in Paris,NIP,9,4,0,1578.9,1504.7,3,L1,0
+10,Poo,FFT,8,5,0,1386.7,1517.3,5,L2,0
+11,Bingus,POo,6,7,0,1626.0,1630.8,7,L2,1
+12,P Diddy,Frk,10,3,0,1677.0,1454.6,2,L1,0
