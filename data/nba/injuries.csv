@@ -1,23 +1,34 @@
 team,player,position,status,label,detail,return_date,updated,season_out,comment,practice,game,player_id,source
-MIA,Giannis Antetokounmpo,,questionable,Questionable,Left Toe Soreness,,2026-12-07_10_00AM,0,,,MIA@IND,,NBA official report
-MIA,Pelle Larsson,,questionable,Questionable,Right Ankle Sprain,,2026-12-07_10_00AM,0,,,MIA@IND,,NBA official report
-IND,Johnny Furphy,,out,Out,Return to Competition Reconditioning,,2026-12-07_10_00AM,0,,,MIA@IND,,NBA official report
-IND,Quenton Jackson,,out,Out,Left 5th Metatarsal Fracture (Jones Fracture),,2026-12-07_10_00AM,0,,,MIA@IND,,NBA official report
-IND,Ben Sheppard,,out,Out,Left Meniscus Surgery,,2026-12-07_10_00AM,0,,,MIA@IND,,NBA official report
-CHA,Kon Knueppel,,out,Out,Left Hamstring Strain,,2026-12-07_10_00AM,0,,,CHA@TOR,,NBA official report
-CHA,Coby White,,questionable,Questionable,Low Back Soreness,,2026-12-07_10_00AM,0,,,CHA@TOR,,NBA official report
-TOR,RJ Barrett,,questionable,Questionable,Return to Competition Reconditioning,,2026-12-07_10_00AM,0,,,CHA@TOR,,NBA official report
-TOR,Trayce Jackson-Davis,,out,Out,Left Ankle Sprain,,2026-12-07_10_00AM,0,,,CHA@TOR,,NBA official report
-TOR,Kawhi Leonard,,out,Out,Left Knee Injury Management,,2026-12-07_10_00AM,0,,,CHA@TOR,,NBA official report
-BKN,Egor Demin,,probable,Probable,Back Stiffness,,2026-12-07_10_00AM,0,,,BKN@CHI,,NBA official report
-BKN,Nolan Traore,,out,Out,Right Hamstring Strain,,2026-12-07_10_00AM,0,,,BKN@CHI,,NBA official report
-BKN,Moritz Wagner,,out,Out,Left Knee Injury Management,,2026-12-07_10_00AM,0,,,BKN@CHI,,NBA official report
-CHI,Norman Powell,,doubtful,Doubtful,Right Hamstring Strain,,2026-12-07_10_00AM,0,,,BKN@CHI,,NBA official report
-CHI,Caleb Wilson,,out,Out,Right Metacarpal Fracture,,2026-12-07_10_00AM,0,,,BKN@CHI,,NBA official report
-GS,Jimmy Butler III,,out,Out,Right ACL Repair / Surgery,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-GS,Stephen Curry,,questionable,Questionable,Right Oblique Tear,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-GS,Moses Moody,,out,Out,Left Patellar Tendon Repair / Surgery,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-GS,Gary Payton II,,out,Out,Left Knee Effusion / Swelling,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-GS,Kristaps Porzingis,,out,Out,Not With Team,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-NO,Bennedict Mathurin,,questionable,Questionable,Left Plantar Fasciitis,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
-NO,Karlo Matkovic,,probable,Probable,Left Achilles Soreness,,2026-12-07_10_00AM,0,,,GSW@NOP,,NBA official report
+MIA,Giannis Antetokounmpo,,out,Out,Left Toe Soreness,,2026-12-07_11_15PM,0,,,MIA@IND,,NBA official report
+IND,Johnny Furphy,,out,Out,Return to Competition Reconditioning,,2026-12-07_11_15PM,0,,,MIA@IND,,NBA official report
+IND,Quenton Jackson,,out,Out,Left 5th Metatarsal Fracture (Jones Fracture),,2026-12-07_11_15PM,0,,,MIA@IND,,NBA official report
+IND,Ben Sheppard,,out,Out,Left Meniscus Surgery,,2026-12-07_11_15PM,0,,,MIA@IND,,NBA official report
+CHA,Kon Knueppel,,out,Out,Left Hamstring Strain,,2026-12-07_11_15PM,0,,,CHA@TOR,,NBA official report
+TOR,RJ Barrett,,out,Out,Return to Competition Reconditioning,,2026-12-07_11_15PM,0,,,CHA@TOR,,NBA official report
+TOR,Trayce Jackson-Davis,,out,Out,Left Ankle Sprain,,2026-12-07_11_15PM,0,,,CHA@TOR,,NBA official report
+TOR,Kawhi Leonard,,out,Out,Left Knee Injury Management,,2026-12-07_11_15PM,0,,,CHA@TOR,,NBA official report
+BKN,Nolan Traore,,out,Out,Right Hamstring Strain,,2026-12-07_11_15PM,0,,,BKN@CHI,,NBA official report
+BKN,Moritz Wagner,,out,Out,Left Knee Injury Management,,2026-12-07_11_15PM,0,,,BKN@CHI,,NBA official report
+CHI,Josh Giddey,,out,Out,Right Hamstring Tightness / Soreness,,2026-12-07_11_15PM,0,,,BKN@CHI,,NBA official report
+CHI,Norman Powell,,out,Out,Right Hamstring Strain,,2026-12-07_11_15PM,0,,,BKN@CHI,,NBA official report
+CHI,Caleb Wilson,,out,Out,Right Metacarpal Fracture,,2026-12-07_11_15PM,0,,,BKN@CHI,,NBA official report
+GS,Jimmy Butler III,,out,Out,Right ACL Repair / Surgery,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+GS,Moses Moody,,out,Out,Left Patellar Tendon Repair / Surgery,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+GS,Gary Payton II,,out,Out,Left Knee Effusion / Swelling,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+GS,Kristaps Porzingis,,out,Out,Not With Team,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+NO,Bennedict Mathurin,,out,Out,Left Plantar Fasciitis,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+NO,Karlo Matkovic,,out,Out,Left Achilles Soreness,,2026-12-07_11_15PM,0,,,GSW@NOP,,NBA official report
+ATL,Luguentz Dort,,out,Out,Left Shoulder AC Joint Sprain,,2026-12-07_11_15PM,0,,,BOS@ATL,,NBA official report
+ATL,Mouhamed Gueye,,out,Out,Left Foot Fracture,,2026-12-07_11_15PM,0,,,BOS@ATL,,NBA official report
+ATL,CJ McCollum,,out,Out,Left Calf Strain,,2026-12-07_11_15PM,0,,,BOS@ATL,,NBA official report
+ATL,Asa Newell,,out,Out,Left Great Toe Surgery,,2026-12-07_11_15PM,0,,,BOS@ATL,,NBA official report
+ATL,Henri Veesaar,,out,Out,Right ACL Repair / Surgery,,2026-12-07_11_15PM,0,,,BOS@ATL,,NBA official report
+SA,Tobias Harris,,out,Out,Left Calf Strain,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+SA,Jayden Quaintance,,out,Out,Right Knee Surgery,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Cameron Boozer,,out,Out,Right Medial Ankle,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Cedric Coward,,questionable,Questionable,Sprain Right Calf Soreness,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Jerami Grant,,questionable,Questionable,Left Calf Strain,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,GG Jackson,,out,Out,Left 5th Metatarsal Fracture,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Ty Jerome,,questionable,Questionable,Right Hamstring Soreness,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Scotty Pippen Jr.,,questionable,Questionable,Lumbar Disc Herniation,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
+MEM,Richie Saunders,,out,Out,Right Knee Surgery,,2026-12-07_11_15PM,0,,,SAS@MEM,,NBA official report
