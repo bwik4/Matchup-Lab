@@ -46,6 +46,8 @@ document.head.append(h('style', null, `
   .nt-sel { position: sticky; bottom: -18px; display: flex; gap: 8px; background: var(--panel); padding: 10px 0 16px; } .nt-sel .pri { flex: 1; padding: 10px; } .nt-set { display: grid; gap: 8px; }
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
+  .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
+  .nt-ll { display: grid; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 4px; } .nt-ll > div { display: flex; align-items: center; gap: 8px; padding: 4px 0; } .nt-ll .nt-b { padding: 4px 9px; } .nt-ll .nt-chip { margin-right: auto; cursor: default; overflow-wrap: anywhere; }
   .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
   @media (max-width: 900px) {
     .nt { grid-template-columns: minmax(0, 1fr); } .nt-look-btn { display: block; margin-left: auto; } .nt-lk { display: none; }
@@ -217,6 +219,34 @@ function ntPop(c) {
   document.body.append(p); const b = c.getBoundingClientRect();
   p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
 }
+// custom labels: kept with the notes (sp "lbl") so they sync too. f = Fantasy Notes (NFL and NBA share them)
+const ntBase = () => (ntF() ? [['Injury', 'r'], [isBB(S.sport) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(S.sport) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']] : []);
+const ntSame = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const ntLabels = () => NT.all.filter((n) => n.sp === 'lbl' && !n.del && !!n.f === ntF()).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
+function ntLabelBar(box) {
+  const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
+  tRC(box, [...ntBase(), ...ntLabels().map((n) => [n.title, n.c])].map(([t, c]) => b(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)), b('New Label', (e) => ntLabelPop(e.currentTarget, box), 'New Label', 'nt-newlb'));
+}
+function ntLabelPop(btn, box) {
+  ntPopClose(); let c = '', edit = null;
+  const p = h('div', { class: 'nt-pop nt-lp', role: 'group', 'aria-label': 'Labels' }), nm = h('input', { class: 'nt-q', maxlength: 30, placeholder: 'Label name', 'aria-label': 'Label name', autocomplete: 'off' });
+  const row = h('div', { class: 'nt-bar' }), list = h('div', { class: 'nt-ll' });
+  const draw = () => {
+    tRC(row, ntSwatches(c, (v, done) => { c = v; if (done) draw(); }), h('button', { type: 'submit', class: 'nt-b pri' }, edit ? 'Save' : 'Add'));
+    const L = ntLabels(); list.hidden = !L.length; list.style.display = L.length ? '' : 'none';
+    tRC(list, L.map((n) => { const x = h('span', { class: 'nt-chip' }, h('b', null, n.title)); ntColor(x, n.c); return h('div', null, x,
+      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Edit ${n.title}`, onclick: () => { edit = n; c = n.c; nm.value = n.title; draw(); nm.focus(); } }, 'Edit'),
+      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Remove ${n.title}`, onclick: () => { NT.all.forEach((k) => { if (k.sp === 'lbl' && !k.del && !!k.f === ntF() && ntSame(k.title, n.title)) { k.del = true; ntTouch(k); } }); if (edit === n) { edit = null; nm.value = ''; c = ''; } ntLabelBar(box); draw(); } }, 'Remove')); }));
+  };
+  const save = (e) => {
+    e.preventDefault(); const t = nm.value.trim().replace(/^\+\s*/, ''); if (!t) { nm.focus(); return; }
+    if ([...ntBase().map((x) => x[0]), ...ntLabels().filter((n) => n !== edit).map((n) => n.title)].some((x) => ntSame(x, t))) { vToast('You already have that label'); return; }
+    let n = edit; if (!n) { n = { id: `lbl-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, sp: 'lbl', f: ntF() ? 1 : 0, at: Date.now() }; NT.all.push(n); }
+    n.title = t; n.c = c; ntTouch(n); ntLabelBar(box); ntPopClose();
+  };
+  draw(); p.append(h('form', { onsubmit: save }, nm, row), list); document.body.append(p); const b = btn.getBoundingClientRect();
+  p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`; nm.focus({ preventScroll: true });
+}
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nt-pop, .nt-chip')) ntPopClose(); });
 document.addEventListener('selectionchange', () => { const ed = ntEd(), s = document.getSelection(); if (ed && s.rangeCount && ed.contains(s.anchorNode)) NT.range = s.getRangeAt(0).cloneRange(); });
 
@@ -360,7 +390,7 @@ function ntMount(force) {
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
       h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
-        ntF() ? [['Injury', 'r'], [isBB(sp) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(sp) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']].map(([t, c]) => tools(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)) : null,
+        (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
       : h('p', { class: 'empty' }, 'No notes yet. Start one with + New Note.')), lk));
   tRC(root, NT.shell); ntLook(); if (hadFocus && ed) ed.focus();
