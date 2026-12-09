@@ -28,6 +28,10 @@ document.head.append(h('style', null, `
   .nt-ed h2 { font-size: 1.12rem; font-weight: 700; margin: 18px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } .nt-ed h3 { font-size: 1rem; font-weight: 700; margin: 12px 0 2px; } .nt-ed > :first-child { margin-top: 0; }
   .nt-ed { --lg: 25px; } .nt-ed[data-lg=s] { --lg: 18px; } .nt-ed[data-lg=l] { --lg: 33px; } .nt-ed[data-lg=xl] { --lg: 42px; }
   .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; }
+  .nt-ed .nt-tm { display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin: 0 2px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; line-height: 1; user-select: all; }
+  .nt-tp { width: 330px; } .nt-tp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-height: 300px; overflow-y: auto; } .nt-tp-i { --lg: 22px; display: flex; align-items: center; gap: 7px; border: 0; background: none; padding: 5px 6px; border-radius: 8px; font: inherit; font-size: .85rem; color: var(--fg); cursor: pointer; text-align: left; } .nt-tp-i:hover { background: var(--item); }
+  .nt-tp-i .nt-tm { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 3px; border-radius: 99px; font-size: .5rem; font-weight: 800; color: #fff; background: var(--k1); border: 2px solid var(--k2); box-sizing: border-box; flex: none; }
+  .nt-tp-s { display: flex; align-items: center; gap: 5px; border-top: 1px solid var(--line); padding-top: 8px; } .nt-tp-s span { font-size: .75rem; font-weight: 700; color: var(--muted); margin-right: auto; } .nt-tp-s .nt-b { padding: 4px 8px; font-size: .78rem; } .nt-tp-s .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nt-ed h3[data-pid] { font-weight: 400; } .nt-ed h3[data-pid] b { font-weight: 700; }
   .nt-ed span[data-s=s] { font-size: .85rem; } .nt-ed span[data-s=m] { font-size: 1rem; } .nt-ed span[data-s=l] { font-size: 1.25rem; } .nt-ed span[data-s=xl] { font-size: 1.6rem; }
   .nt-szp { flex-direction: column; align-items: stretch; gap: 6px; } .nt-szp > div { display: flex; gap: 6px; align-items: center; } .nt-szp > div > span { width: 92px; font-size: .78rem; font-weight: 700; color: var(--muted); } .nt-szp .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -89,9 +93,10 @@ function ntClean(src) {
   src.childNodes.forEach((n) => {
     if (n.nodeType === 3) { out.append(n.data); return; }
     if (n.nodeType !== 1) return;
-    const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip'), sz = n.tagName === 'SPAN' && !chip && /^(s|m|l|xl)$/.test(n.getAttribute('data-s') || '');
-    if (!ok || (n.tagName === 'SPAN' && !chip && !sz)) { out.append(kids); return; }
+    const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip'), sz = n.tagName === 'SPAN' && !chip && /^(s|m|l|xl)$/.test(n.getAttribute('data-s') || ''), tm = n.tagName === 'SPAN' && n.classList.contains('nt-tm') && /^[\w&.' -]{1,10}$/.test(n.getAttribute('data-t') || '');
+    if (!ok || (n.tagName === 'SPAN' && !chip && !sz && !tm)) { out.append(kids); return; }
     if (sz) { const e = document.createElement('span'); e.setAttribute('data-s', n.getAttribute('data-s')); e.append(kids); out.append(e); return; }
+    if (tm) { const e = document.createElement('span'); e.className = 'nt-tm'; e.setAttribute('data-t', n.getAttribute('data-t')); e.textContent = n.getAttribute('data-t'); out.append(e); return; }
     const e = document.createElement(n.tagName); e.append(kids);
     ok.forEach((a) => { let v = n.getAttribute(a); if (v == null) return; if (a === 'class') v = chip ? 'nt-chip' : v.split(/\s+/).filter((c) => c === 'nt-row' || c === 'nt-bet').join(' '); if (v !== '' || a === 'data-c') e.setAttribute(a, v); });
     out.append(e);
@@ -111,6 +116,9 @@ function ntHydrate(ed) {
     }
     const l = x.lastChild; if (!l || l.nodeType !== 3 || !/\s$/.test(l.data)) x.append(' ');
   });
+  ed.querySelectorAll('.nt-tm').forEach((x) => { const i = TI(x.dataset.t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
+  ed.querySelectorAll('h2[data-g]').forEach((x) => { if (x.querySelector('.nt-tm')) return; const g = vGames(S.sport).find((k) => String(k.game_id) === x.dataset.g); if (!g) return;
+    const plain = `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`; if (x.textContent.trim() === plain) x.replaceWith(ntGameH2(g)); });
   ed.dataset.lg = tStore.get('ml-notes-logo', 'm');
 }
 function ntLoad(ed, html) { const d = new DOMParser().parseFromString(html || '', 'text/html'); ed.replaceChildren(ntClean(d.body)); ntHydrate(ed); }
@@ -163,10 +171,32 @@ function ntFlash(cs) { cs.forEach((c) => c.classList.add('flash')); if (cs[0]) c
 function ntNeed() { if (!ntCur()) ntMake('Notes', ''); return ntEd(); }
 // last block of the section that starts at heading el (stops at the next heading of the same or higher level)
 function ntSecEnd(el, lvl) { let e = el; while (e.nextSibling && !(/^H[23]$/.test(e.nextSibling.tagName || '') && Number(e.nextSibling.tagName[1]) <= lvl)) e = e.nextSibling; return e; }
+// team circles you can put anywhere in a note (game headings get them automatically)
+function ntTm(t) { const i = TI(t), x = h('span', { class: 'nt-tm', 'data-t': t }, t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); return x; }
+const ntGameH2 = (g) => h('h2', { 'data-g': String(g.game_id) }, ntTm(g.away_team), ` ${TI(g.away_team).nick || g.away_team} @ `, ntTm(g.home_team), ` ${TI(g.home_team).nick || g.home_team}`);
+function ntTeamPut(t) {
+  const ed = ntEd(); if (!ed) return; const x = ntTm(t);
+  const at = ntCursor(); if (at) ntPut(at, [x]); else ed.append(h('div', null, x, ' '));
+  ed.focus(); const r = document.createRange(), z = getSelection(); r.selectNode(x.nextSibling || x); r.collapse(false); z.removeAllRanges(); z.addRange(r); ntSetR(r.cloneRange()); ntSaveEd();
+}
+function ntTeamsPop(btn) {
+  const open = document.querySelector('.nt-tp'); ntPopClose(); if (open) return;
+  const sp = S.sport, seen = new Set();
+  vGames(sp).forEach((g) => { seen.add(g.home_team); seen.add(g.away_team); });
+  const all = [...seen].filter(Boolean).map((t) => ({ t, n: TI(t).nick || t, f: `${t} ${TI(t).name || ''} ${TI(t).nick || ''}`.toLowerCase() })).sort((a, b) => (a.n < b.n ? -1 : 1));
+  const grid = h('div', { class: 'nt-tp-g' }), big = all.length > 40;
+  const draw = (q) => { const w = q.trim().toLowerCase(), L = all.filter((x) => !w || x.f.includes(w)).slice(0, big ? 48 : 99);
+    tRC(grid, L.length ? L.map((x) => h('button', { type: 'button', class: 'nt-tp-i', title: TI(x.t).name || x.n, onmousedown: ntKeep, onclick: () => ntTeamPut(x.t) }, ntTm(x.t), h('span', null, x.n))) : h('p', { class: 'nt-lm-e' }, 'No teams match')); };
+  const q = h('input', { class: 'nt-q', placeholder: 'Find a team', 'aria-label': 'Find a team', autocomplete: 'off', oninput: () => draw(q.value) });
+  const lg = tStore.get('ml-notes-logo', 'm'), sz = h('div', { class: 'nt-tp-s' }, h('span', null, 'Circle Size'), NT_LG.map(([k, t]) => h('button', { type: 'button', class: 'nt-b', 'aria-pressed': String(lg === k), onmousedown: ntKeep,
+    onclick: (e) => { tStore.set('ml-notes-logo', k); const ed = ntEd(); if (ed) ed.dataset.lg = k; e.currentTarget.parentElement.querySelectorAll('.nt-b').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, t)));
+  const p = h('div', { class: 'nt-pop nt-lm nt-tp', role: 'group', 'aria-label': 'Team circles' }, h('div', { class: 'nt-lm-h' }, 'Teams'), big ? q : null, grid, sz);
+  draw(''); ntPlace(p, btn); if (big) q.focus({ preventScroll: true });
+}
 function ntGameHead(g, quiet) {
   const ed = ntNeed(), id = String(g.game_id);
   let x = [...ed.querySelectorAll('h2[data-g]')].find((e) => e.dataset.g === id);
-  if (!x) { x = h('h2', { 'data-g': id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`); ed.append(x, h('div', null, h('br'))); if (!quiet) ntSaveEd(); }
+  if (!x) { x = ntGameH2(g); ntHydrate(ed); ed.append(x, h('div', null, h('br'))); if (!quiet) ntSaveEd(); }
   return x;
 }
 function ntPlayerHead(it) {
@@ -540,7 +570,7 @@ function ntGame(sp, g) {
     return [hd(t), a.map(([l, v]) => R(`${t} ${l}`, v, { t: l })), rows.slice(0, 5).map(([l, v]) => R(`${t} ${l}`, v, { t: l }))];
   }) }[tab];
   return [h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({}) }, '‹ All Games'),
-    h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h2', { 'data-g': String(g.game_id) }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), 2, () => ntGameHead(g, true)) }, '+ Game')),
+    h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(ntGameH2(g), 2, () => ntGameHead(g, true)) }, '+ Game')),
     h('div', { class: 'nt-tabs' }, tabs.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === tab), onclick: () => { NT.look.tab = x; ntLook(); } }, x))), body()];
 }
 const ntGameBtn = (g) => h('button', { type: 'button', class: 'nt-i', onclick: () => { ntQ('.nt-q').value = ''; ntGo({ g }); } }, badge(g.away_team, 'sm'), badge(g.home_team, 'sm'), h('span', null, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('small', null, dayTxt(kickDate(g))));
@@ -560,7 +590,7 @@ function ntLook() {
 // ---------------------------------------------------------------- page
 function ntMake(title, grp, games) {
   const n = { id: `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, sp: S.sport, title, grp: grp || '', html: '', at: Date.now(), ts: Date.now(), ...(ntF() ? { f: 1 } : {}) };
-  if (games) n.html = games.map((g) => h('div', null, h('h2', { 'data-g': g.game_id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('div', null, h('br'))).innerHTML).join('');
+  if (games) n.html = games.map((g) => h('div', null, ntGameH2(g), h('div', null, h('br'))).innerHTML).join('');
   NT.all.push(n); NT.open[ntK()] = n.id; ntSetR(null); ntMount(true); ntTouch(n);
 }
 // same matchup grade as the game page's Players tab
@@ -619,7 +649,7 @@ function ntMount(force) {
     h('div', { class: 'nt-bar' }, L.length ? pick : null, h('button', { type: 'button', class: 'nt-b pri', onclick: tog(ntNewMenu) }, '+ New Note'), n ? del : null, h('button', { type: 'button', class: 'nt-b', onclick: tog(ntSettings) }, 'Sync')), menu,
     h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible; position: relative' }, n ? [
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
-      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'),
+      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'), tools(['Teams', h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntTeamsPop(e.currentTarget), 'Add a team circle'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
