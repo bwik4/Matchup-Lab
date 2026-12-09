@@ -144,8 +144,6 @@ The NBA Fantasy page can load your private ESPN league: My Team, Matchup, Waiver
 `nbaProjections()` / `nbaValues()` in `index.html`, scored with your league's own scoring settings.
 Trade values count starters fully and bench players at half, so a trade that fills a thin position can help both teams.
 
-## Lift Lab
-
 ## Notes
 
 `notes.js` is the Notes and Fantasy Notes pages. Notes are saved in the browser, and sync only to a private repo (never this one).
