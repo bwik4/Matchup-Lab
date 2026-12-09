@@ -223,10 +223,82 @@ function nlStrength(X, me) {
     h('p', { class: 'note' }, `Your starters' per-game ${FMT_NAME[S.fmt]} baseline at each spot, compared with the other ${n - 1} teams' starters.`));
 }
 
+// ---------- Who should I start? (pick any players, get them ranked) ----------
+S.ssPick = (() => { try { return JSON.parse(localStorage.getItem('ml-ss-pick') || '[]'); } catch (e) { return []; } })();
+S.ssN = 1;
+const nlSsSave = () => { try { localStorage.setItem('ml-ss-pick', JSON.stringify(S.ssPick)); } catch (e) { /* private mode */ } };
+document.head.append(h('style', null, `
+  .ssx { display: grid; gap: 12px; } .ssx-in { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ssx-in input, .ssx-in select { font: inherit; font-size: 16px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); }
+  .ssx-in input { flex: 1 1 220px; min-width: 0; } .ssx-in select { flex: 0 1 220px; max-width: 100%; }
+  .ssx-sug { display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; } .ssx-sug[hidden] { display: none; }
+  .ssx-sug button { font: inherit; text-align: left; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; } .ssx-sug button:hover { background: var(--item); } .ssx-sug small { margin-left: auto; color: var(--muted); }
+  .ssx-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ssx-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 11px; border-radius: 999px; background: var(--soft); font-size: .88rem; font-weight: 600; }
+  .ssx-chip button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: .95rem; padding: 0 4px; }
+  .ssx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; } .ssx-grid .fx-ss { padding: 16px 18px; } .ssx-grid .fx-ss h3 { font-size: 1.3rem; margin: 8px 0 6px; } .ssx-grid .fx-ss-nums b { font-size: 1.15rem; }
+  .ssx-v { font-size: 1.05rem; line-height: 1.45; margin: 0; } .ssx-v b { color: var(--accent); }
+`));
+function nlStartSitPicker(X, me) {
+  const all = [...X.rostered, ...X.fa].filter((p) => p.position !== 'D/ST' || true);
+  const byId = new Map(all.map((p) => [String(p.espn_id), p]));
+  S.ssPick = S.ssPick.filter((id) => byId.has(id));
+  const ps = S.ssPick.map((id) => byId.get(id));
+  const add = (p) => { const id = String(p.espn_id); if (!S.ssPick.includes(id)) { S.ssPick = [...S.ssPick, id]; nlSsSave(); render(); } };
+  const sug = h('div', { class: 'ssx-sug', hidden: true });
+  const q = h('input', { type: 'search', placeholder: 'Search any player to add', 'aria-label': 'Search players', autocomplete: 'off', oninput: () => {
+    const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = w.length && q.value.trim().length > 1 ? all.filter((p) => !S.ssPick.includes(String(p.espn_id)) && w.every((x) => String(p.player).toLowerCase().includes(x))).sort((a, b) => (b.now || 0) - (a.now || 0)).slice(0, 6) : [];
+    sug.hidden = !hits.length;
+    sug.replaceChildren(...hits.map((p) => h('button', { type: 'button', onclick: () => add(p) }, h('b', null, p.player), h('span', { class: 'muted' }, `${p.position} · ${p.pro_team}`),
+      h('small', null, p.team_id === me ? 'Your team' : p.fa ? 'Free agent' : nlTeam(p.team_id).abbrev || ''))));
+  } });
+  const mine = (X.byTeam.get(me) || []).filter((p) => p.slot !== 'IR' && !S.ssPick.includes(String(p.espn_id))).sort((a, b) => NL_SLOT_ORDER.indexOf(a.slot) - NL_SLOT_ORDER.indexOf(b.slot));
+  const pick = h('select', { 'aria-label': 'Add from your team', onchange: (e) => { const p = byId.get(e.target.value); if (p) add(p); } },
+    h('option', { value: '' }, '+ From your team'), ...mine.map((p) => h('option', { value: p.espn_id }, `${p.player} · ${p.position}`)));
+  const chips = h('div', { class: 'ssx-chips' }, ...ps.map((p) => h('span', { class: 'ssx-chip' }, `${p.player} (${p.position})`,
+    h('button', { type: 'button', 'aria-label': `Remove ${p.player}`, onclick: () => { S.ssPick = S.ssPick.filter((x) => x !== String(p.espn_id)); nlSsSave(); render(); } }, '✕'))),
+    ps.length ? h('button', { type: 'button', class: 'more', onclick: () => { S.ssPick = []; nlSsSave(); render(); } }, 'Clear') : null);
+  const out = [h('h2', { class: 'fx-h' }, 'Who Should I Start?'), h('div', { class: 'ssx' }, h('div', { class: 'ssx-in' }, q, pick), sug, chips)];
+  if (ps.length < 2) { out.push(h('p', { class: 'note' }, 'Add 2 or more players to get a start/sit call.')); return out; }
+  // score: ESPN's projection and the site's, averaged when both exist
+  const rows = ps.map((p) => {
+    const site = nlSiteProj(p), espn = p.proj, gone = p.bye || ['Out', 'IR', 'Susp'].includes(p.status);
+    const score = p.played ? -1 : gone ? 0 : (espn != null && site != null ? (espn + site) / 2 : espn != null ? espn : site != null ? site : 0);
+    return { p, site, espn, score, gone };
+  }).sort((a, b) => b.score - a.score);
+  const N = Math.min(Math.max(1, S.ssN), rows.length - 1);
+  out.push(h('div', { class: 'ssx-in' }, h('span', { class: 'muted' }, 'Spots to fill'),
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Spots to fill' }, ...Array.from({ length: rows.length - 1 }, (_, i) => i + 1).slice(0, 5).map((k) =>
+      h('button', { type: 'button', 'aria-pressed': String(k === N), onclick: () => { S.ssN = k; render(); } }, `Start ${k}`)))));
+  const st = rows.slice(0, N), sit = rows.slice(N), gap = st.length && sit.length ? st[st.length - 1].score - sit[0].score : 0;
+  const nm = (r) => r.p.player, list = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+  out.push(h('p', { class: 'ssx-v' }, 'Start ', h('b', null, list(st.map(nm))), ` over ${list(sit.map(nm))}.`,
+    gap < 1 && sit.length && !sit[0].gone ? h('span', { class: 'muted' }, ` Close call: within ${show(fp1(gap))} points, so go with your gut or the later game news.`) : null));
+  const why = (r) => { const p = r.p, e = nlEase(p.oppRank), bits = [];
+    if (p.played) return 'Already played this week.';
+    if (p.bye) return 'On bye this week.';
+    if (['Out', 'IR', 'Susp'].includes(p.status)) return `Listed ${p.status === 'Susp' ? 'suspended' : p.status}, so he won't play.`;
+    try { const up = p.pid && tUni('nfl').byPid.get(p.pid), av = up && tAvail('nfl', up); if (av && av.boost >= 1.2 && av.gone && av.gone.length) bits.push(`${av.gone[0]} is out, so he takes over that workload`); } catch (er) { /* */ }
+    if (p.status) bits.push(`listed ${p.status === 'Q' ? 'questionable' : p.status === 'D' ? 'doubtful' : p.status}`);
+    if (e) bits.push(`${e.toLowerCase()} matchup (${nlHA(p)} is ${ordinal(p.oppRank)} vs ${p.position}s)`);
+    if (p.L3 != null && p.avg != null) bits.push(p.L3 > p.avg + 2 ? `hot lately: ${show(fp1(p.L3))} over his last 3` : p.L3 < p.avg - 2 ? `cooled off: ${show(fp1(p.L3))} over his last 3` : `steady: ${show(fp1(p.L3))} over his last 3`);
+    return bits.length ? `${bits.join(', ').replace(/^./, (c) => c.toUpperCase())}.` : ''; };
+  out.push(h('div', { class: 'ssx-grid' }, ...rows.map((r, i) => { const on = i < N, p = r.p;
+    return h('div', { class: `fx-ss${on ? ' on' : ''}` },
+      h('div', { class: 'fx-ss-top' }, h('span', { class: `fx-tag${on ? ' on' : ''}` }, `${on ? 'Start' : 'Sit'} · #${i + 1}`), h('small', null, `${p.position} · ${p.pro_team} ${nlHA(p)}`)),
+      h('h3', null, p.player),
+      h('div', { class: 'fx-ss-nums' }, h('div', null, h('b', null, p.played ? '—' : show(fp1(r.score))), h('small', null, 'Proj')), h('div', null, h('b', null, show(fp1(r.espn))), h('small', null, 'ESPN')),
+        h('div', null, h('b', null, show(fp1(r.site))), h('small', null, 'Site')), h('div', null, h('b', null, show(fp1(p.L3))), h('small', null, 'Last 3'))),
+      h('p', null, why(r)));
+  })), h('p', { class: 'note' }, `Proj is the average of ESPN's projection and the site's (${FMT_NAME[S.fmt]}) when both exist. Byes, Out and IR count as 0.`));
+  return out;
+}
+
 // ---------- Start / Sit + waivers + trades on one page ----------
 function nlSiteProj(p) { if (!p.pid) return null; try { const up = tUni('nfl').byPid.get(p.pid); const pr = up ? tProject('nfl', up, fpKey()) : null; return pr ? pr.proj : null; } catch (e) { return null; } }
 function nlTabDecide(X, me) {
   const L = DATA.nl, mine = X.byTeam.get(me) || [], out = [];
+  try { out.push(...nlStartSitPicker(X, me)); } catch (e) { console.error(e); }
   // the closest call in your lineup: a recommended swap, or else your flex vs the best bench player who could play there
   const best = nlLineup(mine, L.info.slots), curStart = mine.filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played);
   const bIn = best.start.find((x) => !curStart.includes(x.p)), bOut = curStart.find((p) => !best.start.some((x) => x.p === p));
@@ -254,7 +326,7 @@ function nlTabDecide(X, me) {
       h('div', { class: 'fx-ss-nums' }, h('div', null, h('b', null, show(fp1(nlSiteProj(p)))), h('small', null, `Site proj (${FMT_NAME[S.fmt]})`)),
         h('div', null, h('b', null, show(fp1(p.proj))), h('small', null, 'ESPN proj')), h('div', null, h('b', null, show(fp1(p.L3))), h('small', null, 'Last 3 avg')), h('div', null, h('b', null, show(fp1(p.avg))), h('small', null, 'Season avg'))),
       h('p', null, why(p, on)));
-    out.push(h('h2', { class: 'fx-h' }, `Start / Sit · ${slot} spot`),
+    out.push(h('h2', { class: 'fx-h' }, `Closest Call In Your Lineup · ${slot} spot`),
       h('div', { class: 'fx-ssgrid' }, card(start, true), h('div', { class: 'fx-gap' }, h('b', null, `${gap >= 0 ? '+' : ''}${gap}`), h('small', null, `ESPN proj gap · lean ${start.player.split(' ').slice(-1)[0]}`)), card(sit, false)));
   } else out.push(h('h2', { class: 'fx-h' }, 'Start / Sit'), h('p', { class: 'note' }, 'No close calls left in your lineup this week.'));
   // waiver wire
