@@ -303,7 +303,7 @@ function ntItem(it, txt, val, rk, n, pre) {
     pre, h('span', null, txt), h('b', null, val), rk != null ? vRkPill(rk, n) : null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${txt} to notes`, onclick: () => ntAdd([it]) }, '+'));
 }
 const ntStat = (sp, k) => tTitle(vStatLbl(sp, k));
-const ntDay = (sp, r) => (isBB(sp) ? dayLabel(String(r.date)).replace(/^\w+,? /, '') : `Wk ${r.week}`);
+const ntDay = (sp, r) => (isBB(sp) ? String(r.date).slice(5, 10).split('-').map(Number).join('/') : `Wk ${r.week}`);
 function ntLine(sp, pos, r) {
   const n = (k) => Number(r[k]) || 0, o = [];
   if (isBB(sp)) return `${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast, ${n('fg3m')} 3PM, ${Math.round(n('min'))} min`;
