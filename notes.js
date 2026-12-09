@@ -102,7 +102,11 @@ function ntHydrate(ed) {
   ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); });
   ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
   ed.querySelectorAll('h3[data-pid]').forEach((x) => {
-    if (!x.querySelector('b')) { const b = h('b'); b.append(...x.childNodes); x.append(b); }
+    if (![...x.children].some((c) => c.tagName === 'B')) { // name in bold (older notes had the whole line as plain text)
+      const lead = []; for (const c of [...x.childNodes]) { if (c.nodeType === 1 && c.classList.contains('nt-chip')) break; lead.push(c); }
+      const t = lead[lead.length - 1]; if (t && t.nodeType === 3 && /\s$/.test(t.data)) { const k = t.data.replace(/\s+$/, '').length; if (k) t.splitText(k); else lead.pop(); }
+      if (lead.length) { const b = h('b'); x.prepend(b); b.append(...lead); }
+    }
     const l = x.lastChild; if (!l || l.nodeType !== 3 || !/\s$/.test(l.data)) x.append(' ');
   });
   ed.dataset.lg = tStore.get('ml-notes-logo', 'm');
@@ -176,9 +180,46 @@ function ntRowAfter(head) {
   const n = head.nextSibling; if (n && n.classList && n.classList.contains('nt-row')) return n;
   const r = h('div', { class: 'nt-row' }); head.after(r); return r;
 }
+// the cursor saved as a count of characters into the note, so it survives the page redrawing the editor
+// (a browser moves a saved cursor out of anything that gets removed from the page)
+function ntPos(ed, c, o) {
+  let n = 0, hit = null;
+  const walk = (e) => {
+    for (let i = 0; i <= e.childNodes.length; i++) {
+      if (e === c && i === o) { hit = n; return true; }
+      if (i === e.childNodes.length) break;
+      const k = e.childNodes[i];
+      if (k.nodeType === 3) { if (k === c) { hit = n + o; return true; } n += k.data.length; }
+      else if (k.nodeType === 1) { if (k.classList.contains('nt-chip') || k.tagName === 'BR') n += 1; else { n += 1; if (walk(k)) return true; n += 1; } }
+    }
+    return false;
+  };
+  walk(ed); return hit;
+}
+function ntAt(ed, pos) {
+  let n = 0, res = null;
+  const walk = (e) => {
+    for (let i = 0; i < e.childNodes.length; i++) {
+      const k = e.childNodes[i];
+      if (k.nodeType === 3) { if (pos >= n && pos <= n + k.data.length) { res = [k, pos - n]; return true; } n += k.data.length; continue; }
+      if (n === pos) { res = [e, i]; return true; }
+      if (k.nodeType === 1) { if (k.classList.contains('nt-chip') || k.tagName === 'BR') n += 1; else { n += 1; if (walk(k)) return true; n += 1; } }
+    }
+    if (n === pos) { res = [e, e.childNodes.length]; return true; }
+    return false;
+  };
+  walk(ed); return res;
+}
+function ntSetR(r) {
+  NT.range = r; const ed = ntEd();
+  if (!r || !ed || !ed.contains(r.endContainer)) { if (!r) NT.pos = null; return; }
+  NT.pos = ntPos(ed, r.endContainer, r.endOffset); NT.posId = ed.dataset.id;
+}
 // where the typing cursor is (or last was) in the open note, else null
 function ntCursor() {
-  const ed = ntEd(), r = NT.range; if (!ed || !r || !ed.contains(r.startContainer)) return null;
+  const ed = ntEd(); let r = NT.range; if (!ed) return null;
+  if ((!r || !ed.contains(r.startContainer)) && NT.pos != null && NT.posId === ed.dataset.id) { const a = ntAt(ed, NT.pos); if (a) { r = document.createRange(); r.setStart(a[0], a[1]); r.collapse(true); NT.range = r; } }
+  if (!r || !ed.contains(r.startContainer)) return null;
   const o = r.cloneRange(); o.collapse(false); if (!ed.contains(o.startContainer)) return null;
   const c = (o.startContainer.nodeType === 1 ? o.startContainer : o.startContainer.parentElement).closest('.nt-chip'); if (c) { o.setStartAfter(c); o.collapse(true); }
   return o;
@@ -195,9 +236,9 @@ function ntHeadAt(x, lvl) {
     while (inl(at) && inl(at.nextSibling)) at = at.nextSibling;
     at.after(x, gap); if (blank) at.remove();
   }
-  ntHydrate(ed); NT.range = document.createRange();
-  if (x.dataset.pid && x.lastChild && x.lastChild.nodeType === 3) NT.range.setStart(x.lastChild, x.lastChild.data.length); else NT.range.setStart(gap, 0);
-  return true;
+  ntHydrate(ed); const nr = document.createRange();
+  if (x.dataset.pid && x.lastChild && x.lastChild.nodeType === 3) nr.setStart(x.lastChild, x.lastChild.data.length); else nr.setStart(gap, 0);
+  ntSetR(nr); return true;
 }
 function ntAddHead(x, lvl, other) {
   const ed = ntNeed(), r = ntCursor(); let cur = r && ntHeadOf(ed, r.startContainer === ed ? ed.childNodes[Math.max(0, r.startOffset - 1)] : r.startContainer);
@@ -240,19 +281,21 @@ function ntPut(range, cs) {
   range.deleteContents();
   let at = range.startContainer; // never inside a heading: go to the line under it
   const hd = (at.nodeType === 1 ? at : at.parentElement).closest('.nt-ed h2, .nt-ed h3');
-  if (hd && (hd.dataset.pid || cs[0].dataset.c === 'inj')) { // on a player's line: right after the name, same line
-    const nm = (at.nodeType === 1 ? at : at.parentElement).closest('b'); if (nm && hd.contains(nm)) { range.setStartAfter(nm); range.collapse(true); }
+  if (hd) { // on a heading's line (player or game): right where the cursor is, same line, never inside the name
+    const nm = (at.nodeType === 1 ? at : at.parentElement).closest('b'); if (nm && hd.contains(nm) && nm.parentNode === hd) { range.setStartAfter(nm); range.collapse(true); }
     range.insertNode(f);
   }
-  else if (hd) ntRowAfter(hd).append(f);
   else if (at === ed) { const row = h('div', { class: 'nt-row' }, f); ed.insertBefore(row, ed.childNodes[range.startOffset] || null); }
   else { const br = at.nodeType === 1 && at.childNodes.length === 1 && at.firstChild.tagName === 'BR' ? at.firstChild : null; if (br) br.replaceWith(f); else range.insertNode(f); }
-  const r = document.createRange(); r.setStart(last, 1); r.collapse(true); NT.range = r;
+  const r = document.createRange(); r.setStart(last, 1); r.collapse(true); ntSetR(r);
 }
 function ntPoint(x, y) {
   let r = null;
   if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } } else if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
-  const ed = ntEd(); if (!r || !ed.contains(r.startContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
+  const ed = ntEd();
+  const line = [...ed.children].find((c) => { const b = c.getBoundingClientRect(); return y >= b.top && y <= b.bottom; });
+  if (line && (!r || !line.contains(r.startContainer))) { const b = line.getBoundingClientRect(); r = document.createRange(); r.selectNodeContents(line); r.collapse(x > b.left + 40); }
+  if (!r || !ed.contains(r.startContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
   const c = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.nt-chip'); if (c) { if (c === NT.drag) return null; r.setStartAfter(c); }
   if (r.startContainer.nodeType === 3) { const t = r.startContainer.data; let i = r.startOffset; if (i && /\S/.test(t[i - 1])) while (i < t.length && /\S/.test(t[i])) i++; r.setStart(r.startContainer, i); } // never split a word
   r.collapse(true); return r;
@@ -291,7 +334,7 @@ function ntSize(v) {
   const inSized = (n) => { const e = n.nodeType === 1 ? n : n.parentElement; const x = e && e.closest('span[data-s]'); return !!x && ed.contains(x); };
   if (!r.toString().trim() && !r.cloneContents().querySelector('.nt-chip')) { // empty line: what you type next uses the size
     const sp = h('span', { 'data-s': v }, '​'); r.collapse(true); r.insertNode(sp);
-    const k = document.createRange(); k.setStart(sp.firstChild, 1); k.collapse(true); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); NT.range = k; ntSaveEd(); return;
+    const k = document.createRange(); k.setStart(sp.firstChild, 1); k.collapse(true); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); ntSetR(k); ntSaveEd(); return;
   }
   const wrap = v !== 'm' || inSized(r.startContainer), f = r.extractContents();
   f.querySelectorAll('span[data-s]').forEach((x) => x.replaceWith(...x.childNodes));
@@ -300,7 +343,7 @@ function ntSize(v) {
   ed.querySelectorAll('span[data-s]').forEach((x) => { if (!x.textContent && !x.querySelector('.nt-chip')) x.remove(); });
   ntHydrate(ed);
   const k = document.createRange(); if (first && last && ed.contains(first) && ed.contains(last)) { k.setStartBefore(first); k.setEndAfter(last); } else { k.selectNodeContents(ed); k.collapse(false); }
-  ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); NT.range = k.cloneRange(); ntSaveEd();
+  ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); ntSetR(k.cloneRange()); ntSaveEd();
 }
 function ntSizePop(btn) {
   if (document.querySelector('.nt-szp')) { ntPopClose(); return; }
@@ -344,7 +387,7 @@ function ntLabelPop(btn, box) {
   p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`; nm.focus({ preventScroll: true });
 }
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nt-pop, .nt-chip')) ntPopClose(); });
-document.addEventListener('selectionchange', () => { const ed = ntEd(), s = document.getSelection(); if (ed && s.rangeCount && ed.contains(s.anchorNode)) NT.range = s.getRangeAt(0).cloneRange(); });
+document.addEventListener('selectionchange', () => { const ed = ntEd(), s = document.getSelection(); if (ed && s.rangeCount && ed.contains(s.anchorNode)) ntSetR(s.getRangeAt(0).cloneRange()); });
 
 // ---------------------------------------------------------------- lookup panel
 const ntMatchTxt = (g, t) => `${t} ${TI(t).name || ''} ${TI(t).nick || ''}`.toLowerCase();
@@ -434,7 +477,7 @@ function ntLook() {
 function ntMake(title, grp, games) {
   const n = { id: `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, sp: S.sport, title, grp: grp || '', html: '', at: Date.now(), ts: Date.now(), ...(ntF() ? { f: 1 } : {}) };
   if (games) n.html = games.map((g) => h('div', null, h('h2', { 'data-g': g.game_id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('div', null, h('br'))).innerHTML).join('');
-  NT.all.push(n); NT.open[ntK()] = n.id; NT.range = null; ntMount(true); ntTouch(n);
+  NT.all.push(n); NT.open[ntK()] = n.id; ntSetR(null); ntMount(true); ntTouch(n);
 }
 // same matchup grade as the game page's Players tab
 function ntGrade(sp, opp, pos) {
@@ -460,12 +503,13 @@ function ntSettings(box) {
 function ntMount(force) {
   const root = vRoot(), sp = S.sport, n = ntCur(), sig = `${ntK()}|${n ? n.id : ''}`; if (!root) return;
   if (!force && NT.shell && root.contains(NT.shell) && NT.sig === sig) return; // never redraw under the cursor
-  if (NT.sp !== ntK()) { NT.look = {}; NT.sel.clear(); NT.range = null; NT.sp = ntK(); } NT.sig = sig;
-  ntPopClose(); const keepQ = (ntQ('.nt-q') || {}).value || '', hadFocus = document.activeElement === ntEd(), old = ntEd(), was = old && n && old.dataset.id === n.id && ntHtml(old) === n.html && ntCursor() ? ntPath(old, ntCursor()) : null;
+  if (NT.sp !== ntK()) { NT.look = {}; NT.sel.clear(); ntSetR(null); NT.sp = ntK(); } NT.sig = sig;
+  ntPopClose(); const old = ntEd() || NT.edEl, keepQ = (ntQ('.nt-q') || {}).value || '', hadFocus = !!old && document.activeElement === old, R = NT.range;
+  const was = old && n && R && old.dataset.id === n.id && old.contains(R.startContainer) && ntHtml(old) === n.html ? ntPath(old, R) : null;
   const L = ntSheets(sp), gr = new Map(); L.forEach((x) => { const k = x.grp || 'Notes'; if (!gr.has(k)) gr.set(k, []); gr.get(k).push(x); });
   const menu = h('div', { class: 'nt-new', hidden: true }), tools = (t, f, l) => h('button', { type: 'button', class: 'nt-b', 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
   const tog = (f) => () => { const same = menu.dataset.k === f.name && !menu.hidden; menu.hidden = same; menu.dataset.k = f.name; if (!same) f(menu); };
-  const pick = h('select', { 'aria-label': 'Note', onchange: (e) => { NT.open[ntK()] = e.target.value; NT.range = null; ntStore(); ntMount(true); } }, [...gr].map(([k, a]) => h('optgroup', { label: k }, a.map((x) => h('option', { value: x.id, selected: n && x.id === n.id }, x.title || 'Untitled')))));
+  const pick = h('select', { 'aria-label': 'Note', onchange: (e) => { NT.open[ntK()] = e.target.value; ntSetR(null); ntStore(); ntMount(true); } }, [...gr].map(([k, a]) => h('optgroup', { label: k }, a.map((x) => h('option', { value: x.id, selected: n && x.id === n.id }, x.title || 'Untitled')))));
   const cmd = (c, v) => () => { ntEd().focus(); document.execCommand(c, false, v); ntSaveEd(); };
   const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd, onblur: () => setTimeout(ntHere), onfocus: () => document.querySelectorAll('.nt-here').forEach((x) => x.remove()),
     onpaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); },
@@ -480,7 +524,7 @@ function ntMount(force) {
       const hd = ntHeadOf(ed, r.startContainer), own = hd && hd.dataset.pid, cs = Array.isArray(d) ? d.map((it) => ntChip(it, it.pid && own !== String(it.pid))) : [d];
       ntPut(r, cs); ntSaveEd(); ntFlash(cs); if (Array.isArray(d) && NT.sel.size) { NT.sel.clear(); ntLook(); }
     } });
-  if (ed) ntLoad(ed, n.html);
+  if (ed) { ntLoad(ed, n.html); const fixed = ntHtml(ed); if (fixed !== n.html) { n.html = fixed; ntStore(); } NT.edEl = ed; } // older notes get updated to the newest layout
   const q = h('input', { type: 'search', class: 'nt-q', placeholder: 'Search a game, team or player', 'aria-label': 'Look up stats', oninput: ntLook }); q.value = keepQ;
   const sw = h('div', { class: 'nt-addas' }), drawSw = () => tRC(sw, 'Add As', ntSwatches(NT.c, (v, done) => { NT.c = v; if (done) drawSw(); })); drawSw();
   const lk = h('div', { class: 'card nt-lk' }, h('button', { type: 'button', class: 'nt-b nt-x', onclick: () => lk.classList.remove('open') }, 'Done'), q, sw, h('div', { class: 'nt-res' }));
@@ -495,7 +539,7 @@ function ntMount(force) {
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
       : h('p', { class: 'empty' }, 'No notes yet. Start one with + New Note.')), lk));
-  tRC(root, NT.shell); ntLook(); if (was && ed) NT.range = ntUnpath(ed, was); if (hadFocus && ed) { const r = NT.range; ed.focus(); if (was && r) { const z = getSelection(); z.removeAllRanges(); z.addRange(r); } } else ntHere();
+  tRC(root, NT.shell); ntLook(); if (was && ed) NT.range = ntUnpath(ed, was); if (ed && !(NT.range && ed.contains(NT.range.startContainer))) { NT.range = null; ntCursor(); } if (hadFocus && ed) { const r = NT.range; ed.focus(); if (was && r) { const z = getSelection(); z.removeAllRanges(); z.addRange(r); } } else ntHere();
 }
 VX.fnotes = VX.notes = function () {
   if (ntF() && !ntSheets(S.sport).length && !NT.all.some((n) => n.sp === S.sport && n.f)) {
