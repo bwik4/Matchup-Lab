@@ -363,8 +363,7 @@
       "label": "Section · \"Add As ‹ All Games MIN Vikings @…\"",
       "css": {
         "free": true,
-        "dx": -98,
-        "dy": -10,
+        "zoom": 100,
         "width": 100
       }
     },
