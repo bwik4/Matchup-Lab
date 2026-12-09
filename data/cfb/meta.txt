@@ -2,4 +2,4 @@ season=2026
 through_week=14
 upcoming_week=1
 fbs_teams=138
-built_at=2026-12-09T00:16:08+00:00
+built_at=2026-12-09T20:58:14+00:00
