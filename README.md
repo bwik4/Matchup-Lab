@@ -146,8 +146,6 @@ Trade values count starters fully and bench players at half, so a trade that fil
 
 ## Lift Lab
 
-`lift/` is a separate lifting tracker. Workouts are in `lift/data.json`; new ones are saved from the site using the same GitHub key as Edit mode.
-
 ## Notes
 
 `notes.js` is the Notes and Fantasy Notes pages. Notes are saved in the browser, and sync only to a private repo (never this one).
