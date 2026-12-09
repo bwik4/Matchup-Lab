@@ -350,39 +350,10 @@
     {
       "sp": "",
       "area": "",
-      "base": "div.nt > div.card",
-      "label": "Section · \"Saved On This Device B I • List …\"",
-      "css": {
-        "width": 89.86
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "div.nt > div.card.nt-lk",
-      "label": "Section · \"Add As ‹ All Games MIN Vikings @…\"",
-      "css": {
-        "free": true,
-        "zoom": 100,
-        "width": 100
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
       "base": "div.vx-root > div.stack",
       "label": "Section · \"Fantasy Notes NFL NBA + New Note…\"",
       "css": {
         "row": 14
-      }
-    },
-    {
-      "sp": "",
-      "area": "",
-      "base": "div.card > div.nt-tools",
-      "label": "Section · \"B I • List Heading Size Q O IR +…\"",
-      "css": {
-        "h": 146
       }
     }
   ],

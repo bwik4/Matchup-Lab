@@ -14,7 +14,8 @@
 V_PAGES.push('notes', 'fnotes'); NEW_VIEWS.push('notes', 'fnotes'); SPORT_VIEWS.nba.push('fnotes'); ['nba', 'cfb', 'cbb'].forEach((sp) => SPORT_VIEWS[sp].push('notes')); SWITCH_VIEWS.push('notes');
 
 document.head.append(h('style', null, `
-  .nt { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .nt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .ml { max-width: none; } /* Notes use the whole screen width */
   .nt-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .nt-bar select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); max-width: 100%; }
   .nt-b { font: inherit; font-size: .85rem; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 9px; padding: 7px 11px; cursor: pointer; } .nt-b:hover { background: var(--item); }
   .nt-b.pri { background: var(--accent); border-color: var(--accent); color: #fff; } .nt-b:disabled { opacity: .5; cursor: default; }
