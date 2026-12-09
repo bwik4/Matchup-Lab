@@ -48,6 +48,7 @@ document.head.append(h('style', null, `
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
   .nt-ed .nt-chip[data-c=inj] { background: none; border-color: transparent; padding: 0 1px; margin: 0; font-size: 1em; color: #d31f1f; } .nt-chip[data-c=inj] b, .nt-tools .nt-inj { font-weight: 800; } .nt-tools .nt-inj { color: #d31f1f; }
   .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
+  .nt-gr { display: block; font-size: .78rem; color: var(--muted); }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
   .nt-ll { display: grid; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 4px; } .nt-ll > div { display: flex; align-items: center; gap: 8px; padding: 4px 0; } .nt-ll .nt-b { padding: 4px 9px; } .nt-ll .nt-chip { margin-right: auto; cursor: default; overflow-wrap: anywhere; }
   .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
@@ -323,7 +324,7 @@ function ntPlayer(sp, pid) {
     h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, `${me.name} (${me.pos})`), 3, () => ntPlayerHead(me)) }, '+ Player')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
-    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
+    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
     h('h4', null, 'Game Log'), shown.map((r) => {
       const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, p.pos, r) };
       return ntItem(it, it.l, it.v, null, null, (() => { const i = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); i.checked = NT.sel.has(key); return i; })());
@@ -347,7 +348,7 @@ function ntGame(sp, g) {
   }), Players: () => T.map((t) => {
     const ps = U.players.filter((p) => p.team === t).sort((a, b) => tUsage(sp, b) - tUsage(sp, a)), cap2 = { QB: 2, RB: 3, WR: 5, TE: 2 };
     const list = isBB(sp) ? ps.slice(0, 10) : T_POS[sp].flatMap((pos) => ps.filter((p) => p.pos === pos).slice(0, cap2[pos]));
-    return [hd(t), list.map((p) => h('button', { type: 'button', class: 'nt-i', onclick: () => ntGo({ g, tab: 'Players', pid: p.pid }) }, h('span', null, `${p.name} (${p.pos})`), h('small', null, `${show(tAvg(p.logs, T_MAIN[p.pos]))} ${ntStat(sp, T_MAIN[p.pos])}`)))];
+    return [hd(t), list.map((p) => h('button', { type: 'button', class: 'nt-i', onclick: () => ntGo({ g, tab: 'Players', pid: p.pid }) }, h('span', null, `${p.name} (${p.pos})`, (() => { const o = t === T[0] ? T[1] : T[0], x = ntGrade(sp, o, p.pos); return x ? h('span', { class: 'nt-gr' }, `vs ${o} `, x) : null; })()), h('small', null, `${show(tAvg(p.logs, T_MAIN[p.pos]))} ${ntStat(sp, T_MAIN[p.pos])}`)))];
   }), Usage: () => T.map((t) => {
     const keys = teamKeys(t, 'l5'), rows = DATA.logs.filter((r) => r.team === t && keys.has(`${r.season}|${r.week}`));
     return [['targets', 'Target Share'], ['carries', 'Carry Share']].map(([k, l]) => {
@@ -383,6 +384,12 @@ function ntMake(title, grp, games) {
   const n = { id: `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, sp: S.sport, title, grp: grp || '', html: '', at: Date.now(), ts: Date.now(), ...(ntF() ? { f: 1 } : {}) };
   if (games) n.html = games.map((g) => h('div', null, h('h2', { 'data-g': g.game_id }, `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`), h('div', null, h('br'))).innerHTML).join('');
   NT.all.push(n); NT.open[ntK()] = n.id; NT.range = null; ntMount(true); ntTouch(n);
+}
+// same matchup grade as the game page's Players tab
+function ntGrade(sp, opp, pos) {
+  const d = tDv(sp, opp, pos, T_MAIN[pos]); if (!d) return null;
+  const N = sp === 'nfl' ? 32 : sp === 'nba' ? 30 : Math.max(2, SPX[sp]().nDef || 130), [e, t] = { nfl: [7, 8], nba: [7, 8], cbb: [60, 60], cfb: [20, 20] }[sp], r = d.rank;
+  return h('span', { class: `grade ${r >= N - e ? 'g' : r <= t ? 'r' : ''}`, title: `${opp} ranks ${r} of ${N} against ${pos}s (${N} = easiest)` }, `${GRADES[Math.max(0, Math.min(12, Math.round(((r - 1) / (N - 1)) * 12)))]} matchup`);
 }
 function ntNewMenu(box) {
   const sp = S.sport, td = etToday(), end = dayShift(td, isBB(sp) ? 3 : 8), by = new Map();
