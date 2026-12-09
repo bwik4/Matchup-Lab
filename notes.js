@@ -419,10 +419,31 @@ function ntPlayer(sp, pid) {
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
+    ntRos(sp, p, me, st),
     h('h4', null, 'Game Log'), shown.map((r) => {
       const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, p.pos, r) };
       return ntItem(it, it.l, it.v, null, null, (() => { const i = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); i.checked = NT.sel.has(key); return i; })());
     }), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null, sel];
+}
+// rest of season: projections over every game left, schedule strength and the next few opponents (all addable)
+function ntRos(sp, p, me, st) {
+  const main = ntF() ? (isBB(sp) ? 'fpts' : 'fp_ppr') : T_MAIN[p.pos];
+  const keys = [main, ...st.map(([k]) => k).filter((k) => k !== main && k !== 'min')].slice(0, ntF() ? 4 : 3);
+  const R = tProjectROS(sp, p, main); if (!R || !R.n) return null;
+  const word = R.sos == null ? null : R.sos >= 0.6 ? 'Easy' : R.sos <= 0.4 ? 'Tough' : 'Average', cls = R.sos == null ? '' : R.sos >= 0.6 ? 'g' : R.sos <= 0.4 ? 'r' : '';
+  const L = (k) => ntStat(sp, k), gl = plural2(R.n, 'Game');
+  const sched = word ? ntItem({ ...me, l: 'ROS Schedule', v: `${word} vs ${p.pos}s (avg opp ${ordinal(Math.round(R.avgRank))} of ${R.rankN}), ${R.soft} easy, ${R.tough} tough` }, 'Schedule',
+    [h('span', { class: `grade ${cls}` }, word), h('small', null, `  ${R.soft} easy, ${R.tough} tough`)]) : null;
+  const projs = keys.map((k) => { const x = k === main ? R : tProjectROS(sp, p, k); if (!x || !x.n || x.proj == null) return null;
+    return ntItem({ ...me, l: `ROS ${L(k)}`, v: `${show(x.proj)}/g, ${Math.round(x.total)} total (${gl})` }, `${L(k)}`, [show(x.proj), h('small', null, `/g  ${Math.round(x.total)} tot`)]); });
+  const opps = R.games.slice(0, isBB(sp) ? 6 : 8).map((x) => {
+    const at = `${x.home ? 'vs' : '@'} ${x.opp}`, d = x.d;
+    return ntItem({ ...me, l: `${x.label} ${at}`, v: `proj ${show(x.proj)} ${L(main)}${d ? `, ${x.opp} allows ${show(d.pg)}/g (${ordinal(d.rank)})` : ''}` },
+      `${x.label} ${at}`, show(x.proj), d ? d.rank : null, d ? d.n : null);
+  });
+  return [h('h4', null, `Rest of Season`, h('small', { style: 'margin-left:auto;font-weight:400;color:var(--muted)' }, `${gl} left`)), sched, projs,
+    h('h4', null, `Upcoming`, h('small', { style: 'margin-left:auto;font-weight:400;color:var(--muted)' }, `Proj ${L(main)}`)), opps,
+    R.games.length > opps.length ? h('p', { class: 'note', style: 'margin:4px 0 0;font-size:.75rem' }, `+${R.games.length - opps.length} more after these`) : null];
 }
 function ntGame(sp, g) {
   const T = [g.away_team, g.home_team], sl = g.spread_line, U = tUni(sp), tabs = sp === 'nfl' ? ['Odds', 'Matchup', 'Players', 'Usage', 'Lines'] : ['Odds', 'Matchup', 'Players', 'Lines'], tab = tabs.includes(NT.look.tab) ? NT.look.tab : 'Matchup';
