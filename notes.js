@@ -25,9 +25,13 @@ document.head.append(h('style', null, `
   .nt-look-btn { display: none; }
   .nt-ed { min-height: 60vh; padding: 10px 2px 60px; outline: none; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; } .nt-ed:empty::before { content: attr(data-ph); color: var(--muted); }
   .nt-ed h2 { font-size: 1.12rem; font-weight: 700; margin: 18px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } .nt-ed h3 { font-size: 1rem; font-weight: 700; margin: 12px 0 2px; } .nt-ed > :first-child { margin-top: 0; }
-  .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: 25px; height: 25px; padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: .55rem; font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: 2px; box-sizing: border-box; }
+  .nt-ed { --lg: 25px; } .nt-ed[data-lg=s] { --lg: 18px; } .nt-ed[data-lg=l] { --lg: 33px; } .nt-ed[data-lg=xl] { --lg: 42px; }
+  .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; }
+  .nt-ed h3[data-pid] { font-weight: 400; } .nt-ed h3[data-pid] b { font-weight: 700; }
+  .nt-ed span[data-s=s] { font-size: .85rem; } .nt-ed span[data-s=m] { font-size: 1rem; } .nt-ed span[data-s=l] { font-size: 1.25rem; } .nt-ed span[data-s=xl] { font-size: 1.6rem; }
+  .nt-szp { flex-direction: column; align-items: stretch; gap: 6px; } .nt-szp > div { display: flex; gap: 6px; align-items: center; } .nt-szp > div > span { width: 92px; font-size: .78rem; font-weight: 700; color: var(--muted); } .nt-szp .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nt-ed ul { margin: 2px 0; padding-left: 22px; white-space: normal; } .nt-ed li { white-space: pre-wrap; } .nt-ed .nt-bet { border-left: 3px solid var(--accent); padding-left: 9px; margin: 4px 0; font-weight: 600; }
-  .nt-chip { --c: var(--muted); display: inline-block; max-width: 100%; line-height: 1.35; margin: 1px 0; vertical-align: baseline; background: color-mix(in srgb, var(--c) 11%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-radius: 6px; padding: 1px 6px; font-size: .84rem; cursor: pointer; white-space: normal; }
+  .nt-chip { --c: var(--muted); display: inline-block; max-width: 100%; line-height: 1.35; margin: 1px 0; vertical-align: baseline; background: color-mix(in srgb, var(--c) 11%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-radius: 6px; padding: 1px 6px; font-size: .84em; cursor: pointer; white-space: normal; }
   .nt-chip b { font-weight: 700; } .nt-chip[data-c=g] { --c: #13804f; } .nt-chip[data-c=y] { --c: #d19a00; } .nt-chip[data-c=r] { --c: #c53030; } .nt-chip[data-c]:not([data-c=""]) { background: color-mix(in srgb, var(--c) 20%, transparent); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
   .nt-chip.flash { outline: 2px solid var(--accent); outline-offset: 1px; } .nt-chip:hover { border-color: var(--accent); }
   .nt-pop { position: absolute; z-index: 80; display: flex; gap: 7px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; box-shadow: 0 8px 26px rgba(15, 23, 42, .22); }
@@ -77,14 +81,15 @@ function ntTouch(n) {
   clearTimeout(NT.timer); NT.timer = setTimeout(ntSync, 3500);
 }
 // what the editor holds -> plain, safe HTML (only the tags and attributes the notes use)
-const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], SPAN: ['class', 'data-c', 'data-x'] };
+const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], SPAN: ['class', 'data-c', 'data-x', 'data-s'] };
 function ntClean(src) {
   const out = document.createDocumentFragment();
   src.childNodes.forEach((n) => {
     if (n.nodeType === 3) { out.append(n.data); return; }
     if (n.nodeType !== 1) return;
-    const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip');
-    if (!ok || (n.tagName === 'SPAN' && !chip)) { out.append(kids); return; }
+    const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip'), sz = n.tagName === 'SPAN' && !chip && /^(s|m|l|xl)$/.test(n.getAttribute('data-s') || '');
+    if (!ok || (n.tagName === 'SPAN' && !chip && !sz)) { out.append(kids); return; }
+    if (sz) { const e = document.createElement('span'); e.setAttribute('data-s', n.getAttribute('data-s')); e.append(kids); out.append(e); return; }
     const e = document.createElement(n.tagName); e.append(kids);
     ok.forEach((a) => { let v = n.getAttribute(a); if (v == null) return; if (a === 'class') v = chip ? 'nt-chip' : v.split(/\s+/).filter((c) => c === 'nt-row' || c === 'nt-bet').join(' '); if (v !== '' || a === 'data-c') e.setAttribute(a, v); });
     out.append(e);
@@ -96,6 +101,11 @@ function ntColor(c, v) { c.dataset.c = v; if (/^#[0-9a-f]{6}$/i.test(v)) c.style
 function ntHydrate(ed) {
   ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); });
   ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
+  ed.querySelectorAll('h3[data-pid]').forEach((x) => {
+    if (!x.querySelector('b')) { const b = h('b'); b.append(...x.childNodes); x.append(b); }
+    const l = x.lastChild; if (!l || l.nodeType !== 3 || !/\s$/.test(l.data)) x.append(' ');
+  });
+  ed.dataset.lg = tStore.get('ml-notes-logo', 'm');
 }
 function ntLoad(ed, html) { const d = new DOMParser().parseFromString(html || '', 'text/html'); ed.replaceChildren(ntClean(d.body)); ntHydrate(ed); }
 
@@ -156,7 +166,7 @@ function ntGameHead(g, quiet) {
 function ntPlayerHead(it) {
   const ed = ntNeed(); let x = [...ed.querySelectorAll('h3[data-pid]')].find((e) => e.dataset.pid === String(it.pid));
   if (x) return x;
-  x = h('h3', { 'data-pid': it.pid, 'data-t': it.team }, `${it.name} (${it.pos})`);
+  x = h('h3', { 'data-pid': it.pid, 'data-t': it.team }, h('b', null, `${it.name} (${it.pos})`), ' ');
   const nx = tUni(S.sport).next.get(it.team), gh = nx && [...ed.querySelectorAll('h2[data-g]')].find((e) => e.dataset.g === String(nx.g.game_id));
   const gap = h('div', null, h('br'));
   if (gh) { const e = ntSecEnd(gh, 2); e.after(x, gap); if (e !== gh && e.previousSibling === gh && e.nodeType === 1 && !e.textContent.trim()) e.remove(); } else ed.append(x, gap);
@@ -185,7 +195,9 @@ function ntHeadAt(x, lvl) {
     while (inl(at) && inl(at.nextSibling)) at = at.nextSibling;
     at.after(x, gap); if (blank) at.remove();
   }
-  NT.range = document.createRange(); NT.range.setStart(gap, 0); ntHydrate(ed); return true;
+  ntHydrate(ed); NT.range = document.createRange();
+  if (x.dataset.pid && x.lastChild && x.lastChild.nodeType === 3) NT.range.setStart(x.lastChild, x.lastChild.data.length); else NT.range.setStart(gap, 0);
+  return true;
 }
 function ntAddHead(x, lvl, other) {
   const ed = ntNeed(), r = ntCursor(); let cur = r && ntHeadOf(ed, r.startContainer === ed ? ed.childNodes[Math.max(0, r.startOffset - 1)] : r.startContainer);
@@ -228,7 +240,10 @@ function ntPut(range, cs) {
   range.deleteContents();
   let at = range.startContainer; // never inside a heading: go to the line under it
   const hd = (at.nodeType === 1 ? at : at.parentElement).closest('.nt-ed h2, .nt-ed h3');
-  if (hd && cs[0].dataset.c === 'inj') range.insertNode(f); // Q, O and IR can sit next to a name
+  if (hd && (hd.dataset.pid || cs[0].dataset.c === 'inj')) { // on a player's line: right after the name, same line
+    const nm = (at.nodeType === 1 ? at : at.parentElement).closest('b'); if (nm && hd.contains(nm)) { range.setStartAfter(nm); range.collapse(true); }
+    range.insertNode(f);
+  }
   else if (hd) ntRowAfter(hd).append(f);
   else if (at === ed) { const row = h('div', { class: 'nt-row' }, f); ed.insertBefore(row, ed.childNodes[range.startOffset] || null); }
   else { const br = at.nodeType === 1 && at.childNodes.length === 1 && at.firstChild.tagName === 'BR' ? at.firstChild : null; if (br) br.replaceWith(f); else range.insertNode(f); }
@@ -263,6 +278,42 @@ function ntPop(c) {
     h('button', { type: 'button', class: 'nt-b', onclick: () => { c.remove(); ntSaveEd(); ntPopClose(); } }, 'Remove'));
   document.body.append(p); const b = c.getBoundingClientRect();
   p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
+}
+// text size (selected text, or the whole line the cursor is on) and team circle size (all notes, this device)
+const NT_SZ = [['s', 'Small'], ['m', 'Normal'], ['l', 'Large'], ['xl', 'Huge']], NT_LG = [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Huge']];
+function ntSize(v) {
+  const ed = ntEd(), r0 = ntCursor() && NT.range; if (!ed || !r0 || !ed.contains(r0.startContainer)) { vToast('Tap in your notes first'); return; }
+  const r = r0.cloneRange();
+  if (r.collapsed) {
+    const el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement, blk = el.closest('div, li, h2, h3, p');
+    if (blk && blk !== ed && ed.contains(blk)) r.selectNodeContents(blk); else if (r.startContainer.nodeType === 3) r.selectNode(r.startContainer);
+  }
+  const inSized = (n) => { const e = n.nodeType === 1 ? n : n.parentElement; const x = e && e.closest('span[data-s]'); return !!x && ed.contains(x); };
+  if (!r.toString().trim() && !r.cloneContents().querySelector('.nt-chip')) { // empty line: what you type next uses the size
+    const sp = h('span', { 'data-s': v }, '​'); r.collapse(true); r.insertNode(sp);
+    const k = document.createRange(); k.setStart(sp.firstChild, 1); k.collapse(true); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); NT.range = k; ntSaveEd(); return;
+  }
+  const wrap = v !== 'm' || inSized(r.startContainer), f = r.extractContents();
+  f.querySelectorAll('span[data-s]').forEach((x) => x.replaceWith(...x.childNodes));
+  let first = f.firstChild, last = f.lastChild;
+  if (wrap) { const sp = h('span', { 'data-s': v }); sp.append(f); r.insertNode(sp); first = last = sp; } else r.insertNode(f);
+  ed.querySelectorAll('span[data-s]').forEach((x) => { if (!x.textContent && !x.querySelector('.nt-chip')) x.remove(); });
+  ntHydrate(ed);
+  const k = document.createRange(); if (first && last && ed.contains(first) && ed.contains(last)) { k.setStartBefore(first); k.setEndAfter(last); } else { k.selectNodeContents(ed); k.collapse(false); }
+  ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(k); NT.range = k.cloneRange(); ntSaveEd();
+}
+function ntSizePop(btn) {
+  if (document.querySelector('.nt-szp')) { ntPopClose(); return; }
+  ntPopClose();
+  const b = (t, on, f, l) => h('button', { type: 'button', class: 'nt-b', 'aria-pressed': String(!!on), 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
+  const p = h('div', { class: 'nt-pop nt-szp', role: 'group', 'aria-label': 'Sizes' });
+  const draw = () => {
+    const lg = tStore.get('ml-notes-logo', 'm');
+    tRC(p, h('div', null, h('span', null, 'Text Size'), NT_SZ.map(([k, t]) => b(t, false, () => ntSize(k), `${t} text`))),
+      h('div', null, h('span', null, 'Team Circles'), NT_LG.map(([k, t]) => b(t, lg === k, () => { tStore.set('ml-notes-logo', k); const ed = ntEd(); if (ed) ed.dataset.lg = k; draw(); }, `${t} team circles`))));
+  };
+  draw(); document.body.append(p); const k = btn.getBoundingClientRect();
+  p.style.top = `${k.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(k.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
 }
 // custom labels: kept with the notes (sp "lbl") so they sync too. f = Fantasy Notes (NFL and NBA share them)
 const ntBase = () => (ntF() ? [['Injury', 'r'], [isBB(S.sport) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(S.sport) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']] : []);
@@ -321,7 +372,7 @@ function ntPlayer(sp, pid) {
   const drawSel = () => { const k = NT.sel.size; sel.hidden = !k; tRC(sel, !k ? null : [h('button', { type: 'button', class: 'nt-b pri', onclick: () => { ntAdd([...NT.sel.values()]); NT.sel.clear(); ntLook(); } }, `Add ${k} To Notes`), h('button', { type: 'button', class: 'nt-b', onclick: () => { const t = [...NT.sel.values()].map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => vToast('Copied')).catch(() => vToast('Copy is blocked in this browser')); } }, 'Copy')]); };
   drawSel();
   return [g ? h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({ g, tab: NT.look.tab }) }, `‹ ${g.away_team} @ ${g.home_team}`) : null,
-    h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, `${me.name} (${me.pos})`), 3, () => ntPlayerHead(me)) }, '+ Player')),
+    h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, h('b', null, `${me.name} (${me.pos})`), ' '), 3, () => ntPlayerHead(me)) }, '+ Player')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
@@ -439,7 +490,7 @@ function ntMount(force) {
     h('div', { class: 'nt-bar' }, L.length ? pick : null, h('button', { type: 'button', class: 'nt-b pri', onclick: tog(ntNewMenu) }, '+ New Note'), n ? del : null, h('button', { type: 'button', class: 'nt-b', onclick: tog(ntSettings) }, 'Sync')), menu,
     h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible; position: relative' }, n ? [
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
-      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'),
+      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]

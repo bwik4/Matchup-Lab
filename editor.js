@@ -385,7 +385,7 @@
     const roots = [document.querySelector('main'), document.querySelector('aside')].filter(Boolean);
     roots.forEach((root) => {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: (n) => (n.parentElement && n.parentElement.closest('td, script, style, .ed-ui, input, textarea, select') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+        acceptNode: (n) => (n.parentElement && n.parentElement.closest('td, script, style, .ed-ui, input, textarea, select, [contenteditable]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
       });
       let n;
       while ((n = w.nextNode())) {
