@@ -15,7 +15,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,3924327,Drew Lock,QB,SEA,BE,IR,NYG,29,0,0,0,0,0,0,0,-1
 7,4243315,Salvon Ahmed,RB,CHI,BE,,MIA,28,0,0,0,0,0,0,0,-1
 7,4360234,Evan McPherson,K,CIN,K,,KC,14,0,0,7.4,0,0,0,0,-1
-5,4241389,CeeDee Lamb,WR,DAL,WR,,,,1,1,0,0,0,0,0,-1
+5,4241389,CeeDee Lamb,WR,DAL,WR,QUESTIONABLE,,,1,1,0,0,0,0,0,-1
 5,4362238,Chase Brown,RB,CIN,RB,,KC,4,0,0,12.4,0,0,0,0,-1
 5,4685472,Tetairoa McMillan,WR,CAR,WR,,NO,12,0,0,14.8,0,0,0,0,-1
 5,4427366,Breece Hall,RB,NYJ,BE,,DEN,20,0,0,12.6,0,0,0,0,-1
@@ -85,7 +85,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4567048,Kenneth Walker III,RB,KC,RB,,CIN,10,0,0,22.0,0,0,0,0,-1
 11,4361370,Chris Olave,WR,NO,WR,,CAR,26,0,0,14.0,0,0,0,0,-1
 11,4596448,Bucky Irving,RB,TB,RB,,BAL,11,0,0,20.2,0,0,0,0,-1
-11,4432620,Parker Washington,WR,JAX,WR,QUESTIONABLE,PIT,11,0,0,14.4,0,0,0,0,-1
+11,4432620,Parker Washington,WR,JAX,RB/WR/TE,QUESTIONABLE,PIT,11,0,0,14.4,0,0,0,0,-1
 11,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,NE,18,0,0,7.5,0,0,0,0,-1
 11,4880281,Jordyn Tyson,WR,NO,BE,,CAR,26,0,0,7.8,0,0,0,0,-1
 11,4870808,Jeremiyah Love,RB,ARI,IR,IR,,,1,1,0,0,0,0,0,-1
@@ -95,7 +95,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,3150744,Chase McLaughlin,K,TB,K,,BAL,30,0,0,8.4,0,0,0,0,-1
 11,4879194,Josh Cameron,WR,JAX,BE,,PIT,11,0,0,5.4,0,0,0,0,-1
 11,4432577,C.J. Stroud,QB,HOU,QB,,WAS,25,0,0,18.8,0,0,0,0,-1
-11,2976212,Stefon Diggs,WR,WAS,RB/WR/TE,,HOU,27,0,0,10.5,0,0,0,0,-1
+11,2976212,Stefon Diggs,WR,WAS,WR,,HOU,27,0,0,10.5,0,0,0,0,-1
 11,3912547,Sam Darnold,QB,SEA,BE,,NYG,29,0,0,12.9,0,0,0,0,-1
 11,4696044,Kaelon Black,RB,SF,BE,,LA,2,0,0,5.3,0,0,0,0,-1
 11,4040761,Devin Singletary,RB,NYG,BE,,SEA,7,0,0,2.4,0,0,0,0,-1
@@ -107,7 +107,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,16737,Mike Evans,WR,SF,WR,,LA,4,0,0,14.4,0,0,0,0,-1
 4,4035687,Michael Pittman Jr.,WR,PIT,IR,,JAX,28,0,0,4.5,0,0,0,0,-1
 4,4701936,Matthew Golden,WR,GB,WR,,BUF,10,0,0,16.6,0,0,0,0,-1
-4,4429205,Jordan Addison,WR,MIN,RB/WR/TE,QUESTIONABLE,NE,29,0,0,9.7,0,0,0,0,-1
+4,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NE,29,0,0,9.7,0,0,0,0,-1
 4,4683062,Xavier Worthy,WR,KC,BE,,CIN,13,0,0,6.0,0,0,0,0,-1
 4,-16007,Broncos D/ST,D/ST,DEN,D/ST,NORMAL,NYJ,21,0,0,5.7,0,0,0,0,-1
 4,2473037,Jason Myers,K,SEA,BE,,NYG,10,0,0,9.0,0,0,0,0,-1
@@ -135,7 +135,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4682648,Malachi Fields,WR,NYG,BE,,SEA,2,0,0,9.5,0,0,0,0,-1
 12,4362628,Ja'Marr Chase,WR,CIN,WR,,KC,1,0,0,20.4,0,0,0,0,-1
 12,4258173,Nico Collins,WR,HOU,WR,,WAS,20,0,0,14.0,0,0,0,0,-1
-12,4361579,Javonte Williams,RB,DAL,RB,,,,1,1,0,0,0,0,0,-1
+12,4361579,Javonte Williams,RB,DAL,RB,QUESTIONABLE,,,1,1,0,0,0,0,0,-1
 12,4882093,Bhayshul Tuten,RB,JAX,BE,QUESTIONABLE,PIT,14,0,0,13.4,0,0,0,0,-1
 12,16800,Davante Adams,WR,LA,IR,IR,SF,24,0,0,0,0,0,0,0,-1
 12,3128429,Courtland Sutton,WR,DEN,BE,,NYJ,5,0,0,6.6,0,0,0,0,-1
