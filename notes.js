@@ -29,6 +29,7 @@ document.head.append(h('style', null, `
   .nt-ed { --lg: 25px; } .nt-ed[data-lg=s] { --lg: 18px; } .nt-ed[data-lg=l] { --lg: 33px; } .nt-ed[data-lg=xl] { --lg: 42px; }
   .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; }
   .nt-ed .nt-tm { display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin: 0 2px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; line-height: 1; user-select: all; }
+  .nt-sc { display: grid; gap: 8px; } .nt-sc-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .nt-sc-c { display: flex; gap: 7px; align-items: center; font-size: .85rem; cursor: pointer; } .nt-sc-c input { width: 17px; height: 17px; accent-color: var(--accent); }
   .nt-tp { width: 330px; } .nt-tp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-height: 300px; overflow-y: auto; } .nt-tp-i { --lg: 22px; display: flex; align-items: center; gap: 7px; border: 0; background: none; padding: 5px 6px; border-radius: 8px; font: inherit; font-size: .85rem; color: var(--fg); cursor: pointer; text-align: left; } .nt-tp-i:hover { background: var(--item); }
   .nt-tp-i .nt-tm { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 3px; border-radius: 99px; font-size: .5rem; font-weight: 800; color: #fff; background: var(--k1); border: 2px solid var(--k2); box-sizing: border-box; flex: none; }
   .nt-tp-s { display: flex; align-items: center; gap: 5px; border-top: 1px solid var(--line); padding-top: 8px; } .nt-tp-s span { font-size: .75rem; font-weight: 700; color: var(--muted); margin-right: auto; } .nt-tp-s .nt-b { padding: 4px 8px; font-size: .78rem; } .nt-tp-s .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -411,17 +412,40 @@ function ntSizePop(btn) {
   draw(); document.body.append(p); const k = btn.getBoundingClientRect();
   p.style.top = `${k.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(k.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`;
 }
-// custom labels: kept with the notes (sp "lbl") so they sync too. f = Fantasy Notes (NFL and NBA share them)
+// custom labels: kept with the notes (sp "lbl") so they sync too. Each shows only on the page it was made on (see ntVis)
 const ntBase = () => (ntF() ? [['Injury', 'r'], [isBB(S.sport) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(S.sport) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']] : []);
 const ntSame = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 // labels live in drop-down menus: "Labels" (no category) plus one menu per category you make (e.g. "Rankings").
 // Labels are kept with the notes (sp "lbl", cat = category id); categories are sp "lcat". f = Fantasy Notes.
-const ntLabels = (cat) => NT.all.filter((n) => n.sp === 'lbl' && !n.del && !!n.f === ntF() && (n.cat || '') === (cat || '')).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
-const ntCats = () => NT.all.filter((n) => n.sp === 'lcat' && !n.del && !!n.f === ntF()).sort((a, b) => a.at - b.at);
+// where a label or category shows: sc = list of pages ("nfl", "cfb", "nba", "cbb" = betting notes, "f-nfl", "f-nba" = fantasy notes) or ["*"] = everywhere.
+// Labels inside a category follow the category.
+const NT_PAGES = [['nfl', 'NFL Notes'], ['cfb', 'CFB Notes'], ['nba', 'NBA Notes'], ['cbb', 'CBB Notes'], ['f-nfl', 'Fantasy Football'], ['f-nba', 'Fantasy Basketball']];
+const ntVis = (n) => (n.sc ? n.sc.includes('*') || n.sc.includes(ntK()) : !!n.f === ntF());
+// one-time setup of where your existing labels show (the same on every device, so syncing never doubles anything)
+function ntMigrate() {
+  const cats = NT.all.filter((n) => n.sp === 'lcat' && !n.del), touch = [];
+  const set = (n, sc) => { if (JSON.stringify(n.sc) !== JSON.stringify(sc)) { n.sc = sc; touch.push(n); } };
+  NT.all.filter((n) => (n.sp === 'lcat' || (n.sp === 'lbl' && !n.cat)) && !n.sc).forEach((n) => {
+    const t = String(n.title || '').trim().toLowerCase();
+    if (n.sp === 'lcat' && t === 'rankings') set(n, ['*']);
+    else if (n.sp === 'lcat' && n.f && t === 'positions') set(n, ['f-nfl', 'nfl', 'cfb']);
+    else if (n.sp === 'lcat' && n.f && t === 'fantasy') set(n, ['f-nfl', 'f-nba']);
+    else set(n, [n.f ? 'f-nfl' : 'nfl']); // made before labels were split by sport
+  });
+  if (!NT.all.some((n) => n.id === 'lcat-bb-positions')) {
+    const at = Date.now(); NT.all.push({ id: 'lcat-bb-positions', sp: 'lcat', f: 1, title: 'Positions', sc: ['f-nba', 'nba', 'cbb'], at }); touch.push(NT.all[NT.all.length - 1]);
+    const fb = cats.find((c) => c.f && String(c.title).trim().toLowerCase() === 'positions'), fbl = fb ? NT.all.find((n) => n.sp === 'lbl' && n.cat === fb.id && !n.del) : null;
+    ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F'].forEach((t, i) => { const x = { id: `lbl-bb-pos-${t}`, sp: 'lbl', f: 1, cat: 'lcat-bb-positions', title: t, c: fbl ? fbl.c || '' : '', at: at + i + 1 }; NT.all.push(x); touch.push(x); });
+  }
+  touch.forEach(ntTouch);
+}
+const ntLabels = (cat) => NT.all.filter((n) => n.sp === 'lbl' && !n.del && (cat ? n.cat === cat : !n.cat && ntVis(n))).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
+const ntCats = () => NT.all.filter((n) => n.sp === 'lcat' && !n.del && ntVis(n)).sort((a, b) => a.at - b.at);
 const ntNewId = (k) => `${k}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const ntPlace = (p, btn) => { document.body.append(p); const b = btn.getBoundingClientRect(); p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`; };
 const ntKeep = (e) => e.preventDefault(); // clicking a menu never moves the cursor out of the note
 function ntLabelBar(box) {
+  ntMigrate();
   const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: ntKeep, onclick: f }, t);
   const menu = (title, cat) => b([title, h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntLabelMenu(e.currentTarget, cat, box), `${title} labels`, 'nt-menu');
   tRC(box, [['Q', 'Questionable'], ['O', 'Out'], ['IR', 'Injured Reserve']].map(([t, l]) => { const x = b(t, () => ntTag(t, 'inj'), l, 'nt-inj'); x.title = l; return x; }),
@@ -440,8 +464,8 @@ function ntLabelMenu(btn, cat, box) {
   p.append(h('div', { class: 'nt-lm-h' }, c0 ? c0.title : 'Labels'),
     items.length ? h('div', { class: 'nt-lm-l' }, items.map(it)) : h('p', { class: 'nt-lm-e' }, 'No labels here yet.'),
     h('div', { class: 'nt-lm-f' }, foot('+ New Label', () => ntLabelPop(btn, box, cat), 'pri'), ntLabels(cat).length ? foot('Edit', () => ntLabelPop(btn, box, cat, true)) : null,
-      c0 ? foot('Rename', () => ntCatPop(btn, box, c0)) : null,
-      c0 ? (() => { const x = foot('Delete', () => { if (!sure) { sure = true; x.textContent = 'Delete Category?'; return; } NT.all.forEach((k) => { if ((k === c0) || (k.sp === 'lbl' && k.cat === c0.id && !!k.f === ntF())) { k.del = true; ntTouch(k); } }); ntPopClose(); ntLabelBar(box); }); return x; })() : null));
+      c0 ? foot('Rename', () => ntCatPop(btn, box, c0)) : null, c0 ? foot('Shows In', () => ntScopePop(btn, box, c0)) : null,
+      c0 ? (() => { const x = foot('Delete', () => { if (!sure) { sure = true; x.textContent = 'Delete Category?'; return; } NT.all.forEach((k) => { if ((k === c0) || (k.sp === 'lbl' && k.cat === c0.id)) { k.del = true; ntTouch(k); } }); ntPopClose(); ntLabelBar(box); }); return x; })() : null));
   ntPlace(p, btn);
 }
 // add (or edit) labels inside one menu
@@ -455,15 +479,32 @@ function ntLabelPop(btn, box, cat, editing) {
     const L = ntLabels(cat); list.style.display = L.length && (editing || edit) ? '' : 'none';
     tRC(list, L.map((n) => { const x = h('span', { class: 'nt-chip' }, h('b', null, n.title)); ntColor(x, n.c); return h('div', null, x,
       h('button', { type: 'button', class: 'nt-b', 'aria-label': `Edit ${n.title}`, onclick: () => { edit = n; c = n.c; nm.value = n.title; draw(); nm.focus(); } }, 'Edit'),
-      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Remove ${n.title}`, onclick: () => { NT.all.forEach((k) => { if (k.sp === 'lbl' && !k.del && !!k.f === ntF() && (k.cat || '') === (cat || '') && ntSame(k.title, n.title)) { k.del = true; ntTouch(k); } }); if (edit === n) { edit = null; nm.value = ''; c = ''; } draw(); } }, 'Remove')); }));
+      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Remove ${n.title}`, onclick: () => { NT.all.forEach((k) => { if (k.sp === 'lbl' && !k.del && (cat ? k.cat === cat : !k.cat && ntVis(k)) && ntSame(k.title, n.title)) { k.del = true; ntTouch(k); } }); if (edit === n) { edit = null; nm.value = ''; c = ''; } draw(); } }, 'Remove')); }));
   };
   const save = (e) => {
     e.preventDefault(); const t = nm.value.trim().replace(/^\+\s*/, ''); if (!t) { nm.focus(); return; }
     if ([...(cat ? [] : ntBase().map((x) => x[0])), ...ntLabels(cat).filter((n) => n !== edit).map((n) => n.title)].some((x) => ntSame(x, t))) { vToast(`${where} already has that label`); return; }
-    let n = edit; if (!n) { n = { id: ntNewId('lbl'), sp: 'lbl', f: ntF() ? 1 : 0, at: Date.now(), ...(cat ? { cat } : {}) }; NT.all.push(n); }
+    let n = edit; if (!n) { n = { id: ntNewId('lbl'), sp: 'lbl', f: ntF() ? 1 : 0, at: Date.now(), ...(cat ? { cat } : { sc: [ntK()] }) }; NT.all.push(n); }
     n.title = t; n.c = c; ntTouch(n); vToast(edit ? 'Label saved' : `Added to ${where}`); edit = null; nm.value = ''; c = ''; draw(); nm.focus();
   };
   draw(); p.append(h('div', { class: 'nt-lm-h' }, editing ? `Edit ${where}` : `New Label in ${where}`), h('form', { onsubmit: save }, nm, row), list); ntPlace(p, btn); nm.focus({ preventScroll: true });
+}
+// pick which notes pages a category shows on
+function ntScopePop(btn, box, c0) {
+  ntPopClose(); let sc = (c0.sc || [ntK()]).slice();
+  const p = h('div', { class: 'nt-pop nt-lp', role: 'group', 'aria-label': `Where ${c0.title} shows` }), body = h('div', { class: 'nt-sc' });
+  const draw = () => {
+    const all = sc.includes('*'), chk = (k, l, on, f) => h('label', { class: 'nt-sc-c' }, (() => { const i = h('input', { type: 'checkbox', onchange: (e) => { f(e.target.checked); draw(); } }); i.checked = on; return i; })(), h('span', null, l));
+    tRC(body, chk('*', 'Everywhere (all sports, betting and fantasy)', all, (v) => { sc = v ? ['*'] : [ntK()]; }),
+      h('div', { class: 'nt-sc-g' }, NT_PAGES.map(([k, l]) => chk(k, l, all || sc.includes(k), (v) => { if (all) sc = NT_PAGES.map((x) => x[0]); sc = v ? [...new Set([...sc.filter((x) => x !== '*'), k])] : sc.filter((x) => x !== k && x !== '*'); }))));
+  };
+  draw();
+  p.append(h('div', { class: 'nt-lm-h' }, `Where "${c0.title}" Shows`), body, h('div', { class: 'nt-bar' }, h('button', { type: 'button', class: 'nt-b pri', onclick: () => {
+    if (!sc.length) { vToast('Pick at least one'); return; }
+    if (NT_PAGES.every(([k]) => sc.includes(k))) sc = ['*'];
+    c0.sc = sc; ntTouch(c0); ntPopClose(); ntLabelBar(box); vToast(sc.includes(ntK()) || sc.includes('*') ? 'Saved' : `Saved. ${c0.title} no longer shows on this page`);
+  } }, 'Save')));
+  ntPlace(p, btn);
 }
 // make (or rename) a label category: it becomes its own menu in the toolbar
 function ntCatPop(btn, box, cat) {
@@ -473,7 +514,7 @@ function ntCatPop(btn, box, cat) {
   p.append(h('div', { class: 'nt-lm-h' }, cat ? 'Rename Category' : 'New Label Category'), h('form', { onsubmit: (e) => {
     e.preventDefault(); const t = nm.value.trim(); if (!t) { nm.focus(); return; }
     if (['labels', ...ntCats().filter((x) => x !== cat).map((x) => x.title)].some((x) => ntSame(x, t))) { vToast('You already have that one'); return; }
-    let n = cat; if (!n) { n = { id: ntNewId('lcat'), sp: 'lcat', f: ntF() ? 1 : 0, at: Date.now() }; NT.all.push(n); }
+    let n = cat; if (!n) { n = { id: ntNewId('lcat'), sp: 'lcat', f: ntF() ? 1 : 0, at: Date.now(), sc: [ntK()] }; NT.all.push(n); }
     n.title = t; ntTouch(n); ntPopClose(); ntLabelBar(box);
     if (!cat) { const nb = [...box.querySelectorAll('.nt-menu')].find((x) => x.textContent.startsWith(t)); if (nb) ntLabelPop(nb, box, n.id); } // straight to adding its first labels
   } }, nm, h('div', { class: 'nt-bar' }, h('button', { type: 'submit', class: 'nt-b pri' }, cat ? 'Save' : 'Create'))));
