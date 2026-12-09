@@ -53,7 +53,8 @@ document.head.append(h('style', null, `
   .nt-ed .nt-chip[data-c=inj] { background: none; border-color: transparent; padding: 0 1px; margin: 0; font-size: 1em; color: #d31f1f; } .nt-chip[data-c=inj] b, .nt-tools .nt-inj { font-weight: 800; } .nt-tools .nt-inj { color: #d31f1f; }
   .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .nt-gr { display: block; font-size: .78rem; color: var(--muted); }
-  .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
+  .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-caret-dn { font-size: .7em; color: var(--muted); }
+  .nt-lm { flex-direction: column; align-items: stretch; gap: 8px; width: 260px; padding: 10px 12px; } .nt-lm-h { font-weight: 700; font-size: .9rem; } .nt-lm-l { display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow-y: auto; } .nt-lm-i { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; } .nt-lm-i .nt-chip { font-size: .86rem; } .nt-lm-e { margin: 0; color: var(--muted); font-size: .85rem; } .nt-lm-f { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; } .nt-lm-f .nt-b { padding: 5px 10px; } .nt-lp .nt-lm-h { margin-bottom: -2px; } .nt-lp { flex-direction: column; align-items: stretch; width: 290px; gap: 10px; padding: 12px; } .nt-lp form { display: grid; gap: 10px; } .nt-lp .nt-bar { gap: 8px; } .nt-lp .pri { margin-left: auto; }
   .nt-ll { display: grid; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 4px; } .nt-ll > div { display: flex; align-items: center; gap: 8px; padding: 4px 0; } .nt-ll .nt-b { padding: 4px 9px; } .nt-ll .nt-chip { margin-right: auto; cursor: default; overflow-wrap: anywhere; }
   .nt-back { font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; }
   @media (max-width: 900px) {
@@ -361,32 +362,72 @@ function ntSizePop(btn) {
 // custom labels: kept with the notes (sp "lbl") so they sync too. f = Fantasy Notes (NFL and NBA share them)
 const ntBase = () => (ntF() ? [['Injury', 'r'], [isBB(S.sport) ? 'Minutes Up' : 'Usage Up', 'g'], [isBB(S.sport) ? 'Minutes Down' : 'Usage Down', 'r'], ['Watch', 'y']] : []);
 const ntSame = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-const ntLabels = () => NT.all.filter((n) => n.sp === 'lbl' && !n.del && !!n.f === ntF()).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
+// labels live in drop-down menus: "Labels" (no category) plus one menu per category you make (e.g. "Rankings").
+// Labels are kept with the notes (sp "lbl", cat = category id); categories are sp "lcat". f = Fantasy Notes.
+const ntLabels = (cat) => NT.all.filter((n) => n.sp === 'lbl' && !n.del && !!n.f === ntF() && (n.cat || '') === (cat || '')).sort((a, b) => a.at - b.at).filter((n, i, L) => L.findIndex((x) => ntSame(x.title, n.title)) === i);
+const ntCats = () => NT.all.filter((n) => n.sp === 'lcat' && !n.del && !!n.f === ntF()).sort((a, b) => a.at - b.at);
+const ntNewId = (k) => `${k}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const ntPlace = (p, btn) => { document.body.append(p); const b = btn.getBoundingClientRect(); p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`; };
+const ntKeep = (e) => e.preventDefault(); // clicking a menu never moves the cursor out of the note
 function ntLabelBar(box) {
-  const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: (e) => e.preventDefault(), onclick: f }, t);
-  tRC(box, [['Q', 'Questionable'], ['O', 'Out'], ['IR', 'Injured Reserve']].map(([t, l]) => { const x = b(t, () => ntTag(t, 'inj'), l, 'nt-inj'); x.title = l; return x; }), [...ntBase(), ...ntLabels().map((n) => [n.title, n.c])].map(([t, c]) => b(`+ ${t}`, () => ntTag(t, c), `Add ${t} tag`)), b('New Label', (e) => ntLabelPop(e.currentTarget, box), 'New Label', 'nt-newlb'));
+  const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: ntKeep, onclick: f }, t);
+  const menu = (title, cat) => b([title, h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntLabelMenu(e.currentTarget, cat, box), `${title} labels`, 'nt-menu');
+  tRC(box, [['Q', 'Questionable'], ['O', 'Out'], ['IR', 'Injured Reserve']].map(([t, l]) => { const x = b(t, () => ntTag(t, 'inj'), l, 'nt-inj'); x.title = l; return x; }),
+    menu('Labels', ''), ntCats().map((c) => menu(c.title, c.id)),
+    b('+ New Category', (e) => ntCatPop(e.currentTarget, box), 'New label category', 'nt-newlb'));
 }
-function ntLabelPop(btn, box) {
+// the drop-down for one menu: pick a label to drop it in at the cursor; add, edit or remove labels; rename or delete the category
+function ntLabelMenu(btn, cat, box) {
+  const open = document.querySelector('.nt-lm'); ntPopClose(); if (open && open.dataset.cat === (cat || '')) return; // second click closes it
+  const c0 = cat ? ntCats().find((c) => c.id === cat) : null;
+  const items = [...(cat ? [] : ntBase().map(([t, c]) => ({ title: t, c }))), ...ntLabels(cat)];
+  const p = h('div', { class: 'nt-pop nt-lm', role: 'menu', 'aria-label': `${c0 ? c0.title : 'Labels'} menu`, 'data-cat': cat || '' });
+  const it = (n) => { const x = h('span', { class: 'nt-chip' }, h('b', null, n.title)); ntColor(x, n.c || ''); return h('button', { type: 'button', role: 'menuitem', class: 'nt-lm-i', onmousedown: ntKeep, onclick: () => { ntPopClose(); ntTag(n.title, n.c || ''); } }, x); };
+  const foot = (t, f, cls) => h('button', { type: 'button', class: `nt-b ${cls || ''}`, onmousedown: ntKeep, onclick: f }, t);
+  let sure = false;
+  p.append(h('div', { class: 'nt-lm-h' }, c0 ? c0.title : 'Labels'),
+    items.length ? h('div', { class: 'nt-lm-l' }, items.map(it)) : h('p', { class: 'nt-lm-e' }, 'No labels here yet.'),
+    h('div', { class: 'nt-lm-f' }, foot('+ New Label', () => ntLabelPop(btn, box, cat), 'pri'), ntLabels(cat).length ? foot('Edit', () => ntLabelPop(btn, box, cat, true)) : null,
+      c0 ? foot('Rename', () => ntCatPop(btn, box, c0)) : null,
+      c0 ? (() => { const x = foot('Delete', () => { if (!sure) { sure = true; x.textContent = 'Delete Category?'; return; } NT.all.forEach((k) => { if ((k === c0) || (k.sp === 'lbl' && k.cat === c0.id && !!k.f === ntF())) { k.del = true; ntTouch(k); } }); ntPopClose(); ntLabelBar(box); }); return x; })() : null));
+  ntPlace(p, btn);
+}
+// add (or edit) labels inside one menu
+function ntLabelPop(btn, box, cat, editing) {
   ntPopClose(); let c = '', edit = null;
-  const p = h('div', { class: 'nt-pop nt-lp', role: 'group', 'aria-label': 'Labels' }), nm = h('input', { class: 'nt-q', maxlength: 30, placeholder: 'Label name', 'aria-label': 'Label name', autocomplete: 'off' });
+  const c0 = cat ? ntCats().find((x) => x.id === cat) : null, where = c0 ? c0.title : 'Labels';
+  const p = h('div', { class: 'nt-pop nt-lp', role: 'group', 'aria-label': `${where} labels` }), nm = h('input', { class: 'nt-q', maxlength: 30, placeholder: `New label in ${where}`, 'aria-label': 'Label name', autocomplete: 'off' });
   const row = h('div', { class: 'nt-bar' }), list = h('div', { class: 'nt-ll' });
   const draw = () => {
     tRC(row, ntSwatches(c, (v, done) => { c = v; if (done) draw(); }), h('button', { type: 'submit', class: 'nt-b pri' }, edit ? 'Save' : 'Add'));
-    const L = ntLabels(); list.hidden = !L.length; list.style.display = L.length ? '' : 'none';
+    const L = ntLabels(cat); list.style.display = L.length && (editing || edit) ? '' : 'none';
     tRC(list, L.map((n) => { const x = h('span', { class: 'nt-chip' }, h('b', null, n.title)); ntColor(x, n.c); return h('div', null, x,
       h('button', { type: 'button', class: 'nt-b', 'aria-label': `Edit ${n.title}`, onclick: () => { edit = n; c = n.c; nm.value = n.title; draw(); nm.focus(); } }, 'Edit'),
-      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Remove ${n.title}`, onclick: () => { NT.all.forEach((k) => { if (k.sp === 'lbl' && !k.del && !!k.f === ntF() && ntSame(k.title, n.title)) { k.del = true; ntTouch(k); } }); if (edit === n) { edit = null; nm.value = ''; c = ''; } ntLabelBar(box); draw(); } }, 'Remove')); }));
+      h('button', { type: 'button', class: 'nt-b', 'aria-label': `Remove ${n.title}`, onclick: () => { NT.all.forEach((k) => { if (k.sp === 'lbl' && !k.del && !!k.f === ntF() && (k.cat || '') === (cat || '') && ntSame(k.title, n.title)) { k.del = true; ntTouch(k); } }); if (edit === n) { edit = null; nm.value = ''; c = ''; } draw(); } }, 'Remove')); }));
   };
   const save = (e) => {
     e.preventDefault(); const t = nm.value.trim().replace(/^\+\s*/, ''); if (!t) { nm.focus(); return; }
-    if ([...ntBase().map((x) => x[0]), ...ntLabels().filter((n) => n !== edit).map((n) => n.title)].some((x) => ntSame(x, t))) { vToast('You already have that label'); return; }
-    let n = edit; if (!n) { n = { id: `lbl-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, sp: 'lbl', f: ntF() ? 1 : 0, at: Date.now() }; NT.all.push(n); }
-    n.title = t; n.c = c; ntTouch(n); ntLabelBar(box); ntPopClose();
+    if ([...(cat ? [] : ntBase().map((x) => x[0])), ...ntLabels(cat).filter((n) => n !== edit).map((n) => n.title)].some((x) => ntSame(x, t))) { vToast(`${where} already has that label`); return; }
+    let n = edit; if (!n) { n = { id: ntNewId('lbl'), sp: 'lbl', f: ntF() ? 1 : 0, at: Date.now(), ...(cat ? { cat } : {}) }; NT.all.push(n); }
+    n.title = t; n.c = c; ntTouch(n); vToast(edit ? 'Label saved' : `Added to ${where}`); edit = null; nm.value = ''; c = ''; draw(); nm.focus();
   };
-  draw(); p.append(h('form', { onsubmit: save }, nm, row), list); document.body.append(p); const b = btn.getBoundingClientRect();
-  p.style.top = `${b.bottom + window.scrollY + 6}px`; p.style.left = `${Math.max(8, Math.min(b.left, document.documentElement.clientWidth - p.offsetWidth - 8)) + window.scrollX}px`; nm.focus({ preventScroll: true });
+  draw(); p.append(h('div', { class: 'nt-lm-h' }, editing ? `Edit ${where}` : `New Label in ${where}`), h('form', { onsubmit: save }, nm, row), list); ntPlace(p, btn); nm.focus({ preventScroll: true });
 }
-document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nt-pop, .nt-chip')) ntPopClose(); });
+// make (or rename) a label category: it becomes its own menu in the toolbar
+function ntCatPop(btn, box, cat) {
+  ntPopClose();
+  const nm = h('input', { class: 'nt-q', maxlength: 24, placeholder: 'Category name, e.g. Rankings', 'aria-label': 'Category name', autocomplete: 'off' }); if (cat) nm.value = cat.title;
+  const p = h('div', { class: 'nt-pop nt-lp', role: 'group', 'aria-label': 'Label category' });
+  p.append(h('div', { class: 'nt-lm-h' }, cat ? 'Rename Category' : 'New Label Category'), h('form', { onsubmit: (e) => {
+    e.preventDefault(); const t = nm.value.trim(); if (!t) { nm.focus(); return; }
+    if (['labels', ...ntCats().filter((x) => x !== cat).map((x) => x.title)].some((x) => ntSame(x, t))) { vToast('You already have that one'); return; }
+    let n = cat; if (!n) { n = { id: ntNewId('lcat'), sp: 'lcat', f: ntF() ? 1 : 0, at: Date.now() }; NT.all.push(n); }
+    n.title = t; ntTouch(n); ntPopClose(); ntLabelBar(box);
+    if (!cat) { const nb = [...box.querySelectorAll('.nt-menu')].find((x) => x.textContent.startsWith(t)); if (nb) ntLabelPop(nb, box, n.id); } // straight to adding its first labels
+  } }, nm, h('div', { class: 'nt-bar' }, h('button', { type: 'submit', class: 'nt-b pri' }, cat ? 'Save' : 'Create'))));
+  ntPlace(p, btn); nm.focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nt-pop, .nt-chip, .nt-menu')) ntPopClose(); });
 document.addEventListener('selectionchange', () => { const ed = ntEd(), s = document.getSelection(); if (ed && s.rangeCount && ed.contains(s.anchorNode)) ntSetR(s.getRangeAt(0).cloneRange()); });
 
 // ---------------------------------------------------------------- lookup panel
