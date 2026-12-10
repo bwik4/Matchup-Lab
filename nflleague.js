@@ -484,14 +484,38 @@ function nlMovesView(rows) {
 }
 
 // ---------- Matchup ----------
+// Win chance, Matchup Lab's own model (not ESPN's win %). For each starter who hasn't played yet:
+//  - expected points = the average of ESPN's projection and the site's projection (his season + last-5 rate in your league's
+//    scoring, adjusted for this week's defense). Kickers and defenses use ESPN's projection.
+//  - spread = how much his own weekly scores have bounced around this season, blended with a typical spread for his position
+//    (so a 3-game sample doesn't swing it), scaled to this week's projection.
+//  - injury risk: Questionable plays ~85% of the time, Doubtful ~25%, Out/IR 0%; the miss chance lowers his expected points
+//    and adds risk, because he either scores or gives you zero.
+// Points already scored are locked in. Win chance = chance your final beats theirs (normal model on the totals).
+const NL_CV = { QB: 0.38, RB: 0.55, WR: 0.62, TE: 0.68, K: 0.5, 'D/ST': 0.8 }, NL_PLAY = { QUESTIONABLE: 0.85, DOUBTFUL: 0.25, OUT: 0, IR: 0, SUSPENSION: 0 };
+function nlWinSide(X, id, score, key) {
+  let mean = score, v = 0, espn = score, n = 0;
+  (X.byTeam.get(id) || []).filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played && !p.bye).forEach((p) => {
+    const ej = Number(p.proj) || 0, inj = String(p.injury || '').toUpperCase(), q = NL_PLAY[inj] ?? 1;
+    let pr = null; try { const up = p.pid ? tUni('nfl').byPid.get(p.pid) : null; pr = up ? tProject('nfl', up, key) : null; } catch (e) { pr = null; }
+    const site = pr && pr.base != null ? pr.base * (pr.f || 1) : null;
+    const base = site != null && ej > 0 ? (ej + site) / 2 : ej > 0 ? ej : site || 0;
+    const cv = NL_CV[p.position] || 0.6, prior = Math.max(2.5, cv * base), vals = pr ? pr.vals : [];
+    let sd = prior;
+    if (vals.length >= 3) { const m = vals.reduce((a, x) => a + x, 0) / vals.length, s2 = vals.reduce((a, x) => a + (x - m) ** 2, 0) / (vals.length - 1);
+      const own = m > 0 ? Math.sqrt(s2) * (base / m) : Math.sqrt(s2); sd = Math.sqrt((vals.length * own ** 2 + 4 * prior ** 2) / (vals.length + 4)); }
+    mean += q * base; v += q * sd ** 2 + q * (1 - q) * base ** 2; espn += ej; n += 1;
+  });
+  return { mean, sd: Math.sqrt(v), espn, left: n };
+}
 function nlTabMatchup(X, me) {
   const L = DATA.nl, m = L.matchups.find((x) => x.home_id === me || x.away_id === me);
   if (!m) return [h('p', { class: 'note' }, 'No matchup this week.')];
   const home = m.home_id === me, opp = home ? m.away_id : m.home_id;
   const sc = { me: home ? m.home_score : m.away_score, op: home ? m.away_score : m.home_score };
   const pj = { me: home ? m.home_proj : m.away_proj, op: home ? m.away_proj : m.home_proj };
-  const sdOf = (id) => Math.sqrt((X.byTeam.get(id) || []).filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played).reduce((s, p) => s + (0.45 * p.now) ** 2, 0)) || 1;
-  const win = normCdf((pj.me - pj.op) / Math.sqrt(sdOf(me) ** 2 + sdOf(opp) ** 2));
+  const key = `fp_${L.info.rec >= 1 ? 'ppr' : L.info.rec > 0 ? 'half' : 'std'}`, A = nlWinSide(X, me, sc.me || 0, key), B = nlWinSide(X, opp, sc.op || 0, key);
+  const sdT = Math.sqrt(A.sd ** 2 + B.sd ** 2), win = sdT > 0.01 ? normCdf((A.mean - B.mean) / sdT) : A.mean > B.mean ? 1 : A.mean < B.mean ? 0 : 0.5;
   const lineup = (id) => (X.byTeam.get(id) || []).filter((p) => p.slot !== 'BE' && p.slot !== 'IR')
     .map((p) => ({ ...p, so: NL_SLOT_ORDER.indexOf(p.slot), oppTxt: nlOpp(p), left: p.played ? 'Done' : p.bye ? 'Bye' : '' }));
   const cols = [{ f: 'slot', label: 'Slot', l: true }, { f: 'player', label: 'Player', l: true }, { f: 'oppTxt', label: 'Opp', l: true },
@@ -499,9 +523,11 @@ function nlTabMatchup(X, me) {
   return [
     h('div', { class: 'stats' },
       tile(`${show(sc.me)} – ${show(sc.op)}`, `So far vs ${nlTeam(opp).name}`),
-      tile(`${show(pj.me)} – ${show(pj.op)}`, 'ESPN projected final'),
+      tile(`${show(A.mean)} – ${show(B.mean)}`, 'Projected final (Matchup Lab)'),
       tile(`${Math.round(win * 100)}%`, 'Win chance', win >= 0.5 ? 'g' : 'r'),
+      tile(`${show(pj.me)} – ${show(pj.op)}`, 'ESPN projected final'),
       tile(`${lineup(me).filter((p) => !p.played && !p.bye).length} / ${lineup(opp).filter((p) => !p.played && !p.bye).length}`, 'Players left, you / them')),
+    h('p', { class: 'note' }, 'Win chance is Matchup Lab\'s own: points already scored, plus each starter left at the average of ESPN\'s and the site\'s projection (opponent-adjusted, in your league\'s scoring), with each player\'s own week-to-week swings and his injury status (Q ~85% to play, D ~25%) as the risk.'),
     h('div', { class: 'lg-two' },
       h('div', null, h('h3', null, nlTeam(me).name), nlTable('nlmme', cols, lineup(me), { sort: { f: 'so', dir: 'asc' }, onClick: nlClick })),
       h('div', null, h('h3', null, nlTeam(opp).name), nlTable('nlmop', cols, lineup(opp), { sort: { f: 'so', dir: 'asc' }, onClick: nlClick }))),
