@@ -617,7 +617,8 @@ function ntPlayer(sp, pid) {
     h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, h('b', null, `${me.name} (${me.pos})`), ' '), 3, () => ntPlayerHead(me)) }, '+ Player')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
-    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); return d ? ntItem({ ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n) : null; })] : null,
+    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); if (!d) return null; const fp = /^fp|fpts/.test(k);
+      return ntItem(fp ? { ...me, l: `vs ${opp}`, v: `${show(d.pg)} Pts/g (${ordinal(d.rank)})` } : { ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n); })] : null,
     ntRos(sp, p, me, st),
     h('h4', null, 'Game Log'), shown.map((r) => {
       const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, p.pos, r) };
@@ -644,6 +645,15 @@ function ntRos(sp, p, me, st) {
     h('h4', null, `Upcoming`, h('small', { style: 'margin-left:auto;font-weight:400;color:var(--muted)' }, `Proj ${L(main)}`)), opps,
     R.games.length > opps.length ? h('p', { class: 'note', style: 'margin:4px 0 0;font-size:.75rem' }, `+${R.games.length - opps.length} more after these`) : null];
 }
+// what a defense allows, one line per position: "QB: 246.9 yds (24th)", "RB: 22 (14th) for 93.4 yds (15th)", "RB Rec: 4.1 (13th) for 36.3 yds (24th)"
+function ntDefRows(sp, t) {
+  if (isBB(sp)) return [];
+  const d = (pos, k) => tDv(sp, t, pos, k), o = (x) => `${show(x.pg)} (${ordinal(x.rank)})`, y = (x) => `${show(x.pg)} yds (${ordinal(x.rank)})`;
+  const two = (a, b) => (a && b ? `${o(a)} for ${y(b)}` : b ? y(b) : null);
+  return [['QB', d('QB', 'passing_yards') && y(d('QB', 'passing_yards'))], ['RB', two(d('RB', 'carries'), d('RB', 'rushing_yards'))], ['RB Rec', two(d('RB', 'receptions'), d('RB', 'receiving_yards'))],
+    ['WR', two(d('WR', 'receptions'), d('WR', 'receiving_yards'))], ['TE', two(d('TE', 'receptions'), d('TE', 'receiving_yards'))]]
+    .filter(([, v]) => v).map(([pos, v]) => ntItem({ l: `${pos}:`, v }, pos, v));
+}
 function ntGame(sp, g) {
   const T = [g.away_team, g.home_team], sl = g.spread_line, U = tUni(sp), tabs = sp === 'nfl' ? ['Odds', 'Matchup', 'Players', 'Usage', 'Lines'] : ['Odds', 'Matchup', 'Players', 'Lines'], tab = tabs.includes(NT.look.tab) ? NT.look.tab : 'Matchup';
   const hd = (t, x) => h('h4', null, badge(t, 'sm'), `${TI(t).nick || t}${x ? ` ${x}` : ''}`), R = (l, v, o) => ntItem({ l, v }, (o && o.t) || l, (o && o.b) || v, o && o.rk, o && o.n), px = (o) => (o == null ? '' : ` (${oddsTxt(o)})`);
@@ -658,7 +668,7 @@ function ntGame(sp, g) {
   }, Matchup: () => T.map((t) => {
     const p = vTeamPts(sp).get(t), n = vTeamPts(sp).size;
     return [hd(t), p ? [R(`${t} Points Scored`, `${show(p.pfg)}/g (${ordinal(p.pfRank)})`, { t: 'Points Scored', b: show(p.pfg), rk: null }), R(`${t} Points Allowed`, `${show(p.pag)}/g (${ordinal(p.paRank)})`, { t: 'Points Allowed', b: show(p.pag), rk: p.paRank, n })] : null,
-      hd(t, 'Defense Allows'), T_POS[sp].map((pos) => vPosStats(sp, pos).map((k) => { const d = tDv(sp, t, pos, k), l = `${pos} ${ntStat(sp, k)}`; return d ? R(`${t} vs ${pos}s ${ntStat(sp, k)}`, `${show(d.pg)}/g (${ordinal(d.rank)})`, { t: l, b: show(d.pg), rk: d.rank, n: d.n }) : null; }))];
+      hd(t, 'Defense Allows'), ntDefRows(sp, t), T_POS[sp].map((pos) => vPosStats(sp, pos).map((k) => { const d = tDv(sp, t, pos, k), l = `${pos} ${ntStat(sp, k)}`; return d ? R(`${t} vs ${pos}s ${ntStat(sp, k)}`, `${show(d.pg)}/g (${ordinal(d.rank)})`, { t: l, b: show(d.pg), rk: d.rank, n: d.n }) : null; }))];
   }), Players: () => T.map((t) => {
     const ps = U.players.filter((p) => p.team === t).sort((a, b) => tUsage(sp, b) - tUsage(sp, a)), cap2 = { QB: 2, RB: 3, WR: 5, TE: 2 };
     const list = isBB(sp) ? ps.slice(0, 10) : T_POS[sp].flatMap((pos) => ps.filter((p) => p.pos === pos).slice(0, cap2[pos]));
