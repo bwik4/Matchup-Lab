@@ -64,6 +64,9 @@ document.head.append(h('style', null, `
     background: radial-gradient(closest-side, var(--panel) 82%, transparent 84% 100%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
   .nt-chip[data-x=ctp] b { font-weight: 800; letter-spacing: -.02em; } .nt-chip[data-x=ctp]:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
   .nt-ctp-pop { flex-wrap: wrap; max-width: 330px; } .nt-ctp-pop .nt-q { width: 84px; padding: 7px 9px; } .nt-ctp-pop .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; } .nt-ctp-pop .row { display: flex; gap: 7px; align-items: center; width: 100%; }
+  .nt-ed hr { --w: 2px; --l: 100%; --c: var(--line); width: var(--l); height: calc(var(--w) + 12px); margin: 6px 0; padding: 6px 0; border: 0; border-radius: 3px; background: var(--c); background-clip: content-box; cursor: pointer; }
+  .nt-ed hr:hover { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 0; }
+  .nt-hrb { display: inline-block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; vertical-align: middle; } .nt-hrp > div > span { width: 74px; } .nt-hrp .nt-sw { flex: none; width: 27px; }
   .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .nt-gr { display: block; font-size: .78rem; color: var(--muted); }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-caret-dn { font-size: .7em; color: var(--muted); }
@@ -95,7 +98,7 @@ function ntTouch(n) {
   clearTimeout(NT.timer); NT.timer = setTimeout(ntSync, 3500);
 }
 // what the editor holds -> plain, safe HTML (only the tags and attributes the notes use)
-const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t', 'data-z'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], SPAN: ['class', 'data-c', 'data-x', 'data-s'] };
+const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t', 'data-z'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], HR: [], SPAN: ['class', 'data-c', 'data-x', 'data-s'] };
 function ntClean(src) {
   const out = document.createDocumentFragment();
   src.childNodes.forEach((n) => {
@@ -103,6 +106,8 @@ function ntClean(src) {
     if (n.nodeType !== 1) return;
     const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip'), sz = n.tagName === 'SPAN' && !chip && /^(s|m|l|xl)$/.test(n.getAttribute('data-s') || ''), tm = n.tagName === 'SPAN' && n.classList.contains('nt-tm') && /^[\w&.' -]{1,10}$/.test(n.getAttribute('data-t') || '');
     if (!ok || (n.tagName === 'SPAN' && !chip && !sz && !tm)) { out.append(kids); return; }
+    if (n.tagName === 'HR') { const e = document.createElement('hr'), c = n.getAttribute('data-c') || '', w = n.getAttribute('data-w') || '', l = n.getAttribute('data-l') || '';
+      if (/^(|g|y|r|#[0-9a-f]{6})$/i.test(c)) e.setAttribute('data-c', c); if (/^[1-8]$/.test(w)) e.setAttribute('data-w', w); if (/^(25|50|75|100)$/.test(l)) e.setAttribute('data-l', l); out.append(e); return; }
     if (sz) { const e = document.createElement('span'); e.setAttribute('data-s', n.getAttribute('data-s')); e.append(kids); out.append(e); return; }
     if (tm) { const e = document.createElement('span'); e.className = 'nt-tm'; e.setAttribute('data-t', n.getAttribute('data-t')); if (/^(s|m|l|xl)$/.test(n.getAttribute('data-z') || '')) e.setAttribute('data-z', n.getAttribute('data-z')); e.textContent = n.getAttribute('data-t'); out.append(e); return; }
     const e = document.createElement(n.tagName); e.append(kids);
@@ -128,6 +133,31 @@ function ntCtpPop(c) {
   ntPlace(p, c); n.focus({ preventScroll: true }); n.select();
 }
 function ntCtp() { if (!ntEd()) return; ntTag('50%', ''); const c = NT.lastTag; if (!c || !c.isConnected) return; c.dataset.x = 'ctp'; ntCtpPaint(c); ntSaveEd(); ntCtpPop(c); }
+// section lines: thickness (data-w px), length (data-l %), color (data-c, blank = the normal line color)
+function ntHrPaint(x) {
+  x.contentEditable = 'false'; const c = x.dataset.c || '';
+  x.style.setProperty('--c', /^#/.test(c) ? c : c ? NT_HEX[c] : 'var(--line)'); x.style.setProperty('--w', `${x.dataset.w || 2}px`); x.style.setProperty('--l', `${x.dataset.l || 100}%`);
+}
+function ntHrPop(x) {
+  ntPopClose();
+  const set = (k, v) => { x.dataset[k] = v; ntHrPaint(x); ntSaveEd(); draw(); };
+  const p = h('div', { class: 'nt-pop nt-szp nt-hrp', role: 'group', 'aria-label': 'Line' });
+  const row = (t, kids) => h('div', null, h('span', null, t), kids);
+  const opt = (k, v, t, def) => h('button', { type: 'button', class: 'nt-b', 'aria-pressed': String((x.dataset[k] || def) === v), onmousedown: ntKeep, onclick: () => set(k, v) }, t);
+  const draw = () => tRC(p, [
+    row('Thickness', [['1', 'Thin'], ['2', 'Normal'], ['4', 'Thick'], ['6', 'Heavy']].map(([v, t]) => opt('w', v, t, '2'))),
+    row('Length', [['25', '¼'], ['50', '½'], ['75', '¾'], ['100', 'Full']].map(([v, t]) => opt('l', v, t, '100'))),
+    row('Color', ntSwatches(x.dataset.c || '', (v) => set('c', v))),
+    row('', h('button', { type: 'button', class: 'nt-b', onmousedown: ntKeep, onclick: () => { const nx = x.nextSibling; x.remove(); if (nx && nx.nodeType === 1 && nx.tagName === 'DIV' && !nx.textContent && nx.childNodes.length <= 1) nx.remove(); ntSaveEd(); ntPopClose(); } }, 'Remove'))]);
+  draw(); ntPlace(p, x);
+}
+function ntRule() {
+  const ed = ntEd(); if (!ed) return;
+  const x = h('hr', { 'data-c': '', 'data-w': '2', 'data-l': '100' }), nx = h('div', null, h('br'));
+  const s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode;
+  if (at && at !== ed) at.after(x, nx); else ed.append(x, nx);
+  ntHrPaint(x); const r = document.createRange(); r.setStart(nx, 0); r.collapse(true); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); NT.range = r.cloneRange(); ntSaveEd();
+}
 function ntHydrate(ed) {
   ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); if (c.dataset.x === 'ctp') ntCtpPaint(c); });
   ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
@@ -140,6 +170,7 @@ function ntHydrate(ed) {
     }
     const l = x.lastChild; if (!l || l.nodeType !== 3 || !/\s$/.test(l.data)) x.append(' ');
   });
+  ed.querySelectorAll('hr').forEach(ntHrPaint);
   ed.querySelectorAll('.nt-tm').forEach((x) => { const i = TI(x.dataset.t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
   ed.querySelectorAll('h2[data-g]').forEach((x) => { if (x.querySelector('.nt-tm')) return; const g = vGames(S.sport).find((k) => String(k.game_id) === x.dataset.g); if (!g) return;
     const plain = `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`; if (x.textContent.trim() === plain) x.replaceWith(ntGameH2(g)); });
@@ -703,6 +734,7 @@ function ntMount(force) {
   const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd, onblur: () => setTimeout(ntHere), onfocus: () => document.querySelectorAll('.nt-here').forEach((x) => x.remove()),
     onpaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); },
     onclick: (e) => {
+      if (e.target.tagName === 'HR') { ntHrPop(e.target); return; }
       const tm = e.target.closest('.nt-tm'); if (tm) { ntCirclePop(tm); return; }
       const h3 = e.target.matches && e.target.matches('h3[data-t]') ? e.target : null;
       if (h3) { const b = h3.getBoundingClientRect(), w = parseFloat(getComputedStyle(h3, '::before').width) || 25; if (e.clientX <= b.left + w + 4) { ntCirclePop(h3); return; } }
@@ -731,6 +763,7 @@ function ntMount(force) {
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
       h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'), tools(['Teams', h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntTeamsPop(e.currentTarget), 'Add a team circle'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
+        (() => { const x = tools(h('span', { class: 'nt-hrb', 'aria-hidden': 'true' }), () => ntRule(), 'Add a line'); x.title = 'Line (tap it in your note to change thickness, length or color)'; return x; })(),
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]
       : h('p', { class: 'empty' }, 'No notes yet. Start one with + New Note.')), lk));
