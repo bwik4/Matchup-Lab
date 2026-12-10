@@ -1215,7 +1215,7 @@
       <div class="controls">
         <label class="toggle"><input type="checkbox" class="fantasy-toggle"> Show fantasy</label>
         <div class="seg fmt" role="group" aria-label="Fantasy scoring" hidden>
-          <button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button>
+          <button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button><button data-v="dk">DraftKings</button><button data-v="fd">FanDuel / Yahoo</button>
         </div>
       </div>
     </div>
@@ -1357,7 +1357,7 @@
   <section class="view stack" data-view="fantasy" hidden>
    <div class="ff-nfl stack">
     <div class="pg-head ff-phead"></div>
-    <div hidden><div class="seg ff-fmt" role="group" aria-label="Fantasy scoring"><button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button></div></div>
+    <div hidden><div class="seg ff-fmt" role="group" aria-label="Fantasy scoring"><button data-v="std">Std</button><button data-v="half">Half</button><button data-v="ppr">PPR</button><button data-v="dk">DraftKings</button><button data-v="fd">FanDuel / Yahoo</button></div></div>
     <nav class="subnav nl-tabs ff-tabs" aria-label="League sections" hidden></nav>
     <div hidden><select class="nl-me pchip" aria-label="Your team" hidden></select></div>
     <div class="card" id="ff-league">
@@ -1739,7 +1739,7 @@ const STATS = {
   receptions: 'Receptions', receiving_yards: 'Rec yds', targets: 'Targets', receiving_tds: 'Rec TD',
   rz_targets: 'RZ targets', rz_carries: 'RZ carries', target_share: 'Target share %',
   long_completion: 'Long completion', long_rush: 'Long rush', long_reception: 'Long reception',
-  fp_std: 'Fantasy pts', fp_half: 'Fantasy pts', fp_ppr: 'Fantasy pts',
+  fp_std: 'Fantasy pts', fp_half: 'Fantasy pts', fp_ppr: 'Fantasy pts', fp_dk: 'Fantasy pts', fp_fd: 'Fantasy pts',
   k_pts: 'Kicking pts', fg_made: 'FG made', fg_att: 'FG att', fg_long: 'Long FG', fg_made_0_39: 'FG made 0–39', fg_made_40_49: 'FG made 40–49', fg_made_50: 'FG made 50+',
   pat_made: 'XP made', pat_att: 'XP att',
 };
@@ -1750,7 +1750,7 @@ const POS_STATS = {
   TE: ['receptions', 'receiving_yards', 'targets', 'receiving_tds', 'long_reception', 'rz_targets'],
   K: ['k_pts', 'fg_made', 'fg_att', 'fg_made_50', 'fg_long', 'pat_made'],
 };
-const FMT_NAME = { std: 'standard', half: 'half-PPR', ppr: 'PPR' };
+const FMT_NAME = { std: 'standard', half: 'half-PPR', ppr: 'PPR', dk: 'DraftKings', fd: 'FanDuel / Yahoo' };
 
 const DATA = {};
 const S = {

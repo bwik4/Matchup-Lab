@@ -52,7 +52,7 @@ BOX = [
     "carries", "rushing_yards", "rushing_tds", "targets", "receptions", "receiving_yards", "receiving_tds",
 ]
 EXTRA = ["passing_air_yards", "receiving_air_yards", "receiving_yards_after_catch"]
-FP = ["fp_std", "fp_half", "fp_ppr"]
+FP = ["fp_std", "fp_half", "fp_ppr", "fp_dk", "fp_fd"]  # dk = DraftKings, fd = FanDuel / Yahoo
 # longest single play in a game (from play-by-play)
 LONG = ["long_completion", "long_rush", "long_reception"]
 # extra schedule columns: the juice on the spread and total, and the listed starting QBs
@@ -75,6 +75,14 @@ def load_week_stats(season):
     df["fp_std"] = df["fantasy_points"].fillna(0)
     df["fp_ppr"] = df["fantasy_points_ppr"].fillna(0)
     df["fp_half"] = (df["fp_std"] + df["fp_ppr"]) / 2
+    # nflverse scores INTs and lost fumbles -2. DraftKings: full PPR, INT -1, lost fumble -1, +3 for a 300-yd passing,
+    # 100-yd rushing or 100-yd receiving game. FanDuel / Yahoo: half PPR, INT -1, lost fumble -2, no bonuses.
+    c0 = lambda c: df[c].fillna(0) if c in df.columns else 0
+    ints = df["passing_interceptions"].fillna(0)
+    fum = c0("rushing_fumbles_lost") + c0("receiving_fumbles_lost") + c0("sack_fumbles_lost")
+    bonus = 3 * ((df["passing_yards"] >= 300).astype(int) + (df["rushing_yards"] >= 100).astype(int) + (df["receiving_yards"] >= 100).astype(int))
+    df["fp_dk"] = df["fp_ppr"] + ints + fum + bonus
+    df["fp_fd"] = df["fp_half"] + ints
     df["rush_rec_yds"] = df["rushing_yards"] + df["receiving_yards"]
     df["pass_rush_yds"] = df["passing_yards"] + df["rushing_yards"]
     return add_kicking(df)
