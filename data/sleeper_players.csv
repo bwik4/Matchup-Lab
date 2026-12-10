@@ -7,7 +7,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11649,,Kendall Milton,CIN,RB,,,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,Questionable
 13600,,Tyren Montgomery,TEN,WR,,,Active,
-11616,,Jacob Cowing,SF,WR,SWR,6,Active,
+11616,,Jacob Cowing,SF,WR,SWR,7,Active,
 9504,,Kayshon Boutte,HOU,WR,RWR,5,Active,Questionable
 12507,,Omarion Hampton,LAC,RB,RB,1,Active,
 11439,,Jaleel McLaughlin,LAC,RB,RB,3,Active,
@@ -83,7 +83,7 @@ BAL,,Baltimore Ravens,BAL,DEF,,,,
 2944,00-0031744,Matt LaCosse,NE,TE,,,Active,
 13400,,Justin Joly,MIA,TE,TE,3,Active,
 11931,,Austin Reed,BAL,QB,,,Active,
-2197,00-0031236,Brandin Cooks,SF,WR,SWR,7,Active,
+2197,00-0031236,Brandin Cooks,SF,WR,SWR,6,Active,
 5870, 00-0035710,Daniel Jones,ATL,QB,,,Active,
 13421,,Eli Raridon,NE,TE,TE,2,Active,
 5844, 00-0035229,T.J. Hockenson,MIN,TE,TE,1,Active,
@@ -216,7 +216,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 13330,,Kenyon Sadiq,NYJ,TE,TE,2,Active,
 9506,,Sean Tucker,TB,RB,RB,3,Active,
 7607,,Michael Carter,TEN,RB,,,Active,
-8167,,Christian Watson,GB,WR,LWR,1,Active,Questionable
+8167,,Christian Watson,GB,WR,LWR,2,Active,Questionable
 12897,,Nate Carter,KC,RB,,,Active,
 5223,00-0034243,Caleb Scott,TEN,WR,,,Active,
 9999,,Will Levis,NYJ,QB,,,Active,
@@ -255,7 +255,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 12735,,Caleb Lohner,DEN,TE,TE,6,Inactive,IR
 8137,,George Pickens,DAL,WR,RWR,2,Active,
 8135,,Treylon Burks,WAS,WR,RWR,2,Active,
-7694,,Tommy Tremble,CAR,TE,TE,2,Active,
+7694,,Tommy Tremble,CAR,TE,TE,2,Active,Questionable
 9484,,Tucker Kraft,GB,TE,TE,1,Active,
 10215,,Jake Haener,NYG,QB,,,Active,
 11597,,Theo Johnson,NYG,TE,TE,2,Active,
@@ -477,7 +477,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13429,,Seydou Traore,MIA,TE,TE,6,Inactive,IR
 13904,,Jacob De Jesus,SEA,WR,,,Active,
 10234,,Derius Davis,LAC,WR,SWR,5,Active,Questionable
-7531,,Feleipe Franks,CAR,TE,TE,5,Active,
+7531,,Feleipe Franks,CAR,TE,TE,5,Active,Questionable
 11786,,Cam Little,JAX,K,K,1,Active,
 8148,,Jameson Williams,DET,WR,RWR,2,Active,
 10444,,Cedric Tillman,NO,WR,,,Active,
@@ -566,7 +566,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 12217,,Shawn Bowman,ARI,TE,,,Active,
 13804,,Kansei Matsuzawa,LV,K,,,Active,
 6001, 00-0035631,Drew Sample,CIN,TE,TE,2,Active,
-7757,,Ben Skowronek,PIT,WR,RWR,8,Inactive,IR
+7757,,Ben Skowronek,PIT,WR,RWR,7,Inactive,IR
 8583,,Stone Smartt,NO,TE,TE,4,Active,Out
 13343,,Vinny Anthony II,ATL,WR,,,Active,
 12984,,CJ Dippre,TB,TE,,,Active,
@@ -578,7 +578,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 1642,00-0030443,Levine Toilolo,NYG,TE,,,Inactive,
 13597,,Matthew Caldwell,LA,QB,QB,4,Inactive,IR
 8849,,Tanner Conner,NE,TE,TE,4,Active,Out
-13533,,Barion Brown,NO,WR,SWR,9,Active,Doubtful
+13533,,Barion Brown,NO,WR,SWR,9,Active,Out
 5189,00-0034173,Eddy Pineiro,SF,K,K,1,Active,
 13337,,Emmett Johnson,KC,RB,RB,2,Active,
 13101,,Gage Larvadain,BAL,WR,SWR,6,Active,
@@ -586,7 +586,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 5892, 00-0035685,David Montgomery,HOU,RB,RB,4,Inactive,IR
 2118,00-0031387,Eric Ebron,PIT,TE,,,Inactive,
 6290, 00-0035298,Scotty Miller,CHI,WR,,,Active,
-13150,,Darius Cooper,PHI,WR,RWR,2,Active,
+13150,,Darius Cooper,PHI,WR,RWR,3,Active,
 11186,,Carlos Washington Jr.,MIA,RB,,,Active,
 11583,,Jonathon Brooks,CAR,RB,RB,2,Active,
 5127,00-0034577,Kyle Allen,BUF,QB,QB,2,Active,
@@ -733,7 +733,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 11168,,Xavier Smith,LA,WR,SWR,4,Active,
 6853,,Van Jefferson,WAS,WR,LWR,3,Active,
 13293,,Ja'Kobi Lane,BAL,WR,RWR,3,Active,
-8489,,Drew Ogletree,IND,TE,TE,2,Active,
+8489,,Drew Ogletree,IND,TE,TE,2,Active,Questionable
 11851,,Carter Bradley,JAX,QB,,,Active,
 6528, 00-0035192,Joey Slye,TEN,K,K,1,Active,
 8235,,Samori Toure,IND,WR,,,Active,
@@ -905,9 +905,9 @@ MIN,,Minnesota Vikings,MIN,DEF,,,,
 4936,,Skyler Howard,SEA,QB,,,Active,
 2334,00-0032208,Phillip Dorsett,ARI,WR,,,Active,
 6865,,Colby Parkinson,LA,TE,TE,2,Active,
-13294,,Makai Lemon,PHI,WR,SWR,3,Active,
+13294,,Makai Lemon,PHI,WR,SWR,2,Active,
 7922,,Riley Patterson,BAL,K,K,1,Active,
 12505,,Jalen Royals,KC,WR,KR,8,Inactive,IR
-12501,,Matthew Golden,GB,WR,RWR,2,Active,Questionable
+12501,,Matthew Golden,GB,WR,RWR,1,Active,Questionable
 3309,00-0032782,Wendell Smallwood,WAS,RB,,,Active,
 13412,,Kendrick Law,DET,WR,,9,Inactive,IR
