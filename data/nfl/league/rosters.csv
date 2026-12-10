@@ -127,7 +127,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4569559,Devaughn Vele,WR,NO,BE,,CAR,26,0,0,8.6,0,0,0,0,-1
 9,4571557,Spencer Shrader,K,IND,K,,PHI,31,0,0,10.1,0,0,0,0,-1
 9,4569618,Garrett Wilson,WR,NYJ,WR,,DEN,6,0,0,13.0,0,0,0,0,-1
-9,4426348,Jayden Daniels,QB,WAS,QB,QUESTIONABLE,HOU,14,0,0,17.8,0,0,0,0,-1
+9,4426348,Jayden Daniels,QB,WAS,QB,,HOU,14,0,0,17.8,0,0,0,0,-1
 9,2991662,Mack Hollins,WR,NE,BE,,MIN,3,0,0,8.8,0,0,0,0,-1
 9,4682648,Malachi Fields,WR,NYG,BE,,SEA,2,0,0,9.5,0,0,0,0,-1
 9,4243331,Cade Otton,TE,TB,TE,,BAL,23,0,0,7.7,0,0,0,0,-1
@@ -172,7 +172,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4428331,Rashee Rice,WR,KC,WR,,CIN,13,0,0,10.4,0,0,0,0,-1
 2,4567750,Emeka Egbuka,WR,TB,WR,,BAL,21,0,0,11.7,0,0,0,0,-1
 2,4685512,Jadarian Price,RB,SEA,BE,IR,NYG,13,0,0,0,0,0,0,0,-1
-2,3915511,Joe Burrow,QB,CIN,BE,QUESTIONABLE,KC,3,0,0,18.6,0,0,0,0,-1
+2,3915511,Joe Burrow,QB,CIN,BE,,KC,3,0,0,18.6,0,0,0,0,-1
 2,3040151,George Kittle,TE,SF,TE,,LA,4,0,0,13.4,0,0,0,0,-1
 2,4371733,Kenny Gainwell,RB,TB,BE,IR,BAL,11,0,0,0,0,0,0,0,-1
 2,3953687,Brandon Aubrey,K,DAL,BE,,,,1,1,0,0,0,0,0,-1
