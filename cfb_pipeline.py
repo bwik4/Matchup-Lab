@@ -138,7 +138,7 @@ def build(season, out):
     fbs = set(ti.loc[ti["classification"] == "fbs", "abbreviation"])
     col = lambda c: ti[c].where(ti[c].astype(str).str.match(r"^#[0-9a-fA-F]{6}$"), None)
     teams = pd.DataFrame({"team": ti["abbreviation"], "name": ti["school"] + " " + ti["mascot"].fillna(""), "nick": ti["school"],
-                          "color": col("color").fillna("#555555"), "color2": col("alt_color").fillna("#888888"), "fbs": ti["classification"].eq("fbs").astype(int)})
+                          "color": col("color").fillna("#555555"), "color2": col("alt_color").fillna("#888888"), "fbs": ti["classification"].eq("fbs").astype(int), "id": ti["team_id"]})  # id = ESPN team id, for the logo
     teams.sort_values("team").to_csv(f"{out}/teams.csv", index=False)
 
     cur = player_logs(season, by_id)

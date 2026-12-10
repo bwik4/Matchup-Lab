@@ -450,7 +450,7 @@ def build(season, out):
     tm = team_table([s for s in (sc_prev, sc) if not s.empty])
     by_id = dict(zip(tm["id"], tm["team"]))
     d1 = set(tm.loc[tm["d1"] == 1, "team"])
-    tm.drop(columns="id").sort_values("team").to_csv(f"{out}/teams.csv", index=False)
+    tm.sort_values("team").to_csv(f"{out}/teams.csv", index=False)  # id = ESPN team id, for the logo
 
     # ---------- schedule (games with at least one D1 team) + lines ----------
     games = games_frame(sc, by_id)

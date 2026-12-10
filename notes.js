@@ -30,6 +30,7 @@ document.head.append(h('style', null, `
   .nt-ed h3[data-t]::before { content: attr(data-t); display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin-right: 7px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; }
   .nt-ed [data-z=s] { --lg: 18px; } .nt-ed [data-z=m] { --lg: 25px; } .nt-ed [data-z=l] { --lg: 33px; } .nt-ed [data-z=xl] { --lg: 42px; }
   .nt-ed .nt-tm, .nt-ed h3[data-t]::before { cursor: pointer; }
+  .nt-tm.lg-on, .nt-ed h3[data-t].lg-on::before { background: var(--logo) center / contain no-repeat !important; border-color: transparent !important; color: transparent !important; }
   .nt-ed .nt-tm { display: inline-grid; place-items: center; min-width: var(--lg); height: var(--lg); padding: 0 3px; border-radius: 99px; margin: 0 2px; font-size: calc(var(--lg) * .36); font-weight: 800; color: #fff; background: var(--k1, #55534e); border: 2px solid var(--k2, #8a8984); vertical-align: middle; box-sizing: border-box; line-height: 1; user-select: all; }
   .nt-sc { display: grid; gap: 8px; } .nt-sc-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .nt-sc-c { display: flex; gap: 7px; align-items: center; font-size: .85rem; cursor: pointer; } .nt-sc-c input { width: 17px; height: 17px; accent-color: var(--accent); }
   .nt-tp { width: 330px; } .nt-tp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-height: 300px; overflow-y: auto; } .nt-tp-i { --lg: 22px; display: flex; align-items: center; gap: 7px; border: 0; background: none; padding: 5px 6px; border-radius: 8px; font: inherit; font-size: .85rem; color: var(--fg); cursor: pointer; text-align: left; } .nt-tp-i:hover { background: var(--item); }
@@ -67,6 +68,10 @@ document.head.append(h('style', null, `
   .nt-ed hr { --w: 2px; --l: 100%; --c: var(--line); width: var(--l); height: calc(var(--w) + 12px); margin: 6px 0; padding: 6px 0; border: 0; border-radius: 3px; background: var(--c); background-clip: content-box; cursor: pointer; }
   .nt-ed hr:hover { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 0; }
   .nt-hrb { display: inline-block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; vertical-align: middle; } .nt-hrp > div > span { width: 74px; } .nt-hrp .nt-sw { flex: none; width: 27px; }
+  .nt-ros { width: 300px; } .nt-ros-l { display: grid; max-height: 360px; overflow-y: auto; }
+  .nt-ros-i { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: .9rem; color: var(--fg); text-align: left; cursor: pointer; } .nt-ros-i:hover { background: var(--item); }
+  .nt-ros-i small { margin-left: auto; color: var(--muted); white-space: nowrap; }
+  .nt-ros-i .nt-tm { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 3px; border-radius: 99px; font-size: .52rem; font-weight: 800; color: #fff; background: var(--k1); border: 2px solid var(--k2); box-sizing: border-box; flex: none; }
   .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .nt-gr { display: block; font-size: .78rem; color: var(--muted); }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-caret-dn { font-size: .7em; color: var(--muted); }
@@ -160,7 +165,7 @@ function ntRule() {
 }
 function ntHydrate(ed) {
   ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); if (c.dataset.x === 'ctp') ntCtpPaint(c); });
-  ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
+  ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); withLogo(x, x.dataset.t, S.sport, () => x.classList.add('lg-on')); });
   ed.querySelectorAll('[data-z]').forEach((x) => { if (!/^(s|m|l|xl)$/.test(x.dataset.z)) delete x.dataset.z; });
   ed.querySelectorAll('h3[data-pid]').forEach((x) => {
     if (![...x.children].some((c) => c.tagName === 'B')) { // name in bold (older notes had the whole line as plain text)
@@ -171,7 +176,7 @@ function ntHydrate(ed) {
     const l = x.lastChild; if (!l || l.nodeType !== 3 || !/\s$/.test(l.data)) x.append(' ');
   });
   ed.querySelectorAll('hr').forEach(ntHrPaint);
-  ed.querySelectorAll('.nt-tm').forEach((x) => { const i = TI(x.dataset.t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
+  ed.querySelectorAll('.nt-tm').forEach((x) => { const i = TI(x.dataset.t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); withLogo(x, x.dataset.t, S.sport, () => x.classList.add('lg-on')); });
   ed.querySelectorAll('h2[data-g]').forEach((x) => { if (x.querySelector('.nt-tm')) return; const g = vGames(S.sport).find((k) => String(k.game_id) === x.dataset.g); if (!g) return;
     const plain = `${TI(g.away_team).nick || g.away_team} @ ${TI(g.home_team).nick || g.home_team}`; if (x.textContent.trim() === plain) x.replaceWith(ntGameH2(g)); });
   ed.dataset.lg = tStore.get('ml-notes-logo', 'm');
@@ -221,13 +226,51 @@ const ntQ = (x) => { const r = vRoot(); return ntOn() && r ? r.querySelector(x) 
 const ntTxt = (it, named) => `${named && it.name ? `${it.name} ` : ''}${it.l}`;
 function ntChip(it, named) { const c = h('span', { class: 'nt-chip', 'data-c': '' }, `${ntTxt(it, named)} `, h('b', null, it.v)); ntColor(c, NT.c); c.contentEditable = 'false'; c.draggable = true; return c; }
 function ntHeadOf(ed, node) { let e = node; while (e && e.parentNode !== ed) e = e.parentNode; while (e && !/^H[23]$/.test(e.tagName || '')) e = e.previousSibling; return e; }
-function ntSaveEd() { const n = ntCur(), ed = ntEd(); if (n && ed && ed.dataset.id === n.id) { n.html = ntHtml(ed); ntTouch(n); } }
+function ntSaveEd(e) { const n = ntCur(), ed = ntEd(); if (n && ed && ed.dataset.id === n.id) { n.html = ntHtml(ed); ntSnap(n.id, n.html, false, !!(e && e.type === 'input')); ntTouch(n); } }
+// undo / redo history per note (this visit). Typing within ~0.8s counts as one step, like Google Docs.
+NT.hist = {};
+function ntSnap(id, html, init, typing) {
+  const H = NT.hist[id] || (NT.hist[id] = { u: [], r: [], last: null, t: 0 });
+  if (init || H.last == null) { if (H.last == null) H.last = html; return; }
+  if (html === H.last) return;
+  // typing merges into one step; anything done with a button (a stat, label, player, line) is always its own step
+  const now = Date.now(); if (!typing || now - H.t > 800) { H.u.push(H.last); if (H.u.length > 300) H.u.shift(); }
+  H.last = html; H.t = typing ? now : 0; H.r = [];
+}
+function ntUndo(redo) {
+  const n = ntCur(), ed = ntEd(); if (!n || !ed) return;
+  const H = NT.hist[n.id], from = H && (redo ? H.r : H.u), to = H && (redo ? H.u : H.r);
+  if (!from || !from.length) { vToast(redo ? 'Nothing to redo' : 'Nothing to undo'); return; }
+  ntPopClose(); to.push(H.last); const html = from.pop(); ntLoad(ed, html); n.html = ntHtml(ed); H.last = n.html; H.t = 0; ntTouch(n);
+  ed.focus(); const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSetR(r.cloneRange()); ntHere();
+}
+document.addEventListener('keydown', (e) => {
+  if (!(e.metaKey || e.ctrlKey) || !e.target.closest || !e.target.closest('.nt-ed')) return;
+  const k = e.key.toLowerCase(); if (k === 'z') { e.preventDefault(); ntUndo(e.shiftKey); } else if (k === 'y') { e.preventDefault(); ntUndo(true); }
+}, true);
+// --- fantasy notes: your fantasy roster, tap a player to drop in his name heading with his team logo ---
+function ntRosterPop(btn) {
+  const open = document.querySelector('.nt-ros'); ntPopClose(); if (open) return;
+  const sp = S.sport, nfl = sp === 'nfl', L = nfl ? nlLoad() : lgLoad();
+  const p = h('div', { class: 'nt-pop nt-lm nt-ros', role: 'menu', 'aria-label': 'My fantasy roster' }, h('div', { class: 'nt-lm-h' }, 'My Roster'));
+  if (!L || L.state !== 'ok') { p.append(h('p', { class: 'nt-lm-e' }, L && L.state === 'loading' ? 'Loading your league… tap again in a second.' : 'Connect your ESPN league to see your roster here.')); ntPlace(p, btn); return; }
+  const me = nfl ? S.nlMe : S.lgMe, order = nfl ? NL_SLOT_ORDER : SLOT_ORDER, U = tUni(sp), pidOf = nfl ? nlPid : lgPidMap();
+  const list = L.rosters.filter((x) => x.team_id === me).sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot)).map((x) => {
+    let pid = null; try { pid = pidOf(x); } catch (e) { pid = null; }
+    const up = pid != null ? U.byPid.get(String(pid)) : null;
+    return { pid: up ? up.pid : `e${x.espn_id}`, name: up ? up.name : x.player, team: up ? up.team : x.pro_team, pos: up ? up.pos : String(x.position || x.positions || '').split('/')[0], slot: x.slot };
+  });
+  p.append(h('div', { class: 'nt-ros-l' }, list.map((it) => h('button', { type: 'button', role: 'menuitem', class: 'nt-ros-i', onmousedown: ntKeep,
+    onclick: () => { ntPopClose(); ntAddHead(h('h3', { 'data-pid': it.pid, 'data-t': it.team }, h('b', null, `${it.name} (${it.pos})`), ' '), 3, () => ntPlayerHead(it)); } },
+    ntTm(it.team), h('b', null, it.name), h('small', null, it.slot === 'BE' ? 'Bench' : it.slot === 'RB/WR/TE' ? 'FLEX' : it.slot)))));
+  ntPlace(p, btn);
+}
 function ntFlash(cs) { cs.forEach((c) => c.classList.add('flash')); if (cs[0]) cs[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => cs.forEach((c) => c.classList.remove('flash')), 1400); }
 function ntNeed() { if (!ntCur()) ntMake('Notes', ''); return ntEd(); }
 // last block of the section that starts at heading el (stops at the next heading of the same or higher level)
 function ntSecEnd(el, lvl) { let e = el; while (e.nextSibling && !(/^H[23]$/.test(e.nextSibling.tagName || '') && Number(e.nextSibling.tagName[1]) <= lvl)) e = e.nextSibling; return e; }
 // team circles you can put anywhere in a note (game headings get them automatically)
-function ntTm(t) { const i = TI(t), x = h('span', { class: 'nt-tm', 'data-t': t }, t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); return x; }
+function ntTm(t) { const i = TI(t), x = h('span', { class: 'nt-tm', 'data-t': t }, t); x.contentEditable = 'false'; x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); withLogo(x, t, S.sport, () => x.classList.add('lg-on')); return x; }
 const ntGameH2 = (g) => h('h2', { 'data-g': String(g.game_id) }, ntTm(g.away_team), ` ${TI(g.away_team).nick || g.away_team} @ `, ntTm(g.home_team), ` ${TI(g.home_team).nick || g.home_team}`);
 function ntTeamPut(t) {
   const ed = ntEd(); if (!ed) return; const x = ntTm(t);
@@ -761,7 +804,7 @@ function ntMount(force) {
       const hd = ntHeadOf(ed, r.startContainer), own = hd && hd.dataset.pid, cs = Array.isArray(d) ? d.map((it) => ntChip(it, it.pid && own !== String(it.pid))) : [d];
       ntPut(r, cs); ntSaveEd(); ntFlash(cs); if (Array.isArray(d) && NT.sel.size) { NT.sel.clear(); ntLook(); }
     } });
-  if (ed) { ntLoad(ed, n.html); const fixed = ntHtml(ed); if (fixed !== n.html) { n.html = fixed; ntStore(); } NT.edEl = ed; } // older notes get updated to the newest layout
+  if (ed) { ntLoad(ed, n.html); ntSnap(n.id, ntHtml(ed), true); const fixed = ntHtml(ed); if (fixed !== n.html) { n.html = fixed; ntStore(); } NT.edEl = ed; } // older notes get updated to the newest layout
   const q = h('input', { type: 'search', class: 'nt-q', placeholder: 'Search a game, team or player', 'aria-label': 'Look up stats', oninput: ntLook }); q.value = keepQ;
   const sw = h('div', { class: 'nt-addas' }), drawSw = () => tRC(sw, 'Add As', ntSwatches(NT.c, (v, done) => { NT.c = v; if (done) drawSw(); })); drawSw();
   const lk = h('div', { class: 'card nt-lk' }, h('button', { type: 'button', class: 'nt-b nt-x', onclick: () => lk.classList.remove('open') }, 'Done'), q, sw, h('div', { class: 'nt-res' }));
@@ -771,8 +814,9 @@ function ntMount(force) {
     h('div', { class: 'nt-bar' }, L.length ? pick : null, h('button', { type: 'button', class: 'nt-b pri', onclick: tog(ntNewMenu) }, '+ New Note'), n ? del : null, h('button', { type: 'button', class: 'nt-b', onclick: tog(ntSettings) }, 'Sync')), menu,
     h('div', { class: 'nt' }, h('div', { class: 'card', style: 'overflow: visible; position: relative' }, n ? [
       h('div', { class: 'nt-top' }, (() => { const t = h('input', { class: 'nt-title', 'aria-label': 'Note title', value: n.title, oninput: () => { n.title = t.value; ntTouch(n); const o = pick.selectedOptions[0]; if (o) o.textContent = t.value || 'Untitled'; } }); return t; })(), h('span', { class: 'nt-st', role: 'status' }, NT.msg || 'Saved On This Device')),
-      h('div', { class: 'nt-tools' }, tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'), tools(['Teams', h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntTeamsPop(e.currentTarget), 'Add a team circle'),
+      h('div', { class: 'nt-tools' }, (() => { const x = tools('↶', () => ntUndo(false), 'Undo'); x.title = 'Undo (Ctrl/Cmd+Z)'; return x; })(), (() => { const x = tools('↷', () => ntUndo(true), 'Redo'); x.title = 'Redo (Ctrl/Cmd+Shift+Z)'; return x; })(), tools(h('b', null, 'B'), cmd('bold'), 'Bold'), tools(h('i', null, 'I'), cmd('italic'), 'Italic'), tools('• List', cmd('insertUnorderedList'), 'List'), tools('Heading', cmd('formatBlock', 'h3'), 'Heading'), tools('Size', (e) => ntSizePop(e.currentTarget), 'Text and team circle size'), tools(['Teams', h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntTeamsPop(e.currentTarget), 'Add a team circle'),
         ntF() ? null : tools('+ Bet', () => { const b = h('div', { class: 'nt-bet' }, 'Bet: '), s = NT.range && ed.contains(NT.range.startContainer) ? NT.range.startContainer : null; let at = s; while (at && at !== ed && at.parentNode !== ed) at = at.parentNode; if (at && at !== ed) at.after(b); else ed.append(b); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); ntSaveEd(); }, 'Add a bet line'),
+        ntF() ? tools(['My Roster', h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntRosterPop(e.currentTarget), 'Add a player from your fantasy roster') : null,
         (() => { const x = tools(h('span', { class: 'nt-hrb', 'aria-hidden': 'true' }), () => ntRule(), 'Add a line'); x.title = 'Line (tap it in your note to change thickness, length or color)'; return x; })(),
         (() => { const x = h('span', { class: 'nt-lbs' }); ntLabelBar(x); return x; })(),
         h('button', { type: 'button', class: 'nt-b pri nt-look-btn', onclick: () => lk.classList.add('open') }, 'Look Up Stats')), ed]

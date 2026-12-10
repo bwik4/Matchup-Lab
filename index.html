@@ -529,6 +529,7 @@
     flex: none; letter-spacing: .02em; box-shadow: inset 0 0 0 2px var(--ring, transparent); }
   .badge.lg { width: 58px; height: 58px; font-size: 1rem; box-shadow: inset 0 0 0 3px var(--ring, transparent); }
   .badge.sm { width: 22px; height: 22px; font-size: .5rem; }
+  .badge.logo { background: var(--logo) center / contain no-repeat !important; box-shadow: none; color: transparent; }
   .team .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .team .rec { color: var(--muted); font-size: .8rem; }
   .team .sc { margin-left: auto; font-family: var(--serif); font-size: 1.35rem; padding-left: 8px; color: var(--muted); }
@@ -2948,10 +2949,29 @@ const curInfo = () => {
   return IDX.info;
 };
 const TI = (t) => (curInfo() && curInfo().get(t)) || { team: t, nick: t, name: t, color: '#55534e', color2: '#8a8984' };
+// real team logos (ESPN's image server). College teams need ESPN's team id from teams.csv. If a logo doesn't load,
+// the colored circle with the team's letters stays.
+const curSp = () => (S.sport === 'nba' && sportHas('nba', S.view) && NBA.info ? 'nba' : S.sport === 'cfb' && sportHas('cfb', S.view) && CFB.info ? 'cfb' : S.sport === 'cbb' && sportHas('cbb', S.view) && CBB.info ? 'cbb' : 'nfl');
+const LOGO_ABBR = { nfl: { LA: 'lar', WAS: 'wsh' }, nba: {} };
+function teamLogo(team, sp = curSp()) {
+  if (!team) return null;
+  const img = (path) => `https://a.espncdn.com/combiner/i?img=${path}&h=96&w=96`;
+  if (sp === 'nfl' || sp === 'nba') return img(`/i/teamlogos/${sp}/500/${(LOGO_ABBR[sp][team] || team).toLowerCase()}.png`);
+  const id = (TI(team) || {}).id; return id ? img(`/i/teamlogos/ncaa/500/${id}.png`) : null;
+}
+const LOGO_OK = new Map(); // url -> true once it has loaded, false if it failed
+function withLogo(el, team, sp, on) {
+  const u = teamLogo(team, sp); if (!u) return;
+  el.style.setProperty('--logo', `url("${u}")`);
+  if (LOGO_OK.get(u) === true) { on(); return; }
+  if (LOGO_OK.get(u) === false) return;
+  const im = new Image(); im.onload = () => { LOGO_OK.set(u, true); on(); }; im.onerror = () => LOGO_OK.set(u, false); im.src = u;
+}
 function badge(team, size) {
   const i = TI(team);
   const b = h('span', { class: `badge${size ? ` ${size}` : ''}`, title: i.name }, team);
   b.style.background = i.color; b.style.setProperty('--ring', i.color2);
+  withLogo(b, team, curSp(), () => b.classList.add('logo'));
   return b;
 }
 const spreadTxt = (v) => (v == null ? '—' : v === 0 ? 'PK' : `${v > 0 ? '+' : ''}${show(v)}`);
