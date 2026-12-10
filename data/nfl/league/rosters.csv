@@ -1,7 +1,7 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 7,4429795,Jahmyr Gibbs,RB,DET,RB,QUESTIONABLE,TEN,21,0,0,29.9,0,0,0,0,-1
 7,4432665,Brock Bowers,TE,LV,TE,QUESTIONABLE,LAC,11,0,0,15.7,0,0,0,0,-1
-7,4239993,Tee Higgins,WR,CIN,WR,QUESTIONABLE,KC,1,0,0,13.3,0,0,0,0,-1
+7,4239993,Tee Higgins,WR,CIN,WR,,KC,1,0,0,13.3,0,0,0,0,-1
 7,4431299,Rome Odunze,WR,CHI,WR,,MIA,7,0,0,12.9,0,0,0,0,-1
 7,4569173,Rhamondre Stevenson,RB,NE,BE,,MIN,5,0,0,16.5,0,0,0,0,-1
 7,4241416,Chuba Hubbard,RB,CAR,RB,,NO,26,0,0,22.5,0,0,0,0,-1
