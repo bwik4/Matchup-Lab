@@ -3,7 +3,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.6,112.0,61.49
 ,4688380,Cam Ward,QB,TEN,FA,,DET,31,0,0,16.4,0,16.0,17.0,192.4,51.41
 ,4870795,Makai Lemon,WR,PHI,FA,,IND,19,0,0,7.8,0,8.0,7.4,96.2,44.88
-,4430539,Brenton Strange,TE,JAX,FA,QUESTIONABLE,PIT,10,0,0,7.2,0,8.7,9.7,95.9,43.31
+,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.2,0,8.7,9.7,95.9,43.31
 ,4697815,Rachaad White,RB,WAS,FA,,HOU,12,0,0,2.2,0,7.1,2.4,78.5,43.23
 ,3912547,Sam Darnold,QB,SEA,FA,,NYG,29,0,0,12.9,0,12.6,12.1,113.6,42.69
 ,4837248,Fernando Mendoza,QB,LV,FA,,LAC,12,0,0,18.0,0,8.5,16.3,51.0,42.16

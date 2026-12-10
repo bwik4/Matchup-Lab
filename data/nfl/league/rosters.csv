@@ -189,7 +189,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4372016,Jaylen Waddle,WR,DEN,BE,,NYJ,5,0,0,9.7,0,0,0,0,-1
 8,5083076,Harold Fannin Jr.,TE,CLE,TE,QUESTIONABLE,ATL,17,0,0,10.8,0,0,0,0,-1
 8,4431452,Drake Maye,QB,NE,BE,OUT,MIN,1,0,0,0,0,0,0,0,-1
-8,3916433,Jakobi Meyers,WR,JAX,WR,,PIT,11,0,0,9.6,0,0,0,0,-1
+8,3916433,Jakobi Meyers,WR,JAX,WR,QUESTIONABLE,PIT,11,0,0,9.6,0,0,0,0,-1
 8,4429096,Blake Corum,RB,LA,RB,,SF,6,0,0,17.2,0,0,0,0,-1
 8,-16026,Seahawks D/ST,D/ST,SEA,BE,NORMAL,NYG,18,0,0,8.1,0,0,0,0,-1
 8,4366031,Tank Dell,WR,HOU,BE,QUESTIONABLE,WAS,20,0,0,8.7,0,0,0,0,-1

@@ -5,7 +5,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 1,4566434,Franz Wagner,ORL,SF/PF,SF,ACTIVE,
 1,6442,Kyrie Irving,DAL,PG,G,ACTIVE,
 1,4433627,Keyonte George,UTAH,PG/SG,UT,ACTIVE,
-1,5142718,AJ Dybantsa,WSH,SF,BE,DAY_TO_DAY,
+1,5142718,AJ Dybantsa,WSH,SF,BE,ACTIVE,
 1,5160992,Alex Sarr,WSH,PF/C,UT,ACTIVE,
 1,5041955,Darryn Peterson,UTAH,PG/SG,UT,ACTIVE,
 1,4395628,Zion Williamson,NO,PF/C,PF,ACTIVE,
