@@ -59,6 +59,11 @@ document.head.append(h('style', null, `
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
   .nt-ed .nt-chip[data-c=inj] { background: none; border-color: transparent; padding: 0 1px; margin: 0; font-size: 1em; color: #d31f1f; } .nt-chip[data-c=inj] b, .nt-tools .nt-inj { font-weight: 800; } .nt-tools .nt-inj { color: #d31f1f; }
+  /* chance to play: a ring filled to the percent. Auto color = green 70%+, grey 35-69%, red under 35% */
+  body .nt-chip[data-x=ctp][data-c] { --p: 0; display: inline-grid; place-items: center; width: 3.1em; height: 3.1em; padding: 0; margin: 0 2px; border: 0; border-radius: 50%; vertical-align: middle; font-size: .7em; color: var(--c);
+    background: radial-gradient(closest-side, var(--panel) 82%, transparent 84% 100%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
+  .nt-chip[data-x=ctp] b { font-weight: 800; letter-spacing: -.02em; } .nt-chip[data-x=ctp]:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .nt-ctp-pop { flex-wrap: wrap; max-width: 330px; } .nt-ctp-pop .nt-q { width: 84px; padding: 7px 9px; } .nt-ctp-pop .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; } .nt-ctp-pop .row { display: flex; gap: 7px; align-items: center; width: 100%; }
   .nt-here { position: absolute; width: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .nt-gr { display: block; font-size: .78rem; color: var(--muted); }
   .nt-lbs { display: contents; } .nt-tools .nt-newlb { border-style: dashed; color: var(--muted); } .nt-caret-dn { font-size: .7em; color: var(--muted); }
@@ -108,8 +113,23 @@ function ntClean(src) {
 }
 const ntHtml = (ed) => h('div', null, ntClean(ed)).innerHTML;
 function ntColor(c, v) { c.dataset.c = v; if (/^#[0-9a-f]{6}$/i.test(v)) c.style.setProperty('--c', v); else c.style.removeProperty('--c'); }
+// chance to play ring: the number is the chip's text, the ring fills to it
+const ntCtpPct = (c) => Math.max(0, Math.min(100, parseInt(c.textContent, 10) || 0));
+const ntCtpAuto = (p) => (p >= 70 ? '#13804f' : p >= 35 ? 'var(--muted)' : '#c53030');
+function ntCtpPaint(c) { const p = ntCtpPct(c); c.style.setProperty('--p', p); if (!c.dataset.c) c.style.setProperty('--c', ntCtpAuto(p)); c.title = `${p}% chance to play`; }
+function ntCtpPop(c) {
+  ntPopClose();
+  const set = (v) => { const p = Math.max(0, Math.min(100, Math.round(Number(v) || 0))); c.firstChild.textContent = `${p}%`; ntCtpPaint(c); ntSaveEd(); };
+  const n = h('input', { class: 'nt-q', type: 'number', inputmode: 'numeric', min: '0', max: '100', step: '1', value: ntCtpPct(c), 'aria-label': 'Percent chance to play', oninput: (e) => set(e.target.value), onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); ntPopClose(); } } });
+  const auto = h('button', { type: 'button', class: 'nt-b', 'aria-pressed': String(!c.dataset.c), onclick: () => { ntColor(c, ''); ntCtpPaint(c); ntSaveEd(); ntPopClose(); } }, 'Auto Color');
+  const p = h('div', { class: 'nt-pop nt-ctp-pop', role: 'group', 'aria-label': 'Chance to play' },
+    h('div', { class: 'row' }, h('b', null, '% To Play'), n, h('span', { style: 'flex:1' }), h('button', { type: 'button', class: 'nt-b', onclick: () => { c.remove(); ntSaveEd(); ntPopClose(); } }, 'Remove')),
+    h('div', { class: 'row' }, auto, ntSwatches(c.dataset.c || '', (v, done) => { ntColor(c, v); ntCtpPaint(c); ntSaveEd(); if (done) ntPopClose(); }).slice(1)));
+  ntPlace(p, c); n.focus({ preventScroll: true }); n.select();
+}
+function ntCtp() { if (!ntEd()) return; ntTag('50%', ''); const c = NT.lastTag; if (!c || !c.isConnected) return; c.dataset.x = 'ctp'; ntCtpPaint(c); ntSaveEd(); ntCtpPop(c); }
 function ntHydrate(ed) {
-  ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); });
+  ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); if (c.dataset.x === 'ctp') ntCtpPaint(c); });
   ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); });
   ed.querySelectorAll('[data-z]').forEach((x) => { if (!/^(s|m|l|xl)$/.test(x.dataset.z)) delete x.dataset.z; });
   ed.querySelectorAll('h3[data-pid]').forEach((x) => {
@@ -307,7 +327,7 @@ window.addEventListener('resize', () => { if (ntOn()) ntHere(); });
 const ntPath = (ed, r) => { ed.normalize(); const p = [r.startOffset]; for (let e = r.startContainer; e !== ed; e = e.parentNode) p.unshift([...e.parentNode.childNodes].indexOf(e)); return p; };
 function ntUnpath(ed, p) { let e = ed; p.slice(0, -1).forEach((i) => { e = e && e.childNodes[i]; }); if (!e) return null; const r = document.createRange(); try { r.setStart(e, p[p.length - 1]); } catch (x) { return null; } return r; }
 function ntTag(t, c) {
-  const ed = ntEd(), x = h('span', { class: 'nt-chip', 'data-c': c }, h('b', null, t)); x.contentEditable = 'false'; x.draggable = true;
+  const ed = ntEd(), x = h('span', { class: 'nt-chip', 'data-c': c }, h('b', null, t)); x.contentEditable = 'false'; x.draggable = true; NT.lastTag = x;
   const at = ntCursor(); if (at) ntPut(at, [x]); else ed.append(h('div', null, x, ' '));
   ed.focus(); const r = document.createRange(), z = getSelection(); r.selectNode(x.nextSibling || x); r.collapse(false); z.removeAllRanges(); z.addRange(r); ntSaveEd();
 }
@@ -462,6 +482,7 @@ function ntLabelBar(box) {
   const b = (t, f, l, c) => h('button', { type: 'button', class: `nt-b ${c || ''}`, 'aria-label': l, onmousedown: ntKeep, onclick: f }, t);
   const menu = (title, cat) => b([title, h('span', { class: 'nt-caret-dn', 'aria-hidden': 'true' }, ' ▾')], (e) => ntLabelMenu(e.currentTarget, cat, box), `${title} labels`, 'nt-menu');
   tRC(box, [['Q', 'Questionable'], ['O', 'Out'], ['IR', 'Injured Reserve']].map(([t, l]) => { const x = b(t, () => ntTag(t, 'inj'), l, 'nt-inj'); x.title = l; return x; }),
+    (() => { const x = b('% To Play', () => ntCtp(), 'Chance to play', 'nt-ctpb'); x.title = 'Chance to play (tap it in your note to change the percent or color)'; return x; })(),
     menu('Labels', ''), ntCats().map((c) => menu(c.title, c.id)),
     b('+ New Category', (e) => ntCatPop(e.currentTarget, box), 'New label category', 'nt-newlb'));
 }
@@ -685,9 +706,9 @@ function ntMount(force) {
       const tm = e.target.closest('.nt-tm'); if (tm) { ntCirclePop(tm); return; }
       const h3 = e.target.matches && e.target.matches('h3[data-t]') ? e.target : null;
       if (h3) { const b = h3.getBoundingClientRect(), w = parseFloat(getComputedStyle(h3, '::before').width) || 25; if (e.clientX <= b.left + w + 4) { ntCirclePop(h3); return; } }
-      const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) ntPop(c);
+      const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) { if (c.dataset.x === 'ctp') ntCtpPop(c); else ntPop(c); }
     },
-    ondblclick: (e) => { const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) { e.preventDefault(); ntEditChip(c); } },
+    ondblclick: (e) => { const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) { e.preventDefault(); if (c.dataset.x === 'ctp') ntCtpPop(c); else ntEditChip(c); } },
     ondragstart: (e) => { const c = e.target.closest && e.target.closest('.nt-chip'); if (c) { NT.drag = c; e.dataTransfer.setData('text/plain', c.textContent); ntPopClose(); } },
     ondragend: () => { NT.drag = null; ntMark(null); ed.classList.remove('over'); },
     ondragover: (e) => { if (!NT.drag) return; e.preventDefault(); ed.classList.add('over'); ntMark(ntPoint(e.clientX, e.clientY)); },
