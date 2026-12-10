@@ -56,6 +56,8 @@ document.head.append(h('style', null, `
   .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; }
   .nt-r { display: flex; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--line); font-size: .87rem; cursor: grab; } .nt-r:hover { background: var(--item); } .nt-r > span:first-of-type { flex: 1; min-width: 0; } .nt-r > b { text-align: right; }
   .nt-r input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); } .nt-r small { color: var(--muted); } .nt-p { font: inherit; font-weight: 700; width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: var(--side-active); color: var(--accent); cursor: pointer; }
+  .nt-dep { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; } .nt-dep button { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: inherit; cursor: pointer; } .nt-dep button[aria-pressed=true] { background: var(--accent, #1e3a6e); color: #fff; border-color: transparent; } .nt-pn { max-width: 104px; overflow: hidden; text-overflow: ellipsis; } .nt-pn small { color: var(--muted); }
+  .nt-gl { margin: 2px 0 4px; } .nt-gl table { width: 100%; font-size: .8rem; } .nt-gl { overflow-x: auto; max-width: 100%; } .nt-gl th, .nt-gl td { padding: 6px 3px; white-space: nowrap; position: static !important; left: auto !important; } .nt-gl th:first-child, .nt-gl td:first-child { padding-left: 2px; width: 18px; } .nt-gl td:last-child { padding-right: 0; } .nt-gl tr { cursor: grab; } .nt-gl tbody tr:hover { background: var(--item); } .nt-gl .nt-p { width: 28px; height: 26px; } .nt-gl input { margin: 0; }
   .nt-sel { position: sticky; bottom: -18px; display: flex; gap: 8px; background: var(--panel); padding: 10px 0 16px; } .nt-sel .pri { flex: 1; padding: 10px; } .nt-set { display: grid; gap: 8px; }
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
   body:has(section[data-view=notes]:not([hidden]), section[data-view=fnotes]:not([hidden])) .vx-slip-btn { display: none; }
@@ -662,11 +664,57 @@ function ntPlayer(sp, pid) {
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); if (!d) return null; const fp = /^fp|fpts/.test(k);
       return ntItem(fp ? { ...me, l: `vs ${opp}`, v: `${show(d.pg)} Pts/g (${ordinal(d.rank)})` } : { ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n); })] : null,
-    ntRos(sp, p, me, st),
-    h('h4', null, 'Game Log'), shown.map((r) => {
-      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, p.pos, r) };
-      return ntItem(it, it.l, it.v, null, null, (() => { const i = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); i.checked = NT.sel.has(key); return i; })());
-    }), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null, sel];
+    ntGlTable(sp, p, me, U, shown, ord, drawSel), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null,
+    ntVsDef(sp, p, opp), ntRos(sp, p, me, st), sel];
+}
+function ntGlCols(sp, pos) {
+  const n = (r, k) => Number(r[k]) || 0;
+  return isBB(sp) ? [['Min', (r) => Math.round(n(r, 'min'))], ['Pts', (r) => n(r, 'pts')], ['Reb', (r) => n(r, 'reb')], ['Ast', (r) => n(r, 'ast')], ['3PM', (r) => n(r, 'fg3m')]]
+    : pos === 'QB' ? [['C/Att', (r) => `${n(r, 'completions')}/${n(r, 'attempts')}`], ['Yds', (r) => n(r, 'passing_yards')], ['TD', (r) => n(r, 'passing_tds')], ['INT', (r) => n(r, 'passing_interceptions')], ['Rush', (r) => n(r, 'rushing_yards')]]
+    : pos === 'RB' ? [['Car', (r) => n(r, 'carries')], ['Rush', (r) => n(r, 'rushing_yards')], ['Rec', (r) => n(r, 'receptions')], ['Rec Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]]
+    : [['Tgt', (r) => n(r, 'targets')], ['Rec', (r) => n(r, 'receptions')], ['Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]];
+}
+// NFL: how other RB1s / RB2s / all RBs / RB1 + RB2 (etc.) did against this defense this season
+const NT_VS_KEYS = ['carries', 'rushing_yards', 'rushing_tds', 'targets', 'receptions', 'receiving_yards', 'receiving_tds', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions', 'fp_ppr'];
+function ntVsDef(sp, p, opp) {
+  if (sp !== 'nfl' || !opp || typeof DEPTHS === 'undefined' || !DEPTHS[p.pos]) return null;
+  const pos = p.pos, depths = DEPTHS[pos];
+  if (NT.vsFor !== p.pid || !depths.includes(NT.vsD)) { NT.vsD = usualDepth(p.pid, pos); NT.vsFor = p.pid; }
+  const d = NT.vsD, pair = d === '12', season = tUni(sp).season;
+  const fits = (r) => r.season === season && r.position === pos && (d === 'all' || pair || r.depth === Number(d));
+  const pool = pair ? combineTop2(DATA.logs.filter(fits), NT_VS_KEYS) : DATA.logs.filter(fits);
+  const rows = pool.filter((r) => r.opp === opp).sort((a, b) => b.week - a.week), lbl = depthLbl(pos, d);
+  const cols = ntGlCols(sp, pos); if (ntF()) cols.push(['FPts', (r) => show(r.fp_ppr)]);
+  const mk = T_MAIN[pos], av = (rs) => mean(rs.map((r) => Number(tVal(r, mk)) || 0)), a1 = rows.length ? av(rows) : null, a2 = pool.length ? av(pool) : null;
+  const nm = (r) => r.player.split(' + ').map((x) => x.replace(/^(\w)\w*\.? /, '$1. ')).join(' + ');
+  return [h('h4', null, badge(opp, 'sm'), `${lbl} vs ${TI(opp).nick || opp}`),
+    h('div', { class: 'nt-dep' }, depths.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === d), onclick: () => { NT.vsD = x; ntLook(); } }, depthBtn(pos, x)))),
+    !rows.length ? h('p', { class: 'empty' }, `No ${lbl} games vs ${opp} this season.`) : [
+      a1 != null ? ntItem({ name: p.name, pid: p.pid, team: p.team, pos, l: `${lbl} vs ${opp}`, v: `${show(a1)} ${ntStat(sp, mk)}/g (${rows.length} g), ${show(a2)} vs everyone` }, `${ntStat(sp, mk)}/g`, [show(a1), h('small', null, `  ${show(a2)} vs all`)]) : null,
+      h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
+        h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Wk'), h('th', { class: 'l' }, 'Player'), d === 'all' ? h('th', { class: 'l' }, 'Role') : null, cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
+        h('tbody', null, rows.map((r) => { const it = { l: `${opp} Wk ${r.week} vs ${r.team} ${pair ? `${pos}1 + ${pos}2` : `${pos}${r.depth}`}`, v: `${r.player}, ${ntLine(sp, pos, r)}` };
+          return h('tr', { draggable: 'true', ondragstart: (e) => { NT.drag = [it]; e.dataTransfer.setData('text/plain', `${ntTxt(it, true)} ${it.v}`); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
+            h('td', { class: 'l' }, r.week), h('td', { class: 'l nt-pn', title: r.player }, nm(r), h('small', null, ` ${r.team}`)), d === 'all' ? h('td', { class: 'l' }, `${pos}${r.depth}`) : null,
+            cols.map(([, f]) => h('td', null, f(r))), h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${r.player} vs ${opp} to notes`, onclick: () => ntAdd([it]) }, '+')));
+        }))))]];
+}
+// game log as a normal table (like the player page): tick rows to add several, + adds one, rows drag into notes
+function ntGlTable(sp, p, me, U, shown, ord, drawSel) {
+  if (!shown.length) return null;
+  const pos = p.pos, cols = ntGlCols(sp, pos);
+  if (ntF()) { const fk = isBB(sp) ? 'fpts' : 'fp_ppr'; cols.push(['FPts', (r) => show(tVal(r, fk))]); }
+  const mainK = T_MAIN[pos];
+  return [h('h4', null, 'Game Log'), h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
+    h('thead', null, h('tr', null, h('th', null, ''), h('th', { class: 'l' }, isBB(sp) ? 'Date' : 'Wk'), h('th', { class: 'l' }, 'Opp'), h('th', null, 'Rk'), cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
+    h('tbody', null, shown.map((r) => {
+      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, pos, r) }, d = tDv(sp, r.opp, pos, mainK);
+      const cb = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); cb.checked = NT.sel.has(key);
+      return h('tr', { draggable: 'true', ondragstart: (e) => { const s2 = NT.sel.has(key) ? [...NT.sel.values()] : [it]; NT.drag = s2; e.dataTransfer.setData('text/plain', s2.map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n')); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
+        h('td', null, cb), h('td', { class: 'l' }, isBB(sp) ? ntDay(sp, r) : `${r.week}${old}`), h('td', { class: 'l' }, r.home === 0 ? '@ ' : r.home === 1 ? 'vs ' : '', r.opp),
+        h('td', null, d ? vRk(d.rank, d.n) : '—'), cols.map(([, f]) => h('td', null, f(r))),
+        h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${it.l} to notes`, onclick: () => ntAdd([it]) }, '+')));
+    }))))];
 }
 // rest of season: projections over every game left, schedule strength and the next few opponents (all addable)
 function ntRos(sp, p, me, st) {
