@@ -221,7 +221,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 5223,00-0034243,Caleb Scott,TEN,WR,,,Active,
 9999,,Will Levis,NYJ,QB,,,Active,
 12509,,Tre' Harris,LAC,WR,RWR,3,Active,Questionable
-5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,
+5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,Questionable
 12946,,Dontae Fleming,NYG,WR,,,Active,
 14026,,DJ Herman,MIA,RB,RB,4,Active,
 11651,,Isaac Guerendo,SF,RB,RB,6,Active,PUP
@@ -261,7 +261,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 11597,,Theo Johnson,NYG,TE,TE,2,Active,
 11576,,Braelon Allen,NYJ,RB,RB,2,Active,
 13325,,Jordan Hudson,DAL,WR,,,Active,
-7596,,Elijah Moore,PHI,WR,LWR,4,Active,Questionable
+7596,,Elijah Moore,PHI,WR,LWR,4,Active,
 8799,,Zaire Mitchell-Paden,CLE,TE,TE,4,Active,
 8146,,Garrett Wilson,NYJ,WR,LWR,1,Active,
 4663,00-0033699,Austin Ekeler,WAS,RB,RB,2,Active,
@@ -334,7 +334,7 @@ TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 13417,,De'Zhaun Stribling,SF,WR,SWR,11,Inactive,IR
 10224,,Brayden Willis,SF,TE,TE,3,Active,
 8160,,Kenny Pickett,CAR,QB,QB,2,Active,
-9479,,Darnell Washington,PIT,TE,TE,2,Active,
+9479,,Darnell Washington,PIT,TE,TE,2,Active,Questionable
 11577,,Will Shipley,PHI,RB,RB,2,Active,
 12540,,Chimere Dike,TEN,WR,,9,Inactive,IR
 CLE,,Cleveland Browns,CLE,DEF,,,,
@@ -360,7 +360,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 13696,,Ja'Mori Maclin,BUF,WR,,,Active,
 8130,,Trey McBride,ARI,TE,TE,1,Active,
 13286,,Jadarian Price,SEA,RB,RB,9,Inactive,IR
-7536,,Quintin Morris,JAX,TE,TE,4,Active,
+7536,,Quintin Morris,JAX,TE,TE,4,Active,Questionable
 13339,,Davon Booth,IND,RB,,,Active,
 8142,,Alec Pierce,IND,WR,LWR,9,Inactive,IR
 6964,,Sean McKeon,IND,TE,,,Active,
@@ -403,7 +403,7 @@ CAR,,Carolina Panthers,CAR,DEF,,,,
 11082,,Ben Sims,SEA,TE,,,Active,
 8755,,Kaden Davis,CHI,WR,,,Active,
 12495,,Ollie Gordon II,MIA,RB,RB,1,Active,Questionable
-4602,00-0033757,Robert Tonyan,PIT,TE,TE,3,Active,
+4602,00-0033757,Robert Tonyan,PIT,TE,TE,3,Active,Questionable
 4189,00-0033576,Eric Saubert,SEA,TE,TE,2,Active,
 12863,,Andrew Armstrong,KC,WR,RWR,5,Active,
 5133,00-0034439,Tyler Conklin,DET,TE,TE,3,Active,
