@@ -680,6 +680,9 @@
   td.nr-warn { color: var(--bad); font-size: 0.85em; white-space: nowrap; }
   .nr-league { height: 2rem; }
   #nf-league .lg-body { margin-top: 12px; }
+  .lg-inj { margin-left: 6px; color: #d31f1f; font-weight: 800; font-size: .8em; } td.lg-nog { color: var(--muted); }
+  .lg-ss-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 12px; } .lg-ss-pick select { font: inherit; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--field); color: var(--fg); }
+  .lg-ss-v { margin: 10px 0 4px; font-size: 1.05rem; } .lg-ss-v b { color: var(--ok); }
   .lg-sec { margin: 16px 0 6px; padding: 7px 12px; border-radius: 8px; background: color-mix(in srgb, var(--fg) 12%, var(--panel)); border-left: 5px solid var(--accent); font-weight: 800; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
   .lg-steps { margin: 6px 0 0 1.2rem; line-height: 1.7; }
   .lg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 18px; }
@@ -1849,6 +1852,7 @@ function table(el, name, cols, data, opts = {}) {
       const td = document.createElement('td');
       const v = r[c.f];
       td.textContent = c.fmt ? c.fmt(v, r) : show(v);
+      if (c.node) td.replaceChildren(...[].concat(c.node(v, r)).filter((x) => x != null && x !== ''));
       const note = c.mark ? c.mark(r) : null;
       if (note) { td.append(h('sup', { class: 'skew', title: note }, '*')); td.title = note; }
       if (c.rank && v != null && el.classList.contains('dvp') && !c.fmt) td.replaceChildren(rkPill(v));
