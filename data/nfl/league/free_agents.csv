@@ -91,7 +91,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4568263,Ryan Fitzgerald,K,CAR,FA,,NO,29,0,0,7.6,0,7.9,7.3,95.0,5.07
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,0,0,0,10.0,0,30.0,5.06
 ,2973405,Kalif Raymond,WR,CHI,FA,,MIA,7,0,0,7.7,0,6.7,7.3,80.9,4.8
-,4430802,Darnell Washington,TE,PIT,FA,QUESTIONABLE,JAX,1,0,0,4.4,0,6.3,6.1,75.5,4.49
+,4430802,Darnell Washington,TE,PIT,FA,,JAX,1,0,0,4.4,0,6.3,6.1,75.5,4.49
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,0,6.4,0,3.2,6.4,34.8,4.22
 ,4427728,Bam Knight,RB,ARI,FA,OUT,,,1,1,0,0,3.5,0,37.9,4.17
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,0,3.1,0,3.4,3.0,27.0,3.83
@@ -149,7 +149,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3043116,Demarcus Robinson,WR,SF,FA,,LA,4,0,0,0,0,4.1,0,24.6,1.11
 ,4869748,Zavion Thomas,WR,CHI,FA,,MIA,7,0,0,4.8,0,3.0,4.7,36.0,1.1
 ,4428512,Kedon Slovis,QB,ARI,FA,,,,1,1,0,0,14.1,7.1,28.2,1.07
-,3123076,David Njoku,TE,LAC,FA,QUESTIONABLE,LV,30,0,0,5.9,0,4.3,6.9,25.6,1.05
+,3123076,David Njoku,TE,LAC,FA,,LV,30,0,0,5.9,0,4.3,6.9,25.6,1.05
 ,4869961,Chris Bell,WR,MIA,FA,,CHI,8,0,0,6.0,0,4.2,6.5,46.3,1.01
 ,4870612,Zachariah Branch,WR,ATL,FA,,CLE,9,0,0,3.5,0,2.2,4.7,19.4,1.0
 ,4595342,Oronde Gadsden,TE,LAC,FA,,LV,30,0,0,2.0,0,3.7,1.9,44.1,1.0

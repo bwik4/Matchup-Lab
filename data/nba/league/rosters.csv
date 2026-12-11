@@ -26,7 +26,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 2,4251,Paul George,BOS,SF/PF,BE,ACTIVE,
 2,3064440,Zach LaVine,SAC,SG/SF,IR,OUT,
 2,5175737,Yaxel Lendeborg,GS,SF/PF,SF,ACTIVE,
-2,3134907,Kyle Kuzma,MIL,SF/PF,UT,ACTIVE,
+2,3134907,Kyle Kuzma,MIL,SF/PF,UT,OUT,
 3,4594268,Anthony Edwards,MIN,SG/SF,IR,OUT,
 3,4433134,Scottie Barnes,TOR,SG/SF,SF,ACTIVE,
 3,6583,Anthony Davis,WSH,PF/C,C,ACTIVE,

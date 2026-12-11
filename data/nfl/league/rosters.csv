@@ -31,7 +31,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4427095,DeMario Douglas,WR,NE,BE,,MIN,3,0,1,8.3,8.1,0,0,0,-1
 5,4241985,J.K. Dobbins,RB,JAX,BE,,PIT,14,0,0,0,0,0,0,0,-1
 5,3124084,Joey Slye,K,TEN,K,,DET,1,0,0,8.9,0,0,0,0,-1
-5,4887558,Emanuel Wilson,RB,SEA,BE,QUESTIONABLE,NYG,13,0,0,8.0,0,0,0,0,-1
+5,4887558,Emanuel Wilson,RB,SEA,BE,,NYG,13,0,0,8.0,0,0,0,0,-1
 1,4429160,De'Von Achane,RB,MIA,IR,IR,CHI,17,0,0,0,0,0,0,0,-1
 1,4685382,Omarion Hampton,RB,LAC,RB,,LV,27,0,0,15.9,0,0,0,0,-1
 1,4241478,DeVonta Smith,WR,PHI,RB/WR/TE,,IND,19,0,0,17.9,0,0,0,0,-1
