@@ -55,6 +55,7 @@ document.head.append(h('style', null, `
   .nt-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; } .nt-tabs button { font: inherit; font-size: .87rem; border: 0; background: none; color: var(--muted); padding: 8px 9px; cursor: pointer; border-bottom: 2px solid transparent; } .nt-tabs button[aria-pressed=true] { color: var(--fg); font-weight: 700; border-color: var(--fg); }
   .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; }
   .nt-r { display: flex; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--line); font-size: .87rem; cursor: grab; } .nt-r:hover { background: var(--item); } .nt-r > span:first-of-type { flex: 1; min-width: 0; } .nt-r > b { text-align: right; }
+  .nt-win { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; } .nt-win small { color: var(--muted); } .nt-win .seg button { padding: 3px 11px; font-size: .8rem; }
   .nt-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } .nt-2 > .nt-r { min-width: 0; } .nt-2 > .nt-r > span:first-of-type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nt-dv { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 3px 0; white-space: pre; } .nt-dv .vx-rkp { margin-left: 1px; }
   .nt-r input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); } .nt-r small { color: var(--muted); } .nt-p { font: inherit; font-weight: 700; width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: var(--side-active); color: var(--accent); cursor: pointer; }
@@ -744,22 +745,20 @@ function ntRos(sp, p, me, st) {
 // every rushing TD a defense allows (QBs, RBs, WRs, TEs), ranked 1st = fewest
 const NT_RTD = {};
 function ntRushTd(sp, t) {
-  const rows = sp === 'nfl' ? DATA.matchups.filter((r) => r.window === 'season') : (SPX[sp]().dvp || []);
-  const k = `${sp}|${rows.length}`;
+  const ms = ['QB', 'RB', 'WR', 'TE'].map((p) => tDvMap(sp, p, 'rushing_tds')), k = `${sp}|${S.dvWin}|${ms.map((m) => m.size).join(',')}|${(sp === 'nfl' ? DATA.matchups_weekly : SPX[sp]().logs || []).length}`;
   if (!NT_RTD[k]) {
-    const m = new Map(), dk = (r) => r.defense || r.team || r.opp;
-    rows.forEach((r) => { if (r.stat === 'rushing_tds' && ['QB', 'RB', 'WR', 'TE'].includes(r.position)) m.set(dk(r), (m.get(dk(r)) || 0) + (Number(r.per_game) || 0)); });
-    const vals = [...m.values()];
-    NT_RTD[k] = new Map([...m.entries()].map(([tm, v]) => [tm, { pg: Math.round(v * 100) / 100, rank: 1 + vals.filter((x) => x < v - 1e-9).length, n: vals.length }]));
+    const m = new Map();
+    ms.forEach((x) => x.forEach((v, d) => { const o = m.get(d) || { pg: 0, games: v.games }; o.pg += v.pg; m.set(d, o); }));
+    NT_RTD[k] = m;
   }
-  return NT_RTD[k].get(t) || null;
+  return tDvRank(NT_RTD[k], t);
 }
 // what a defense allows, written the way Ben pastes it into notes, with colored rank pills on screen:
 //   NFL/CFB  "RB: 19.7 (4th) for 78.5 yds (7th)", "WR: 11.2 (18th) / 17.8 (13th) for 147.2 yds (16th)" (catches / targets for yds)
 //   NBA/CBB  "G: 24.1 pts (5th), 8.3 reb (12th), 6.2 ast (20th)"
 // then the smaller stats (TDs, or 3PM / PRA in basketball) two to a row
 function ntDefRows(sp, t) {
-  const d = (pos, k) => tDv(sp, t, pos, k), pill = (x) => vRkPill(x.rank, x.n);
+  const d = (pos, k) => tDvW(sp, t, pos, k), pill = (x) => vRkPill(x.rank, x.n);
   const row = (lbl, parts) => { // parts: [stat, joiner before it, unit]
     const ok = parts.filter(([x]) => x); if (!ok.length) return null;
     const txt = ok.map(([x, j, u], i) => `${i ? j : ''}${show(x.pg)}${u ? ` ${u}` : ''} (${ordinal(x.rank)})`).join('');
@@ -795,7 +794,7 @@ function ntGame(sp, g) {
     return [hd(t), p ? h('div', { class: 'nt-2' }, ntItem({ l: `${t} Points Scored`, v: `${show(p.pfg)}/g (${ordinal(p.pfRank)})` }, 'Points Scored', [show(p.pfg), ' ', off(p.pfRank)]),
       R(`${t} Points Allowed`, `${show(p.pag)}/g (${ordinal(p.paRank)})`, { t: 'Points Allowed', b: show(p.pag), rk: p.paRank, n })) : null,
       hd(t, 'Defense Allows'), ntDefRows(sp, t)];
-  }), Players: () => T.map((t) => {
+  }).reduce((a, x, i) => (i ? [...a, x] : [h('div', { class: 'nt-win' }, h('small', null, 'Defense stats'), tDvWinSeg(() => ntLook())), x]), []), Players: () => T.map((t) => {
     const ps = U.players.filter((p) => p.team === t).sort((a, b) => tUsage(sp, b) - tUsage(sp, a)), cap2 = { QB: 2, RB: 3, WR: 5, TE: 2 };
     const list = isBB(sp) ? ps.slice(0, 10) : T_POS[sp].flatMap((pos) => ps.filter((p) => p.pos === pos).slice(0, cap2[pos]));
     return [hd(t), list.map((p) => h('button', { type: 'button', class: 'nt-i', onclick: () => ntGo({ g, tab: 'Players', pid: p.pid }) }, h('span', null, `${p.name} (${p.pos})`, (() => { const o = t === T[0] ? T[1] : T[0], x = ntGrade(sp, o, p.pos); return x ? h('span', { class: 'nt-gr' }, `vs ${o} `, x) : null; })()), h('small', null, `${show(tAvg(p.logs, T_MAIN[p.pos]))} ${ntStat(sp, T_MAIN[p.pos])}`)))];

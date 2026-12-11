@@ -427,8 +427,8 @@ VX.team = function () {
   // defense vs position grid
   const pos = T_POS[sp];
   const dvTbl = h('table', { class: 'dvp' }, h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Vs'), h('th', { class: 'l' }, 'Stat'), h('th', null, 'Allowed / G'), h('th', null, 'Rank'))),
-    h('tbody', null, pos.flatMap((p) => vPosStats(sp, p).map((k, i) => { const d = tDv(sp, t, p, k); return d ? h('tr', null, h('td', { class: 'l' }, i ? '' : h('b', null, p)), h('td', { class: 'l' }, vStatLbl(sp, k)), h('td', null, show(d.pg)), h('td', null, vRkPill(d.rank, d.n))) : null; }))));
-  cards.push(vCard('Defense vs Position', h('div', { class: 'tblwrap' }, dvTbl), h('p', { class: 'note' }, '1st = allows the least (toughest).')));
+    h('tbody', null, pos.flatMap((p) => vPosStats(sp, p).map((k, i) => { const d = tDvW(sp, t, p, k); return d ? h('tr', null, h('td', { class: 'l' }, i ? '' : h('b', null, p)), h('td', { class: 'l' }, vStatLbl(sp, k)), h('td', null, show(d.pg)), h('td', null, vRkPill(d.rank, d.n))) : null; }))));
+  cards.push(vCard('Defense vs Position', tDvWinSeg(), h('div', { class: 'tblwrap' }, dvTbl), h('p', { class: 'note' }, `Per game, ${tDvWinTxt()}. 1st = allows the least (toughest).`)));
   { const box = vCard('Thresholds Allowed'), draw = () => { const n = vHitsBox(sp, t, null, draw), o = box.querySelector('.hits'); if (o) o.replaceWith(n); else box.append(n); }; draw(); cards.push(box); }
   // roster
   const roster = U.players.filter((p) => p.team === t).map((p) => {

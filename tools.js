@@ -143,6 +143,70 @@ function tDv(sp, opp, pos, stat) {
   if (!(k in T_DV)) T_DV[k] = X.dvp.filter((x) => x.position === pos && x.stat === stat).length;
   return { pg: r.per_game, rank: r.rank, n: T_DV[k], games: r.games };
 }
+// ---- defense vs position over a stretch of games: Season (from the pipeline), L5 or L3 (that defense's last 5 / 3 games)
+// one setting for the whole site, remembered on this device
+S.dvWin = (() => { try { const v = localStorage.getItem('ml-dv-win'); return ['season', 'l5', 'l3'].includes(v) ? v : 'season'; } catch (e) { return 'season'; } })();
+const T_DV_WINS = [['season', 'Season'], ['l5', 'L5'], ['l3', 'L3']];
+const tDvWinTxt = (w = S.dvWin) => (w === 'season' ? 'this season' : `last ${w.slice(1)} games`);
+function tDvWinSeg(after) {
+  return h('div', { class: 'seg dv-win', role: 'group', 'aria-label': 'Defense time frame', title: 'What defenses allow: full season, or their last 5 / last 3 games' },
+    T_DV_WINS.map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(S.dvWin === k), onclick: () => {
+      S.dvWin = k; try { localStorage.setItem('ml-dv-win', k); } catch (e) { /* storage off */ }
+      if (after) after(); else render();
+    } }, l)));
+}
+// every defense's games this season, oldest first: [{ pos: { QB: [rows] ... } }]
+const T_DVG = {};
+function tDvGames(sp) {
+  const src = sp === 'nfl' ? DATA.matchups_weekly : SPX[sp]().logs, key = `${sp}|${(src || []).length}`;
+  if (T_DVG[key]) return T_DVG[key];
+  const by = new Map();
+  if (sp === 'nfl') {
+    (src || []).forEach((r) => { if (!by.has(r.defense)) by.set(r.defense, new Map()); const m = by.get(r.defense); if (!m.has(r.week)) m.set(r.week, { o: r.week, pos: {} }); (m.get(r.week).pos[r.position] ||= []).push(r); });
+  } else {
+    const X = SPX[sp](), defs = new Set((X.dvp || []).map((r) => r.defense)), season = X.season;
+    (src || []).forEach((r) => {
+      if (String(r.season) !== String(season) || !defs.has(r.opp)) return;
+      if (!by.has(r.opp)) by.set(r.opp, new Map()); const m = by.get(r.opp), g = String(r.game_id);
+      if (!m.has(g)) m.set(g, { o: `${r.date || ''}|${String(r.week || '').padStart(3, '0')}|${g}`, pos: {} });
+      (m.get(g).pos[r.position] ||= []).push(r);
+    });
+  }
+  const out = new Map([...by.entries()].map(([d, m]) => [d, [...m.values()].sort((a, b) => (a.o < b.o ? -1 : a.o > b.o ? 1 : 0))]));
+  return (T_DVG[key] = out);
+}
+// per-game allowed for every defense: Map(defense -> { pg, games })
+const T_DVM = {};
+function tDvMap(sp, pos, stat, win = S.dvWin) {
+  const base = sp === 'nfl' ? DATA.matchups : SPX[sp]().dvp, key = `${sp}|${win}|${pos}|${stat}|${(base || []).length}|${(sp === 'nfl' ? DATA.matchups_weekly : SPX[sp]().logs || []).length}`;
+  if (T_DVM[key]) return T_DVM[key];
+  const m = new Map();
+  if (win === 'season') (base || []).forEach((r) => { if ((sp !== 'nfl' || r.window === 'season') && r.position === pos && r.stat === stat && r.per_game != null) m.set(r.defense, { pg: Number(r.per_game), games: r.games }); });
+  else {
+    const N = win === 'l3' ? 3 : 5, long = /^long_|_long$/.test(stat);
+    tDvGames(sp).forEach((gs, d) => {
+      const last = gs.slice(-N); if (!last.length) return;
+      const rows = (g) => g.pos[pos] || [];
+      if (stat === 'ypc') { const c = last.reduce((t, g) => t + rows(g).reduce((u, r) => u + (Number(r.carries) || 0), 0), 0), y = last.reduce((t, g) => t + rows(g).reduce((u, r) => u + (Number(r.rushing_yards) || 0), 0), 0); m.set(d, { pg: c ? y / c : 0, games: last.length }); return; }
+      const per = last.map((g) => { const v = rows(g).map((r) => tVal(r, stat) || 0); return v.length ? (long ? Math.max(...v) : v.reduce((a, b) => a + b, 0)) : 0; });
+      m.set(d, { pg: per.reduce((a, b) => a + b, 0) / last.length, games: last.length });
+    });
+  }
+  return (T_DVM[key] = m);
+}
+// rank among every defense: 1st = allows the least (toughest). Interceptions and sacks flip: forcing more is tougher.
+function tDvRank(m, t, stat) {
+  const me = m.get(t); if (!me) return null;
+  const hi = stat === 'passing_interceptions' || stat === 'sacks_suffered';
+  const vals = [...m.values()].map((x) => x.pg), r = 1 + vals.filter((v) => (hi ? v > me.pg + 1e-9 : v < me.pg - 1e-9)).length;
+  return { pg: Math.round(me.pg * 100) / 100, rank: r, n: vals.length, games: me.games };
+}
+// like tDv, but follows the Season / L5 / L3 switch (pass win to force one)
+function tDvW(sp, opp, pos, stat, win = S.dvWin) {
+  if (!opp) return null;
+  if (win === 'season') return tDv(sp, opp, pos, stat);
+  return tDvRank(tDvMap(sp, pos, stat, win), opp, stat);
+}
 const T_LG = {};
 function tLg(sp, pos, stat) {
   const k = `${sp}|${pos}|${stat}|${sp === 'nfl' ? DATA.matchups.length : SPX[sp]().dvp.length}`;
