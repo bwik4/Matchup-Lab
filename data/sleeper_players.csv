@@ -8,7 +8,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
 13600,,Tyren Montgomery,TEN,WR,,,Active,
 11616,,Jacob Cowing,SF,WR,SWR,7,Active,
-9504,,Kayshon Boutte,HOU,WR,RWR,6,Active,Questionable
+9504,,Kayshon Boutte,HOU,WR,RWR,6,Active,Out
 12507,,Omarion Hampton,LAC,RB,RB,1,Active,
 11439,,Jaleel McLaughlin,LAC,RB,RB,3,Active,
 13302,,Adam Randall,BAL,RB,RB,4,Active,
@@ -738,7 +738,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 6528, 00-0035192,Joey Slye,TEN,K,K,1,Active,
 8235,,Samori Toure,IND,WR,,,Active,
 13122,,Carter Runyon,LV,TE,TE,4,Active,
-8168,,Skyy Moore,GB,WR,SWR,6,Active,Questionable
+8168,,Skyy Moore,GB,WR,SWR,6,Active,Out
 5045,00-0034348,Courtland Sutton,DEN,WR,LWR,3,Active,
 9497,,Jalin Hyatt,NYG,WR,RWR,5,Active,
 CHI,,Chicago Bears,CHI,DEF,,,,
