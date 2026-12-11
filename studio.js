@@ -6,6 +6,9 @@
  *
  * "Grab from site": go to any page, click a box/table/anything, and it is copied (with its exact look) into the
  * library, so it can be dropped on the page, resized, retyped, recolored, or have parts removed.
+ *
+ * Grouping (like Canva): Shift-click or drag a box around pieces to pick several, then Group (Ctrl+G). A group
+ * moves, resizes, copies and deletes as one. Double-click a piece in a group to change just that piece.
  */
 V_PAGES.push('studio'); NEW_VIEWS.push('studio'); ['nba', 'cfb', 'cbb'].forEach((sp) => SPORT_VIEWS[sp].push('studio'));
 
@@ -18,9 +21,52 @@ const ST = (() => {
   s.zoom = s.zoom || 0.75; s.tab = s.tab || 'basic';
   return s;
 })();
-const stTmp = { sel: null, inner: null, undo: [], redo: [], editing: false, clip: null };
+const stTmp = { sel: null, many: [], solo: false, inner: null, undo: [], redo: [], editing: false, clip: null };
 const stDoc = () => ST.docs.find((d) => d.id === ST.cur);
 const stUid = () => 'i' + Math.random().toString(36).slice(2, 9);
+// ---- selection: one piece, several pieces (Shift-click / drag a box), or a whole group
+function stSelItems() {
+  const d = stDoc(); if (!d) return [];
+  if (stTmp.solo && stTmp.sel) return d.items.filter((i) => i.id === stTmp.sel);
+  const ids = new Set(stTmp.many.length ? stTmp.many : (stTmp.sel ? [stTmp.sel] : []));
+  const gs = new Set(d.items.filter((i) => ids.has(i.id) && i.g).map((i) => i.g));
+  return d.items.filter((i) => ids.has(i.id) || (i.g && gs.has(i.g)));
+}
+function stClearSel() { stTmp.sel = null; stTmp.many = []; stTmp.solo = false; stTmp.inner = null; }
+function stSelect(ids) { stTmp.many = ids.length > 1 ? ids.slice() : []; stTmp.sel = ids[ids.length - 1] || null; stTmp.solo = false; stTmp.inner = null; }
+function stBox(items) {
+  const x = Math.min(...items.map((i) => i.x)), y = Math.min(...items.map((i) => i.y));
+  return { x, y, w: Math.max(...items.map((i) => i.x + i.w)) - x, h: Math.max(...items.map((i) => i.y + i.h)) - y };
+}
+const stIsGroup = (items) => items.length > 1 && !!items[0].g && items.every((i) => i.g === items[0].g);
+function stGroup() {
+  const items = stSelItems(); if (items.length < 2) { vToast('Pick 2 or more pieces first (Shift-click them or drag a box around them).'); return; }
+  if (stIsGroup(items)) return;
+  stPush(); const g = 'g' + stUid(); items.forEach((i) => { i.g = g; }); stSelect(items.map((i) => i.id)); stSave(); stDraw(); vToast(`Grouped ${items.length} pieces`);
+}
+function stUngroup() {
+  const items = stSelItems(); if (!items.some((i) => i.g)) return;
+  stPush(); items.forEach((i) => { delete i.g; }); stSelect(items.map((i) => i.id)); stSave(); stDraw(); vToast('Ungrouped');
+}
+function stDelMany(items) { stPush(); const d = stDoc(), gone = new Set(items.map((i) => i.id)); d.items = d.items.filter((x) => !gone.has(x.id)); stClearSel(); stSave(); stDraw(); }
+// copies keep their own groups (with new group ids) so a copied group is still a group
+function stCopies(items, dx, dy) {
+  const d = stDoc(), gmap = {}; let z = d.items.reduce((m, i) => Math.max(m, i.z || 0), 0);
+  return items.slice().sort((a, b) => (a.z || 0) - (b.z || 0)).map((it) => {
+    const c = JSON.parse(JSON.stringify(it)); c.id = stUid(); c.x += dx; c.y += dy; c.z = ++z;
+    if (c.g) c.g = gmap[c.g] || (gmap[c.g] = 'g' + stUid());
+    return c;
+  });
+}
+function stAddMany(cs) { stPush(); stDoc().items.push(...cs); stSelect(cs.map((c) => c.id)); stSave(); stDraw(); }
+function stAlign(items, how) {
+  const b = stBox(items); stPush();
+  items.forEach((i) => {
+    if (how === 'left') i.x = b.x; if (how === 'right') i.x = b.x + b.w - i.w; if (how === 'center') i.x = Math.round(b.x + (b.w - i.w) / 2);
+    if (how === 'top') i.y = b.y; if (how === 'bottom') i.y = b.y + b.h - i.h; if (how === 'middle') i.y = Math.round(b.y + (b.h - i.h) / 2);
+  });
+  stSave(); stDraw();
+}
 let stSaveT = 0;
 function stSave(now) {
   clearTimeout(stSaveT);
@@ -35,7 +81,7 @@ function stUndo(redo) {
   to.push(JSON.stringify(stDoc()));
   const d = JSON.parse(from.pop()), i = ST.docs.findIndex((x) => x.id === d.id);
   if (i >= 0) ST.docs[i] = d; else ST.docs.push(d);
-  ST.cur = d.id; stTmp.sel = null; stTmp.inner = null; stSave(); stDraw();
+  ST.cur = d.id; stClearSel(); stSave(); stDraw();
 }
 
 // ---------------------------------------------------------------- copying a real piece of the site with its exact look
@@ -99,7 +145,7 @@ function stAdd(it, at) {
   if (at) { x = at.x; y = at.y; } else if (pg && stage) { const r = pg.getBoundingClientRect(), sr = stage.getBoundingClientRect(); x = (sr.left + sr.width / 2 - r.left) / ST.zoom - it.w / 2; y = (Math.max(sr.top, r.top) + 120 - r.top) / ST.zoom; }
   if (!at) while (d.items.some((o) => Math.abs(o.x - x) < 6 && Math.abs(o.y - y) < 6)) { x += 24; y += 24; }
   it = { id: stUid(), x: Math.max(0, Math.round(x)), y: Math.max(0, Math.round(y)), z: d.items.reduce((m, i) => Math.max(m, i.z || 0), 0) + 1, st: {}, ...it };
-  d.items.push(it); stTmp.sel = it.id; stTmp.inner = null; stSave(); stDraw();
+  d.items.push(it); stSelect([it.id]); stSave(); stDraw();
 }
 function stMake(key, at) {
   const b = ST_BASIC.find((x) => x[0] === key);
@@ -135,10 +181,11 @@ function stInner(it) {
   }
   const d = h('div'); d.innerHTML = it.html || ''; return [...d.childNodes];
 }
-function stItemEl(it) {
-  const sel = stTmp.sel === it.id;
+function stItemEl(it, sels) {
+  const one = sels.length === 1 && sels[0].id === it.id, inSel = sels.length > 1 && sels.includes(it);
+  const sel = one;
   const inn = h('div', { class: 'st-in', style: stCss(it) }, stInner(it));
-  const el = h('div', { class: `st-it${sel ? ' on' : ''} st-t-${it.t}`, 'data-id': it.id, style: `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;z-index:${it.z || 1}` }, inn,
+  const el = h('div', { class: `st-it${one ? ' on' : ''}${inSel ? ' on2' : ''}${it.g ? ' grp' : ''} st-t-${it.t}`, 'data-id': it.id, style: `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;z-index:${it.z || 1}` }, inn,
     sel ? ['e', 's', 'se', 'w', 'n'].map((k) => h('i', { class: `st-h st-h-${k}`, 'data-h': k })) : null);
   return el;
 }
@@ -147,18 +194,21 @@ const ST_EDITABLE = ['text', 'heading', 'button', 'card', 'table', 'tile', 'chip
 function stDraw() {
   const root = document.querySelector('section[data-view="studio"] .vx-root'); if (!root) return;
   document.body.classList.add('st-on');
-  const d = stDoc(), it = d.items.find((x) => x.id === stTmp.sel) || null;
+  const d = stDoc(), sels = stSelItems(), it = sels.length === 1 ? sels[0] : null;
+  const isGrp = stIsGroup(sels);
   // top bar
-  const docSel = h('select', { class: 'st-sel', 'aria-label': 'Mockup', onchange: (e) => { ST.cur = e.target.value; stTmp.sel = null; stTmp.undo = []; stTmp.redo = []; stSave(); stDraw(); } },
+  const docSel = h('select', { class: 'st-sel', 'aria-label': 'Mockup', onchange: (e) => { ST.cur = e.target.value; stClearSel(); stTmp.undo = []; stTmp.redo = []; stSave(); stDraw(); } },
     ST.docs.map((x) => h('option', { value: x.id }, x.name))); docSel.value = ST.cur;
   const bar = h('div', { class: 'st-bar' },
     h('button', { type: 'button', class: 'st-b', onclick: () => { document.body.classList.remove('st-on'); history.length > 1 ? history.back() : go('home'); } }, '‹ Exit'),
     h('b', { class: 'st-ttl' }, 'Mockup Studio'), docSel,
-    h('button', { type: 'button', class: 'st-b', onclick: () => { const n = prompt('Name for the new mockup', `Mockup ${ST.docs.length + 1}`); if (!n) return; const nd = { id: 'd' + Date.now(), name: n, w: d.w, h: d.h, bg: '', items: [] }; ST.docs.push(nd); ST.cur = nd.id; stTmp.sel = null; stSave(); stDraw(); } }, '+ New'),
+    h('button', { type: 'button', class: 'st-b', onclick: () => { const n = prompt('Name for the new mockup', `Mockup ${ST.docs.length + 1}`); if (!n) return; const nd = { id: 'd' + Date.now(), name: n, w: d.w, h: d.h, bg: '', items: [] }; ST.docs.push(nd); ST.cur = nd.id; stClearSel(); stSave(); stDraw(); } }, '+ New'),
     h('button', { type: 'button', class: 'st-b', onclick: () => { const n = prompt('Rename mockup', d.name); if (n) { d.name = n; stSave(); stDraw(); } } }, 'Rename'),
     h('button', { type: 'button', class: 'st-b', onclick: () => { const c = JSON.parse(JSON.stringify(d)); c.id = 'd' + Date.now(); c.name = `${d.name} copy`; ST.docs.push(c); ST.cur = c.id; stSave(); stDraw(); } }, 'Duplicate'),
     h('button', { type: 'button', class: 'st-b', onclick: () => { if (ST.docs.length < 2) { vToast('This is your only mockup.'); return; } if (!confirm(`Delete "${d.name}"?`)) return; ST.docs = ST.docs.filter((x) => x !== d); ST.cur = ST.docs[0].id; stSave(); stDraw(); } }, 'Delete'),
     h('span', { class: 'st-sp' }),
+    h('button', { type: 'button', class: 'st-b st-grpb', title: 'Group the selected pieces (Ctrl+G). Shift-click or drag a box to pick several.', disabled: sels.length < 2 || isGrp ? '' : null, onclick: stGroup }, '▣ Group'),
+    h('button', { type: 'button', class: 'st-b', title: 'Ungroup (Ctrl+Shift+G)', disabled: sels.some((x) => x.g) ? null : '', onclick: stUngroup }, 'Ungroup'),
     h('button', { type: 'button', class: 'st-b', title: 'Undo (Ctrl+Z)', onclick: () => stUndo(false) }, '↶'), h('button', { type: 'button', class: 'st-b', title: 'Redo (Ctrl+Shift+Z)', onclick: () => stUndo(true) }, '↷'),
     h('label', { class: 'st-zl' }, 'Zoom ', (() => { const s = h('select', { class: 'st-sel', onchange: (e) => { ST.zoom = Number(e.target.value); stSave(); stDraw(); } }, [0.4, 0.5, 0.6, 0.75, 0.9, 1, 1.25].map((z) => h('option', { value: z }, `${Math.round(z * 100)}%`))); s.value = String(ST.zoom); return s; })()),
     h('button', { type: 'button', class: 'st-b', onclick: stPng }, 'Save as image'),
@@ -176,12 +226,14 @@ function stDraw() {
         return libItem(g.id, h('div', { class: 'st-pvw' }, pv), g.name, h('button', { type: 'button', class: 'st-x', 'aria-label': `Remove ${g.name}`, onclick: (e) => { e.stopPropagation(); ST.lib = ST.lib.filter((x) => x !== g); stSave(); stDraw(); } }, '×'));
       }))]);
   // page
-  const page = h('div', { class: 'st-page', style: `width:${d.w}px;height:${d.h}px;${d.bg ? `background:${d.bg}` : ''}` }, d.items.slice().sort((a, b) => (a.z || 0) - (b.z || 0)).map(stItemEl));
+  const page = h('div', { class: 'st-page', style: `width:${d.w}px;height:${d.h}px;${d.bg ? `background:${d.bg}` : ''}` }, d.items.slice().sort((a, b) => (a.z || 0) - (b.z || 0)).map((x) => stItemEl(x, sels)),
+    sels.length > 1 ? (() => { const b = stBox(sels); return h('div', { class: `st-gbox${isGrp ? ' is-grp' : ''}`, style: `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px` },
+      isGrp ? h('span', { class: 'st-gtag' }, 'Group') : null, ['e', 's', 'se', 'w', 'n'].map((k) => h('i', { class: `st-h st-h-${k}`, 'data-gh': k }))); })() : null);
   const scaler = h('div', { class: 'st-scale', style: `width:${d.w * ST.zoom}px;height:${d.h * ST.zoom}px` }, h('div', { style: `transform:scale(${ST.zoom});transform-origin:0 0;width:${d.w}px` }, page));
   const stage = h('div', { class: 'st-stage' }, scaler);
   stWire(stage, page);
   const keep = document.querySelector('.st-stage'), sx = keep ? keep.scrollLeft : 0, sy = keep ? keep.scrollTop : 0;
-  tRC(root, h('div', { class: 'st-app' }, bar, h('div', { class: 'st-body' }, lib, stage, stProps(d, it))));
+  tRC(root, h('div', { class: 'st-app' }, bar, h('div', { class: 'st-body' }, lib, stage, sels.length > 1 ? stGroupProps(sels) : stProps(d, it))));
   stage.scrollLeft = sx; stage.scrollTop = sy;
 }
 
@@ -198,7 +250,8 @@ function stProps(d, it) {
       h('div', { class: 'st-pre' }, [['Desktop', 1200, 1600], ['Laptop', 1440, 900], ['Phone', 390, 844], ['Long page', 1200, 3200]].map(([l, w, hh]) => h('button', { type: 'button', class: 'st-b', onclick: () => { stPush(); d.w = w; d.h = hh; stSave(); stDraw(); } }, l))),
       row('Background', ...col(d.bg, set('bg'))),
       h('p', { class: 'st-tip' }, 'Click a piece on the page to change it. Double-click to type in it, or to pick a part inside it (a column, a word, a stat) to recolor or delete just that part.'),
-      h('p', { class: 'st-tip' }, 'Shortcuts: Delete removes, Ctrl+D duplicates, Ctrl+C / Ctrl+V copy and paste, arrow keys nudge (Shift = 10px), Ctrl+Z undo.'));
+      h('p', { class: 'st-tip' }, 'To group pieces like in Canva: Shift-click them (or drag a box around them on an empty spot), then press Group. Double-click a piece in a group to change just that piece.'),
+      h('p', { class: 'st-tip' }, 'Shortcuts: Delete removes, Ctrl+D duplicates, Ctrl+C / Ctrl+V copy and paste, Ctrl+G group, Ctrl+Shift+G ungroup, Ctrl+A select all, arrow keys nudge (Shift = 10px), Ctrl+Z undo.'));
     return box;
   }
   const upd = (fn, live) => { if (!live) stPush(); fn(); if (live) { const el = document.querySelector(`.st-it[data-id="${it.id}"] .st-in`); if (el) el.style.cssText = stCss(it); return; } stSave(); stDraw(); };
@@ -207,6 +260,8 @@ function stProps(d, it) {
   const tog = (k, l) => h('button', { type: 'button', class: 'st-b', 'aria-pressed': String(!!s[k]), onclick: () => sv(k)(s[k] ? '' : 1) }, l);
   const fontSel = h('select', { class: 'st-sel', onchange: (e) => sv('font')(e.target.value) }, ST_FONTS.map(([v, l]) => h('option', { value: v }, l))); fontSel.value = s.font || '';
   const NAME = { grab: 'Matchup Lab piece', ...Object.fromEntries(ST_BASIC.map(([k, l]) => [k, l])) };
+  if (it.g) box.append(h('div', { class: 'st-gnote' }, h('span', null, 'This piece is in a group.'),
+    h('button', { type: 'button', class: 'st-b', onclick: () => { stTmp.solo = false; stStopEdit(); stDraw(); } }, 'Select whole group')));
   box.append(h('h4', null, NAME[it.t] || 'Piece'),
     h('div', { class: 'st-xy' }, row('X', num(it.x, (v) => upd(() => { it.x = v || 0; }))), row('Y', num(it.y, (v) => upd(() => { it.y = v || 0; }))),
       row('W', num(it.w, (v) => upd(() => { it.w = Math.max(4, v || 4); }))), row('H', num(it.h, (v) => upd(() => { it.h = Math.max(2, v || 2); })))));
@@ -253,11 +308,32 @@ function stProps(d, it) {
   }
   return box;
 }
-function stDrawProps() { const old = document.querySelector('.st-props'); if (old) old.replaceWith(stProps(stDoc(), stDoc().items.find((x) => x.id === stTmp.sel) || null)); }
+function stGroupProps(items) {
+  const grp = stIsGroup(items), b = stBox(items);
+  const row = (l, ...k) => h('label', { class: 'st-row' }, h('span', null, l), ...k);
+  const num = (v, f) => h('input', { type: 'number', value: v, onchange: (e) => f(Number(e.target.value) || 0) });
+  const moveTo = (k) => (v) => { stPush(); const dv = v - b[k]; items.forEach((i) => { i[k] += dv; }); stSave(); stDraw(); };
+  const btn = (l, f, cls) => h('button', { type: 'button', class: `st-b${cls ? ` ${cls}` : ''}`, onclick: f }, l);
+  return h('div', { class: 'st-props' },
+    h('h4', null, grp ? `Group · ${items.length} pieces` : `${items.length} pieces selected`),
+    h('div', { class: 'st-pre' }, grp ? btn('Ungroup', stUngroup) : btn('▣ Group these', stGroup, 'st-grpb')),
+    h('div', { class: 'st-xy' }, row('X', num(b.x, moveTo('x'))), row('Y', num(b.y, moveTo('y')))),
+    h('h4', null, 'Line up'),
+    h('div', { class: 'st-pre' }, [['left', 'Left'], ['center', 'Center'], ['right', 'Right'], ['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']].map(([k, l]) => btn(l, () => stAlign(items, k)))),
+    h('h4', null, 'Arrange'),
+    h('div', { class: 'st-pre' },
+      btn('To front', () => { stPush(); let z = stDoc().items.reduce((m, i) => Math.max(m, i.z || 0), 0); items.slice().sort((a, c) => (a.z || 0) - (c.z || 0)).forEach((i) => { i.z = ++z; }); stSave(); stDraw(); }),
+      btn('To back', () => { stPush(); const n = items.length; stDoc().items.forEach((i) => { if (!items.includes(i)) i.z = (i.z || 1) + n; }); items.slice().sort((a, c) => (a.z || 0) - (c.z || 0)).forEach((i, k) => { i.z = k + 1; }); stSave(); stDraw(); }),
+      btn('Duplicate', () => stAddMany(stCopies(items, 20, 20))),
+      btn('Delete', () => stDelMany(items), 'st-del')),
+    h('p', { class: 'st-tip' }, grp ? 'Drag to move the whole group. Pull a handle to resize it (the corner keeps its shape). Double-click a piece to change just that piece.'
+      : 'Press Group so these move and resize together. Shift-click a piece to add or remove it.'));
+}
+function stDrawProps() { const old = document.querySelector('.st-props'); if (!old) return; const sels = stSelItems(); old.replaceWith(sels.length > 1 ? stGroupProps(sels) : stProps(stDoc(), sels[0] || null)); }
 function stKeepHtml(it, live) { const el = document.querySelector(`.st-it[data-id="${it.id}"] .st-in`); if (!el) return; const c = el.cloneNode(true); c.querySelectorAll('.st-part').forEach((x) => x.classList.remove('st-part')); it.html = c.innerHTML; if (!live) stSave(); }
 function stMark() { document.querySelectorAll('.st-part').forEach((x) => x.classList.remove('st-part')); if (stTmp.inner) stTmp.inner.classList.add('st-part'); }
-function stDel(it) { stPush(); const d = stDoc(); d.items = d.items.filter((x) => x !== it); stTmp.sel = null; stTmp.inner = null; stSave(); stDraw(); }
-function stDup(it) { stPush(); const c = JSON.parse(JSON.stringify(it)); c.id = stUid(); c.x += 20; c.y += 20; c.z = stDoc().items.reduce((m, i) => Math.max(m, i.z || 0), 0) + 1; stDoc().items.push(c); stTmp.sel = c.id; stSave(); stDraw(); }
+function stDel(it) { stPush(); const d = stDoc(); d.items = d.items.filter((x) => x !== it); stClearSel(); stSave(); stDraw(); }
+function stDup(it) { stPush(); const c = JSON.parse(JSON.stringify(it)); c.id = stUid(); c.x += 20; c.y += 20; c.z = stDoc().items.reduce((m, i) => Math.max(m, i.z || 0), 0) + 1; stDoc().items.push(c); stSelect([c.id]); stSave(); stDraw(); }
 
 // ---------------------------------------------------------------- mouse: select, move, resize, type, drop
 function stWire(stage, page) {
@@ -271,17 +347,38 @@ function stWire(stage, page) {
       if (ed && ed.contains(e.target)) { const part = e.target.closest('.st-in *'); stTmp.inner = part && part !== ed ? part : null; stMark(); stDrawProps(); return; }
       stStopEdit();
     }
-    if (!el) { if (e.target.closest('.st-page') || e.target === stage || e.target.closest('.st-scale')) { if (stTmp.sel) { stTmp.sel = null; stDraw(); } } return; }
+    const gh = e.target.closest('.st-gbox .st-h');
+    if (gh) { e.preventDefault(); stGroupResize(e, gh.dataset.gh, pos); return; }
+    const add = e.shiftKey || e.ctrlKey || e.metaKey;
+    if (!el) {
+      if (!(e.target.closest('.st-page') || e.target === stage || e.target.closest('.st-scale'))) return;
+      e.preventDefault(); stMarquee(e, pos, add, page); return;
+    }
     const it = d.items.find((x) => x.id === el.dataset.id); if (!it) return;
     e.preventDefault();
-    if (stTmp.sel !== it.id) { stTmp.sel = it.id; stTmp.inner = null; document.querySelectorAll('.st-it.on').forEach((x) => x.classList.remove('on')); stDraw(); }
+    if (add) { // Shift/Ctrl-click: add or remove this piece (or its whole group) from the selection
+      const cur = stSelItems().map((x) => x.id), mine = d.items.filter((x) => x === it || (it.g && x.g === it.g)).map((x) => x.id);
+      const has = mine.some((id) => cur.includes(id));
+      const next = has ? cur.filter((id) => !mine.includes(id)) : [...cur, ...mine];
+      stSelect(next); stDraw(); return;
+    }
+    let sels = stSelItems();
+    if (!sels.includes(it)) { stSelect([it.id]); stDraw(); sels = stSelItems(); }
     const live = document.querySelector(`.st-it[data-id="${it.id}"]`);
-    const hd = e.target.closest('.st-h') ? e.target.dataset.h : null, p0 = pos(e), o = { x: it.x, y: it.y, w: it.w, h: it.h };
+    const hd = sels.length === 1 && e.target.closest('.st-h') ? e.target.dataset.h : null, p0 = pos(e), o = { x: it.x, y: it.y, w: it.w, h: it.h };
+    const os = sels.map((x) => ({ x, ox: x.x, oy: x.y, el: document.querySelector(`.st-it[data-id="${x.id}"]`) }));
+    const gb = document.querySelector('.st-gbox'), gb0 = gb && sels.length > 1 ? stBox(sels) : null;
     let moved = false;
     const mv = (ev) => {
       const p = pos(ev), dx = p.x - p0.x, dy = p.y - p0.y, snap = ev.altKey ? 1 : 4, sn = (v) => Math.round(v / snap) * snap;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 2) return;
       if (!moved) { stPush(); moved = true; }
+      if (!hd && sels.length > 1) {
+        const mdx = Math.max(-gb0.x, sn(dx)), mdy = Math.max(-gb0.y, sn(dy));
+        os.forEach((q) => { q.x.x = q.ox + mdx; q.x.y = q.oy + mdy; if (q.el) { q.el.style.left = `${q.x.x}px`; q.el.style.top = `${q.x.y}px`; } });
+        if (gb) { gb.style.left = `${gb0.x + mdx}px`; gb.style.top = `${gb0.y + mdy}px`; }
+        return;
+      }
       if (!hd) { it.x = Math.max(0, sn(o.x + dx)); it.y = Math.max(0, sn(o.y + dy)); }
       else {
         if (hd.includes('e')) it.w = Math.max(4, sn(o.w + dx));
@@ -296,8 +393,10 @@ function stWire(stage, page) {
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
   });
   stage.addEventListener('dblclick', (e) => {
-    const el = e.target.closest('.st-it'); if (!el) return;
-    const it = stDoc().items.find((x) => x.id === el.dataset.id); if (!it || !ST_EDITABLE.includes(it.t)) return;
+    let el = e.target.closest('.st-it'); if (!el) return;
+    const it = stDoc().items.find((x) => x.id === el.dataset.id); if (!it) return;
+    if (stSelItems().length > 1) { stTmp.sel = it.id; stTmp.many = []; stTmp.solo = true; stTmp.inner = null; stDraw(); el = document.querySelector(`.st-it[data-id="${it.id}"]`); if (!el) return; }
+    if (!ST_EDITABLE.includes(it.t)) return;
     const inn = el.querySelector('.st-in'); stPush();
     inn.contentEditable = 'true'; stTmp.editing = true; el.classList.add('edit'); inn.focus();
     const part = e.target.closest('.st-in *'); stTmp.inner = part && part !== inn ? part : null; stMark(); stDrawProps();
@@ -310,29 +409,82 @@ function stStopEdit() {
   if (ed) { ed.contentEditable = 'false'; const el = ed.closest('.st-it'), it = stDoc().items.find((x) => x.id === el.dataset.id); if (it) stKeepHtml(it); el.classList.remove('edit'); }
   stMark(); stDrawProps();
 }
+// drag on an empty spot: draw a box; every piece it touches gets selected
+function stMarquee(e, pos, add, page) {
+  const p0 = pos(e), before = add ? stSelItems().map((x) => x.id) : [];
+  let box = null;
+  const mv = (ev) => {
+    const p = pos(ev); if (!box && Math.abs(p.x - p0.x) + Math.abs(p.y - p0.y) < 4) return;
+    if (!box) { box = h('div', { class: 'st-marq' }); page.append(box); }
+    const x = Math.min(p.x, p0.x), y = Math.min(p.y, p0.y);
+    Object.assign(box.style, { left: `${x}px`, top: `${y}px`, width: `${Math.abs(p.x - p0.x)}px`, height: `${Math.abs(p.y - p0.y)}px` });
+    box.dataset.r = JSON.stringify([x, y, Math.abs(p.x - p0.x), Math.abs(p.y - p0.y)]);
+  };
+  const up = () => {
+    window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+    if (!box) { if (!add && (stTmp.sel || stTmp.many.length)) { stClearSel(); stDraw(); } return; }
+    const [x, y, w, hh] = JSON.parse(box.dataset.r || '[0,0,0,0]'); box.remove();
+    const hit = stDoc().items.filter((i) => i.x < x + w && i.x + i.w > x && i.y < y + hh && i.y + i.h > y).map((i) => i.id);
+    stSelect([...new Set([...before, ...hit])]); stDraw();
+  };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
+// resize several pieces / a group together. The corner keeps the shape and scales text; the sides stretch.
+function stGroupResize(e, hd, pos) {
+  const sels = stSelItems(), b0 = stBox(sels), p0 = pos(e);
+  const o = sels.map((i) => ({ i, x: i.x, y: i.y, w: i.w, h: i.h, size: i.st && i.st.size, zoom: i.st && i.st.zoom }));
+  let moved = false;
+  const mv = (ev) => {
+    const p = pos(ev), dx = p.x - p0.x, dy = p.y - p0.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 2) return;
+    if (!moved) { stPush(); moved = true; }
+    let nx = b0.x, ny = b0.y, nw = b0.w, nh = b0.h;
+    if (hd.includes('e')) nw = Math.max(8, b0.w + dx);
+    if (hd.includes('s')) nh = Math.max(8, b0.h + dy);
+    if (hd === 'w') { nw = Math.max(8, b0.w - dx); nx = b0.x + b0.w - nw; }
+    if (hd === 'n') { nh = Math.max(8, b0.h - dy); ny = b0.y + b0.h - nh; }
+    if (hd === 'se') nh = b0.h * (nw / b0.w);
+    const sx = nw / b0.w, sy = nh / b0.h;
+    o.forEach((q) => {
+      const i = q.i; i.x = Math.round(nx + (q.x - b0.x) * sx); i.y = Math.round(ny + (q.y - b0.y) * sy);
+      i.w = Math.max(4, Math.round(q.w * sx)); i.h = Math.max(2, Math.round(q.h * sy));
+      if (hd === 'se') { i.st = i.st || {}; if (q.size) i.st.size = Math.max(4, Math.round(q.size * sx)); if (q.zoom || i.t === 'grab' || i.t === 'table') i.st.zoom = Math.max(10, Math.round((q.zoom || 100) * sx)); }
+      const el = document.querySelector(`.st-it[data-id="${i.id}"]`);
+      if (el) { el.style.left = `${i.x}px`; el.style.top = `${i.y}px`; el.style.width = `${i.w}px`; el.style.height = `${i.h}px`; if (hd === 'se') { const inn = el.querySelector('.st-in'); if (inn) inn.style.cssText = stCss(i); } }
+    });
+    const gb = document.querySelector('.st-gbox'); if (gb) Object.assign(gb.style, { left: `${nx}px`, top: `${ny}px`, width: `${nw}px`, height: `${nh}px` });
+  };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (moved) { stSave(); stDraw(); } };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
 document.addEventListener('keydown', (e) => {
   if (S.view !== 'studio') return;
   const mod = e.ctrlKey || e.metaKey, typing = stTmp.editing || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (e.key === 'Escape' && stTmp.editing) { stStopEdit(); return; }
   if (typing) return;
-  const d = stDoc(), it = d.items.find((x) => x.id === stTmp.sel);
-  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); stUndo(e.shiftKey); return; }
-  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); stUndo(true); return; }
-  if (mod && e.key.toLowerCase() === 'v' && stTmp.clip) { e.preventDefault(); const c = JSON.parse(stTmp.clip); delete c.id; c.x += 24; c.y += 24; stTmp.clip = JSON.stringify(c); stAdd(c, { x: c.x, y: c.y }); return; }
-  if (!it) return;
-  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); stDel(it); }
-  else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); stDup(it); }
-  else if (mod && e.key.toLowerCase() === 'c') { stTmp.clip = JSON.stringify(it); vToast('Copied'); }
+  const d = stDoc(), sels = stSelItems(), k = e.key.toLowerCase();
+  if (mod && k === 'z') { e.preventDefault(); stUndo(e.shiftKey); return; }
+  if (mod && k === 'y') { e.preventDefault(); stUndo(true); return; }
+  if (mod && k === 'a') { e.preventDefault(); stSelect(d.items.map((x) => x.id)); stDraw(); return; }
+  if (mod && k === 'v' && stTmp.clip) { e.preventDefault(); let cs = JSON.parse(stTmp.clip); if (!Array.isArray(cs)) cs = [cs]; const n = stCopies(cs, 24, 24); stTmp.clip = JSON.stringify(n); stAddMany(n); return; }
+  if (e.key === 'Escape' && sels.length) { stClearSel(); stDraw(); return; }
+  if (!sels.length) return;
+  if (mod && k === 'g') { e.preventDefault(); if (e.shiftKey) stUngroup(); else stGroup(); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); stDelMany(sels); }
+  else if (mod && k === 'd') { e.preventDefault(); stAddMany(stCopies(sels, 20, 20)); }
+  else if (mod && k === 'c') { stTmp.clip = JSON.stringify(sels); vToast(sels.length > 1 ? `Copied ${sels.length} pieces` : 'Copied'); }
   else if (e.key.startsWith('Arrow')) {
-    e.preventDefault(); const n = e.shiftKey ? 10 : 1; stPush();
-    if (e.key === 'ArrowLeft') it.x = Math.max(0, it.x - n); if (e.key === 'ArrowRight') it.x += n; if (e.key === 'ArrowUp') it.y = Math.max(0, it.y - n); if (e.key === 'ArrowDown') it.y += n;
-    const el = document.querySelector(`.st-it[data-id="${it.id}"]`); if (el) { el.style.left = `${it.x}px`; el.style.top = `${it.y}px`; } stSave();
+    e.preventDefault(); const n = e.shiftKey ? 10 : 1, b = stBox(sels); stPush();
+    const dx = e.key === 'ArrowLeft' ? -Math.min(n, b.x) : e.key === 'ArrowRight' ? n : 0, dy = e.key === 'ArrowUp' ? -Math.min(n, b.y) : e.key === 'ArrowDown' ? n : 0;
+    sels.forEach((it) => { it.x += dx; it.y += dy; const el = document.querySelector(`.st-it[data-id="${it.id}"]`); if (el) { el.style.left = `${it.x}px`; el.style.top = `${it.y}px`; } });
+    const gb = document.querySelector('.st-gbox'); if (gb) { gb.style.left = `${b.x + dx}px`; gb.style.top = `${b.y + dy}px`; }
+    stSave();
   }
 });
 
 // ---------------------------------------------------------------- save / backup
 function stPng() {
-  stTmp.sel = null; stStopEdit(); stDraw();
+  stClearSel(); stStopEdit(); stDraw();
   const go2 = () => {
     const pg = document.querySelector('.st-page'); const wrap = pg.parentElement, t = wrap.style.transform; wrap.style.transform = 'none';
     window.html2canvas(pg, { scale: 2, useCORS: true, backgroundColor: null }).then((c) => {
@@ -443,6 +595,13 @@ document.head.append(h('style', null, `
   .st-it:hover { outline: 1px dashed var(--accent); } .st-it.on { outline: 2px solid var(--accent); } .st-it.edit { cursor: text; outline: 2px solid #f59e0b; }
   .st-it.edit .st-in { overflow: visible; } .st-in[contenteditable="true"] * { cursor: text; }
   .st-part { outline: 2px solid #f59e0b !important; outline-offset: 1px; }
+  .st-it.on2 { outline: 1px solid var(--accent); } .st-it.grp:hover { outline: 1px dashed var(--accent); }
+  .st-gbox { position: absolute; z-index: 99990; border: 2px dashed var(--accent); pointer-events: none; box-sizing: border-box; }
+  .st-gbox.is-grp { border-style: solid; } .st-gbox .st-h { pointer-events: auto; }
+  .st-gtag { position: absolute; top: -22px; left: -2px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px 6px 0 0; background: var(--accent); color: #fff; }
+  .st-marq { position: absolute; z-index: 99991; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); pointer-events: none; }
+  .st-b:disabled { opacity: .45; cursor: default; } .st-b.st-grpb:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .st-gnote { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); padding: 8px; margin-bottom: 8px; border: 1px dashed var(--accent); border-radius: 8px; }
   .st-h { position: absolute; width: 12px; height: 12px; background: #fff; border: 2px solid var(--accent); border-radius: 3px; z-index: 5; }
   .st-h-e { right: -7px; top: calc(50% - 6px); cursor: ew-resize; } .st-h-w { left: -7px; top: calc(50% - 6px); cursor: ew-resize; }
   .st-h-s { bottom: -7px; left: calc(50% - 6px); cursor: ns-resize; } .st-h-n { top: -7px; left: calc(50% - 6px); cursor: ns-resize; } .st-h-se { right: -7px; bottom: -7px; cursor: nwse-resize; }
