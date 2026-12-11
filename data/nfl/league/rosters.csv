@@ -42,7 +42,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4608686,Kyle Monangai,RB,CHI,RB,,MIA,28,0,0,9.9,0,0,0,0,-1
 1,3139477,Patrick Mahomes,QB,KC,QB,,CIN,19,0,0,17.3,0,0,0,0,-1
 1,3116365,Mark Andrews,TE,BAL,BE,,TB,26,0,0,5.6,0,0,0,0,-1
-1,4711533,Ollie Gordon II,RB,MIA,BE,QUESTIONABLE,CHI,17,0,0,0,0,0,0,0,-1
+1,4711533,Ollie Gordon II,RB,MIA,BE,DOUBTFUL,CHI,17,0,0,0,0,0,0,0,-1
 1,4241474,Brian Robinson Jr.,RB,ATL,BE,IR,CLE,8,0,0,0,0,0,0,0,-1
 1,4433970,J.J. McCarthy,QB,NYG,BE,,SEA,2,0,0,12.6,0,0,0,0,-1
 1,2971573,Ka'imi Fairbairn,K,HOU,K,,WAS,15,0,0,10.1,0,0,0,0,-1
