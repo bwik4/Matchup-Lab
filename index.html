@@ -2184,8 +2184,17 @@ function logSkew(sp, def, pos, stat, opts = {}) {
 }
 
 // bar chart with tooltip and optional horizontal line. data: [{x, y, color, tipTitle, tipBody}]
+// charts drawn while their page is still hidden come out tiny and get stretched: redraw at the real width once it shows
+const BARS_RO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((es) => es.forEach((e) => {
+  const box = e.target, a = box._barsArgs, w = box.clientWidth;
+  if (a && w > 0 && Math.abs(w - (box._barsW || 0)) > 16) bars(box, a[0], a[1]);
+})) : null;
 function bars(box, data, o = {}) {
+  box._barsArgs = [data, o];
+  if (BARS_RO && !box._barsObs) { BARS_RO.observe(box); box._barsObs = true; }
   box.replaceChildren();
+  box._barsW = box.clientWidth;
+  if (!box.clientWidth) return;
   if (!data.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No games yet.'; box.appendChild(p); return; }
   const W = Math.max(240, box.clientWidth || 300), H = o.height || 200;
   const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('display', 'block');
