@@ -242,8 +242,8 @@ function ntPillify(c) {
   // stats added before pills existed: use the sport's team count (and treat Points Scored as an offense rank)
   const n = Number(c.dataset.rn) || ({ nfl: 32, nba: 30, cfb: 136, cbb: 365 })[S.sport]; if (!n || c.dataset.x || c.querySelector('.nt-rkp')) return;
   if (!c.dataset.rn && /Points Scored/.test(c.firstChild && c.firstChild.nodeType === 3 ? c.firstChild.data : '')) c.dataset.ro = '1';
-  const b = c.querySelector('b'); if (!b) return;
-  [...b.childNodes].filter((t) => t.nodeType === 3 && /\(\d+(st|nd|rd|th)\)/.test(t.data)).forEach((t) => {
+  const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), list = []; for (let t = tw.nextNode(); t; t = tw.nextNode()) list.push(t);
+  list.filter((t) => /\(\d+(st|nd|rd|th)\)/.test(t.data)).forEach((t) => {
     const f = document.createDocumentFragment(), str = t.data; let last = 0;
     str.replace(NT_ORD, (m, num, suf, at) => {
       f.append(str.slice(last, at)); const r = Number(num);
@@ -692,8 +692,8 @@ function ntPlayer(sp, pid) {
     h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, h('b', null, `${me.name} (${me.pos})`), ' '), 3, () => ntPlayerHead(me)) }, '+ Player')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
     h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
-    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); if (!d) return null; const fp = /^fp|fpts/.test(k);
-      return ntItem(fp ? { ...me, l: `vs ${opp}`, v: `${show(d.pg)} Pts/g (${ordinal(d.rank)})` } : { ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n); })] : null,
+    opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()),
+      h('div', { class: 'nt-win' }, h('small', null, 'Defense stats'), tDvWinSeg(() => ntLook())), ntVsRows(sp, opp, p.pos, st, me)] : null,
     ntGlTable(sp, p, me, U, shown, ord, drawSel), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null,
     ntVsDef(sp, p, opp), opp ? [h('h4', null, badge(opp, 'sm'), `Thresholds vs ${TI(opp).nick || opp}`), ntHits(sp, opp)] : null, ntRos(sp, p, me, st), sel];
 }
@@ -703,6 +703,37 @@ function ntGlCols(sp, pos) {
     : pos === 'QB' ? [['C/Att', (r) => `${n(r, 'completions')}/${n(r, 'attempts')}`], ['Yds', (r) => n(r, 'passing_yards')], ['TD', (r) => n(r, 'passing_tds')], ['INT', (r) => n(r, 'passing_interceptions')], ['Rush', (r) => n(r, 'rushing_yards')]]
     : pos === 'RB' ? [['Car', (r) => n(r, 'carries')], ['Rush', (r) => n(r, 'rushing_yards')], ['Rec', (r) => n(r, 'receptions')], ['Rec Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]]
     : [['Tgt', (r) => n(r, 'targets')], ['Rec', (r) => n(r, 'receptions')], ['Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]];
+}
+// what the opponent allows to his position, in the notes format: carries for rush yds, catches / targets for rec yds
+// (basketball: pts, reb, ast on one line), then the other stats, Rush + Rec Yds, and TDs last
+function ntVsRows(sp, opp, pos, st, me) {
+  const keys = st.map(([k]) => k), d = (k) => tDvW(sp, opp, pos, k), pill = (x) => vRkPill(x.rank, x.n);
+  const combo = (lbl, parts, first) => {
+    const ok = parts.filter(([x]) => x); if (!ok.length) return null;
+    const txt = ok.map(([x, j, u], i) => `${i ? j : ''}${show(x.pg)}${u ? ` ${u}` : ''} (${ordinal(x.rank)})`).join('');
+    const vis = ok.map(([x, j, u], i) => [i ? j : '', `${show(x.pg)}${u ? ` ${tTitle(u)}` : ''}`, ' ', pill(x)]);
+    return ntItem({ ...me, l: `${opp} allows${first ? '' : ` ${lbl}`}:`, v: txt, rn: ok[0][0].n }, lbl, h('span', { class: 'nt-dv' }, vis));
+  };
+  const one = (k) => { const x = d(k); if (!x) return null; const fp = /^fp|fpts/.test(k);
+    return ntItem(fp ? { ...me, l: `vs ${opp}`, v: `${show(x.pg)} Pts/g (${ordinal(x.rank)})` } : { ...me, l: `${opp} vs ${pos}s ${ntStat(sp, k)}`, v: `${show(x.pg)}/g (${ordinal(x.rank)})` }, ntStat(sp, k), show(x.pg), x.rank, x.n); };
+  const has = (k) => keys.includes(k), used = new Set(), out = [];
+  if (isBB(sp)) {
+    if (['pts', 'reb', 'ast'].some(has)) { out.push(combo('Pts / Reb / Ast', [[d('pts'), '', 'pts'], [d('reb'), ', ', 'reb'], [d('ast'), ', ', 'ast']], true)); ['pts', 'reb', 'ast'].forEach((k) => used.add(k)); }
+  } else {
+    const rush = () => { used.add('carries'); used.add('rushing_yards'); return combo('Rush', [[d('carries'), '', ''], [d('rushing_yards'), d('carries') ? ' for ' : '', 'yds']], pos === 'RB'); };
+    const rec = () => { ['receptions', 'targets', 'receiving_yards'].forEach((k) => used.add(k)); return combo('Rec', [[d('receptions'), '', ''], [d('targets'), ' / ', ''], [d('receiving_yards'), ' for ', 'yds']], pos === 'WR' || pos === 'TE'); };
+    const hasRush = has('carries') || has('rushing_yards'), hasRec = has('receptions') || has('receiving_yards');
+    if (pos === 'QB' && ['completions', 'attempts', 'passing_yards'].some(has)) { // "20.6 (16th) / 31.4 (12th) for 242.2 yds (21st)", like his QB lines
+      ['completions', 'attempts', 'passing_yards'].forEach((k) => used.add(k));
+      out.push(combo('Pass', [[d('completions'), '', ''], [d('attempts'), ' / ', ''], [d('passing_yards'), ' for ', 'yds']], true));
+    }
+    if (pos === 'WR' || pos === 'TE') { if (hasRec) out.push(rec()); if (hasRush) out.push(rush()); } else { if (hasRush) out.push(rush()); if (hasRec) out.push(rec()); }
+  }
+  const tds = keys.filter((k) => /_tds$/.test(k) && !used.has(k)), fps = keys.filter((k) => /^fp|fpts/.test(k));
+  keys.filter((k) => !used.has(k) && !tds.includes(k) && !fps.includes(k) && k !== 'rush_rec_yds').forEach((k) => out.push(one(k)));
+  if (has('rush_rec_yds')) out.push(one('rush_rec_yds'));
+  tds.forEach((k) => out.push(one(k))); fps.forEach((k) => out.push(one(k)));
+  return out;
 }
 // NFL: how other RB1s / RB2s / all RBs / RB1 + RB2 (etc.) did against this defense this season
 const NT_VS_KEYS = ['carries', 'rushing_yards', 'rushing_tds', 'targets', 'receptions', 'receiving_yards', 'receiving_tds', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions', 'fp_ppr'];
