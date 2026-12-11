@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,11729,324226,Sione Vaki,DET,RB,,
-add,8205,286272,Isiah Pacheco,DET,RB,,IR
-add,CLE,243600,CLE,CLE,DEF,,
-add,6083,220195,Matt Gay,LV,K, 00-0035269,
-add,13269,166304,Fernando Mendoza,LV,QB,,
-add,LV,156564,LV,LV,DEF,,
-add,12524,136736,Shedeur Sanders,CLE,QB,,
-add,9480,136485,Brenton Strange,JAX,TE,,
-add,2505,133839,Darren Waller,CAR,TE,00-0031610,Questionable
-add,12492,124120,Pat Bryant,DEN,WR,,
-add,9756,113328,Jordan Addison,MIN,WR,,
-add,2020,110180,Cairo Santos,CHI,K,00-0031203,
-add,11579,106953,Audric Estime,NO,RB,,
-add,1264,104592,Justin Tucker,KC,K,00-0029597,
-add,13276,101408,Omar Cooper Jr.,NYJ,WR,,
-add,JAX,85662,JAX,JAX,DEF,,
-add,3271,80748,Tyler Higbee,LA,TE,00-0033110,
-add,12469,80605,Dylan Sampson,CLE,RB,,
-add,12718,77697,Konata Mumpfield,LA,WR,,
-add,13421,73899,Eli Raridon,NE,TE,,
-add,9511,56700,Keaton Mitchell,LAC,RB,,
-add,10213,53694,Tre Tucker,LV,WR,,
-add,DET,53244,DET,DET,DEF,,
-add,11603,49974,AJ Barner,SEA,TE,,
-add,11539,48704,Jake Bates,DET,K,,
-drop,6130,190827,Devin Singletary,NYG,RB, 00-0035250,
-drop,5892,181092,David Montgomery,HOU,RB, 00-0035685,IR
-drop,10219,165033,Chris Rodriguez Jr.,JAX,RB,,
-drop,WAS,147070,WAS,WAS,DEF,,
-drop,13322,137179,Sam Roush,CHI,TE,,
-drop,11533,128520,Brandon Aubrey,DAL,K,,
-drop,12540,96354,Chimere Dike,TEN,WR,,IR
-drop,13286,86670,Jadarian Price,SEA,RB,,IR
-drop,9506,76374,Sean Tucker,TB,RB,,
-drop,11783,75512,Ryan Flournoy,DAL,WR,,
-drop,13281,70992,Jordyn Tyson,NO,WR,,
-drop,4035,67928,Alvin Kamara,NO,RB,00-0033906,
-drop,7553,65002,Kyle Pitts Sr.,ATL,TE,,Questionable
-drop,11435,64404,Emanuel Wilson,SEA,RB,,Questionable
-drop,12545,58744,Tyler Shough,NO,QB,,Out
-drop,1433,58536,Brandon McManus,LA,K,00-0029822,
-drop,13337,57924,Emmett Johnson,KC,RB,,
-drop,13285,53285,Malachi Fields,NYG,WR,,
-drop,9502,53200,Tank Dell,HOU,WR,,Questionable
-drop,9482,52803,Michael Mayer,LV,TE,,
-drop,8121,52552,Romeo Doubs,NE,WR,,
-drop,TB,52470,TB,TB,DEF,,
-drop,DET,52308,DET,DET,DEF,,
-drop,13424,51888,Seth McGowan,IND,RB,,Questionable
-drop,2505,51552,Darren Waller,CAR,TE,00-0031610,Questionable
+add,11729,327810,Sione Vaki,DET,RB,,
+add,8205,288320,Isiah Pacheco,DET,RB,,IR
+add,CLE,245497,CLE,CLE,DEF,,
+add,6083,221750,Matt Gay,LV,K, 00-0035269,
+add,13269,167792,Fernando Mendoza,LV,QB,,
+add,LV,157896,LV,LV,DEF,,
+add,9480,138438,Brenton Strange,JAX,TE,,
+add,12524,138160,Shedeur Sanders,CLE,QB,,
+add,2505,134730,Darren Waller,CAR,TE,00-0031610,Questionable
+add,12492,125032,Pat Bryant,DEN,WR,,
+add,9756,113868,Jordan Addison,MIN,WR,,
+add,2020,111083,Cairo Santos,CHI,K,00-0031203,
+add,11579,108183,Audric Estime,NO,RB,,
+add,1264,105264,Justin Tucker,KC,K,00-0029597,
+add,13276,102712,Omar Cooper Jr.,NYJ,WR,,
+add,JAX,86412,JAX,JAX,DEF,,
+add,12469,82750,Dylan Sampson,CLE,RB,,
+add,3271,81657,Tyler Higbee,LA,TE,00-0033110,
+add,12718,78642,Konata Mumpfield,LA,WR,,
+add,13421,73948,Eli Raridon,NE,TE,,
+add,9511,57654,Keaton Mitchell,LAC,RB,,
+add,10213,54366,Tre Tucker,LV,WR,,
+add,DET,53703,DET,DET,DEF,,
+add,11603,50628,AJ Barner,SEA,TE,,
+add,11539,49056,Jake Bates,DET,K,,
+drop,6130,196857,Devin Singletary,NYG,RB, 00-0035250,
+drop,5892,183204,David Montgomery,HOU,RB, 00-0035685,IR
+drop,10219,168390,Chris Rodriguez Jr.,JAX,RB,,
+drop,WAS,148225,WAS,WAS,DEF,,
+drop,13322,139041,Sam Roush,CHI,TE,,
+drop,11533,129535,Brandon Aubrey,DAL,K,,
+drop,12540,97299,Chimere Dike,TEN,WR,,IR
+drop,13286,87696,Jadarian Price,SEA,RB,,IR
+drop,9506,77616,Sean Tucker,TB,RB,,
+drop,11783,76464,Ryan Flournoy,DAL,WR,,
+drop,13281,72424,Jordyn Tyson,NO,WR,,
+drop,4035,68776,Alvin Kamara,NO,RB,00-0033906,
+drop,11435,66123,Emanuel Wilson,SEA,RB,,Questionable
+drop,7553,66122,Kyle Pitts Sr.,ATL,TE,,Questionable
+drop,12545,59544,Tyler Shough,NO,QB,,Out
+drop,1433,59032,Brandon McManus,LA,K,00-0029822,
+drop,13337,58995,Emmett Johnson,KC,RB,,
+drop,13285,54350,Malachi Fields,NYG,WR,,
+drop,9502,53944,Tank Dell,HOU,WR,,Questionable
+drop,9482,53703,Michael Mayer,LV,TE,,
+drop,TB,53035,TB,TB,DEF,,
+drop,2505,52929,Darren Waller,CAR,TE,00-0031610,Questionable
+drop,DET,52866,DET,DET,DEF,,
+drop,8121,52744,Romeo Doubs,NE,WR,,
+drop,13424,52632,Seth McGowan,IND,RB,,Questionable
