@@ -3,10 +3,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,4432665,Brock Bowers,TE,LV,TE,QUESTIONABLE,LAC,11,0,0,15.7,0,0,0,0,-1
 7,4239993,Tee Higgins,WR,CIN,WR,,KC,1,0,0,13.3,0,0,0,0,-1
 7,4431299,Rome Odunze,WR,CHI,WR,,MIA,7,0,0,12.9,0,0,0,0,-1
-7,4569173,Rhamondre Stevenson,RB,NE,BE,,MIN,5,0,0,16.5,0,0,0,0,-1
+7,4569173,Rhamondre Stevenson,RB,NE,BE,,MIN,5,0,0,16.5,1.6,0,0,0,-1
 7,4241416,Chuba Hubbard,RB,CAR,RB,,NO,26,0,0,22.5,0,0,0,0,-1
 7,4426385,Zach Charbonnet,RB,SEA,RB/WR/TE,,NYG,13,0,0,17.5,0,0,0,0,-1
-7,4036133,T.J. Hockenson,TE,MIN,BE,,NE,2,0,0,11.6,0,0,0,0,-1
+7,4036133,T.J. Hockenson,TE,MIN,BE,,NE,2,0,0,11.6,1.5,0,0,0,-1
 7,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,TEN,14,0,0,5.4,0,0,0,0,-1
 7,4869645,Caleb Douglas,WR,MIA,BE,,CHI,8,0,0,10.3,0,0,0,0,-1
 7,4685720,Bryce Young,QB,CAR,QB,,NO,20,0,0,17.7,0,0,0,0,-1
@@ -60,23 +60,23 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 3,4373626,Tyler Allgeier,RB,ARI,BE,,,,1,1,0,0,0,0,0,-1
 3,-16023,Steelers D/ST,D/ST,PIT,BE,NORMAL,JAX,4,0,0,6.0,0,0,0,0,-1
 3,4567104,Will Reichard,K,MIN,K,,NE,12,0,0,10.0,0,0,0,0,-1
-3,-16034,Texans D/ST,D/ST,HOU,BE,NORMAL,WAS,11,0,0,5.4,0,0,0,0,-1
+3,-16034,Texans D/ST,D/ST,HOU,D/ST,NORMAL,WAS,11,0,0,5.4,0,0,0,0,-1
 3,4248528,Christian Watson,WR,GB,RB/WR/TE,QUESTIONABLE,BUF,10,0,0,14.3,0,0,0,0,-1
 3,4038441,Justice Hill,RB,BAL,BE,,TB,3,0,0,10.3,0,0,0,0,-1
-3,-16021,Eagles D/ST,D/ST,PHI,D/ST,NORMAL,IND,31,0,0,5.0,0,0,0,0,-1
+3,-16021,Eagles D/ST,D/ST,PHI,BE,NORMAL,IND,31,0,0,5.0,0,0,0,0,-1
 3,4361529,Isiah Pacheco,RB,DET,BE,IR,TEN,21,0,0,2.7,0,0,0,0,-1
 10,4430807,Bijan Robinson,RB,ATL,RB,,CLE,8,0,0,18.0,0,0,0,0,-1
-10,4426354,George Pickens,WR,DAL,WR,,,,1,1,0,0,0,0,0,-1
-10,3915416,DJ Moore,WR,BUF,RB/WR/TE,,GB,18,0,0,12.1,0,0,0,0,-1
+10,4426354,George Pickens,WR,DAL,BE,,,,1,1,0,0,0,0,0,-1
+10,3915416,DJ Moore,WR,BUF,WR,,GB,18,0,0,12.1,0,0,0,0,-1
 10,4431459,Tyler Warren,TE,IND,BE,,PHI,5,0,0,8.9,0,0,0,0,-1
 10,12483,Matthew Stafford,QB,LA,BE,,SF,15,0,0,12.7,0,0,0,0,-1
 10,3916148,Tony Pollard,RB,TEN,RB,,DET,16,0,0,17.0,0,0,0,0,-1
 10,4426338,Bo Nix,QB,DEN,BE,,NYJ,21,0,0,16.9,0,0,0,0,-1
-10,4361432,Romeo Doubs,WR,NE,IR,,MIN,3,0,0,9.2,0,0,0,0,-1
+10,4361432,Romeo Doubs,WR,NE,IR,,MIN,3,0,0,9.2,1.9,0,0,0,-1
 10,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,PIT,14,0,0,7.9,0,0,0,0,-1
 10,4635008,Keon Coleman,WR,BUF,BE,,GB,18,0,0,0,0,0,0,0,-1
 10,4426388,Jameson Williams,WR,DET,WR,,TEN,32,0,0,13.8,0,0,0,0,-1
-10,4575131,Jacory Croskey-Merritt,RB,WAS,BE,,HOU,12,0,0,10.3,0,0,0,0,-1
+10,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,HOU,12,0,0,10.3,0,0,0,0,-1
 10,4429086,Michael Mayer,TE,LV,BE,,LAC,11,0,0,6.2,0,0,0,0,-1
 10,5082424,Dominic Zvada,K,NYG,K,,SEA,4,0,0,8.5,0,0,0,0,-1
 10,-16029,Panthers D/ST,D/ST,CAR,D/ST,NORMAL,NO,28,0,0,6.4,0,0,0,0,-1
@@ -86,7 +86,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4361370,Chris Olave,WR,NO,WR,,CAR,26,0,0,14.0,0,0,0,0,-1
 11,4596448,Bucky Irving,RB,TB,RB,,BAL,11,0,0,20.2,0,0,0,0,-1
 11,4432620,Parker Washington,WR,JAX,RB/WR/TE,QUESTIONABLE,PIT,11,0,0,14.6,0,0,0,0,-1
-11,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,NE,18,0,0,7.5,0,0,0,0,-1
+11,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,NE,18,0,0,7.5,10.0,0,0,0,-1
 11,4880281,Jordyn Tyson,WR,NO,BE,,CAR,26,0,0,7.8,0,0,0,0,-1
 11,4870808,Jeremiyah Love,RB,ARI,IR,IR,,,1,1,0,0,0,0,0,-1
 11,5081397,Dylan Sampson,RB,CLE,BE,,ATL,31,0,0,8.9,0,0,0,0,-1
@@ -107,7 +107,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,16737,Mike Evans,WR,SF,WR,QUESTIONABLE,LA,4,0,0,14.4,0,0,0,0,-1
 4,4035687,Michael Pittman Jr.,WR,PIT,IR,,JAX,28,0,0,4.5,0,0,0,0,-1
 4,4701936,Matthew Golden,WR,GB,WR,QUESTIONABLE,BUF,10,0,0,16.6,0,0,0,0,-1
-4,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NE,29,0,0,9.7,0,0,0,0,-1
+4,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NE,29,0,0,9.7,3.3,0,0,0,-1
 4,4683062,Xavier Worthy,WR,KC,BE,,CIN,13,0,0,6.0,0,0,0,0,-1
 4,-16007,Broncos D/ST,D/ST,DEN,D/ST,NORMAL,NYJ,21,0,0,5.7,0,0,0,0,-1
 4,2473037,Jason Myers,K,SEA,BE,,NYG,10,0,0,9.0,0,0,0,0,-1
@@ -122,7 +122,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4259545,D'Andre Swift,RB,CHI,RB,QUESTIONABLE,MIA,28,0,0,15.2,0,0,0,0,-1
 9,3916387,Lamar Jackson,QB,BAL,IR,IR,TB,5,0,0,0,0,0,0,0,-1
 9,4047650,DK Metcalf,WR,PIT,BE,,JAX,28,0,0,9.9,0,0,0,0,-1
-9,4360569,Jordan Mason,RB,MIN,BE,,NE,18,0,0,10.2,0,0,0,0,-1
+9,4360569,Jordan Mason,RB,MIN,BE,,NE,18,0,0,10.2,0.7,0,0,0,-1
 9,4832800,Denzel Boston,WR,CLE,RB/WR/TE,QUESTIONABLE,ATL,25,0,0,11.0,0,0,0,0,-1
 9,4569559,Devaughn Vele,WR,NO,BE,,CAR,26,0,0,8.6,0,0,0,0,-1
 9,4571557,Spencer Shrader,K,IND,K,,PHI,31,0,0,10.1,0,0,0,0,-1
@@ -157,11 +157,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4431611,Caleb Williams,QB,CHI,QB,,MIA,16,0,0,18.8,0,0,0,0,-1
 6,15847,Travis Kelce,TE,KC,TE,,CIN,20,0,0,10.9,0,0,0,0,-1
 6,4385690,Dalton Kincaid,TE,BUF,BE,,GB,3,0,0,7.5,0,0,0,0,-1
-6,-16017,Patriots D/ST,D/ST,NE,BE,NORMAL,MIN,23,0,0,3.8,0,0,0,0,-1
+6,-16017,Patriots D/ST,D/ST,NE,BE,NORMAL,MIN,23,0,0,3.8,10.0,0,0,0,-1
 6,15818,Keenan Allen,WR,SF,RB/WR/TE,,LA,4,0,0,8.4,0,0,0,0,-1
 6,-16012,Chiefs D/ST,D/ST,KC,BE,NORMAL,CIN,6,0,0,5.3,0,0,0,0,-1
 6,4685261,Germie Bernard,WR,PIT,BE,,JAX,28,0,0,6.0,0,0,0,0,-1
-6,14880,Kirk Cousins,QB,MIN,BE,,NE,18,0,0,15.9,0,0,0,0,-1
+6,14880,Kirk Cousins,QB,MIN,BE,,NE,18,0,0,15.9,2.2,0,0,0,-1
 6,4432773,Brian Thomas Jr.,WR,JAX,BE,,PIT,11,0,0,3.7,0,0,0,0,-1
 6,4870653,KC Concepcion,WR,CLE,WR,QUESTIONABLE,ATL,25,0,0,11.7,0,0,0,0,-1
 6,4430737,Kyren Williams,RB,LA,RB,QUESTIONABLE,SF,6,0,0,12.2,0,0,0,0,-1
@@ -183,7 +183,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4883647,Elic Ayomanor,WR,TEN,BE,,DET,23,0,0,8.4,0,0,0,0,-1
 2,-16014,Rams D/ST,D/ST,LA,BE,NORMAL,SF,2,0,0,3.6,0,0,0,0,-1
 2,17427,Cairo Santos,K,CHI,K,,MIA,26,0,0,9.5,0,0,0,0,-1
-8,4262921,Justin Jefferson,WR,MIN,WR,,NE,29,0,0,19.8,0,0,0,0,-1
+8,4262921,Justin Jefferson,WR,MIN,WR,,NE,29,0,0,19.8,2.5,0,0,0,-1
 8,3929630,Saquon Barkley,RB,PHI,RB,,IND,23,0,0,13.3,0,0,0,0,-1
 8,4239996,Travis Etienne Jr.,RB,NO,RB/WR/TE,,CAR,32,0,0,12.3,0,0,0,0,-1
 8,4372016,Jaylen Waddle,WR,DEN,BE,,NYJ,5,0,0,9.7,0,0,0,0,-1
