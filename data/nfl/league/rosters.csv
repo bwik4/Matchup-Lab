@@ -118,7 +118,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,3116164,Mike Gesicki,TE,CIN,TE,,KC,27,0,0,6.6,0,0,0,0,-1
 9,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,NYG,15,0,0,19.8,0,0,0,0,-1
 9,4361307,Trey McBride,TE,ARI,BE,,,,1,1,0,0,0,0,0,-1
-9,4685702,Quinshon Judkins,RB,CLE,RB,QUESTIONABLE,ATL,31,0,0,14.5,0,0,0,0,-1
+9,4685702,Quinshon Judkins,RB,CLE,RB,OUT,ATL,31,0,0,14.5,0,0,0,0,-1
 9,4259545,D'Andre Swift,RB,CHI,RB,QUESTIONABLE,MIA,28,0,0,15.2,0,0,0,0,-1
 9,3916387,Lamar Jackson,QB,BAL,IR,IR,TB,5,0,0,0,0,0,0,0,-1
 9,4047650,DK Metcalf,WR,PIT,BE,,JAX,28,0,0,9.9,0,0,0,0,-1
