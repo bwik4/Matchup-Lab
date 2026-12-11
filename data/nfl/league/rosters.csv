@@ -140,7 +140,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,16800,Davante Adams,WR,LA,IR,IR,SF,24,0,0,0,0,0,0,0,-1
 12,3128429,Courtland Sutton,WR,DEN,BE,,NYJ,5,0,0,6.6,0,0,0,0,-1
 12,2577417,Dak Prescott,QB,DAL,BE,,,,1,1,0,0,0,0,0,-1
-12,3121023,Dallas Goedert,TE,PHI,BE,QUESTIONABLE,IND,15,0,0,7.7,0,0,0,0,-1
+12,3121023,Dallas Goedert,TE,PHI,BE,DOUBTFUL,IND,15,0,0,7.7,0,0,0,0,-1
 12,3042519,Aaron Jones Sr.,RB,MIN,RB,,NE,18,0,1,10.7,9.7,0,0,0,-1
 12,4361050,Isaiah Likely,TE,NYG,TE,,SEA,7,0,0,11.3,0,0,0,0,-1
 12,4241463,Jerry Jeudy,WR,CLE,BE,QUESTIONABLE,ATL,25,0,0,5.5,0,0,0,0,-1
