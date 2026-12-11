@@ -41,6 +41,7 @@ document.head.append(h('style', null, `
   .nt-szp { flex-direction: column; align-items: stretch; gap: 6px; } .nt-szp > div { display: flex; gap: 6px; align-items: center; } .nt-szp > div > span { width: 92px; font-size: .78rem; font-weight: 700; color: var(--muted); } .nt-szp .nt-b[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nt-ed ul { margin: 2px 0; padding-left: 22px; white-space: normal; } .nt-ed li { white-space: pre-wrap; } .nt-ed .nt-bet { border-left: 3px solid var(--accent); padding-left: 9px; margin: 4px 0; font-weight: 600; }
   .nt-chip { --c: var(--muted); display: inline-block; max-width: 100%; line-height: 1.35; margin: 1px 0; vertical-align: baseline; background: color-mix(in srgb, var(--c) 11%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-radius: 6px; padding: 1px 6px; font-size: .84em; cursor: pointer; white-space: normal; }
+  .nt-rkp { display: inline-block; padding: 0 6px; margin: 0 1px; border-radius: 999px; font-weight: 700; font-size: .92em; line-height: 1.3; color: var(--rc); background: color-mix(in srgb, var(--rc) 16%, transparent); }
   .nt-chip b { font-weight: 700; } .nt-chip[data-c=g] { --c: #13804f; } .nt-chip[data-c=y] { --c: #d19a00; } .nt-chip[data-c=r] { --c: #c53030; } .nt-chip[data-c]:not([data-c=""]) { background: color-mix(in srgb, var(--c) 20%, transparent); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
   .nt-chip.editing { cursor: text; outline: 2px solid var(--accent); outline-offset: 1px; background: var(--panel); } .nt-chip.flash { outline: 2px solid var(--accent); outline-offset: 1px; } .nt-chip:hover { border-color: var(--accent); }
   .nt-pop { position: absolute; z-index: 80; display: flex; gap: 7px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; box-shadow: 0 8px 26px rgba(15, 23, 42, .22); }
@@ -108,12 +109,13 @@ function ntTouch(n) {
   clearTimeout(NT.timer); NT.timer = setTimeout(ntSync, 3500);
 }
 // what the editor holds -> plain, safe HTML (only the tags and attributes the notes use)
-const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t', 'data-z'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], HR: [], SPAN: ['class', 'data-c', 'data-x', 'data-s'] };
+const NT_OK = { DIV: ['class'], P: [], H2: ['data-g'], H3: ['data-pid', 'data-t', 'data-z'], UL: [], LI: [], B: [], STRONG: [], I: [], EM: [], U: [], BR: [], HR: [], SPAN: ['class', 'data-c', 'data-x', 'data-s', 'data-rn', 'data-ro'] };
 function ntClean(src) {
   const out = document.createDocumentFragment();
   src.childNodes.forEach((n) => {
     if (n.nodeType === 3) { out.append(n.data); return; }
     if (n.nodeType !== 1) return;
+    if (n.tagName === 'SPAN' && n.classList.contains('nt-rkp')) { out.append(`(${n.textContent})`); return; }
     const kids = ntClean(n), ok = NT_OK[n.tagName], chip = n.tagName === 'SPAN' && n.classList.contains('nt-chip'), sz = n.tagName === 'SPAN' && !chip && /^(s|m|l|xl)$/.test(n.getAttribute('data-s') || ''), tm = n.tagName === 'SPAN' && n.classList.contains('nt-tm') && /^[\w&.' -]{1,10}$/.test(n.getAttribute('data-t') || '');
     if (!ok || (n.tagName === 'SPAN' && !chip && !sz && !tm)) { out.append(kids); return; }
     if (n.tagName === 'HR') { const e = document.createElement('hr'), c = n.getAttribute('data-c') || '', w = n.getAttribute('data-w') || '', l = n.getAttribute('data-l') || '';
@@ -169,7 +171,7 @@ function ntRule() {
   ntHrPaint(x); const r = document.createRange(); r.setStart(nx, 0); r.collapse(true); ed.focus(); const z = getSelection(); z.removeAllRanges(); z.addRange(r); NT.range = r.cloneRange(); ntSaveEd();
 }
 function ntHydrate(ed) {
-  ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); if (c.dataset.x === 'ctp') ntCtpPaint(c); });
+  ed.querySelectorAll('.nt-chip').forEach((c) => { c.contentEditable = 'false'; c.draggable = true; ntColor(c, c.dataset.c || ''); if (c.dataset.x === 'ctp') ntCtpPaint(c); else ntPillify(c); });
   ed.querySelectorAll('h3[data-t]').forEach((x) => { const i = TI(x.dataset.t); x.style.setProperty('--k1', i.color); x.style.setProperty('--k2', i.color2); withLogo(x, x.dataset.t, S.sport, () => x.classList.add('lg-on')); });
   ed.querySelectorAll('[data-z]').forEach((x) => { if (!/^(s|m|l|xl)$/.test(x.dataset.z)) delete x.dataset.z; });
   ed.querySelectorAll('h3[data-pid]').forEach((x) => {
@@ -229,7 +231,30 @@ window.addEventListener('online', ntSync);
 // item: { l: label, v: value, pid?, name?, team?, pos? }
 const ntQ = (x) => { const r = vRoot(); return ntOn() && r ? r.querySelector(x) : null; }, ntEd = () => ntQ('.nt-ed');
 const ntTxt = (it, named) => `${named && it.name ? `${it.name} ` : ''}${it.l}`;
-function ntChip(it, named) { const c = h('span', { class: 'nt-chip', 'data-c': '' }, `${ntTxt(it, named)} `, h('b', null, it.v)); ntColor(c, NT.c); c.contentEditable = 'false'; c.draggable = true; return c; }
+function ntChip(it, named) {
+  const c = h('span', { class: 'nt-chip', 'data-c': '', ...(it.rn ? { 'data-rn': it.rn } : {}), ...(it.ro ? { 'data-ro': '1' } : {}) }, `${ntTxt(it, named)} `, h('b', null, it.v));
+  ntColor(c, NT.c); c.contentEditable = 'false'; c.draggable = true; ntPillify(c); return c;
+}
+// ranks in a stat show as colored pills in the note: "(17th)" is saved as text and drawn as a pill.
+// data-rn = how many teams are ranked (for the color), data-ro = offense rank (1st = green)
+const NT_ORD = /\((\d+)(st|nd|rd|th)\)/g;
+function ntPillify(c) {
+  // stats added before pills existed: use the sport's team count (and treat Points Scored as an offense rank)
+  const n = Number(c.dataset.rn) || ({ nfl: 32, nba: 30, cfb: 136, cbb: 365 })[S.sport]; if (!n || c.dataset.x || c.querySelector('.nt-rkp')) return;
+  if (!c.dataset.rn && /Points Scored/.test(c.firstChild && c.firstChild.nodeType === 3 ? c.firstChild.data : '')) c.dataset.ro = '1';
+  const b = c.querySelector('b'); if (!b) return;
+  [...b.childNodes].filter((t) => t.nodeType === 3 && /\(\d+(st|nd|rd|th)\)/.test(t.data)).forEach((t) => {
+    const f = document.createDocumentFragment(), str = t.data; let last = 0;
+    str.replace(NT_ORD, (m, num, suf, at) => {
+      f.append(str.slice(last, at)); const r = Number(num);
+      const sp = document.createElement('span'); sp.className = 'nt-rkp'; sp.style.setProperty('--rc', vRkColor(c.dataset.ro ? n + 1 - r : r, n)); sp.textContent = `${num}${suf}`;
+      f.append(sp); last = at + m.length; return m;
+    });
+    f.append(str.slice(last)); t.replaceWith(f);
+  });
+}
+function ntUnpill(c) { c.querySelectorAll('.nt-rkp').forEach((x) => x.replaceWith(`(${x.textContent})`)); c.normalize(); }
+const ntChipTxt = (c) => { const x = c.cloneNode(true); ntUnpill(x); return x.textContent; };
 function ntHeadOf(ed, node) { let e = node; while (e && e.parentNode !== ed) e = e.parentNode; while (e && !/^H[23]$/.test(e.tagName || '')) e = e.previousSibling; return e; }
 function ntSaveEd(e) { const n = ntCur(), ed = ntEd(); if (n && ed && ed.dataset.id === n.id) { n.html = ntHtml(ed); ntSnap(n.id, n.html, false, !!(e && e.type === 'input')); ntTouch(n); } }
 // undo / redo history per note (this visit). Typing within ~0.8s counts as one step, like Google Docs.
@@ -464,7 +489,7 @@ function ntCirclePop(el) {
 function ntEditChip(c) {
   ntPopClose(); const ed = ntEd(); if (!ed || !ed.contains(c)) return;
   if (NT.editing && NT.editing !== c) NT.editDone();
-  c.contentEditable = 'true'; c.draggable = false; c.classList.add('editing'); NT.editing = c; c.focus();
+  ntUnpill(c); c.contentEditable = 'true'; c.draggable = false; c.classList.add('editing'); NT.editing = c; c.focus();
   const r = document.createRange(); r.selectNodeContents(c); r.collapse(false); const z = getSelection(); z.removeAllRanges(); z.addRange(r);
   const off = () => { document.removeEventListener('keydown', key, true); document.removeEventListener('pointerdown', away, true); ed.removeEventListener('focusout', out); };
   const done = () => {
@@ -472,7 +497,7 @@ function ntEditChip(c) {
     c.contentEditable = 'false'; c.draggable = true; c.classList.remove('editing');
     if (!c.textContent.trim()) c.remove();
     const k = document.createRange(); if (c.isConnected) { k.setStartAfter(c); k.collapse(true); ntSetR(k); }
-    ntSaveEd();
+    ntSaveEd(); if (c.isConnected) ntPillify(c);
   };
   const key = (e) => { if ((e.key === 'Enter' || e.key === 'Escape') && NT.editing === c) { e.preventDefault(); e.stopPropagation(); done(); } };
   const away = (e) => { if (!c.contains(e.target)) done(); };
@@ -640,6 +665,7 @@ document.addEventListener('selectionchange', () => { const ed = ntEd(), s = docu
 const ntMatchTxt = (g, t) => `${t} ${TI(t).name || ''} ${TI(t).nick || ''}`.toLowerCase();
 function ntGo(look) { NT.look = look; NT.sel.clear(); ntLook(); const p = ntQ('.nt-lk'); if (p) p.scrollTop = 0; }
 function ntItem(it, txt, val, rk, n, pre) {
+  if (rk != null && n && !it.rn) it.rn = n;
   return h('div', { class: 'nt-r', draggable: 'true', ondragstart: (e) => { const k = it.key, s = k && NT.sel.has(k) ? [...NT.sel.values()] : [it]; NT.drag = s; e.dataTransfer.setData('text/plain', s.map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n')); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
     pre, h('span', null, txt), h('b', null, val), rk != null ? vRkPill(rk, n) : null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${txt} to notes`, onclick: () => ntAdd([it]) }, '+'));
 }
@@ -763,7 +789,7 @@ function ntDefRows(sp, t) {
     const ok = parts.filter(([x]) => x); if (!ok.length) return null;
     const txt = ok.map(([x, j, u], i) => `${i ? j : ''}${show(x.pg)}${u ? ` ${u}` : ''} (${ordinal(x.rank)})`).join('');
     const vis = ok.map(([x, j, u], i) => [i ? j : '', `${show(x.pg)}${u ? ` ${tTitle(u)}` : ''}`, ' ', pill(x)]);
-    return ntItem({ l: `${lbl}:`, v: txt }, lbl, h('span', { class: 'nt-dv' }, vis));
+    return ntItem({ l: `${lbl}:`, v: txt, rn: ok[0][0].n }, lbl, h('span', { class: 'nt-dv' }, vis));
   };
   const cell = (lbl, x) => (x ? ntItem({ l: `${lbl}:`, v: `${show(x.pg)} (${ordinal(x.rank)})` }, lbl, show(x.pg), x.rank, x.n) : null);
   const pairs = (cells) => { const c = cells.filter(Boolean); return c.length ? h('div', { class: 'nt-2' }, c) : null; };
@@ -791,7 +817,7 @@ function ntGame(sp, g) {
     const p = vTeamPts(sp).get(t), n = vTeamPts(sp).size;
     // points scored: 1st = most points, colored green like other offense ranks; points allowed: 1st = fewest, same colors as defense ranks
     const off = (rk) => h('span', { class: 'vx-rkp', style: `--c:${vRkColor(n + 1 - rk, n)}` }, ordinal(rk));
-    return [hd(t), p ? h('div', { class: 'nt-2' }, ntItem({ l: `${t} Points Scored`, v: `${show(p.pfg)}/g (${ordinal(p.pfRank)})` }, 'Points Scored', [show(p.pfg), ' ', off(p.pfRank)]),
+    return [hd(t), p ? h('div', { class: 'nt-2' }, ntItem({ l: `${t} Points Scored`, v: `${show(p.pfg)}/g (${ordinal(p.pfRank)})`, rn: n, ro: 1 }, 'Points Scored', [show(p.pfg), ' ', off(p.pfRank)]),
       R(`${t} Points Allowed`, `${show(p.pag)}/g (${ordinal(p.paRank)})`, { t: 'Points Allowed', b: show(p.pag), rk: p.paRank, n })) : null,
       hd(t, 'Defense Allows'), ntDefRows(sp, t)];
   }).reduce((a, x, i) => (i ? [...a, x] : [h('div', { class: 'nt-win' }, h('small', null, 'Defense stats'), tDvWinSeg(() => ntLook())), x]), []), Players: () => T.map((t) => {
@@ -870,6 +896,14 @@ function ntMount(force) {
   const cmd = (c, v) => () => { ntEd().focus(); document.execCommand(c, false, v); ntSaveEd(); };
   const ed = n && h('div', { class: 'nt-ed', 'data-id': n.id, contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notes', 'data-ph': 'Write here, or add stats from the lookup', oninput: ntSaveEd, onblur: () => setTimeout(ntHere), onfocus: () => document.querySelectorAll('.nt-here').forEach((x) => x.remove()),
     onpaste: (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); },
+    oncopy: (e) => {
+      const z = getSelection(); if (!z.rangeCount || !e.clipboardData) return;
+      const d = h('div'); d.append(z.getRangeAt(0).cloneContents()); if (!d.querySelector('.nt-rkp')) return;
+      const t = d.cloneNode(true); t.querySelectorAll('.nt-rkp').forEach((x) => x.replaceWith(`(${x.textContent})`));
+      d.querySelectorAll('.nt-rkp').forEach((x) => { const c = x.style.getPropertyValue('--rc') || 'rgb(120,120,120)', bg = c.replace(/^rgb\((.*)\)$/, 'rgba($1,0.16)');
+        x.setAttribute('style', `color:${c};background:${bg};border-radius:999px;padding:0 6px;font-weight:700`); x.removeAttribute('class'); });
+      e.clipboardData.setData('text/plain', t.textContent); e.clipboardData.setData('text/html', d.innerHTML); e.preventDefault();
+    },
     onclick: (e) => {
       if (e.target.tagName === 'HR') { ntHrPop(e.target); return; }
       const tm = e.target.closest('.nt-tm'); if (tm) { ntCirclePop(tm); return; }
@@ -878,7 +912,7 @@ function ntMount(force) {
       const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) { if (c.dataset.x === 'ctp') ntCtpPop(c); else ntPop(c); }
     },
     ondblclick: (e) => { const c = e.target.closest('.nt-chip'); if (c && !c.classList.contains('editing')) { e.preventDefault(); if (c.dataset.x === 'ctp') ntCtpPop(c); else ntEditChip(c); } },
-    ondragstart: (e) => { const c = e.target.closest && e.target.closest('.nt-chip'); if (c) { NT.drag = c; e.dataTransfer.setData('text/plain', c.textContent); ntPopClose(); } },
+    ondragstart: (e) => { const c = e.target.closest && e.target.closest('.nt-chip'); if (c) { NT.drag = c; e.dataTransfer.setData('text/plain', ntChipTxt(c)); ntPopClose(); } },
     ondragend: () => { NT.drag = null; ntMark(null); ed.classList.remove('over'); },
     ondragover: (e) => { if (!NT.drag) return; e.preventDefault(); ed.classList.add('over'); ntMark(ntPoint(e.clientX, e.clientY)); },
     ondragleave: () => { ed.classList.remove('over'); ntMark(null); },
