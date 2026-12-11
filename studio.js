@@ -510,24 +510,48 @@ function stImport() {
 
 // ---------------------------------------------------------------- grab mode (works on every page)
 function stGrabStart() { try { sessionStorage.setItem('ml-grab', '1'); sessionStorage.setItem('ml-grab-back', ST.lastView || 'home'); } catch (e) { /* storage off */ } document.body.classList.remove('st-on'); go(ST.lastView || 'home'); stGrabOn(); }
-let stGrabEl = null, stGrabPick = null;
+let stGrabEl = null, stGrabPick = null, stBrowse = false;
+// grab bar: jump to any page/sport, flip between Grab (clicks copy pieces) and Browse (clicks use the site:
+// tabs, games, dropdowns), all without leaving grab mode. The side menu and top bar always work normally.
 function stGrabOn() {
-  if (document.querySelector('.st-gbar')) return;
-  const info = h('span', null, 'Grab mode: hover and click anything to copy it into Mockup Studio.');
-  const bar = h('div', { class: 'st-gbar' }, info,
+  document.querySelectorAll('.st-gbar').forEach((x) => x.remove());
+  const seenV = new Set(), navBtns = [...document.querySelectorAll('.side-nav button[data-view]')].filter((b) => b.dataset.view !== 'studio' && getComputedStyle(b).display !== 'none' && !seenV.has(b.dataset.view) && seenV.add(b.dataset.view));
+  const pageSel = h('select', { class: 'st-sel st-gsel2', 'aria-label': 'Go to page', onchange: (e) => { const b = navBtns[Number(e.target.value)]; if (b) { stGrabCancel(); b.click(); } } },
+    navBtns.map((b, i) => h('option', { value: i }, (b.textContent || b.dataset.view).replace(/\s+/g, ' ').trim())));
+  const cur = navBtns.findIndex((b) => b.dataset.view === S.view); pageSel.value = String(Math.max(0, cur));
+  const seenS = new Set(), sports = [...document.querySelectorAll('.sport-sw button[data-s]')].filter((b) => !seenS.has(b.dataset.s) && seenS.add(b.dataset.s));
+  const sportSel = sports.length ? h('select', { class: 'st-sel st-gsel2', 'aria-label': 'Sport', onchange: (e) => { const b = sports.find((x) => x.dataset.s === e.target.value); if (b) { stGrabCancel(); b.click(); setTimeout(stGrabOn, 300); } } },
+    sports.map((b) => h('option', { value: b.dataset.s }, b.textContent.trim()))) : null;
+  if (sportSel) { const on = sports.find((b) => b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true'); sportSel.value = on ? on.dataset.s : (S.sport || sports[0].dataset.s); }
+  const mode = h('div', { class: 'st-gmode', role: 'group', 'aria-label': 'Mode' },
+    h('button', { type: 'button', 'aria-pressed': String(!stBrowse), title: 'Clicks copy pieces (G)', onclick: () => stSetBrowse(false) }, 'Grab'),
+    h('button', { type: 'button', 'aria-pressed': String(stBrowse), title: 'Clicks work like the normal site, to open tabs, games or sections (B). Or hold Alt and click.', onclick: () => stSetBrowse(true) }, 'Browse'));
+  const info = h('span', { class: 'st-ginfo' }, stBrowse ? 'Browsing: use the site normally, then switch back to Grab.' : 'Click anything to copy it. Alt-click to use the site.');
+  const bar = h('div', { class: `st-gbar${stBrowse ? ' browsing' : ''}` }, mode, sportSel, pageSel, info,
     h('button', { type: 'button', class: 'st-b', onclick: () => { const sec = document.querySelector('section.view:not([hidden])'); if (sec) stGrabAdd(sec); } }, 'Grab whole page'),
     h('button', { type: 'button', class: 'st-b st-gdone', onclick: stGrabOff }, 'Done · back to Studio'));
   document.body.append(bar); document.body.classList.add('st-grabbing');
+  document.body.classList.toggle('st-browsing', stBrowse);
 }
-function stGrabOff() { try { sessionStorage.removeItem('ml-grab'); } catch (e) { /* storage off */ } document.querySelectorAll('.st-gbar, .st-gpop').forEach((x) => x.remove()); document.querySelectorAll('.st-ghov, .st-gsel').forEach((x) => x.classList.remove('st-ghov', 'st-gsel')); document.body.classList.remove('st-grabbing'); go('studio'); }
+function stGrabCancel() { document.querySelectorAll('.st-gpop').forEach((n) => n.remove()); document.querySelectorAll('.st-ghov, .st-gsel').forEach((n) => n.classList.remove('st-ghov', 'st-gsel')); stGrabPick = null; stGrabEl = null; }
+function stSetBrowse(v) { stBrowse = !!v; stGrabCancel(); stGrabOn(); }
+document.addEventListener('keydown', (e) => {
+  if (!stGrabbing() || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
+  const k = e.key.toLowerCase(); if (k === 'b' && !stBrowse) stSetBrowse(true); else if (k === 'g' && stBrowse) stSetBrowse(false); else if (e.key === 'Escape') stGrabCancel();
+});
+function stGrabOff() { try { sessionStorage.removeItem('ml-grab'); } catch (e) { /* storage off */ } stBrowse = false; document.querySelectorAll('.st-gbar, .st-gpop').forEach((x) => x.remove()); document.querySelectorAll('.st-ghov, .st-gsel').forEach((x) => x.classList.remove('st-ghov', 'st-gsel')); document.body.classList.remove('st-grabbing', 'st-browsing'); go('studio'); }
 const stGrabbing = () => document.body.classList.contains('st-grabbing') && S.view !== 'studio';
-const stOk = (t) => t && t.closest && t.closest('main') && !t.closest('.st-gbar, .st-gpop, .ed-ui') && !t.matches('main, main.ml, section.view');
+const stOk = (t) => t && t.closest && t.closest('main') && !t.closest('.st-gbar, .st-gpop, .ed-ui, main.ml > header.bar') && !t.matches('main, main.ml, section.view');
+// the side menu, menu button and top bar always work, so you can change pages while grabbing
+const stNavHit = (t) => !!(t && t.closest && t.closest('.side, .side-tog, main.ml > header.bar'));
 document.addEventListener('pointerover', (e) => {
-  if (!stGrabbing() || stGrabPick) return; const t = e.target;
+  if (!stGrabbing() || stGrabPick || stBrowse || e.altKey) { if (stGrabEl && (stBrowse || e.altKey)) { stGrabEl.classList.remove('st-ghov'); stGrabEl = null; } return; } const t = e.target;
+  if (stNavHit(t)) { if (stGrabEl) stGrabEl.classList.remove('st-ghov'); stGrabEl = null; return; }
   if (stGrabEl) stGrabEl.classList.remove('st-ghov'); stGrabEl = stOk(t) ? (t.closest('svg') || t) : null; if (stGrabEl) stGrabEl.classList.add('st-ghov');
 }, true);
 document.addEventListener('click', (e) => {
   if (!stGrabbing() || e.target.closest('.st-gbar, .st-gpop')) return;
+  if (stBrowse || e.altKey || stNavHit(e.target)) { stGrabCancel(); return; }
   e.preventDefault(); e.stopPropagation();
   const t = stOk(e.target) ? (e.target.closest('svg') || e.target) : null; if (!t) return;
   stGrabSel(t, e.clientX, e.clientY);
@@ -558,7 +582,7 @@ function stGrabAdd(el) {
 // remember the last real page (Grab opens it) and keep the studio full screen only on its own page
 window.addEventListener('hashchange', () => {
   if (S.view !== 'studio') { document.body.classList.remove('st-on'); ST.lastView = location.hash.slice(1) || 'home'; stSave(); }
-  try { if (sessionStorage.getItem('ml-grab') === '1' && S.view !== 'studio') stGrabOn(); } catch (e) { /* storage off */ }
+  try { if (sessionStorage.getItem('ml-grab') === '1' && S.view !== 'studio') { stGrabCancel(); stGrabOn(); } } catch (e) { /* storage off */ }
 });
 try { if (sessionStorage.getItem('ml-grab') === '1') setTimeout(stGrabOn, 500); } catch (e) { /* storage off */ }
 
@@ -613,6 +637,14 @@ document.head.append(h('style', null, `
   .st-xy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } .st-xy .st-row > span { min-width: 16px; } .st-xy input { width: 76px !important; }
   .st-pre { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
   .st-gbar { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 12px; background: #111827; color: #fff; font-size: .85rem; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  .st-gbar { flex-wrap: wrap; max-width: calc(100vw - 20px); } .st-gbar.browsing { background: #1e3a8a; }
+  .st-gbar .st-sel { background: #374151; color: #fff; border-color: transparent; max-width: 170px; }
+  .st-gmode { display: flex; border-radius: 9px; overflow: hidden; border: 1px solid #4b5563; }
+  .st-gmode button { font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 11px; border: 0; background: transparent; color: #d1d5db; cursor: pointer; }
+  .st-gmode button[aria-pressed="true"] { background: #f59e0b; color: #111827; }
+  .st-ginfo { font-size: .78rem; color: #d1d5db; }
+  body.st-grabbing main.ml { padding-top: 96px !important; } /* keep the page from hiding under the grab bar */
+  body.st-grabbing:not(.st-browsing) main.ml { cursor: crosshair; } body.st-grabbing .side, body.st-grabbing main.ml > header.bar { cursor: auto; }
   .st-gbar .st-b { background: #374151; color: #fff; border-color: transparent; } .st-gdone { background: var(--accent) !important; color: #fff !important; border-color: transparent !important; }
   .st-ghov { outline: 2px dashed #f59e0b !important; outline-offset: 2px; cursor: crosshair !important; } .st-gsel { outline: 3px solid #f59e0b !important; outline-offset: 2px; }
   .st-gpop { position: fixed; z-index: 10000; display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.3); max-width: 300px; }
