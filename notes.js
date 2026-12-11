@@ -642,13 +642,14 @@ function ntItem(it, txt, val, rk, n, pre) {
 }
 const ntStat = (sp, k) => tTitle(vStatLbl(sp, k));
 const ntDay = (sp, r) => (isBB(sp) ? String(r.date).slice(5, 10).split('-').map(Number).join('/') : `Wk ${r.week}`);
+// stat lines written the way Ben writes them: "28/42 for 382 yds & 2/1", "13/19 for 219 yds & 1 TD", "20 for 60 yds, 3/3 for 40 rec yds & 1 TD"
 function ntLine(sp, pos, r) {
-  const n = (k) => Number(r[k]) || 0, o = [];
-  if (isBB(sp)) return `${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast, ${n('fg3m')} 3PM, ${Math.round(n('min'))} min`;
-  if (pos === 'QB') { o.push(`${n('completions')}/${n('attempts')}`, `${n('passing_yards')} yds`, `${n('passing_tds')} TD`, `${n('passing_interceptions')} INT`); if (Math.abs(n('rushing_yards')) >= 10 || n('rushing_tds')) o.push(`${n('rushing_yards')} rush yds${n('rushing_tds') ? `, ${n('rushing_tds')} rush TD` : ''}`); return o.join(', '); }
-  if (pos === 'RB' || n('carries') > 1) o.push(`${n('carries')} car, ${n('rushing_yards')} rush yds`);
-  if (pos !== 'RB' || n('receptions')) o.push(`${n('receptions')} rec${r.targets != null ? ` (${n('targets')} tgt)` : ''}, ${n('receiving_yards')} rec yds`);
-  o.push(`${n('rushing_tds') + n('receiving_tds')} TD`); return o.join(', ');
+  const n = (k) => Number(r[k]) || 0, td = n('rushing_tds') + n('receiving_tds'), tg = r.targets != null && r.targets !== '' ? `/${n('targets')}` : '';
+  if (isBB(sp)) return `${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast${n('fg3m') ? `, ${n('fg3m')} 3PM` : ''}`;
+  if (pos === 'QB') { let o = `${n('completions')}/${n('attempts')} for ${n('passing_yards')} yds & ${n('passing_tds')}/${n('passing_interceptions')}`; if (n('rushing_yards') >= 20 || n('rushing_tds')) o += `, ${n('rushing_yards')} rush yds${n('rushing_tds') ? ` & ${n('rushing_tds')} rush TD` : ''}`; return o; }
+  const rec = `${n('receptions')}${tg || ' rec'} for ${n('receiving_yards')}`;
+  let o = pos === 'RB' ? `${n('carries')} for ${n('rushing_yards')} yds${n('receptions') || n('targets') ? `, ${rec} rec yds` : ''}` : `${rec} yds${n('carries') >= 2 ? `, ${n('carries')} for ${n('rushing_yards')} rush yds` : ''}`;
+  return td ? `${o} & ${td} TD` : o;
 }
 function ntPlayer(sp, pid) {
   const U = tUni(sp), p = U.byPid.get(String(pid)); if (!p) return [h('p', { class: 'empty' }, 'No games for this player this season.')];
@@ -693,7 +694,7 @@ function ntVsDef(sp, p, opp) {
       a1 != null ? ntItem({ name: p.name, pid: p.pid, team: p.team, pos, l: `${lbl} vs ${opp}`, v: `${show(a1)} ${ntStat(sp, mk)}/g (${rows.length} g), ${show(a2)} vs everyone` }, `${ntStat(sp, mk)}/g`, [show(a1), h('small', null, `  ${show(a2)} vs all`)]) : null,
       h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
         h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Wk'), h('th', { class: 'l' }, 'Player'), d === 'all' ? h('th', { class: 'l' }, 'Role') : null, cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
-        h('tbody', null, rows.map((r) => { const it = { l: `${opp} Wk ${r.week} vs ${r.team} ${pair ? `${pos}1 + ${pos}2` : `${pos}${r.depth}`}`, v: `${r.player}, ${ntLine(sp, pos, r)}` };
+        h('tbody', null, rows.map((r) => { const it = { l: nm(r), v: ntLine(sp, pos, r) };
           return h('tr', { draggable: 'true', ondragstart: (e) => { NT.drag = [it]; e.dataTransfer.setData('text/plain', `${ntTxt(it, true)} ${it.v}`); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
             h('td', { class: 'l' }, r.week), h('td', { class: 'l nt-pn', title: r.player }, nm(r), h('small', null, ` ${r.team}`)), d === 'all' ? h('td', { class: 'l' }, `${pos}${r.depth}`) : null,
             cols.map(([, f]) => h('td', null, f(r))), h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${r.player} vs ${opp} to notes`, onclick: () => ntAdd([it]) }, '+')));
@@ -710,7 +711,7 @@ function ntGlTable(sp, p, me, U, shown, ord, drawSel) {
   return [h('h4', null, 'Game Log'), h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
     h('thead', null, h('tr', null, h('th', null, ''), h('th', { class: 'l' }, isBB(sp) ? 'Date' : 'Wk'), h('th', { class: 'l' }, 'Opp'), h('th', null, 'Rk'), cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
     h('tbody', null, shown.map((r) => {
-      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${ntDay(sp, r)}${old} vs ${r.opp}`, v: ntLine(sp, pos, r) }, d = tDv(sp, r.opp, pos, mainK);
+      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${isBB(sp) ? `${ntDay(sp, r)} ` : ''}vs ${r.opp}${old}`, v: ntLine(sp, pos, r) }, d = tDv(sp, r.opp, pos, mainK);
       const cb = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); cb.checked = NT.sel.has(key);
       return h('tr', { draggable: 'true', ondragstart: (e) => { const s2 = NT.sel.has(key) ? [...NT.sel.values()] : [it]; NT.drag = s2; e.dataTransfer.setData('text/plain', s2.map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n')); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
         h('td', null, cb), h('td', { class: 'l' }, isBB(sp) ? ntDay(sp, r) : `${r.week}${old}`), h('td', { class: 'l' }, r.home === 0 ? '@ ' : r.home === 1 ? 'vs ' : '', r.opp),
