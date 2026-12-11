@@ -676,7 +676,7 @@ const ntDay = (sp, r) => (isBB(sp) ? String(r.date).slice(5, 10).split('-').map(
 // stat lines written the way Ben writes them: "28/42 for 382 yds & 2/1", "13/19 for 219 yds & 1 TD", "20 for 60 yds, 3/3 for 40 rec yds & 1 TD"
 function ntLine(sp, pos, r) {
   const n = (k) => Number(r[k]) || 0, td = n('rushing_tds') + n('receiving_tds'), tg = r.targets != null && r.targets !== '' ? `/${n('targets')}` : '';
-  if (isBB(sp)) return `${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast${n('fg3m') ? `, ${n('fg3m')} 3PM` : ''}`;
+  if (isBB(sp)) { const fg = r.fga != null && r.fga !== '' ? `${n('fgm')}/${n('fga')} for ` : ''; return `${fg}${n('pts')} pts, ${n('reb')} reb, ${n('ast')} ast${n('fg3m') ? ` & ${n('fg3m')} 3PM` : ''}`; }
   if (pos === 'QB') { let o = `${n('completions')}/${n('attempts')} for ${n('passing_yards')} yds & ${n('passing_tds')}/${n('passing_interceptions')}`; if (n('rushing_yards') >= 20 || n('rushing_tds')) o += `, ${n('rushing_yards')} rush yds${n('rushing_tds') ? ` & ${n('rushing_tds')} rush TD` : ''}`; return o; }
   const rec = `${n('receptions')}${tg || ' rec'} for ${n('receiving_yards')}`;
   let o = pos === 'RB' ? `${n('carries')} for ${n('rushing_yards')} yds${n('receptions') || n('targets') ? `, ${rec} rec yds` : ''}` : `${rec} yds${n('carries') >= 2 ? `, ${n('carries')} for ${n('rushing_yards')} rush yds` : ''}`;
@@ -701,7 +701,7 @@ function ntPlayer(sp, pid) {
 }
 function ntGlCols(sp, pos) {
   const n = (r, k) => Number(r[k]) || 0;
-  return isBB(sp) ? [['Min', (r) => Math.round(n(r, 'min'))], ['Pts', (r) => n(r, 'pts')], ['Reb', (r) => n(r, 'reb')], ['Ast', (r) => n(r, 'ast')], ['3PM', (r) => n(r, 'fg3m')]]
+  return isBB(sp) ? [['Min', (r) => Math.round(n(r, 'min'))], ...(sp === 'nba' ? [['FG', (r) => `${n(r, 'fgm')}/${n(r, 'fga')}`]] : []), ['Pts', (r) => n(r, 'pts')], ['Reb', (r) => n(r, 'reb')], ['Ast', (r) => n(r, 'ast')], ['3PM', (r) => n(r, 'fg3m')]]
     : pos === 'QB' ? [['C/Att', (r) => `${n(r, 'completions')}/${n(r, 'attempts')}`], ['Yds', (r) => n(r, 'passing_yards')], ['TD', (r) => n(r, 'passing_tds')], ['INT', (r) => n(r, 'passing_interceptions')], ['Rush', (r) => n(r, 'rushing_yards')]]
     : pos === 'RB' ? [['Car', (r) => n(r, 'carries')], ['Rush', (r) => n(r, 'rushing_yards')], ['Rec', (r) => n(r, 'receptions')], ['Rec Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]]
     : [['Tgt', (r) => n(r, 'targets')], ['Rec', (r) => n(r, 'receptions')], ['Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]];
@@ -737,30 +737,65 @@ function ntVsRows(sp, opp, pos, st, me) {
   tds.forEach((k) => out.push(one(k))); fps.forEach((k) => out.push(one(k)));
   return out;
 }
-// NFL: how other RB1s / RB2s / all RBs / RB1 + RB2 (etc.) did against this defense this season
-const NT_VS_KEYS = ['carries', 'rushing_yards', 'rushing_tds', 'targets', 'receptions', 'receiving_yards', 'receiving_tds', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions', 'fp_ppr'];
+// other sports have no depth chart: a player's role = his rank at his position on his team by season volume (minutes in basketball)
+const NT_ROLE = {};
+const NT_VOL = { QB: 'attempts', RB: 'carries', WR: 'receiving_yards', TE: 'receiving_yards' };
+function ntRoles(sp) {
+  const U = tUni(sp), k = `${sp}|${U.players.length}|${U.season}`;
+  if (NT_ROLE[sp] && NT_ROLE[sp].k === k) return NT_ROLE[sp].m;
+  const m = new Map(), by = new Map();
+  U.players.forEach((p) => { if (!p.team || /^\s*team$/i.test(p.name || '')) return; const key = isBB(sp) ? 'min' : NT_VOL[p.pos]; if (!key) return;
+    const vol = p.logs.filter((r) => r.season === U.season).reduce((t, r) => t + (Number(r[key]) || 0), 0); const g = `${p.team}|${p.pos}`; if (!by.has(g)) by.set(g, []); by.get(g).push([p, vol]); });
+  by.forEach((a) => a.sort((x, y) => y[1] - x[1]).forEach(([p], i) => m.set(String(p.pid), i + 1)));
+  NT_ROLE[sp] = { k, m }; return m;
+}
+const NT_DEPTHS = { bb: { G: ['1', '2', 'all', '12'], F: ['1', '2', 'all', '12'], C: ['1', 'all'] } };
+// how other RB1s / RB2s / all RBs / RB1 + RB2 (basketball: G1 / G2 / all Gs / G1 + G2, by minutes) did against this defense this season
+const NT_VS_KEYS = ['carries', 'rushing_yards', 'rushing_tds', 'targets', 'receptions', 'receiving_yards', 'receiving_tds', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions', 'fp_ppr',
+  'pts', 'reb', 'ast', 'fg3m', 'fgm', 'fga', 'min', 'stl', 'blk', 'fpts'];
+function ntVsPool(sp, p, d) {
+  const U = tUni(sp), pos = p.pos, pair = d === '12';
+  if (sp === 'nfl') {
+    const fits = (r) => r.season === U.season && r.position === pos && (d === 'all' || pair || r.depth === Number(d));
+    return pair ? combineTop2(DATA.logs.filter(fits), NT_VS_KEYS) : DATA.logs.filter(fits);
+  }
+  const roles = ntRoles(sp), rows = [];
+  U.players.forEach((q) => { if (q.pos !== pos) return; const role = roles.get(String(q.pid)); if (!role) return; if (!(d === 'all' || (pair ? role <= 2 : role === Number(d)))) return;
+    q.logs.forEach((r) => { if (r.season === U.season) rows.push({ ...r, player: q.name, player_id: q.pid, depth: role, team: r.team || q.team }); }); });
+  if (!pair) return rows;
+  const g = new Map(); rows.forEach((r) => { const k = `${r.game_id || `${r.season}|${r.week}`}|${r.team}`; if (!g.has(k)) g.set(k, []); g.get(k).push(r); });
+  return [...g.values()].map((a) => { a.sort((x, y) => x.depth - y.depth); const o = { ...a[0], player: a.map((x) => x.player).join(' + '), pair: true };
+    NT_VS_KEYS.forEach((k) => { const vs = a.map((x) => x[k]).filter((v) => v != null && v !== ''); o[k] = vs.length ? Math.round(vs.reduce((t, v) => t + Number(v), 0) * 10) / 10 : null; });
+    if (a.some((x) => x.targets == null || x.targets === '')) o.targets = null; if (a.some((x) => x.fga == null || x.fga === '')) o.fga = null; return o; });
+}
 function ntVsDef(sp, p, opp) {
-  if (sp !== 'nfl' || !opp || typeof DEPTHS === 'undefined' || !DEPTHS[p.pos]) return null;
-  const pos = p.pos, depths = DEPTHS[pos];
-  if (NT.vsFor !== p.pid || !depths.includes(NT.vsD)) { NT.vsD = usualDepth(p.pid, pos); NT.vsFor = p.pid; }
-  const d = NT.vsD, pair = d === '12', season = tUni(sp).season;
-  const fits = (r) => r.season === season && r.position === pos && (d === 'all' || pair || r.depth === Number(d));
-  const pool = pair ? combineTop2(DATA.logs.filter(fits), NT_VS_KEYS) : DATA.logs.filter(fits);
-  const rows = pool.filter((r) => r.opp === opp).sort((a, b) => b.week - a.week), lbl = depthLbl(pos, d);
-  const cols = ntGlCols(sp, pos); if (ntF()) cols.push(['FPts', (r) => show(r.fp_ppr)]);
+  const depths = sp === 'nfl' ? (typeof DEPTHS !== 'undefined' && DEPTHS[p.pos]) : isBB(sp) ? NT_DEPTHS.bb[p.pos] : DEPTHS[p.pos];
+  if (!opp || !depths) return null;
+  const pos = p.pos;
+  if (NT.vsFor !== `${sp}|${p.pid}` || !depths.includes(NT.vsD)) {
+    if (sp === 'nfl') NT.vsD = usualDepth(p.pid, pos); else { const r = String(ntRoles(sp).get(String(p.pid)) || 1); NT.vsD = depths.includes(r) ? r : depths[depths.length - 1]; }
+    NT.vsFor = `${sp}|${p.pid}`;
+  }
+  const d = NT.vsD, pair = d === '12', pool = ntVsPool(sp, p, d);
+  const ord = (r) => (isBB(sp) ? String(r.date) : String((r.week || 0) + 100));
+  const rows = pool.filter((r) => r.opp === opp).sort((a, b) => (ord(a) < ord(b) ? 1 : -1)), lbl = depthLbl(pos, d);
+  const cols = ntGlCols(sp, pos); if (ntF()) { const fk = isBB(sp) ? 'fpts' : 'fp_ppr'; cols.push(['FPts', (r) => show(tVal(r, fk))]); }
   const mk = T_MAIN[pos], av = (rs) => mean(rs.map((r) => Number(tVal(r, mk)) || 0)), a1 = rows.length ? av(rows) : null, a2 = pool.length ? av(pool) : null;
-  const nm = (r) => r.player.split(' + ').map((x) => x.replace(/^(\w)\w*\.? /, '$1. ')).join(' + ');
+  const nm = (r) => r.player.split(' + ').map((x) => x.trim().replace(/^(\S)\S* /, '$1. ')).join(' + ');
+  const when = (r) => (isBB(sp) ? ntDay(sp, r) : r.week);
   return [h('h4', null, badge(opp, 'sm'), `${lbl} vs ${TI(opp).nick || opp}`),
     h('div', { class: 'nt-dep' }, depths.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === d), onclick: () => { NT.vsD = x; ntLook(); } }, depthBtn(pos, x)))),
     !rows.length ? h('p', { class: 'empty' }, `No ${lbl} games vs ${opp} this season.`) : [
       a1 != null ? ntItem({ name: p.name, pid: p.pid, team: p.team, pos, l: `${lbl} vs ${opp}`, v: `${show(a1)} ${ntStat(sp, mk)}/g (${rows.length} g), ${show(a2)} vs everyone` }, `${ntStat(sp, mk)}/g`, [show(a1), h('small', null, `  ${show(a2)} vs all`)]) : null,
       h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
-        h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Wk'), h('th', { class: 'l' }, 'Player'), d === 'all' ? h('th', { class: 'l' }, 'Role') : null, cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
+        h('thead', null, h('tr', null, h('th', { class: 'l' }, isBB(sp) ? 'Date' : 'Wk'), h('th', { class: 'l' }, 'Player'), d === 'all' ? h('th', { class: 'l' }, 'Role') : null, cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
         h('tbody', null, rows.map((r) => { const it = { l: nm(r), v: ntLine(sp, pos, r) };
           return h('tr', { draggable: 'true', ondragstart: (e) => { NT.drag = [it]; e.dataTransfer.setData('text/plain', `${ntTxt(it, true)} ${it.v}`); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
-            h('td', { class: 'l' }, r.week), h('td', { class: 'l nt-pn', title: r.player }, nm(r), h('small', null, ` ${r.team}`)), d === 'all' ? h('td', { class: 'l' }, `${pos}${r.depth}`) : null,
+            h('td', { class: 'l' }, when(r)), h('td', { class: 'l nt-pn', title: r.player }, nm(r), h('small', null, ` ${r.team}`)), d === 'all' ? h('td', { class: 'l' }, `${pos}${r.depth}`) : null,
             cols.map(([, f]) => h('td', null, f(r))), h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${r.player} vs ${opp} to notes`, onclick: () => ntAdd([it]) }, '+')));
-        }))))]];
+        })))),
+      !isBB(sp) && sp !== 'nfl' ? h('p', { class: 'note', style: 'margin:4px 0 0;font-size:.75rem' }, `${pos}1 / ${pos}2 = by season ${NT_VOL[pos] === 'attempts' ? 'pass attempts' : NT_VOL[pos] === 'carries' ? 'carries' : 'receiving yards'} on their team.`)
+        : isBB(sp) ? h('p', { class: 'note', style: 'margin:4px 0 0;font-size:.75rem' }, `${pos}1 / ${pos}2 = most minutes at the position on their team this season.`) : null]];
 }
 // thresholds vs a defense (shared with team pages), + drops a summary line into the notes
 const ntHits = (sp, team) => vHitsBox(sp, team, (l, v) => ntAdd([{ l, v }]), () => ntLook());
