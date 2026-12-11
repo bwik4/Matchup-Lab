@@ -21,7 +21,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 2,4278104,Michael Porter Jr.,BKN,SF/PF,F,ACTIVE,
 2,5105565,Donovan Clingan,POR,C,C,ACTIVE,
 2,4711294,Matas Buzelis,CHI,SF/PF,UT,ACTIVE,
-2,3934719,OG Anunoby,NY,SF/PF,BE,OUT,
+2,3934719,OG Anunoby,NY,SF/PF,BE,DAY_TO_DAY,
 2,4395625,RJ Barrett,TOR,SG/SF,SG,ACTIVE,
 2,4251,Paul George,BOS,SF/PF,BE,ACTIVE,
 2,3064440,Zach LaVine,SAC,SG/SF,IR,OUT,
