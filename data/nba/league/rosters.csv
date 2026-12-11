@@ -91,7 +91,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 8,2490149,CJ McCollum,ATL,PG/SG,IR,OUT,
 8,4869780,Derik Queen,NO,PF/C,PF,ACTIVE,
 8,4433249,Moussa Diabate,CHA,PF/C,F,ACTIVE,
-8,3995,Jrue Holiday,POR,PG/SG,SG,OUT,
+8,3995,Jrue Holiday,POR,PG/SG,SG,DAY_TO_DAY,
 8,4222252,Isaiah Hartenstein,OKC,C,C,ACTIVE,
 8,4277847,Wendell Carter Jr.,ORL,C,UT,ACTIVE,
 8,4395630,Devin Vassell,SA,SG/SF,BE,ACTIVE,
