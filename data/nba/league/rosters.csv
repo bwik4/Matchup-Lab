@@ -106,7 +106,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 10,5142620,Darius Acuff Jr.,SAC,PG,PG,ACTIVE,
 10,3448,Brook Lopez,LAC,C,C,ACTIVE,
 10,2991139,Kris Dunn,LAC,PG/SG,SG,ACTIVE,
-10,4278562,Paul Reed,DET,PF/C,F,OUT,
+10,4278562,Paul Reed,DET,PF/C,F,DAY_TO_DAY,
 10,2991350,Alex Caruso,OKC,PG/SG,BE,ACTIVE,
 11,4065648,Jayson Tatum,BOS,SF/PF,UT,ACTIVE,
 11,4684740,Amen Thompson,HOU,SG/SF,G,ACTIVE,
