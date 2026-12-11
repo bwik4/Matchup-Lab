@@ -222,9 +222,21 @@ function plFind(sp, pid) {
   }
   return p;
 }
+// the full profile (games without, shot zones, defense vs position, averages, history) is kept one click away
+const pFullPlayer = VX.player;
+const P_MORE = [['Full game log & charts', '.vx-ps, .vx-logcard'], ['Games Without', '.vx-wocard, .vx-ps .wo, .vx-wo'], ['Shot Zones', '.vx-shotp'], ['Defense vs Position', '.vx-dvcard'], ['Averages & Matchup', '.vx-avg']];
+function pFullOpen(sel) {
+  S.plFull = true; render();
+  if (!sel) { window.scrollTo(0, 0); return; }
+  let n = 0; const t = setInterval(() => { const el = [...document.querySelectorAll(sel)].find((x) => x.offsetParent); if (el || ++n > 30) { clearInterval(t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 120);
+}
+function pViewSw(full) {
+  return h('div', { class: 'chips-row pl-viewsw' }, pChip('Overview', !full, () => { S.plFull = false; render(); window.scrollTo(0, 0); }), pChip('Full profile', full, () => pFullOpen()));
+}
 VX.player = function () {
   const [sp0, pid0] = S.vArgs, sp = V_SP.includes(sp0) ? sp0 : S.sport;
   const root = vRoot(); if (!root) return;
+  if (S.plFull && pid0) { pFullPlayer(); const sw = pViewSw(true); root.prepend(sw); return; }
   if (!tEnsure(sp)) { tLoading(root, sp); return; }
   let pid = pid0;
   if (!pid) {
@@ -323,8 +335,11 @@ VX.player = function () {
   })();
   const rCard = h('div', { class: 'card pl-side' }, h('h2', null, 'Role'), h('p', { class: 'pl-role' }, role));
   vTitle(p.name);
-  tRC(root, h('div', { class: 'stack pl' }, head, chips,
-    h('div', { class: 'pl-grid' }, h('div', { class: 'stack' }, chartCard, glCard), h('div', { class: 'stack' }, mCard, sCard, rCard))));
+  const more = h('div', { class: 'card pl-side pl-more' }, h('h2', null, 'More'),
+    P_MORE.filter(([l]) => l !== 'Shot Zones' || sp === 'nba').filter(([l]) => l !== 'Games Without' || !p.old)
+      .map(([l, sel]) => h('button', { type: 'button', class: 'pl-more-b', onclick: () => pFullOpen(sel) }, h('span', null, l), h('span', { 'aria-hidden': 'true' }, '→'))));
+  tRC(root, h('div', { class: 'stack pl' }, pViewSw(false), head, chips,
+    h('div', { class: 'pl-grid' }, h('div', { class: 'stack' }, chartCard, glCard), h('div', { class: 'stack' }, more, mCard, sCard, rCard))));
 };
 
 // ================================================================= TEAMS (defense vs position, records, offense, injuries)
