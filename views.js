@@ -429,6 +429,7 @@ VX.team = function () {
   const dvTbl = h('table', { class: 'dvp' }, h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Vs'), h('th', { class: 'l' }, 'Stat'), h('th', null, 'Allowed / G'), h('th', null, 'Rank'))),
     h('tbody', null, pos.flatMap((p) => vPosStats(sp, p).map((k, i) => { const d = tDv(sp, t, p, k); return d ? h('tr', null, h('td', { class: 'l' }, i ? '' : h('b', null, p)), h('td', { class: 'l' }, vStatLbl(sp, k)), h('td', null, show(d.pg)), h('td', null, vRkPill(d.rank, d.n))) : null; }))));
   cards.push(vCard('Defense vs Position', h('div', { class: 'tblwrap' }, dvTbl), h('p', { class: 'note' }, '1st = allows the least (toughest).')));
+  { const box = vCard('Thresholds Allowed'), draw = () => { const n = vHitsBox(sp, t, null, draw), o = box.querySelector('.hits'); if (o) o.replaceWith(n); else box.append(n); }; draw(); cards.push(box); }
   // roster
   const roster = U.players.filter((p) => p.team === t).map((p) => {
     const k = T_MAIN[p.pos], vals = p.logs.map((r) => tVal(r, k)).filter((v) => v != null);
@@ -998,4 +999,56 @@ function vPosVsDef(sp, p, U, opp, stat, line, statCols, fill) {
       onClick: (r) => { if (r.pid !== String(p.pid)) go(`player/${sp}/${r.pid}`); } })) : h('p', { class: 'empty' }, 'No games to show.'),
     h('div', { class: 'legend' }, h('span', { class: 'lg' }, 'Over your line'), h('span', { class: 'lr' }, 'Under your line')));
   return h('div', { class: 'card' }, det);
+}
+
+// ================================================================= THRESHOLDS ALLOWED
+// "How many games did 1+ / 2+ / 3+ WRs get 60+ rec yds vs this defense?" Used on team pages and in Notes.
+S.hits = (() => { try { return JSON.parse(localStorage.getItem('ml-hits') || '{}'); } catch (e) { return {}; } })();
+const hitsSave = () => { try { localStorage.setItem('ml-hits', JSON.stringify(S.hits)); } catch (e) { /* storage off */ } };
+const HIT_LINES = {
+  receiving_yards: [40, 50, 60, 70, 80, 100], rushing_yards: [40, 50, 60, 75, 100], rush_rec_yds: [50, 60, 75, 100, 125], passing_yards: [200, 225, 250, 275, 300],
+  pass_rush_yds: [200, 225, 250, 275, 300], receptions: [3, 4, 5, 6, 7], targets: [4, 5, 6, 7, 8, 10], carries: [10, 12, 15, 18, 20], completions: [15, 18, 20, 22, 25], attempts: [25, 28, 30, 33, 35],
+  receiving_tds: [1, 2], rushing_tds: [1, 2], passing_tds: [1, 2, 3], passing_interceptions: [1, 2], long_reception: [20, 25, 30, 40], long_rush: [10, 15, 20], long_completion: [30, 40, 50],
+  fp_ppr: [10, 15, 20, 25], fp_half: [10, 15, 20, 25], pts: [10, 15, 20, 25, 30], reb: [4, 6, 8, 10, 12], ast: [3, 4, 6, 8, 10], fg3m: [1, 2, 3, 4, 5], pra: [15, 20, 25, 30, 35, 40], fpts: [20, 25, 30, 35, 40],
+};
+function hitsDefault(sp, pos, k) {
+  if (HIT_LINES[k]) return HIT_LINES[k];
+  const v = tUni(sp).players.filter((p) => p.pos === pos).flatMap((p) => p.logs.map((r) => tVal(r, k))).filter((x) => x > 0).sort((a, b) => a - b);
+  if (!v.length) return [1, 2, 3];
+  const q = (f) => v[Math.min(v.length - 1, Math.floor(v.length * f))], lo = q(0.5), hi = q(0.92), raw = Math.max(1, (hi - lo) / 4), mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const start = Math.max(step, Math.round(lo / step) * step); return [0, 1, 2, 3, 4].map((i) => +(start + i * step).toFixed(2));
+}
+// every game this defense has played this season, with each opposing player's line
+function hitsGames(sp, team) {
+  const U = tUni(sp), g = new Map();
+  U.players.forEach((p) => p.logs.forEach((r) => { if (r.opp !== team || r.season !== U.season) return; const key = sp === 'nfl' ? String(r.week) : String(r.game_id); if (!g.has(key)) g.set(key, { key, ord: isBB(sp) ? String(r.date) : (r.week || 0), label: isBB(sp) ? String(r.date).slice(5) : `Wk ${r.week}`, off: r.team, rows: [] }); g.get(key).rows.push({ p, r }); }));
+  return [...g.values()].sort((a, b) => (a.ord < b.ord ? 1 : -1));
+}
+// onAdd(text) is given in Notes, so each line gets a + that drops the summary into your notes
+function vHitsBox(sp, team, onAdd, redraw) {
+  const pos0 = T_POS[sp], st = S.hits[sp] || (S.hits[sp] = {});
+  const pos = pos0.includes(st.pos) ? st.pos : (sp === 'nfl' || sp === 'cfb' ? 'WR' : pos0[0]);
+  const stats = tStats(sp, pos).filter(([k]) => vFant(k)), k = stats.some(([x]) => x === st.k) ? st.k : (stats.find(([x]) => x === T_MAIN[pos]) || stats[0])[0];
+  const lk = `${pos}|${k}`, lines = (st.lines && st.lines[lk]) || hitsDefault(sp, pos, k), lbl = tTitle(vStatLbl(sp, k));
+  const games = hitsGames(sp, team), N = games.length, open = st.open;
+  const set = (o) => { Object.assign(st, o); hitsSave(); redraw(); };
+  const sel = (opts, v, f, al) => { const s = h('select', { class: 'hits-sel', 'aria-label': al, onchange: (e) => f(e.target.value) }, opts.map(([x, l]) => h('option', { value: x }, l))); s.value = v; return s; };
+  const inp = h('input', { class: 'hits-in', inputmode: 'decimal', placeholder: 'Lines, e.g. 60, 75, 100', 'aria-label': 'Lines to check' }); inp.value = lines.join(', ');
+  const saveLines = () => { const v = [...new Set(inp.value.split(/[,\s]+/).map(Number).filter((x) => Number.isFinite(x) && x > 0))].sort((a, b) => a - b); if (!v.length) return; st.lines = { ...(st.lines || {}), [lk]: v }; hitsSave(); redraw(); };
+  const head = h('div', { class: 'hits-ctl' }, sel(pos0.map((x) => [x, `${x}s`]), pos, (v) => set({ pos: v, open: null }), 'Position'), sel(stats.map(([x, l]) => [x, tTitle(l)]), k, (v) => set({ k: v, open: null }), 'Stat'),
+    h('form', { class: 'hits-f', onsubmit: (e) => { e.preventDefault(); saveLines(); } }, inp, h('button', { type: 'submit', class: 'hits-go' }, 'Set')),
+    st.lines && st.lines[lk] ? h('button', { type: 'button', class: 'hits-go', onclick: () => { delete st.lines[lk]; hitsSave(); redraw(); } }, 'Reset') : null);
+  if (!N) return h('div', { class: 'hits' }, head, h('p', { class: 'empty' }, 'No games yet this season.'));
+  const maxN = isBB(sp) ? 4 : 3, cols = Array.from({ length: maxN }, (_, i) => i + 1);
+  const res = lines.map((t) => { const per = games.map((g) => ({ g, who: g.rows.filter(({ p, r }) => p.pos === pos && (tVal(r, k) || 0) >= t).sort((a, b) => tVal(b.r, k) - tVal(a.r, k)) })); return { t, per, c: cols.map((n) => per.filter((x) => x.who.length >= n).length), tot: per.reduce((s, x) => s + x.who.length, 0) }; });
+  const cls = (c) => { const f = c / N; return f >= 0.67 ? 'hits-hi' : f >= 0.34 ? 'hits-mid' : f > 0 ? 'hits-lo' : 'hits-0'; };
+  const txt = (x) => `${pos}s ${show(x.t)}+ ${lbl}: ${cols.map((n, i) => `${n}+ in ${x.c[i]} of ${N}`).join(', ')}`;
+  const body = h('tbody', null, res.flatMap((x) => [h('tr', { class: 'click', onclick: () => set({ open: open === `${lk}|${x.t}` ? null : `${lk}|${x.t}` }) },
+    h('td', { class: 'l' }, h('b', null, `${show(x.t)}+`)), x.c.map((c) => h('td', null, h('span', { class: `hits-c ${cls(c)}` }, `${c}`, h('small', null, `/${N}`)))), h('td', null, x.tot),
+    onAdd ? h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${show(x.t)}+ ${lbl} to notes`, onclick: (e) => { e.stopPropagation(); onAdd(`${team} D:`, txt(x)); } }, '+')) : null),
+  open === `${lk}|${x.t}` ? h('tr', { class: 'hits-det' }, h('td', { colspan: maxN + 3 }, x.per.map(({ g, who }) => h('div', { class: 'hits-g' }, h('small', null, `${g.label} ${g.off}`),
+    h('span', null, who.length ? who.map(({ p, r }) => `${p.name} ${show(tVal(r, k))}`).join(', ') : '—'))))) : null]));
+  return h('div', { class: 'hits' }, head, h('div', { class: 'tblwrap' }, h('table', { class: 'dvp hits-t' },
+    h('thead', null, h('tr', null, h('th', { class: 'l' }, lbl), cols.map((n) => h('th', { title: `Games where ${n} or more ${pos}s hit the line` }, `${n}+ ${pos}s`)), h('th', { title: 'Total player games over the line' }, 'Total'), onAdd ? h('th', null, '') : null)), body)),
+  h('p', { class: 'note' }, `Games vs ${team} this season (${N}). Tap a line to see who hit it each game.`));
 }

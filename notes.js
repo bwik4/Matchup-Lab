@@ -56,7 +56,7 @@ document.head.append(h('style', null, `
   .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; }
   .nt-r { display: flex; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--line); font-size: .87rem; cursor: grab; } .nt-r:hover { background: var(--item); } .nt-r > span:first-of-type { flex: 1; min-width: 0; } .nt-r > b { text-align: right; }
   .nt-r input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); } .nt-r small { color: var(--muted); } .nt-p { font: inherit; font-weight: 700; width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: var(--side-active); color: var(--accent); cursor: pointer; }
-  .nt-dep { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; } .nt-dep button { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: inherit; cursor: pointer; } .nt-dep button[aria-pressed=true] { background: var(--accent, #1e3a6e); color: #fff; border-color: transparent; } .nt-pn { max-width: 104px; overflow: hidden; text-overflow: ellipsis; } .nt-pn small { color: var(--muted); }
+  .nt-dep { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; } .nt-dep button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: inherit; cursor: pointer; } .nt-dep button[aria-pressed=true] { background: var(--accent, #1e3a6e); color: #fff; border-color: transparent; } .nt-pn { max-width: 104px; overflow: hidden; text-overflow: ellipsis; } .nt-pn small { color: var(--muted); }
   .nt-gl { margin: 2px 0 4px; } .nt-gl table { width: 100%; font-size: .8rem; } .nt-gl { overflow-x: auto; max-width: 100%; } .nt-gl th, .nt-gl td { padding: 6px 3px; white-space: nowrap; position: static !important; left: auto !important; } .nt-gl th:first-child, .nt-gl td:first-child { padding-left: 2px; width: 18px; } .nt-gl td:last-child { padding-right: 0; } .nt-gl tr { cursor: grab; } .nt-gl tbody tr:hover { background: var(--item); } .nt-gl .nt-p { width: 28px; height: 26px; } .nt-gl input { margin: 0; }
   .nt-sel { position: sticky; bottom: -18px; display: flex; gap: 8px; background: var(--panel); padding: 10px 0 16px; } .nt-sel .pri { flex: 1; padding: 10px; } .nt-set { display: grid; gap: 8px; }
   .nt-r > input + span:first-of-type { flex: none; white-space: nowrap; } .nt-r input ~ b { flex: 1; min-width: 0; }
@@ -665,7 +665,7 @@ function ntPlayer(sp, pid) {
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()), st.map(([k]) => { const d = tDv(sp, opp, p.pos, k); if (!d) return null; const fp = /^fp|fpts/.test(k);
       return ntItem(fp ? { ...me, l: `vs ${opp}`, v: `${show(d.pg)} Pts/g (${ordinal(d.rank)})` } : { ...me, l: `${opp} vs ${p.pos}s ${ntStat(sp, k)}`, v: `${show(d.pg)}/g (${ordinal(d.rank)})` }, ntStat(sp, k), show(d.pg), d.rank, d.n); })] : null,
     ntGlTable(sp, p, me, U, shown, ord, drawSel), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null,
-    ntVsDef(sp, p, opp), ntRos(sp, p, me, st), sel];
+    ntVsDef(sp, p, opp), opp ? [h('h4', null, badge(opp, 'sm'), `Thresholds vs ${TI(opp).nick || opp}`), ntHits(sp, opp)] : null, ntRos(sp, p, me, st), sel];
 }
 function ntGlCols(sp, pos) {
   const n = (r, k) => Number(r[k]) || 0;
@@ -699,6 +699,8 @@ function ntVsDef(sp, p, opp) {
             cols.map(([, f]) => h('td', null, f(r))), h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${r.player} vs ${opp} to notes`, onclick: () => ntAdd([it]) }, '+')));
         }))))]];
 }
+// thresholds vs a defense (shared with team pages), + drops a summary line into the notes
+const ntHits = (sp, team) => vHitsBox(sp, team, (l, v) => ntAdd([{ l, v }]), () => ntLook());
 // game log as a normal table (like the player page): tick rows to add several, + adds one, rows drag into notes
 function ntGlTable(sp, p, me, U, shown, ord, drawSel) {
   if (!shown.length) return null;
@@ -746,7 +748,7 @@ function ntDefRows(sp, t) {
     .filter(([, v]) => v).map(([pos, v]) => ntItem({ l: `${pos}:`, v }, pos, v));
 }
 function ntGame(sp, g) {
-  const T = [g.away_team, g.home_team], sl = g.spread_line, U = tUni(sp), tabs = sp === 'nfl' ? ['Odds', 'Matchup', 'Players', 'Usage', 'Lines'] : ['Odds', 'Matchup', 'Players', 'Lines'], tab = tabs.includes(NT.look.tab) ? NT.look.tab : 'Matchup';
+  const T = [g.away_team, g.home_team], sl = g.spread_line, U = tUni(sp), tabs = sp === 'nfl' ? ['Odds', 'Matchup', 'Players', 'Usage', 'Lines', 'Thresholds'] : ['Odds', 'Matchup', 'Players', 'Lines', 'Thresholds'], tab = tabs.includes(NT.look.tab) ? NT.look.tab : 'Matchup';
   const hd = (t, x) => h('h4', null, badge(t, 'sm'), `${TI(t).nick || t}${x ? ` ${x}` : ''}`), R = (l, v, o) => ntItem({ l, v }, (o && o.t) || l, (o && o.b) || v, o && o.rk, o && o.n), px = (o) => (o == null ? '' : ` (${oddsTxt(o)})`);
   const body = { Odds: () => {
     const out = [];
@@ -775,7 +777,9 @@ function ntGame(sp, g) {
     if (sp === 'nfl') { const gs = DATA.team_games.filter((x) => x.team === t && x.season === S.season); const A = aggTeam(gs); if (!A.games) return null; a = [['ATS', A.ats], ['O/U', A.ou], ['ATS As Favorite', A.ats_fav], ['ATS As Underdog', A.ats_dog], ['ATS Home', A.ats_home], ['ATS Away', A.ats_away]]; rows = lineRows(gs).sort((x, y) => y.gkey - x.gkey).map((r) => [`Wk ${r.week} ${r.opp}`, `${r.res}, ${r.ats}, ${r.ouTxt}`]); }
     else { const x = xgAts(t, sp); a = x.n ? [['ATS', `${x.w}-${x.l}${x.p ? `-${x.p}` : ''}`], ['O/U', `${x.o}-${x.u}`]] : []; rows = xgAtsRows(t, sp).reverse().map((r) => [`${ntDay(sp, r)} ${r.opp}`, `${r.score}, ${r.ats}, ${r.oures}`]); }
     return [hd(t), a.map(([l, v]) => R(`${t} ${l}`, v, { t: l })), rows.slice(0, 5).map(([l, v]) => R(`${t} ${l}`, v, { t: l }))];
-  }) }[tab];
+  }), Thresholds: () => { const d = T.includes(NT.hitT) ? NT.hitT : T[1];
+    return [h('div', { class: 'nt-dep' }, T.map((t) => h('button', { type: 'button', 'aria-pressed': String(t === d), onclick: () => { NT.hitT = t; ntLook(); } }, badge(t, 'sm'), ` ${TI(t).nick || t} Defense`))), ntHits(sp, d)];
+  } }[tab];
   return [h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({}) }, '‹ All Games'),
     h('div', { class: 'nt-h' }, badge(T[0]), h('span', null, h('b', null, `${TI(T[0]).nick || T[0]} @ ${TI(T[1]).nick || T[1]}`), h('small', null, [dayTxt(kickDate(g)), tmTxt(kickDate(g))].join(', '))), badge(T[1]), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(ntGameH2(g), 2, () => ntGameHead(g, true)) }, '+ Game')),
     h('div', { class: 'nt-tabs' }, tabs.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === tab), onclick: () => { NT.look.tab = x; ntLook(); } }, x))), body()];
