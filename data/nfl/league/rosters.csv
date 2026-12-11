@@ -152,8 +152,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,PIT,20,0,0,6.8,0,0,0,0,-1
 6,4379399,James Cook III,RB,BUF,RB,,GB,29,0,0,17.5,0,0,0,0,-1
 6,4047646,A.J. Brown,WR,NE,IR,IR,MIN,3,0,1,0,0,0,0,0,-1
-6,4595348,Malik Nabers,WR,NYG,WR,QUESTIONABLE,SEA,2,0,0,13.8,0,0,0,0,-1
-6,4696981,Cam Skattebo,RB,NYG,BE,QUESTIONABLE,SEA,7,0,0,8.5,0,0,0,0,-1
+6,4595348,Malik Nabers,WR,NYG,WR,,SEA,2,0,0,13.8,0,0,0,0,-1
+6,4696981,Cam Skattebo,RB,NYG,BE,,SEA,7,0,0,8.5,0,0,0,0,-1
 6,4431611,Caleb Williams,QB,CHI,QB,,MIA,16,0,0,18.8,0,0,0,0,-1
 6,15847,Travis Kelce,TE,KC,TE,,CIN,20,0,0,10.9,0,0,0,0,-1
 6,4385690,Dalton Kincaid,TE,BUF,BE,,GB,3,0,0,7.5,0,0,0,0,-1
