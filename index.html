@@ -1062,6 +1062,7 @@
     <button data-view="edges" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Edges</span></button>
     <button data-view="compare" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span>Compare</span></button>
     <button data-view="injuries" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg><span>Injuries</span></button>
+    <button data-view="studio" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M9 9v11.5"/><path d="M13 13h4M13 16.5h3"/></svg><span>Mockup Studio</span></button>
     <button data-view="tools" class="more-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All Tools</span></button>
     <button data-view="shots" class="more-grp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H3z"/><path d="M8 4v6h8V4"/><path d="M4.5 18a7.5 7.5 0 0 1 15 0"/><circle cx="12" cy="6" r="1"/></svg><span>Shot Zones</span></button>
     <button data-view="totals" class="more-grp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 9.5h4M10 7.5v4M14 15h3"/><path d="M7 17 17 7"/></svg><span>CBB Totals</span></button>
@@ -1716,6 +1717,9 @@
     <div class="vx-root"></div>
   </section>
   <section class="view stack vx-page" data-view="fnotes" hidden>
+    <div class="vx-root"></div>
+  </section>
+  <section class="view stack vx-page" data-view="studio" hidden>
     <div class="vx-root"></div>
   </section>
   <section class="view stack vx-page" data-view="player" hidden>
@@ -5329,6 +5333,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 <script src="league.js"></script>
 <script src="nflleague.js"></script>
 <script src="notes.js"></script>
+<script src="studio.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>
