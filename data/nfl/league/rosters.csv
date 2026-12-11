@@ -164,7 +164,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,14880,Kirk Cousins,QB,MIN,BE,,NE,18,0,1,15.9,4.5,0,0,0,-1
 6,4432773,Brian Thomas Jr.,WR,JAX,BE,,PIT,11,0,0,3.7,0,0,0,0,-1
 6,4870653,KC Concepcion,WR,CLE,WR,,ATL,25,0,0,12.0,0,0,0,0,-1
-6,4430737,Kyren Williams,RB,LA,RB,QUESTIONABLE,SF,6,0,0,12.2,0,0,0,0,-1
+6,4430737,Kyren Williams,RB,LA,RB,,SF,6,0,0,12.2,0,0,0,0,-1
 6,-16002,Bills D/ST,D/ST,BUF,D/ST,NORMAL,GB,13,0,0,5.7,0,0,0,0,-1
 6,5081335,Drew Stevens,K,WAS,K,,HOU,20,0,0,9.8,0,0,0,0,-1
 2,3117251,Christian McCaffrey,RB,SF,RB,,LA,2,0,0,18.7,0,0,0,0,-1
