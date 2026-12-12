@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,12469,240040,Dylan Sampson,CLE,RB,,
-add,12472,234568,Raheim Sanders,CLE,RB,,
-add,11729,206416,Sione Vaki,DET,RB,,
-add,8205,178848,Isiah Pacheco,DET,RB,,IR
-add,CLE,138978,CLE,CLE,DEF,,
-add,6083,116575,Matt Gay,LV,K, 00-0035269,
-add,9480,113391,Brenton Strange,JAX,TE,,
-add,13269,103664,Fernando Mendoza,LV,QB,,
-add,LV,95190,LV,LV,DEF,,
-add,12524,83912,Shedeur Sanders,CLE,QB,,
-add,2505,79326,Darren Waller,CAR,TE,00-0031610,Questionable
-add,12492,76576,Pat Bryant,DEN,WR,,
-add,13276,76424,Omar Cooper Jr.,NYJ,WR,,
-add,11579,73098,Audric Estime,NO,RB,,
-add,11643,64428,Jaylen Wright,MIA,RB,,
-add,2020,61635,Cairo Santos,CHI,K,00-0031203,
-add,1264,59496,Justin Tucker,KC,K,00-0029597,
-add,12718,58266,Konata Mumpfield,LA,WR,,
-add,3271,57420,Tyler Higbee,LA,TE,00-0033110,
-add,JAX,52746,JAX,JAX,DEF,,
-add,9756,48033,Jordan Addison,MIN,WR,,
-add,9511,42714,Keaton Mitchell,LAC,RB,,
-add,10213,40650,Tre Tucker,LV,WR,,
-add,11435,37611,Emanuel Wilson,SEA,RB,,
-add,9482,36891,Michael Mayer,LV,TE,,
-drop,6130,142812,Devin Singletary,NYG,RB, 00-0035250,
-drop,10219,100287,Chris Rodriguez Jr.,JAX,RB,,
-drop,5892,89910,David Montgomery,HOU,RB, 00-0035685,IR
-drop,13322,75075,Sam Roush,CHI,TE,,
-drop,WAS,62846,WAS,WAS,DEF,,
-drop,11533,48468,Brandon Aubrey,DAL,K,,
-drop,12540,46836,Chimere Dike,TEN,WR,,IR
-drop,13281,45104,Jordyn Tyson,NO,WR,,
-drop,9506,44730,Sean Tucker,TB,RB,,
-drop,11435,44334,Emanuel Wilson,SEA,RB,,
-drop,13286,40905,Jadarian Price,SEA,RB,,IR
-drop,7553,38465,Kyle Pitts Sr.,ATL,TE,,Questionable
-drop,11783,37736,Ryan Flournoy,DAL,WR,,
-drop,2505,37251,Darren Waller,CAR,TE,00-0031610,Questionable
-drop,11729,36484,Sione Vaki,DET,RB,,
-drop,4035,35832,Alvin Kamara,NO,RB,00-0033906,
-drop,13337,34515,Emmett Johnson,KC,RB,,
-drop,13285,34075,Malachi Fields,NYG,WR,,
-drop,5995,34074,Justice Hill,BAL,RB, 00-0034975,
-drop,9502,30664,Tank Dell,HOU,WR,,Questionable
-drop,9482,29709,Michael Mayer,LV,TE,,
-drop,12545,29424,Tyler Shough,NO,QB,,Out
-drop,8205,28800,Isiah Pacheco,DET,RB,,IR
-drop,1433,28200,Brandon McManus,LA,K,00-0029822,
-drop,13424,26096,Seth McGowan,IND,RB,,Questionable
+add,12472,246632,Raheim Sanders,CLE,RB,,
+add,12469,237495,Dylan Sampson,CLE,RB,,
+add,11729,174951,Sione Vaki,DET,RB,,
+add,8205,150728,Isiah Pacheco,DET,RB,,IR
+add,CLE,104433,CLE,CLE,DEF,,
+add,9480,95418,Brenton Strange,JAX,TE,,
+add,6083,83305,Matt Gay,LV,K, 00-0035269,
+add,13269,78776,Fernando Mendoza,LV,QB,,
+add,LV,71988,LV,LV,DEF,,
+add,12524,67160,Shedeur Sanders,CLE,QB,,
+add,13276,65096,Omar Cooper Jr.,NYJ,WR,,
+add,11643,62374,Jaylen Wright,MIA,RB,,
+add,12492,61064,Pat Bryant,DEN,WR,,
+add,2505,60471,Darren Waller,CAR,TE,00-0031610,Questionable
+add,11579,59451,Audric Estime,NO,RB,,
+add,12718,49230,Konata Mumpfield,LA,WR,,
+add,3271,46701,Tyler Higbee,LA,TE,00-0033110,
+add,2020,44877,Cairo Santos,CHI,K,00-0031203,
+add,1264,43518,Justin Tucker,KC,K,00-0029597,
+add,JAX,40416,JAX,JAX,DEF,,
+add,9511,35496,Keaton Mitchell,LAC,RB,,
+add,10213,34056,Tre Tucker,LV,WR,,
+add,9482,32481,Michael Mayer,LV,TE,,
+add,11435,31995,Emanuel Wilson,SEA,RB,,
+add,11603,28764,AJ Barner,SEA,TE,,
+drop,6130,145719,Devin Singletary,NYG,RB, 00-0035250,
+drop,10219,102024,Chris Rodriguez Jr.,JAX,RB,,
+drop,5892,90906,David Montgomery,HOU,RB, 00-0035685,IR
+drop,13322,76328,Sam Roush,CHI,TE,,
+drop,WAS,63574,WAS,WAS,DEF,,
+drop,11533,48986,Brandon Aubrey,DAL,K,,
+drop,12540,47547,Chimere Dike,TEN,WR,,IR
+drop,13281,45808,Jordyn Tyson,NO,WR,,
+drop,9506,45468,Sean Tucker,TB,RB,,
+drop,11435,44892,Emanuel Wilson,SEA,RB,,
+drop,13286,41436,Jadarian Price,SEA,RB,,IR
+drop,7553,38976,Kyle Pitts Sr.,ATL,TE,,Questionable
+drop,11783,38208,Ryan Flournoy,DAL,WR,,
+drop,2505,38061,Darren Waller,CAR,TE,00-0031610,Questionable
+drop,11729,37177,Sione Vaki,DET,RB,,
+drop,4035,36496,Alvin Kamara,NO,RB,00-0033906,
+drop,13337,34875,Emmett Johnson,KC,RB,,
+drop,13285,34620,Malachi Fields,NYG,WR,,
+drop,5995,34587,Justice Hill,BAL,RB, 00-0034975,
+drop,9502,31080,Tank Dell,HOU,WR,,Questionable
+drop,9482,30177,Michael Mayer,LV,TE,,
+drop,12545,29824,Tyler Shough,NO,QB,,Out
+drop,8205,29400,Isiah Pacheco,DET,RB,,IR
+drop,1433,28600,Brandon McManus,LA,K,00-0029822,
+drop,13424,26416,Seth McGowan,IND,RB,,Questionable
