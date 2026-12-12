@@ -78,7 +78,7 @@ KC,Ben VanSumeren,RB,out,Injured Reserve,Knee,,2026-11-24T21:30,0,Sprain,,,,Slee
 DEN,Levelle Bailey,LB,out,Injured Reserve,Leg,,2026-08-22T00:35,0,Fracture,,,,Sleeper
 IND,Caden Curry,DL,out,Injured Reserve,Undisclosed,,2026-11-26T02:55,0,,,,,Sleeper
 ARI,Michael Wilson,WR,out,Injured Reserve,Neck,,2026-11-12T07:20,0,Fracture,,,,Sleeper
-DET,Penei Sewell,T,out,Out,Knee - MCL,,2026-12-07T19:40,0,Sprain,,,,Sleeper
+DET,Penei Sewell,T,out,Injured Reserve,Knee - MCL,,2026-12-07T19:40,0,Sprain,,,,Sleeper
 NYG,Braxton Berrios,WR,out,Injured Reserve,Foot,,2026-10-14T21:20,0,Surgery,,,00-0034419,Sleeper
 KC,John Michael Gyllenborg,TE,out,Injured Reserve,Knee,,2026-07-28T22:00,0,,,,,Sleeper
 CIN,Erick All Jr.,TE,out,Injured Reserve,Knee - ACL,,2026-10-28T19:10,0,Surgery,,,,Sleeper
@@ -92,7 +92,7 @@ DET,Ennis Rakestraw Jr.,DB,questionable,Questionable,Shoulder,,2026-12-12T02:05,
 ATL,DeAngelo Malone,DL,out,PUP list,Undisclosed,,2026-08-04T22:40,0,,,,,Sleeper
 IND,Will Mallory,TE,out,Out,Hamstring,,2026-12-11T19:20,0,,,,,Sleeper
 PIT,Logan Lee,DL,out,Injured Reserve,Undisclosed,,2026-08-14T07:40,0,,,,,Sleeper
-DET,Isiah Pacheco,RB,questionable,Questionable,Back,,2026-12-12T21:25,0,,,,,Sleeper
+DET,Isiah Pacheco,RB,questionable,Questionable,Back,,2026-12-12T21:30,0,,,,,Sleeper
 DAL,Jake Ferguson,TE,out,Out,Knee,,2026-12-06T07:50,0,,,,,Sleeper
 SF,C.J. West,DT,out,Injured Reserve,Knee - MCL,,2026-12-10T00:20,0,Sprain,,,,Sleeper
 HOU,Mario Edwards Jr.,DE,out,Injured Reserve,Knee - ACL,,2026-10-01T01:20,0,Surgery,,,00-0032265,Sleeper
@@ -108,7 +108,7 @@ NYG,Calvin Austin III,WR,out,Injured Reserve,Knee,,2026-08-27T23:35,0,,,,,Sleepe
 TEN,Jaren Kanak,TE,out,Injured Reserve,Pectoral,,2026-08-17T06:05,0,,,,,Sleeper
 DET,Giovanni Manu,OL,out,PUP list,Knee,,2026-08-31T23:15,0,,,,,Sleeper
 SEA,Nehemiah Pritchett,CB,out,Out,Hamstring,,2026-12-12T05:10,0,,,,,Sleeper
-ATL,Samson Ebukam,DE,out,Injured Reserve,Hamstring,,2026-12-11T20:50,0,,,,00-0033945,Sleeper
+ATL,Samson Ebukam,DE,questionable,Questionable,Hamstring,,2026-12-11T20:50,0,,,,00-0033945,Sleeper
 NE,Myles Montgomery,RB,out,Injured Reserve,Undisclosed,,2026-08-13T23:10,0,,,,,Sleeper
 CAR,Patrick Jones II,DE,out,Out,Ankle,,2026-12-12T01:05,0,,,,,Sleeper
 MIA,Bradley Pinion,P,out,Injured Reserve,Groin,,2026-12-09T01:15,0,,,,00-0032065,Sleeper
@@ -128,7 +128,7 @@ WAS,Jeremy McNichols,RB,out,Injured Reserve,Foot,,2026-11-04T18:25,0,,,,00-00339
 BAL,Trey Hendrickson,DE,out,Out,Elbow,,2026-12-11T19:50,0,,,,00-0033935,Sleeper
 DEN,Josh Banderas,OLB,out,Illness list,,,,0,,,,,Sleeper
 LA,Davante Adams,WR,out,Injured Reserve,Hamstring,,2026-12-10T00:10,0,Surgery,,,00-0031381,Sleeper
-SF,Deebo Samuel Sr.,WR,questionable,Questionable,Shoulder,,2026-12-12T09:05,0,Soreness,,, 00-0035719,Sleeper
+SF,Deebo Samuel Sr.,WR,questionable,Questionable,Shoulder,,2026-12-12T21:40,0,Soreness,,, 00-0035719,Sleeper
 NYJ,Jamien Sherwood,LB,questionable,Questionable,Toe,,2026-12-11T23:30,0,,,,,Sleeper
 GB,Jonathan Ford,DL,out,Injured Reserve,Calf,,2026-12-06T02:35,0,,,,,Sleeper
 NO,Tyler Shough,QB,out,Out,Shoulder - AC Joint,,2026-12-10T03:20,0,,,,,Sleeper
@@ -149,7 +149,7 @@ LA,Terrance Ferguson,TE,out,Injured Reserve,Ankle,,2026-11-23T20:10,0,Sprain,,,,
 SF,Colton McKivitz,OL,out,Injured Reserve,Ankle,,2026-11-26T03:10,0,Surgery,,,,Sleeper
 MIA,Trey Moore,LB,out,Injured Reserve,Ankle,,2026-12-10T02:15,0,Surgery,,,,Sleeper
 MIN,Josh Oliver,TE,out,Injured Reserve,Biceps,,2026-12-11T22:10,0,Surgery,,, 00-0035249,Sleeper
-WAS,Luke McCaffrey,WR,out,Out,Neck,,2026-12-12T00:20,0,Stinger,,,,Sleeper
+WAS,Luke McCaffrey,WR,out,Injured Reserve,Neck,,2026-12-12T00:20,0,Stinger,,,,Sleeper
 TEN,Dan Moore Jr.,OT,out,Out,Biceps,,2026-12-12T00:55,0,,,,,Sleeper
 PIT,Rico Dowdle,RB,questionable,Questionable,Concussion,,2026-12-12T21:20,0,,,,,Sleeper
 NO,Mason Tipton,WR,out,PUP list,Groin,,2026-08-31T18:45,0,,,,,Sleeper
@@ -167,7 +167,7 @@ BAL,Skylar Thompson,QB,out,Injured Reserve,Undisclosed,,2026-08-12T19:25,0,,,,,S
 HOU,British Brooks,RB,out,Injured Reserve,Hamstring,,2026-10-03T00:40,0,,,,,Sleeper
 WAS,Laremy Tunsil,OL,out,Injured Reserve,Triceps,,2026-12-09T19:50,0,Surgery,,,00-0032380,Sleeper
 DAL,Kelvin Gilliam,DT,out,Injured Reserve,Triceps,,2026-08-26T00:20,0,,,,,Sleeper
-SF,Mike Evans,WR,questionable,Questionable,Achilles,,2026-12-12T08:55,0,Tendinitis,,,00-0031408,Sleeper
+SF,Mike Evans,WR,questionable,Questionable,Achilles,,2026-12-12T21:40,0,Tendinitis,,,00-0031408,Sleeper
 ARI,Jon Gaines II,OL,out,Out,Ankle,,2026-12-06T19:55,0,,,,,Sleeper
 JAX,Jalen McLeod,DE,questionable,Questionable,Concussion,,2026-12-11T07:35,0,,,,,Sleeper
 TEN,James Williams Sr.,DB,out,Injured Reserve,Groin,,2026-11-11T06:00,0,,,,,Sleeper
@@ -239,7 +239,7 @@ CAR,Ikem Ekwonu,T,out,PUP list,Knee,,2026-12-12T01:05,0,Surgery,,,,Sleeper
 MIA,Ollie Gordon II,RB,doubtful,Doubtful,Ankle,,2026-12-11T20:40,0,Soreness,,,,Sleeper
 PIT,Mason McCormick,OL,out,Injured Reserve,Ankle,,2026-12-12T00:55,0,Dislocated,,,,Sleeper
 DAL,KaVontae Turpin,WR,out,Out,Toe,,2026-12-06T07:50,0,,,,,Sleeper
-NYG,Tyrone Tracy Jr.,RB,out,Injured Reserve,Hamstring,,2026-12-11T21:50,0,Strain,,,,Sleeper
+NYG,Tyrone Tracy Jr.,RB,questionable,Questionable,Hamstring,,2026-12-12T21:55,0,Strain,,,,Sleeper
 MIN,Max Brosmer,QB,out,Out,Coach's Decision,,2026-11-23T00:10,0,,,,,Sleeper
 LAC,Tyler Biadasz,C,out,Injured Reserve,Knee,,2026-08-23T17:35,0,,,,,Sleeper
 MIA,De'Von Achane,RB,out,Injured Reserve,Knee - ACL,,2026-11-11T18:45,0,Surgery,,,,Sleeper
@@ -357,7 +357,7 @@ LAC,Theo Wease Jr.,WR,questionable,Questionable,Groin,,2026-12-12T01:05,0,,,,,Sl
 NYG,Korie Black,CB,out,Injured Reserve,Undisclosed,,2026-12-06T02:45,0,,,,,Sleeper
 LA,Poona Ford,DT,out,Injured Reserve,Triceps,,2026-10-20T23:50,0,Surgery,,,00-0034234,Sleeper
 GB,Josh Whyle,TE,out,Injured Reserve,Concussion,,2026-11-14T22:40,0,,,,,Sleeper
-MIA,Malik Willis,QB,out,Injured Reserve,Groin,,2026-12-12T11:20,0,,,,,Sleeper
+MIA,Malik Willis,QB,out,Injured Reserve,Groin,,2026-12-12T21:35,0,,,,,Sleeper
 WAS,Daron Payne,DT,out,Injured Reserve,Foot,,2026-11-04T19:20,0,Surgery,,,00-0034333,Sleeper
 NYG,Chauncey Golston,DE,out,Injured Reserve,Neck,,2026-10-11T01:35,0,,,,,Sleeper
 NO,Ty Chandler,RB,out,Injured Reserve,Knee,,2026-08-25T22:40,0,,,,,Sleeper
@@ -470,7 +470,7 @@ HOU,Noah Whittington,RB,out,Out,Quadriceps,,2026-10-01T23:25,0,Strain,,,,Sleeper
 NYJ,Malachi Moore,DB,questionable,Questionable,Knee,,2026-12-11T23:35,0,,,,,Sleeper
 SF,Dominick Puni,OL,questionable,Questionable,Knee,,2026-12-12T02:40,0,Bruise,,,,Sleeper
 CAR,Nic Scourton,DL,out,Injured Reserve,Knee - ACL,,2026-07-24T19:10,0,Surgery,,,,Sleeper
-DET,Joe Bachie,LB,out,Out,Knee,,2026-12-12T02:10,0,,,,,Sleeper
+DET,Joe Bachie,LB,out,Injured Reserve,Knee,,2026-12-12T02:10,0,,,,,Sleeper
 NE,Drake Maye,QB,out,Out,Ankle,,2026-12-11T07:35,0,,,,,Sleeper
 LA,Ethan Evans,P,out,Injured Reserve,Kneecap,,2026-12-08T19:45,0,Dislocated,,,,Sleeper
 SEA,Chris Stoll,LS,out,Injured Reserve,Neck,,2026-12-03T20:25,0,Stinger,,,,Sleeper

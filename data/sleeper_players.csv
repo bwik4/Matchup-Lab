@@ -246,7 +246,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 8408,,Jordan Mason,MIN,RB,RB,1,Active,
 12884,,Quincy Skinner Jr.,GB,WR,,,Active,
 13603,,Gregory Desrosiers Jr.,NYG,RB,RB,3,Active,
-11650,,Luke McCaffrey,WAS,WR,SWR,7,Active,Out
+11650,,Luke McCaffrey,WAS,WR,SWR,7,Inactive,IR
 4195,00-0033787,Jake Elliott,PHI,K,K,1,Active,
 13296,,Caleb Douglas,MIA,WR,RWR,1,Active,
 7021,,Rico Dowdle,PIT,RB,RB,2,Active,Questionable
@@ -408,7 +408,7 @@ CAR,,Carolina Panthers,CAR,DEF,,,,
 12863,,Andrew Armstrong,KC,WR,RWR,5,Active,
 5133,00-0034439,Tyler Conklin,DET,TE,TE,3,Active,
 8917,,KaVontae Turpin,DAL,WR,SWR,7,Active,Out
-11655,,Tyrone Tracy Jr.,NYG,RB,RB,5,Inactive,IR
+11655,,Tyrone Tracy Jr.,NYG,RB,RB,5,Inactive,Questionable
 12775,,Max Brosmer,MIN,QB,QB,4,Active,Out
 12901,,Patrick Herbert,LAC,TE,,,Active,
 6957,,James Proche II,TEN,WR,,,Active,
@@ -621,7 +621,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 6931,,DeeJay Dallas,MIN,RB,RB,3,Active,
 11623,,Jordan Whittington,LA,WR,KR,10,Inactive,IR
 4995,00-0034365,Ian Thomas,LV,TE,TE,3,Active,
-9225,,Tank Bigsby,PHI,RB,RB,4,Inactive,Questionable
+9225,,Tank Bigsby,PHI,RB,RB,4,Active,Questionable
 DET,,Detroit Lions,DET,DEF,,,,
 4018,00-0033897,Joe Mixon,SEA,RB,,,Active,
 13411,,Zavion Thomas,CHI,WR,SWR,4,Active,
