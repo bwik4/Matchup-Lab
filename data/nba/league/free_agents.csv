@@ -26,7 +26,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,6478,Nikola Vucevic,ORL,C,,ACTIVE,
 ,4278078,P.J. Washington,DAL,SF/PF,,ACTIVE,
 ,6430,Jimmy Butler III,GS,SG/SF,,OUT,
-,4397424,Neemias Queta,BOS,C,,ACTIVE,
+,4397424,Neemias Queta,BOS,C,,DAY_TO_DAY,
 ,5175643,Egor Demin,BKN,PG/SG,,ACTIVE,
 ,6589,Draymond Green,GS,PF/C,,OUT,
 ,3133603,Kelly Oubre Jr.,IND,SG/SF,,ACTIVE,

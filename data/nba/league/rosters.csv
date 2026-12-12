@@ -23,7 +23,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 2,4711294,Matas Buzelis,CHI,SF/PF,BE,ACTIVE,
 2,3934719,OG Anunoby,NY,SF/PF,PF,DAY_TO_DAY,
 2,4395625,RJ Barrett,TOR,SG/SF,BE,ACTIVE,
-2,4251,Paul George,BOS,SF/PF,BE,ACTIVE,
+2,4251,Paul George,BOS,SF/PF,BE,DAY_TO_DAY,
 2,3064440,Zach LaVine,SAC,SG/SF,IR,OUT,
 2,5175737,Yaxel Lendeborg,GS,SF/PF,SF,ACTIVE,
 2,3134907,Kyle Kuzma,MIL,SF/PF,UT,OUT,
