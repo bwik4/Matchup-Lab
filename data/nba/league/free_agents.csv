@@ -52,7 +52,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4066262,Malik Monk,SAC,PG/SG,,ACTIVE,
 ,3936099,Derrick Jones Jr.,LAC,SF/PF,,ACTIVE,
 ,5112087,Jaylen Wells,MEM,SG/SF,,ACTIVE,
-,4432847,Terrence Shannon Jr.,MIN,SG,,ACTIVE,
+,4432847,Terrence Shannon Jr.,MIN,SG,,DAY_TO_DAY,
 ,5105839,Brice Sensabaugh,UTAH,SG/SF,,ACTIVE,
 ,4395723,Keldon Johnson,SA,SF/PF,,OUT,
 ,5061589,Yves Missi,NO,C,,ACTIVE,
