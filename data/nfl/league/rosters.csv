@@ -1,19 +1,19 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
-7,4429795,Jahmyr Gibbs,RB,DET,RB,QUESTIONABLE,TEN,21,0,0,26.4,0,0,0,0,-1
+7,4429795,Jahmyr Gibbs,RB,DET,BE,QUESTIONABLE,TEN,21,0,0,26.4,0,0,0,0,-1
 7,4432665,Brock Bowers,TE,LV,TE,QUESTIONABLE,LAC,11,0,0,15.7,0,0,0,0,-1
 7,4239993,Tee Higgins,WR,CIN,WR,,KC,1,0,0,13.3,0,0,0,0,-1
 7,4431299,Rome Odunze,WR,CHI,WR,,MIA,7,0,0,12.9,0,0,0,0,-1
 7,4569173,Rhamondre Stevenson,RB,NE,BE,,MIN,5,0,1,16.5,7.5,0,0,0,-1
 7,4241416,Chuba Hubbard,RB,CAR,RB,,NO,26,0,0,22.5,0,0,0,0,-1
-7,4426385,Zach Charbonnet,RB,SEA,RB/WR/TE,,NYG,13,0,0,17.5,0,0,0,0,-1
+7,4426385,Zach Charbonnet,RB,SEA,BE,,NYG,13,0,0,17.5,0,0,0,0,-1
 7,4036133,T.J. Hockenson,TE,MIN,BE,,NE,2,0,1,11.6,9.8,0,0,0,-1
 7,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,TEN,14,0,0,5.5,0,0,0,0,-1
 7,4869645,Caleb Douglas,WR,MIA,BE,,CHI,8,0,0,10.3,0,0,0,0,-1
 7,4685720,Bryce Young,QB,CAR,QB,,NO,20,0,0,17.7,0,0,0,0,-1
 7,2578570,Jacoby Brissett,QB,BAL,BE,,TB,5,0,0,11.8,0,0,0,0,-1
-7,3126486,Deebo Samuel Sr.,WR,SF,BE,QUESTIONABLE,LA,4,0,0,12.3,0,0,0,0,-1
+7,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LA,4,0,0,12.3,0,0,0,0,-1
 7,3924327,Drew Lock,QB,SEA,BE,IR,NYG,29,0,0,0,0,0,0,0,-1
-7,4243315,Salvon Ahmed,RB,CHI,BE,,MIA,28,0,0,0,0,0,0,0,-1
+7,4243315,Salvon Ahmed,RB,CHI,RB,,MIA,28,0,0,0,0,0,0,0,-1
 7,4360234,Evan McPherson,K,CIN,K,,KC,14,0,0,7.4,0,0,0,0,-1
 5,4241389,CeeDee Lamb,WR,DAL,BE,QUESTIONABLE,,,1,1,0,0,0,0,0,-1
 5,4362238,Chase Brown,RB,CIN,RB,,KC,4,0,0,12.4,0,0,0,0,-1
@@ -99,11 +99,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4600981,Pat Bryant,WR,DEN,BE,,NYJ,5,0,0,9.8,0,0,0,0,-1
 11,4429059,Woody Marks,RB,HOU,BE,,WAS,9,0,0,10.1,0,0,0,0,-1
 11,4912274,Sione Vaki,RB,DET,BE,,TEN,21,0,0,6.1,0,0,0,0,-1
-4,4242335,Jonathan Taylor,RB,IND,BE,,PHI,15,0,0,17.1,0,0,0,0,-1
-4,4890973,Ashton Jeanty,RB,LV,BE,,LAC,25,0,0,16.4,0,0,0,0,-1
+4,4242335,Jonathan Taylor,RB,IND,RB,,PHI,15,0,0,17.1,0,0,0,0,-1
+4,4890973,Ashton Jeanty,RB,LV,RB,,LAC,25,0,0,16.4,0,0,0,0,-1
 4,3918298,Josh Allen,QB,BUF,QB,,GB,6,0,0,19.3,0,0,0,0,-1
 4,4723086,Colston Loveland,TE,CHI,BE,OUT,MIA,24,0,0,0,0,0,0,0,-1
-4,4035538,David Montgomery,RB,HOU,RB,IR,WAS,9,0,0,0,0,0,0,0,-1
+4,4035538,David Montgomery,RB,HOU,BE,IR,WAS,9,0,0,0,0,0,0,0,-1
 4,16737,Mike Evans,WR,SF,WR,QUESTIONABLE,LA,4,0,0,14.4,0,0,0,0,-1
 4,4035687,Michael Pittman Jr.,WR,PIT,IR,,JAX,28,0,0,4.5,0,0,0,0,-1
 4,4701936,Matthew Golden,WR,GB,WR,,BUF,10,0,0,16.7,0,0,0,0,-1
@@ -112,7 +112,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,-16007,Broncos D/ST,D/ST,DEN,D/ST,NORMAL,NYJ,21,0,0,5.7,0,0,0,0,-1
 4,2473037,Jason Myers,K,SEA,BE,,NYG,10,0,0,9.0,0,0,0,0,-1
 4,3046439,Hunter Henry,TE,NE,BE,,MIN,8,0,1,7.1,7.3,0,0,0,-1
-4,3054850,Alvin Kamara,RB,NO,RB,,CAR,32,0,0,2.9,0,0,0,0,-1
+4,3054850,Alvin Kamara,RB,NO,BE,,CAR,32,0,0,2.9,0,0,0,0,-1
 4,4597500,Adonai Mitchell,WR,NYJ,BE,,DEN,6,0,0,9.8,0,0,0,0,-1
 4,4362081,Cameron Dicker,K,LAC,K,,LV,8,0,0,10.0,0,0,0,0,-1
 4,3116164,Mike Gesicki,TE,CIN,TE,,KC,27,0,0,6.6,0,0,0,0,-1
