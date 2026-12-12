@@ -85,7 +85,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4567048,Kenneth Walker III,RB,KC,RB,,CIN,10,0,0,22.0,0,0,0,0,-1
 11,4361370,Chris Olave,WR,NO,WR,,CAR,26,0,0,14.0,0,0,0,0,-1
 11,4596448,Bucky Irving,RB,TB,RB,,BAL,11,0,0,20.2,0,0,0,0,-1
-11,4432620,Parker Washington,WR,JAX,WR,QUESTIONABLE,PIT,11,0,0,14.6,0,0,0,0,-1
+11,4432620,Parker Washington,WR,JAX,WR,OUT,PIT,11,0,0,14.6,0,0,0,0,-1
 11,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,NE,18,0,1,7.5,13.0,0,0,0,-1
 11,4880281,Jordyn Tyson,WR,NO,BE,,CAR,26,0,0,7.8,0,0,0,0,-1
 11,4870808,Jeremiyah Love,RB,ARI,IR,IR,,,1,1,0,0,0,0,0,-1
@@ -189,7 +189,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4372016,Jaylen Waddle,WR,DEN,BE,,NYJ,5,0,0,9.7,0,0,0,0,-1
 8,5083076,Harold Fannin Jr.,TE,CLE,TE,,ATL,17,0,0,11.1,0,0,0,0,-1
 8,4431452,Drake Maye,QB,NE,BE,OUT,MIN,1,0,1,0,0,0,0,0,-1
-8,3916433,Jakobi Meyers,WR,JAX,WR,QUESTIONABLE,PIT,11,0,0,9.6,0,0,0,0,-1
+8,3916433,Jakobi Meyers,WR,JAX,WR,,PIT,11,0,0,9.6,0,0,0,0,-1
 8,4429096,Blake Corum,RB,LA,RB,,SF,6,0,0,17.2,0,0,0,0,-1
 8,-16026,Seahawks D/ST,D/ST,SEA,BE,NORMAL,NYG,18,0,0,8.0,0,0,0,0,-1
 8,4366031,Tank Dell,WR,HOU,BE,QUESTIONABLE,WAS,20,0,0,8.7,0,0,0,0,-1
