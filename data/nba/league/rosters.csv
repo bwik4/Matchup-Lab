@@ -134,5 +134,5 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 12,4900671,Ajay Mitchell,OKC,PG/SG,UT,ACTIVE,
 12,4395651,Coby White,CHA,PG/SG,BE,ACTIVE,
 12,5107199,Daniss Jenkins,DET,PG,BE,ACTIVE,
-12,3102530,Jusuf Nurkic,UTAH,C,UT,ACTIVE,
+12,3102530,Jusuf Nurkic,UTAH,C,UT,DAY_TO_DAY,
 12,4397140,Kevin Porter Jr.,ORL,PG/SG,BE,ACTIVE,
