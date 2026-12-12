@@ -60,7 +60,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4066436,De'Anthony Melton,GS,PG/SG,,DAY_TO_DAY,
 ,4870562,Dominick Barlow,PHI,PF/C,,ACTIVE,
 ,4684272,Ja'Kobe Walter,TOR,SG,,ACTIVE,
-,4278129,Deandre Ayton,WSH,C,,ACTIVE,
+,4278129,Deandre Ayton,WSH,C,,DAY_TO_DAY,
 ,2530530,T.J. McConnell,IND,PG,,ACTIVE,
 ,5254165,Keaton Wagler,LAC,PG/SG,,ACTIVE,
 ,4278594,Naji Marshall,DAL,SF/PF,,ACTIVE,
