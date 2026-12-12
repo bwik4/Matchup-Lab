@@ -392,7 +392,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 12473,,Mitchell Evans,CAR,TE,TE,3,Active,
 ATL,,Atlanta Falcons,ATL,DEF,,,,
 10219,,Chris Rodriguez Jr.,JAX,RB,RB,2,Active,
-13277,,CJ Donaldson,NO,RB,RB,5,Active,IR
+13277,,CJ Donaldson,NO,RB,RB,5,Inactive,IR
 5917, 00-0035140,Mecole Hardman Jr.,IND,WR,,,Active,
 4983,00-0034827,DJ Moore,BUF,WR,LWR,1,Active,
 12460,,Antwane Wells Jr.,ATL,WR,,,Active,
@@ -805,7 +805,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 9502,,Tank Dell,HOU,WR,RWR,4,Active,Questionable
 2307,00-0032268,Marcus Mariota,WAS,QB,QB,2,Active,
 11539,,Jake Bates,DET,K,K,1,Active,
-11056,,Jared Wayne,MIA,WR,,,Active,Questionable
+11056,,Jared Wayne,MIA,WR,,,Active,Out
 1466,00-0030506,Travis Kelce,KC,TE,TE,1,Active,
 8214,,Cole Turner,MIA,TE,TE,4,Inactive,IR
 4017,00-0033537,Deshaun Watson,CLE,QB,QB,2,Inactive,IR
