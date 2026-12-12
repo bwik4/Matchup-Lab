@@ -1,6 +1,6 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 1,3945274,Luka Doncic,LAL,PG,PG,DAY_TO_DAY,
-1,4396993,Tyrese Haliburton,IND,PG/SG,BE,ACTIVE,
+1,4396993,Tyrese Haliburton,IND,PG/SG,BE,DAY_TO_DAY,
 1,3917376,Jaylen Brown,PHI,SG/SF,SG,OUT,
 1,4566434,Franz Wagner,ORL,SF/PF,SF,ACTIVE,
 1,6442,Kyrie Irving,DAL,PG,BE,DAY_TO_DAY,
