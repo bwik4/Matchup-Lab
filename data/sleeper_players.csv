@@ -1,6 +1,6 @@
 sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11533,,Brandon Aubrey,DAL,K,K,1,Active,
-9487,,Parker Washington,JAX,WR,SWR,1,Active,Questionable
+9487,,Parker Washington,JAX,WR,SWR,1,Active,Out
 6918,,Salvon Ahmed,CHI,RB,RB,3,Active,
 6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,Questionable
 11584,,Bucky Irving,TB,RB,RB,1,Active,
@@ -145,7 +145,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 8259,,Cameron Dicker,LAC,K,K,1,Active,
 10220,,Will Mallory,IND,TE,TE,7,Active,Out
 13249,,Thomas Gordon,DET,TE,,,Active,
-8205,,Isiah Pacheco,DET,RB,RB,4,Inactive,IR
+8205,,Isiah Pacheco,DET,RB,RB,4,Inactive,Questionable
 1166,00-0029604,Kirk Cousins,MIN,QB,QB,1,Active,
 8110,,Jake Ferguson,DAL,TE,TE,4,Active,Out
 7842,,Luke Farrell,SF,TE,TE,2,Active,
@@ -222,7 +222,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 5223,00-0034243,Caleb Scott,TEN,WR,,,Active,
 9999,,Will Levis,NYJ,QB,,,Active,
 12509,,Tre' Harris,LAC,WR,RWR,3,Active,Questionable
-5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,Questionable
+5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,
 12946,,Dontae Fleming,NYG,WR,,,Active,
 14026,,DJ Herman,MIA,RB,RB,4,Active,
 11651,,Isaac Guerendo,SF,RB,RB,6,Active,PUP
@@ -621,7 +621,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 6931,,DeeJay Dallas,MIN,RB,RB,3,Active,
 11623,,Jordan Whittington,LA,WR,KR,10,Inactive,IR
 4995,00-0034365,Ian Thomas,LV,TE,TE,3,Active,
-9225,,Tank Bigsby,PHI,RB,RB,4,Inactive,IR
+9225,,Tank Bigsby,PHI,RB,RB,4,Inactive,Questionable
 DET,,Detroit Lions,DET,DEF,,,,
 4018,00-0033897,Joe Mixon,SEA,RB,,,Active,
 13411,,Zavion Thomas,CHI,WR,SWR,4,Active,
