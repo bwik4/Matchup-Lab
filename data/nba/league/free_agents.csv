@@ -80,7 +80,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,5149077,Kingston Flemings,ATL,SG/PG,,ACTIVE,
 ,4397886,Charles Bassey,GS,C,,ACTIVE,
 ,6585,Andre Drummond,NY,C,,ACTIVE,
-,4601025,Pelle Larsson,MIA,SG/SF,,OUT,
+,4601025,Pelle Larsson,MIA,SG/SF,,DAY_TO_DAY,
 ,5211175,Zaccharie Risacher,DAL,SF,,ACTIVE,
 ,4593125,Santi Aldama,DAL,SF/PF,,ACTIVE,
 ,4432170,Isaiah Jackson,LAC,PF/C,,ACTIVE,
