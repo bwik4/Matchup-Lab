@@ -5,7 +5,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,4431299,Rome Odunze,WR,CHI,WR,,MIA,7,0,0,13.1,0,0,0,0,-1
 7,4569173,Rhamondre Stevenson,RB,NE,BE,,MIN,5,0,1,16.5,7.5,0,0,0,-1
 7,4241416,Chuba Hubbard,RB,CAR,RB,,NO,26,0,0,22.5,0,0,0,0,-1
-7,4426385,Zach Charbonnet,RB,SEA,BE,,NYG,13,0,0,17.5,0,0,0,0,-1
+7,4426385,Zach Charbonnet,RB,SEA,RB,,NYG,13,0,0,17.5,0,0,0,0,-1
 7,4036133,T.J. Hockenson,TE,MIN,BE,,NE,2,0,1,11.6,9.8,0,0,0,-1
 7,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,TEN,14,0,0,5.5,0,0,0,0,-1
 7,4869645,Caleb Douglas,WR,MIA,BE,,CHI,8,0,0,10.3,0,0,0,0,-1
@@ -13,7 +13,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,2578570,Jacoby Brissett,QB,BAL,BE,,TB,5,0,0,11.8,0,0,0,0,-1
 7,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LA,4,0,0,12.3,0,0,0,0,-1
 7,3924327,Drew Lock,QB,SEA,BE,IR,NYG,29,0,0,0,0,0,0,0,-1
-7,4243315,Salvon Ahmed,RB,CHI,RB,,MIA,28,0,0,6.0,0,0,0,0,-1
+7,4243315,Salvon Ahmed,RB,CHI,BE,,MIA,28,0,0,6.0,0,0,0,0,-1
 7,4360234,Evan McPherson,K,CIN,K,,KC,14,0,0,7.4,0,0,0,0,-1
 5,4241389,CeeDee Lamb,WR,DAL,BE,QUESTIONABLE,,,1,1,0,0,0,0,0,-1
 5,4362238,Chase Brown,RB,CIN,RB,,KC,4,0,0,12.4,0,0,0,0,-1
