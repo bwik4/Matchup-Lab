@@ -121,7 +121,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 11,4397189,Jalen Smith,CHI,PF/C,C,ACTIVE,
 11,4903027,Cedric Coward,MEM,SG/SF,BE,ACTIVE,
 11,3202,Kevin Durant,HOU,SF/PF,PF,ACTIVE,
-11,4066354,Payton Pritchard,BOS,PG/SG,PG,ACTIVE,
+11,4066354,Payton Pritchard,BOS,PG/SG,PG,OUT,
 12,3112335,Nikola Jokic,DEN,C,C,ACTIVE,
 12,4277905,Trae Young,WSH,PG,UT,ACTIVE,
 12,3136193,Devin Booker,PHX,PG/SG,UT,ACTIVE,
