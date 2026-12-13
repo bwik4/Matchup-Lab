@@ -95,7 +95,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 8,4222252,Isaiah Hartenstein,OKC,C,C,ACTIVE,
 8,4277847,Wendell Carter Jr.,ORL,C,UT,ACTIVE,
 8,4395630,Devin Vassell,SA,SG/SF,BE,ACTIVE,
-10,4701230,Jalen Johnson,ATL,PF,F,ACTIVE,
+10,4701230,Jalen Johnson,ATL,PF,F,OUT,
 10,4431678,Tyrese Maxey,PHI,PG/SG,UT,ACTIVE,
 10,3149673,Pascal Siakam,IND,PF,PF,ACTIVE,
 10,4433621,Jalen Duren,DET,C,UT,OUT,
