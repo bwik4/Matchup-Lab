@@ -136,7 +136,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4362628,Ja'Marr Chase,WR,CIN,WR,,KC,1,0,0,20.4,0,0,0,0,-1
 12,4258173,Nico Collins,WR,HOU,WR,,WAS,20,0,0,14.1,0,0,0,0,-1
 12,4361579,Javonte Williams,RB,DAL,BE,QUESTIONABLE,,,1,1,0,0,0,0,0,-1
-12,4882093,Bhayshul Tuten,RB,JAX,RB,QUESTIONABLE,PIT,14,0,0,0,0,0,0,0,-1
+12,4882093,Bhayshul Tuten,RB,JAX,BE,QUESTIONABLE,PIT,14,0,0,0,0,0,0,0,-1
 12,16800,Davante Adams,WR,LA,IR,IR,SF,24,0,0,0,0,0,0,0,-1
 12,3128429,Courtland Sutton,WR,DEN,BE,,NYJ,5,0,0,6.6,0,0,0,0,-1
 12,2577417,Dak Prescott,QB,DAL,BE,,,,1,1,0,0,0,0,0,-1
@@ -147,9 +147,9 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4428718,Tre Tucker,WR,LV,BE,,LAC,17,0,0,8.3,0,0,0,0,-1
 12,3917232,Tyler Bass,K,BUF,K,,GB,5,0,0,10.1,0,0,0,0,-1
 12,4373678,Khalil Shakir,WR,BUF,RB/WR/TE,,GB,18,0,0,10.2,0,0,0,0,-1
-12,4360438,Brandon Aiyuk,WR,None,BE,,,,1,1,0,0,0,0,0,-1
 12,4429084,Anthony Richardson Sr.,QB,IND,QB,,PHI,27,0,0,16.5,0,0,0,0,-1
 12,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,PIT,20,0,0,6.8,0,0,0,0,-1
+12,4682745,Jaylen Wright,RB,MIA,RB,,CHI,17,0,0,11.9,0,0,0,0,-1
 6,4379399,James Cook III,RB,BUF,RB,,GB,29,0,0,17.5,0,0,0,0,-1
 6,4047646,A.J. Brown,WR,NE,IR,IR,MIN,3,0,1,0,0,0,0,0,-1
 6,4595348,Malik Nabers,WR,NYG,WR,,SEA,2,0,0,13.8,0,0,0,0,-1
