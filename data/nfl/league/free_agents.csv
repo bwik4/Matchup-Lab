@@ -48,7 +48,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4242512,Malik Willis,QB,MIA,FA,IR,CHI,17,0,1,0,0,13.1,9.2,105.0,5.09
 ,3124084,Joey Slye,K,TEN,FA,,DET,1,0,1,8.9,6.0,8.2,8.6,106.0,4.78
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,1,0,0,10.0,0,30.0,4.78
-,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.75
+,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.74
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.67
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.7,34.8,4.17
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,1,6.7,11.0,4.2,3.1,38.0,3.76
@@ -64,7 +64,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,WAS,20,0,1,0,0,9.5,0,66.7,2.76
 ,4368003,Andrei Iosivas,WR,CIN,FA,,KC,1,0,1,5.2,0,3.9,3.0,19.5,2.71
 ,3930086,Dawson Knox,TE,BUF,FA,,GB,3,0,1,4.3,2.6,3.0,4.3,39.3,2.69
-,4241464,Mac Jones,QB,SF,FA,,LA,7,0,1,0,0,2.7,0,16.4,2.61
+,4241464,Mac Jones,QB,SF,FA,QUESTIONABLE,LA,7,0,1,0,0,2.7,0,16.4,2.61
 ,4431268,Chimere Dike,WR,TEN,FA,IR,DET,23,0,1,0,0,4.7,0,51.7,2.61
 ,4362478,Emari Demercado,RB,HOU,FA,,WAS,9,0,1,2.3,0,1.5,0,12.3,2.48
 ,3051876,Evan Engram,TE,DEN,FA,,NYJ,22,0,1,5.3,3.7,4.8,4.8,63.1,2.4
