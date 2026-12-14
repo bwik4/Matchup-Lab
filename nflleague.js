@@ -156,7 +156,7 @@ function nlHA(p) {
 }
 const nlLeft = (ps) => ps.filter((p) => p.slot !== 'BE' && p.slot !== 'IR' && !p.played && !p.bye && !['Out', 'IR'].includes(p.status)).length;
 const NL_SLOT_TXT = { 'RB/WR/TE': 'FLEX', 'WR/TE': 'FLEX', 'RB/WR': 'FLEX', OP: 'OP' };
-const nlEspnAdd = () => `https://fantasy.espn.com/football/players/add?leagueId=${(DATA.nl.info.league_id) || '2126136025'}`;
+const nlEspnAdd = () => `https://fantasy.espn.com/football/players/add?leagueId=${(DATA.nl.info.league_id) || '456190046'}`;
 
 // ---------- My Team (scoreboard, starters, bench, to-do list) ----------
 function nlTabTeam2(X, me) {
@@ -549,3 +549,13 @@ function nlTabLeague(X, me) {
   ], rows, { sort: { f: 'standing', dir: 'asc' }, selected: (r) => r.team_id === me }),
   h('p', { class: 'note' }, `Lineup Strength = each team's best starting lineup by the site's per-game projections, ranked. Regular season runs through Week ${L.info.reg_weeks || 14}.`)];
 }
+
+// the NFL fantasy menu button shows the imported league and your team ("League · Team")
+(function nlNavName() {
+  const dir = 'data/nfl/league', b = `?v=${Date.now()}`;
+  Promise.all([d3.json(`${dir}/league.json${b}`), d3.csv(`${dir}/teams.csv${b}`)]).then(([info, teams]) => {
+    const me = (teams || []).find((t) => String(t.mine) === '1' || String(t.team_id) === String(info && info.my_team_id));
+    const txt = [info && info.name, me && me.name].filter(Boolean).join(' · ');
+    if (txt) document.querySelectorAll('.nl-navname').forEach((e) => { e.textContent = txt; });
+  }).catch(() => {});
+})();

@@ -19,7 +19,7 @@ Outputs (in --out, default ./data/nfl/league):
 
 Usage:
   pip install espn_api
-  ESPN_S2=... ESPN_SWID=... python espn_nfl_league.py --league 2126136025 --out data/nfl/league
+  ESPN_S2=... ESPN_SWID=... python espn_nfl_league.py --league 456190046 --out data/nfl/league
 """
 import argparse
 import csv
@@ -99,7 +99,7 @@ def main(out, lid):
 
     week = league.current_week
     info = {
-        "name": league.settings.name, "season": year, "week": week, "teams": league.settings.team_count,
+        "name": league.settings.name, "league_id": int(lid), "season": year, "week": week, "teams": league.settings.team_count,
         "scoring_type": getattr(league.settings, "scoring_type", ""), "slots": slots, "rec": rec, "my_team_id": mine,
         "reg_weeks": getattr(league.settings, "reg_season_count", None),
         "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

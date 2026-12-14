@@ -39,7 +39,7 @@ jobs:
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
-          ESPN_NFL_LEAGUE_ID: ${{ secrets.ESPN_NFL_LEAGUE_ID || '2126136025' }}
+          ESPN_NFL_LEAGUE_ID: '456190046'
       - name: Commit league data
         run: |
           git config user.name "github-actions[bot]"
