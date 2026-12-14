@@ -1,6 +1,6 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4426515,Puka Nacua,WR,LA,FA,IR,SF,24,0,1,0,0,24.8,0,173.6,64.06
-,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.11
+,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.12
 ,4688380,Cam Ward,QB,TEN,FA,,DET,31,0,1,16.4,21.5,16.5,17.4,213.9,53.41
 ,4837248,Fernando Mendoza,QB,LV,FA,,LAC,12,0,1,18.0,10.3,8.8,16.5,61.3,47.61
 ,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.8,95.9,46.11
@@ -89,8 +89,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,SEA,7,0,1,3.4,2.2,4.3,7.2,34.1,5.09
 ,4568263,Ryan Fitzgerald,K,CAR,FA,,NO,29,0,1,7.6,11.0,8.2,7.6,106.0,5.01
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,1,0,0,10.0,0,30.0,4.78
-,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.77
 ,2973405,Kalif Raymond,WR,CHI,FA,,MIA,7,0,1,7.8,15.5,7.4,7.3,96.4,4.76
+,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.76
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.67
 ,4430802,Darnell Washington,TE,PIT,FA,,JAX,1,0,0,4.4,0,6.3,5.0,75.5,4.38
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.7,34.8,4.17
@@ -107,7 +107,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3915411,Ty Johnson,RB,BUF,FA,,GB,29,0,1,6.0,1.1,5.5,5.9,60.2,3.06
 ,4808766,Mason Taylor,TE,NYJ,FA,,DEN,28,0,1,6.3,9.4,6.8,6.8,74.6,2.94
 ,4819231,Kaleb Johnson,RB,GB,FA,,BUF,19,0,1,0.8,0,3.0,0.6,32.8,2.91
-,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.84
+,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.83
 ,4686612,Tre' Harris,WR,LAC,FA,OUT,LV,22,0,1,0,0,7.3,9.4,80.2,2.81
 ,-16018,Saints D/ST,D/ST,NO,FA,,CAR,14,0,1,3.5,-8.0,3.1,1.1,40.0,2.81
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,WAS,20,0,1,0,0,9.5,0,66.7,2.76
@@ -122,7 +122,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4430871,Sean Tucker,RB,TB,FA,,BAL,11,0,1,1.3,2.4,2.2,3.4,24.3,2.27
 ,4429501,Ray Davis,RB,BUF,FA,,GB,29,0,1,1.9,0.6,1.2,1.9,15.3,2.26
 ,4372780,Tommy Tremble,TE,CAR,FA,,NO,25,0,1,7.4,25.7,8.0,6.4,103.7,2.16
-,3886598,Jauan Jennings,WR,None,FA,,,,1,1,0,0,2.3,0,18.4,2.05
+,3886598,Jauan Jennings,WR,None,FA,,,,1,1,0,0,2.3,0,18.4,2.04
 ,4361409,Jahan Dotson,WR,ATL,FA,,CLE,9,0,1,6.9,1.7,6.8,7.3,74.3,2.0
 ,4686728,Gunnar Helm,TE,TEN,FA,,DET,32,0,1,5.3,14.3,5.1,6.3,66.5,1.99
 ,4603186,Jack Bech,WR,LV,FA,QUESTIONABLE,LAC,17,0,1,4.9,7.4,5.8,3.8,52.2,1.98
