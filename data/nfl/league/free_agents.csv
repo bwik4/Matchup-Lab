@@ -1,9 +1,9 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4426515,Puka Nacua,WR,LA,FA,IR,SF,24,0,1,0,0,24.8,0,173.6,64.02
-,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.19
+,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.2
 ,4688380,Cam Ward,QB,TEN,FA,,DET,31,0,1,16.4,21.5,16.5,17.6,213.9,53.52
 ,4837248,Fernando Mendoza,QB,LV,FA,,LAC,12,0,1,18.0,10.3,8.8,16.5,61.3,47.67
-,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.9,95.9,46.14
+,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.9,95.9,46.15
 ,4870795,Makai Lemon,WR,PHI,FA,,IND,19,0,1,7.8,8.7,8.1,7.7,104.9,43.66
 ,3124679,Jason Sanders,K,NYJ,FA,,DEN,7,0,1,10.7,18.0,10.8,12.7,140.0,42.73
 ,4682648,Malachi Fields,WR,NYG,FA,,SEA,2,0,1,9.5,0,7.4,9.1,95.9,40.98
@@ -92,12 +92,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,1,0,0,10.0,0,30.0,4.79
 ,2973405,Kalif Raymond,WR,CHI,FA,,MIA,7,0,1,7.8,15.5,7.4,7.2,96.4,4.77
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.7
-,4430802,Darnell Washington,TE,PIT,FA,,JAX,1,0,0,4.4,0,6.3,5.0,75.5,4.37
+,4430802,Darnell Washington,TE,PIT,FA,,JAX,1,0,0,4.4,0,6.3,5.0,75.5,4.38
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.8,34.8,4.18
 ,4427728,Bam Knight,RB,ARI,FA,OUT,,,1,1,0,0,3.5,0,37.9,3.89
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,1,6.7,11.0,4.2,3.1,38.0,3.77
+,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.56
 ,4599739,Kendre Miller,RB,DAL,FA,,,,1,1,0,0,5.8,2.8,40.4,3.55
-,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.55
 ,4360797,Tutu Atwell,WR,LA,FA,,SF,24,0,1,3.4,7.8,3.1,2.2,30.9,3.5
 ,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,MIN,1,0,1,14.4,2.8,7.0,15.2,48.6,3.45
 ,4431492,Roman Wilson,WR,PIT,FA,,JAX,28,0,0,2.4,0,7.6,2.8,60.9,3.44
@@ -177,7 +177,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5208518,Charlie Smyth,K,NO,FA,,CAR,11,0,1,7.5,5.0,7.3,7.3,44.0,0.58
 ,3051909,Daniel Carlson,K,MIA,FA,,CHI,3,0,1,7.4,13.0,7.3,8.2,80.0,0.56
 ,4686472,Marvin Mims Jr.,WR,DEN,FA,,NYJ,5,0,1,2.9,0,2.9,2.3,31.5,0.54
-,4869132,Reggie Virgil,WR,ARI,FA,,,,1,1,0,0,3.8,8.7,33.8,0.51
+,4869132,Reggie Virgil,WR,ARI,FA,,,,1,1,0,0,3.8,8.7,33.8,0.52
 ,4259619,Blake Grupe,K,LA,FA,IR,SF,17,0,1,0,0,4.0,0,4.0,0.5
 ,3051889,Laquon Treadwell,WR,IND,FA,,PHI,31,0,1,6.4,10.6,4.8,6.9,61.7,0.5
 ,4708049,Gavin Bartholomew,TE,MIN,FA,OUT,NE,2,0,1,2.3,0,2.1,0,27.5,0.5
