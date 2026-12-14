@@ -1,9 +1,9 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4426515,Puka Nacua,WR,LA,FA,IR,SF,24,0,1,0,0,24.8,0,173.6,64.02
-,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.18
+,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.19
 ,4688380,Cam Ward,QB,TEN,FA,,DET,31,0,1,16.4,21.5,16.5,17.6,213.9,53.52
 ,4837248,Fernando Mendoza,QB,LV,FA,,LAC,12,0,1,18.0,10.3,8.8,16.5,61.3,47.67
-,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.9,95.9,46.13
+,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.9,95.9,46.14
 ,4870795,Makai Lemon,WR,PHI,FA,,IND,19,0,1,7.8,8.7,8.1,7.7,104.9,43.66
 ,3124679,Jason Sanders,K,NYJ,FA,,DEN,7,0,1,10.7,18.0,10.8,12.7,140.0,42.73
 ,4682648,Malachi Fields,WR,NYG,FA,,SEA,2,0,1,9.5,0,7.4,9.1,95.9,40.98
@@ -18,7 +18,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3055899,Harrison Butker,K,KC,FA,OUT,CIN,17,0,1,0,0,7.2,0,79.0,32.26
 ,-16004,Bengals D/ST,D/ST,CIN,FA,,KC,3,0,1,3.4,14.0,6.3,1.4,82.0,31.53
 ,4038941,Justin Herbert,QB,LAC,FA,,LV,26,0,1,14.6,32.6,13.1,14.2,156.9,31.14
-,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.73
+,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.72
 ,4696044,Kaelon Black,RB,SF,FA,,LA,2,0,1,5.3,13.0,5.6,5.9,72.5,30.39
 ,4034949,Eddy Pineiro,K,SF,FA,,LA,23,0,1,6.9,11.0,6.8,8.2,89.0,30.35
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,DET,23,0,1,0,0,9.0,0,81.3,30.0
@@ -36,13 +36,13 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2576925,Darren Waller,TE,CAR,FA,OUT,NO,25,0,1,0,0,8.6,9.2,103.0,22.66
 ,4710855,Konata Mumpfield,WR,LA,FA,,SF,24,0,1,9.2,9.7,5.5,7.3,71.2,22.19
 ,4249087,Matt Gay,K,LV,FA,,LAC,22,0,1,9.0,13.0,9.8,9.8,128.0,21.29
-,5083754,Ryan Flournoy,WR,DAL,FA,,,,1,1,0,0,8.6,7.9,112.3,21.15
+,5083754,Ryan Flournoy,WR,DAL,FA,,,,1,1,0,0,8.6,7.9,112.3,21.14
 ,-16028,Commanders D/ST,D/ST,WAS,FA,,HOU,8,0,1,4.3,3.0,5.5,1.3,72.0,20.67
 ,4429023,MarShawn Lloyd,RB,GB,FA,OUT,BUF,19,0,1,0,0,6.1,0,61.3,20.61
 ,3917315,Kyler Murray,QB,MIN,FA,,NE,18,0,1,0,0,12.3,0,73.6,19.79
 ,4429025,Quentin Johnston,WR,LAC,FA,,LV,22,0,1,8.0,24.6,6.8,8.0,81.1,19.78
 ,4689114,Jaxson Dart,QB,NYG,FA,IR,SEA,2,0,1,0,0,13.7,0,27.4,18.9
-,4360438,Brandon Aiyuk,WR,None,FA,,,,1,1,0,0,0,5.9,0,16.34
+,4360438,Brandon Aiyuk,WR,None,FA,,,,1,1,0,0,0,5.9,0,16.33
 ,4032473,Rashid Shaheed,WR,SEA,FA,,NYG,15,0,1,6.3,3.7,4.7,6.1,51.9,15.69
 ,4362249,Jayden Reed,WR,GB,FA,IR,BUF,10,0,1,0,0,3.2,0,6.4,15.64
 ,3068267,Austin Ekeler,RB,WAS,FA,,HOU,12,0,1,7.5,9.8,5.8,7.2,57.6,15.1
@@ -88,7 +88,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,SEA,7,0,1,3.4,2.2,4.3,7.2,34.1,5.1
 ,4242512,Malik Willis,QB,MIA,FA,IR,CHI,17,0,1,0,0,13.1,9.2,105.0,5.09
 ,4568263,Ryan Fitzgerald,K,CAR,FA,,NO,29,0,1,7.6,11.0,8.2,7.6,106.0,5.02
-,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.81
+,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.8
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,1,0,0,10.0,0,30.0,4.79
 ,2973405,Kalif Raymond,WR,CHI,FA,,MIA,7,0,1,7.8,15.5,7.4,7.2,96.4,4.77
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.7
@@ -97,7 +97,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4427728,Bam Knight,RB,ARI,FA,OUT,,,1,1,0,0,3.5,0,37.9,3.89
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,1,6.7,11.0,4.2,3.1,38.0,3.77
 ,4599739,Kendre Miller,RB,DAL,FA,,,,1,1,0,0,5.8,2.8,40.4,3.55
-,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.54
+,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.55
 ,4360797,Tutu Atwell,WR,LA,FA,,SF,24,0,1,3.4,7.8,3.1,2.2,30.9,3.5
 ,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,MIN,1,0,1,14.4,2.8,7.0,15.2,48.6,3.45
 ,4431492,Roman Wilson,WR,PIT,FA,,JAX,28,0,0,2.4,0,7.6,2.8,60.9,3.44
@@ -107,7 +107,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3915411,Ty Johnson,RB,BUF,FA,,GB,29,0,1,6.0,1.1,5.5,6.1,60.2,3.07
 ,4808766,Mason Taylor,TE,NYJ,FA,,DEN,28,0,1,6.3,9.4,6.8,6.8,74.6,2.95
 ,4819231,Kaleb Johnson,RB,GB,FA,,BUF,19,0,1,0.8,0,3.0,0.8,32.8,2.92
-,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.86
+,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.85
 ,4686612,Tre' Harris,WR,LAC,FA,OUT,LV,22,0,1,0,0,7.3,9.4,80.2,2.81
 ,-16018,Saints D/ST,D/ST,NO,FA,,CAR,14,0,1,3.5,-8.0,3.1,1.3,40.0,2.81
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,WAS,20,0,1,0,0,9.5,0,66.7,2.77
