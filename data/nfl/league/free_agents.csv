@@ -247,5 +247,5 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4698253,Lan Larison,RB,NE,FA,,MIN,5,0,1,0.0,0.6,1.5,1.2,14.6,0.16
 ,4685489,Jaydn Ott,RB,KC,FA,,CIN,10,0,1,0,0,0.4,0,3.1,0.16
 ,4362748,Tyler Badie,RB,DEN,FA,,NYJ,24,0,1,1.3,0,2.5,1.1,20.4,0.15
-,4361577,Dyami Brown,WR,WAS,FA,QUESTIONABLE,HOU,27,0,1,6.9,0,2.3,2.2,20.9,0.15
+,4361577,Dyami Brown,WR,WAS,FA,DOUBTFUL,HOU,27,0,1,6.9,0,2.3,2.2,20.9,0.15
 ,4696882,Devontez Walker,WR,BAL,FA,QUESTIONABLE,TB,14,0,1,2.9,2.4,3.1,2.0,37.0,0.15
