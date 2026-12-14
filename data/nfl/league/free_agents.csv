@@ -52,7 +52,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.67
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.7,34.8,4.17
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,1,6.7,11.0,4.2,3.1,38.0,3.76
-,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.6
+,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.61
 ,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,MIN,1,0,1,14.4,2.8,7.0,15.1,48.6,3.45
 ,4431492,Roman Wilson,WR,PIT,FA,,JAX,28,0,0,2.4,0,7.6,2.8,60.9,3.43
 ,5220680,Ted Hurst III,WR,TB,FA,,BAL,21,0,1,8.3,25.5,7.3,8.0,95.2,3.39
@@ -89,7 +89,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4608810,Tez Johnson,WR,TB,FA,,BAL,21,0,1,6.1,1.4,4.0,2.5,51.9,1.37
 ,10621,Nick Folk,K,None,FA,,,,1,1,0,0,6.3,0,57.0,1.33
 ,3676833,KaVontae Turpin,WR,DAL,FA,OUT,,,1,1,0,0,4.1,4.3,37.0,1.18
-,3123076,David Njoku,TE,LAC,FA,,LV,30,0,1,5.8,4.4,4.3,5.6,30.0,1.16
+,3123076,David Njoku,TE,LAC,FA,QUESTIONABLE,LV,30,0,1,5.8,4.4,4.3,5.6,30.0,1.16
 ,4869748,Zavion Thomas,WR,CHI,FA,,MIA,7,0,1,4.9,0,2.8,3.4,36.0,1.1
 ,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,SEA,2,0,1,5.5,0,3.8,6.3,49.1,1.09
 ,3043116,Demarcus Robinson,WR,SF,FA,,LA,4,0,1,0,2.6,3.9,0.7,27.2,1.05
