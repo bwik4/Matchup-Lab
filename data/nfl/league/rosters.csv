@@ -35,7 +35,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4374302,Amon-Ra St. Brown,WR,DET,WR,,TEN,32,0,1,22.2,25.2,0,0,0,-1
 2,4567048,Kenneth Walker III,RB,KC,RB,,CIN,10,0,1,22.0,10.5,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,WR,,LV,22,0,1,11.9,18.0,0,0,0,-1
-2,4572680,Tucker Kraft,TE,GB,TE,DOUBTFUL,BUF,18,0,1,7.8,8.7,0,0,0,-1
+2,4572680,Tucker Kraft,TE,GB,TE,OUT,BUF,18,0,1,7.8,8.7,0,0,0,-1
 2,4426385,Zach Charbonnet,RB,SEA,RB,,NYG,13,0,1,17.5,16.9,0,0,0,-1
 2,4832800,Denzel Boston,WR,CLE,BE,QUESTIONABLE,ATL,25,0,1,11.2,3.2,0,0,0,-1
 2,4685247,Braelon Allen,RB,NYJ,BE,,DEN,20,0,1,9.1,8.3,0,0,0,-1
