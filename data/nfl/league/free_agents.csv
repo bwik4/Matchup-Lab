@@ -1,9 +1,9 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4426515,Puka Nacua,WR,LA,FA,IR,SF,24,0,1,0,0,24.8,0,173.6,64.06
-,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.13
+,17372,Chris Boswell,K,PIT,FA,,JAX,12,0,0,8.7,0,9.3,9.8,112.0,60.14
 ,4688380,Cam Ward,QB,TEN,FA,,DET,31,0,1,16.4,21.5,16.5,17.4,213.9,53.41
 ,4837248,Fernando Mendoza,QB,LV,FA,,LAC,12,0,1,18.0,10.3,8.8,16.5,61.3,47.61
-,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.8,95.9,46.13
+,4430539,Brenton Strange,TE,JAX,FA,,PIT,10,0,0,7.7,0,8.7,7.8,95.9,46.14
 ,4870795,Makai Lemon,WR,PHI,FA,,IND,19,0,1,7.8,8.7,8.1,7.7,104.9,43.58
 ,3124679,Jason Sanders,K,NYJ,FA,,DEN,7,0,1,10.7,18.0,10.8,12.7,140.0,42.67
 ,4682648,Malachi Fields,WR,NYG,FA,,SEA,2,0,1,9.5,0,7.4,9.1,95.9,40.84
@@ -90,7 +90,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4568263,Ryan Fitzgerald,K,CAR,FA,,NO,29,0,1,7.6,11.0,8.2,7.6,106.0,5.01
 ,4360238,Dameon Pierce,RB,PHI,FA,,IND,23,0,1,0,0,10.0,0,30.0,4.78
 ,2973405,Kalif Raymond,WR,CHI,FA,,MIA,7,0,1,7.8,15.5,7.4,7.3,96.4,4.76
-,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.76
+,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,4.75
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.67
 ,4430802,Darnell Washington,TE,PIT,FA,,JAX,1,0,0,4.4,0,6.3,5.0,75.5,4.38
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.7,34.8,4.17
@@ -182,8 +182,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3051889,Laquon Treadwell,WR,IND,FA,,PHI,31,0,1,6.4,10.6,4.8,6.9,61.7,0.5
 ,4708049,Gavin Bartholomew,TE,MIN,FA,OUT,NE,2,0,1,2.3,0,2.1,0,27.5,0.49
 ,4430034,Xavier Legette,WR,CAR,FA,IR,NO,12,0,1,0,0,1.7,0,8.4,0.48
+,4694237,Max Hurleman,WR,PIT,FA,,JAX,28,0,0,3.2,0,8.6,3.7,25.7,0.46
 ,2573079,Carson Wentz,QB,MIN,FA,,NE,18,0,1,0,0,4.8,0,23.9,0.45
-,4694237,Max Hurleman,WR,PIT,FA,,JAX,28,0,0,3.2,0,8.6,3.7,25.7,0.45
 ,4685397,Jordan James,RB,SF,FA,,LA,2,0,1,0.0,0,0.6,0.0,6.0,0.43
 ,4613202,Kyle Williams,WR,NE,FA,,MIN,3,0,1,0,0,3.2,0,38.0,0.43
 ,4596472,Jalon Daniels,QB,TB,FA,,BAL,23,0,1,0,0,7.0,0,35.0,0.42
