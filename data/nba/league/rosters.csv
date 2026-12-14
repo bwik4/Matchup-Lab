@@ -14,7 +14,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 1,4433287,Brandon Miller,CHA,SG/SF,F,ACTIVE,
 1,4277961,Jaren Jackson Jr.,UTAH,PF/C,IR,OUT,
 2,4432166,Cade Cunningham,DET,PG,G,OUT,
-2,3934672,Jalen Brunson,NY,PG,PG,ACTIVE,
+2,3934672,Jalen Brunson,NY,PG,PG,DAY_TO_DAY,
 2,4683021,Deni Avdija,POR,SF/PF,BE,ACTIVE,
 2,4432158,Evan Mobley,CLE,PF/C,UT,ACTIVE,
 2,4278039,Nickeil Alexander-Walker,ATL,PG/SG,BE,ACTIVE,

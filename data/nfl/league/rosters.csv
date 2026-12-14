@@ -26,7 +26,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4360310,Trevor Lawrence,QB,JAX,BE,,PIT,4,0,0,15.4,0,0,0,0,-1
 5,4710714,De'Zhaun Stribling,WR,SF,IR,IR,LA,4,0,1,0,0,0,0,0,-1
 5,4695883,Jalen Coker,WR,CAR,WR,,NO,12,0,1,11.2,17.0,0,0,0,-1
-5,4036378,Jordan Love,QB,GB,QB,,BUF,9,0,0,15.8,4.1,0,0,0,-1
+5,4036378,Jordan Love,QB,GB,QB,,BUF,9,0,0,15.8,16.2,0,0,0,-1
 5,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,BAL,14,0,1,6.1,9.0,0,0,0,-1
 5,4427095,DeMario Douglas,WR,NE,BE,,MIN,3,0,1,8.3,8.1,0,0,0,-1
 5,4241985,J.K. Dobbins,RB,JAX,BE,,PIT,14,0,0,3.4,0,0,0,0,-1
@@ -67,7 +67,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 3,4361529,Isiah Pacheco,RB,DET,BE,,TEN,21,0,1,10.4,8.7,0,0,0,-1
 10,4430807,Bijan Robinson,RB,ATL,RB,,CLE,8,0,1,18.0,14.4,0,0,0,-1
 10,4426354,George Pickens,WR,DAL,BE,,,,1,1,0,0,0,0,0,-1
-10,3915416,DJ Moore,WR,BUF,WR,,GB,18,0,0,12.1,0,0,0,0,-1
+10,3915416,DJ Moore,WR,BUF,WR,,GB,18,0,0,12.1,5.2,0,0,0,-1
 10,4431459,Tyler Warren,TE,IND,BE,,PHI,5,0,1,8.9,6.4,0,0,0,-1
 10,12483,Matthew Stafford,QB,LA,BE,,SF,15,0,1,12.7,5.0,0,0,0,-1
 10,3916148,Tony Pollard,RB,TEN,RB,,DET,16,0,1,17.0,24.8,0,0,0,-1
@@ -101,12 +101,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4912274,Sione Vaki,RB,DET,RB/WR/TE,QUESTIONABLE,TEN,21,0,1,16.8,6.4,0,0,0,-1
 4,4242335,Jonathan Taylor,RB,IND,RB,,PHI,15,0,1,17.1,23.5,0,0,0,-1
 4,4890973,Ashton Jeanty,RB,LV,RB,,LAC,25,0,1,16.4,12.5,0,0,0,-1
-4,3918298,Josh Allen,QB,BUF,QB,,GB,6,0,0,19.3,6.2,0,0,0,-1
+4,3918298,Josh Allen,QB,BUF,QB,,GB,6,0,0,19.3,12.0,0,0,0,-1
 4,4723086,Colston Loveland,TE,CHI,BE,OUT,MIA,24,0,1,0,0,0,0,0,-1
 4,4035538,David Montgomery,RB,HOU,BE,IR,WAS,9,0,1,0,0,0,0,0,-1
 4,16737,Mike Evans,WR,SF,WR,,LA,4,0,1,14.4,2.8,0,0,0,-1
 4,4035687,Michael Pittman Jr.,WR,PIT,IR,,JAX,28,0,0,4.5,0,0,0,0,-1
-4,4701936,Matthew Golden,WR,GB,WR,,BUF,10,0,0,16.7,3.0,0,0,0,-1
+4,4701936,Matthew Golden,WR,GB,WR,,BUF,10,0,0,16.7,13.8,0,0,0,-1
 4,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NE,29,0,1,9.7,10.0,0,0,0,-1
 4,4683062,Xavier Worthy,WR,KC,BE,,CIN,13,0,1,6.0,0,0,0,0,-1
 4,-16007,Broncos D/ST,D/ST,DEN,D/ST,NORMAL,NYJ,21,0,1,5.7,3.0,0,0,0,-1
@@ -146,17 +146,17 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4241463,Jerry Jeudy,WR,CLE,BE,,ATL,25,0,1,6.1,3.5,0,0,0,-1
 12,4428718,Tre Tucker,WR,LV,BE,,LAC,17,0,1,8.3,19.7,0,0,0,-1
 12,3917232,Tyler Bass,K,BUF,K,,GB,5,0,0,10.1,1.0,0,0,0,-1
-12,4373678,Khalil Shakir,WR,BUF,RB/WR/TE,,GB,18,0,0,10.2,2.6,0,0,0,-1
+12,4373678,Khalil Shakir,WR,BUF,RB/WR/TE,,GB,18,0,0,10.2,16.1,0,0,0,-1
 12,4429084,Anthony Richardson Sr.,QB,IND,QB,,PHI,27,0,1,16.5,26.5,0,0,0,-1
 12,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,PIT,20,0,0,6.8,0,0,0,0,-1
 12,4682745,Jaylen Wright,RB,MIA,RB,,CHI,17,0,1,11.9,14.7,0,0,0,-1
-6,4379399,James Cook III,RB,BUF,RB,,GB,29,0,0,17.5,11.3,0,0,0,-1
+6,4379399,James Cook III,RB,BUF,RB,,GB,29,0,0,17.5,11.7,0,0,0,-1
 6,4047646,A.J. Brown,WR,NE,IR,IR,MIN,3,0,1,0,0,0,0,0,-1
 6,4595348,Malik Nabers,WR,NYG,WR,,SEA,2,0,1,13.8,13.6,0,0,0,-1
 6,4696981,Cam Skattebo,RB,NYG,BE,,SEA,7,0,1,8.5,6.2,0,0,0,-1
 6,4431611,Caleb Williams,QB,CHI,QB,,MIA,16,0,1,18.9,16.9,0,0,0,-1
 6,15847,Travis Kelce,TE,KC,TE,,CIN,20,0,1,10.9,23.0,0,0,0,-1
-6,4385690,Dalton Kincaid,TE,BUF,BE,,GB,3,0,0,7.5,1.6,0,0,0,-1
+6,4385690,Dalton Kincaid,TE,BUF,BE,,GB,3,0,0,7.5,4.0,0,0,0,-1
 6,-16017,Patriots D/ST,D/ST,NE,BE,NORMAL,MIN,23,0,1,3.8,11.0,0,0,0,-1
 6,15818,Keenan Allen,WR,SF,RB/WR/TE,,LA,4,0,1,8.4,5.9,0,0,0,-1
 6,-16012,Chiefs D/ST,D/ST,KC,BE,NORMAL,CIN,6,0,1,5.3,4.0,0,0,0,-1
@@ -165,7 +165,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4432773,Brian Thomas Jr.,WR,JAX,BE,,PIT,11,0,0,5.9,0,0,0,0,-1
 6,4870653,KC Concepcion,WR,CLE,WR,,ATL,25,0,1,12.0,16.9,0,0,0,-1
 6,4430737,Kyren Williams,RB,LA,RB,,SF,6,0,1,12.2,3.5,0,0,0,-1
-6,-16002,Bills D/ST,D/ST,BUF,D/ST,NORMAL,GB,13,0,0,5.7,6.0,0,0,0,-1
+6,-16002,Bills D/ST,D/ST,BUF,D/ST,NORMAL,GB,13,0,0,5.7,2.0,0,0,0,-1
 6,5081335,Drew Stevens,K,WAS,K,,HOU,20,0,1,9.8,10.0,0,0,0,-1
 2,3117251,Christian McCaffrey,RB,SF,RB,,LA,2,0,1,18.7,13.6,0,0,0,-1
 2,4426502,Drake London,WR,ATL,RB/WR/TE,,CLE,9,0,1,13.4,26.6,0,0,0,-1
