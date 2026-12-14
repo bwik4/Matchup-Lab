@@ -11,7 +11,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4432710,TreVeyon Henderson,RB,NE,FA,IR,MIN,5,0,1,0,0,5.6,0,33.8,39.21
 ,3912547,Sam Darnold,QB,SEA,FA,,NYG,29,0,1,12.9,29.4,14.3,12.1,143.0,38.81
 ,-16033,Ravens D/ST,D/ST,BAL,FA,,TB,25,0,1,5.4,12.0,5.0,1.5,65.0,38.38
-,-16009,Packers D/ST,D/ST,GB,FA,,BUF,6,0,0,3.9,0,6.9,1.4,83.0,34.77
+,-16009,Packers D/ST,D/ST,GB,FA,,BUF,6,0,0,3.9,12.0,7.3,1.4,95.0,34.77
 ,3116165,Chris Godwin Jr.,WR,TB,FA,OUT,BAL,21,0,1,0,0,6.4,7.5,76.5,33.16
 ,4360078,Alec Pierce,WR,IND,FA,IR,PHI,31,0,1,0,0,6.1,0,12.2,33.11
 ,4360689,Tyler Shough,QB,NO,FA,OUT,CAR,11,0,1,0,0,16.6,0,183.1,33.07
@@ -67,7 +67,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428850,Dontayvion Wicks,WR,PHI,FA,IR,IND,19,0,1,0,0,8.9,0,53.4,7.93
 ,4363538,Chad Ryland,K,ARI,FA,,,,1,1,0,0,8.8,8.1,114.0,7.86
 ,2573401,Tyler Higbee,TE,LA,FA,,SF,15,0,1,6.9,6.7,6.5,6.4,83.8,7.8
-,4869461,Trey Smack,K,GB,FA,,BUF,15,0,0,9.0,0,8.2,9.1,99.0,7.7
+,4869461,Trey Smack,K,GB,FA,,BUF,15,0,0,9.0,0,7.6,9.1,99.0,7.7
 ,-16006,Cowboys D/ST,D/ST,DAL,FA,,,,1,1,0,0,1.5,1.2,19.0,7.05
 ,4831959,Eli Raridon,TE,NE,FA,,MIN,8,0,1,6.8,0,6.3,6.9,76.1,6.94
 ,4715355,Darius Cooper,WR,PHI,FA,,IND,19,0,1,8.5,2.2,6.3,8.2,82.5,6.84
@@ -120,7 +120,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3051876,Evan Engram,TE,DEN,FA,,NYJ,22,0,1,5.3,3.7,4.8,5.3,63.1,2.4
 ,4426386,Roschon Johnson,RB,CHI,FA,,MIA,28,0,1,1.6,0,2.7,0.7,31.9,2.38
 ,4430871,Sean Tucker,RB,TB,FA,,BAL,11,0,1,1.3,2.4,2.2,1.3,24.3,2.29
-,4429501,Ray Davis,RB,BUF,FA,,GB,29,0,0,1.9,0,1.2,2.0,14.7,2.26
+,4429501,Ray Davis,RB,BUF,FA,,GB,29,0,0,1.9,0,1.1,2.0,14.7,2.26
 ,4372780,Tommy Tremble,TE,CAR,FA,,NO,25,0,1,7.4,25.7,8.0,6.2,103.7,2.16
 ,3886598,Jauan Jennings,WR,None,FA,,,,1,1,0,0,2.3,0,18.4,2.06
 ,4361409,Jahan Dotson,WR,ATL,FA,,CLE,9,0,1,6.9,1.7,6.8,7.5,74.3,2.0
