@@ -10,7 +10,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11616,,Jacob Cowing,SF,WR,SWR,9,Active,Out
 9504,,Kayshon Boutte,HOU,WR,RWR,6,Active,Out
 12507,,Omarion Hampton,LAC,RB,RB,1,Active,
-11439,,Jaleel McLaughlin,LAC,RB,RB,5,Active,Out
+11439,,Jaleel McLaughlin,LAC,RB,RB,6,Active,Out
 13302,,Adam Randall,BAL,RB,RB,5,Active,Out
 11629,,Devontez Walker,BAL,WR,RWR,3,Active,Questionable
 13295,,Behren Morton,NE,QB,QB,4,Active,
@@ -66,7 +66,7 @@ NE,,New England Patriots,NE,DEF,,,,
 12374,,Brenden Bates,JAX,TE,,,Active,
 13554,,CJ Williams,JAX,WR,RWR,8,Active,Out
 13270,,CJ Daniels,LA,WR,LWR,2,Active,
-11647,,Kimani Vidal,LAC,RB,RB,6,Active,Out
+11647,,Kimani Vidal,LAC,RB,RB,7,Active,Out
 13273,,Josh Cuevas,BAL,TE,TE,3,Active,
 13282,,Jack Endries,CIN,TE,TE,3,Active,
 7608,,Khalil Herbert,ATL,RB,RB,2,Active,
@@ -167,7 +167,7 @@ SEA,,Seattle Seahawks,SEA,DEF,,,,
 13658,,Brady Boyd,MIA,WR,,,Active,
 8177,,Grant Calcaterra,PHI,TE,TE,3,Active,
 8125,,Calvin Austin III,NYG,WR,,8,Inactive,IR
-7746,,Austin Trammell,JAX,WR,SWR,5,Active,
+7746,,Austin Trammell,JAX,WR,,,Active,
 7587,,Dyami Brown,WAS,WR,RWR,6,Active,Out
 13422,,Jaren Kanak,TEN,TE,TE,6,Inactive,IR
 LV,,Las Vegas Raiders,LV,DEF,,,,
@@ -245,7 +245,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 5973, 00-0035249,Josh Oliver,MIN,TE,TE,3,Inactive,IR
 8408,,Jordan Mason,MIN,RB,RB,1,Active,
 12884,,Quincy Skinner Jr.,GB,WR,,,Active,
-13603,,Gregory Desrosiers Jr.,LAC,RB,RB,9,Active,
+13603,,Gregory Desrosiers Jr.,LAC,RB,RB,3,Active,
 11650,,Luke McCaffrey,WAS,WR,PR,7,Inactive,IR
 4195,00-0033787,Jake Elliott,PHI,K,K,1,Active,
 13296,,Caleb Douglas,MIA,WR,RWR,1,Active,Questionable
