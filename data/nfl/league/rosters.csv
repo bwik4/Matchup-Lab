@@ -52,8 +52,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4361579,Javonte Williams,RB,DAL,RB,QUESTIONABLE,LA,6,0,0,15.5,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,,CHI,12,0,0,13.0,0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,BUF,15,0,0,12.3,0,0,0,0,-1
-8,12483,Matthew Stafford,QB,LA,QB,,DAL,30,0,0,15.6,0,0,0,0,-1
-8,3912547,Sam Darnold,QB,SEA,BE,,PHI,27,0,0,15.1,0,0,0,0,-1
+8,12483,Matthew Stafford,QB,LA,BE,,DAL,30,0,0,15.6,0,0,0,0,-1
+8,3912547,Sam Darnold,QB,SEA,QB,,PHI,27,0,0,15.1,0,0,0,0,-1
 8,3117256,Dalton Schultz,TE,HOU,BE,,JAX,1,0,0,6.0,0,0,0,0,-1
 8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,NO,25,0,0,7.9,0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,LAC,32,0,0,8.9,0,0,0,0,-1
