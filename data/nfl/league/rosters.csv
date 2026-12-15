@@ -30,8 +30,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,5081335,Drew Stevens,K,WAS,K,,ATL,8,0,0,10.8,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,LV,27,0,0,11.7,0,0,0,0,-1
 2,4682745,Jaylen Wright,RB,MIA,BE,,GB,28,0,0,4.2,0,0,0,0,-1
-2,4360516,Tyrone Tracy Jr.,RB,NYG,IR,,CLE,10,0,0,6.6,0,0,0,0,-1
-2,2576336,Ameer Abdullah,RB,JAX,BE,,HOU,13,0,0,0.0,0,0,0,0,-1
+2,4360516,Tyrone Tracy Jr.,RB,NYG,BE,,CLE,10,0,0,6.6,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,TEN,21,0,0,19.6,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,NE,29,0,0,9.6,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,PIT,10,0,0,13.9,0,0,0,0,-1

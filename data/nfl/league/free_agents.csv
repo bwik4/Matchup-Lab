@@ -33,6 +33,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,0,5.5,0,6.1,5.4,78.9,12.07
 ,4429084,Anthony Richardson Sr.,QB,IND,FA,,TEN,32,0,0,19.9,0,9.0,15.8,44.8,11.83
 ,4258620,Andre Szmyt,K,CLE,FA,,NYG,10,0,0,9.4,0,9.0,9.3,117.0,11.33
+,2576336,Ameer Abdullah,RB,JAX,FA,,HOU,13,0,0,0.0,0,2.2,0.0,28.4,9.55
 ,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,9.16
 ,8439,Aaron Rodgers,QB,None,FA,,,,1,1,0,0,14.9,0,148.7,8.52
 ,2573401,Tyler Higbee,TE,LA,FA,,DAL,11,0,0,8.3,0,6.5,6.9,83.8,7.79
@@ -248,4 +249,3 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2983509,Dare Ogunbowale,RB,None,FA,,,,1,1,0,0,0.6,0,3.8,0.07
 ,4240631,DeeJay Dallas,RB,MIN,FA,,DET,16,0,0,1.0,0,1.2,0.9,16.1,0.07
 ,4241983,Cody White,WR,MIN,FA,,DET,22,0,0,3.4,0,3.3,3.4,42.4,0.07
-,4691889,Greg Desrosiers Jr.,RB,LAC,FA,,SF,5,0,0,0,0,0.9,0,3.7,0.07
