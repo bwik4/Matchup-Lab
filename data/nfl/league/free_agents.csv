@@ -156,7 +156,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685350,Trevor Etienne,RB,CAR,FA,,NO,26,0,1,0.1,0,1.2,0.1,10.5,0.23
 ,4362887,Justin Fields,QB,KC,FA,,CIN,19,0,1,0,0,-0.6,0,-2.3,0.22
 ,4565185,Tai Felton,WR,MIN,FA,,NE,29,0,1,3.4,0,2.5,2.2,33.2,0.22
-,5081508,Eli Heidenreich,RB,PIT,FA,,JAX,1,0,0,0,0,0,0,0,0.21
+,5081508,Eli Heidenreich,RB,PIT,FA,OUT,JAX,1,0,0,0,0,0,0,0,0.21
 ,4685522,Ty Simpson,QB,LA,FA,,SF,15,0,1,0,0,0,0,0,0.21
 ,4036131,Noah Fant,TE,NO,FA,,CAR,14,0,1,4.8,0,4.7,5.2,56.4,0.21
 ,4698597,Barion Brown,WR,NO,FA,OUT,CAR,26,0,1,0,0,1.3,0.1,14.4,0.21
@@ -189,13 +189,13 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4035537,Kene Nwangwu,RB,NYJ,FA,,DEN,20,0,1,0.1,0,0,0.2,0,0.14
 ,4429148,Theo Johnson,TE,NYG,FA,,SEA,7,0,1,0,0,2.5,0,19.8,0.14
 ,4241372,Hollywood Brown,WR,None,FA,,,,1,1,0,0,3.1,0,12.5,0.14
-,4714771,Drew Allar,QB,PIT,FA,,JAX,10,0,0,0,0,0,0,0,0.14
+,4714771,Drew Allar,QB,PIT,FA,OUT,JAX,10,0,0,0,0,0,0,0,0.14
 ,3049899,Younghoe Koo,K,None,FA,,,,1,1,0,0,0,0,0,0.14
 ,4678006,Elijah Arroyo,TE,SEA,FA,IR,NYG,19,0,1,0,0,0.5,0,2.7,0.13
 ,3917914,Olamide Zaccheaus,WR,ATL,FA,,CLE,9,0,1,1.9,0,1.0,0.9,12.3,0.13
 ,11394,Josh Johnson,QB,ARI,FA,,,,1,1,0,0,3.3,0,9.8,0.13
 ,4429202,Israel Abanikanda,RB,DAL,FA,,,,1,1,0,0,2.0,0,2.0,0.13
-,5081338,Kaden Wetjen,WR,PIT,FA,,JAX,28,0,0,0,0,0,0,0,0.12
+,5081338,Kaden Wetjen,WR,PIT,FA,OUT,JAX,28,0,0,0,0,0,0,0,0.12
 ,4037235,Greg Dortch,WR,BUF,FA,,GB,18,0,1,0.1,0,0.1,0.1,0.7,0.12
 ,3051392,Ezekiel Elliott,RB,None,FA,,,,1,1,0,0,0,0,0,0.12
 ,3948283,Stephen Carlson,TE,CHI,FA,OUT,MIA,24,0,1,5.9,0,1.3,5.2,8.0,0.12

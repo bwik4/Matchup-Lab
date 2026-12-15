@@ -118,7 +118,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4429160,De'Von Achane,RB,MIA,IR,IR,CHI,17,0,1,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,BE,,CLE,9,0,1,13.4,26.6,0,0,0,-1
 9,4723086,Colston Loveland,TE,CHI,TE,OUT,MIA,24,0,1,0,0,0,0,0,-1
-9,4882093,Bhayshul Tuten,RB,JAX,RB,QUESTIONABLE,PIT,14,0,0,12.3,0,0,0,0,-1
+9,4882093,Bhayshul Tuten,RB,JAX,RB,,PIT,14,0,0,12.3,0,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,BE,OUT,PIT,11,0,0,0,0,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,LA,7,0,1,20.0,19.5,0,0,0,-1
 9,4683062,Xavier Worthy,WR,KC,WR,,CIN,13,0,1,6.0,0,0,0,0,-1
@@ -188,11 +188,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4696981,Cam Skattebo,RB,NYG,BE,,SEA,7,0,1,8.5,6.2,0,0,0,-1
 6,4431299,Rome Odunze,WR,CHI,WR,,MIA,7,0,1,13.1,10.3,0,0,0,-1
 6,4430027,Sam LaPorta,TE,DET,TE,,TEN,13,0,1,12.4,5.8,0,0,0,-1
-6,4038815,Rico Dowdle,RB,PIT,RB,QUESTIONABLE,JAX,1,0,0,7.1,0,0,0,0,-1
+6,4038815,Rico Dowdle,RB,PIT,RB,,JAX,1,0,0,7.1,0,0,0,0,-1
 6,3046779,Jared Goff,QB,DET,QB,,TEN,32,0,1,22.1,25.8,0,0,0,-1
 6,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NE,29,0,1,9.7,10.0,0,0,0,-1
 6,4430834,Jalen McMillan,WR,TB,IR,,BAL,21,0,1,6.9,11.2,0,0,0,-1
-6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,PIT,14,0,0,0,0,0,0,0,-1
+6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,OUT,PIT,14,0,0,0,0,0,0,0,-1
 6,4432577,C.J. Stroud,QB,HOU,BE,,WAS,25,0,1,18.9,13.3,0,0,0,-1
 6,4686612,Tre' Harris,WR,LAC,BE,OUT,LV,22,0,1,0,0,0,0,0,-1
 6,4427095,DeMario Douglas,WR,NE,BE,,MIN,3,0,1,8.3,8.1,0,0,0,-1
