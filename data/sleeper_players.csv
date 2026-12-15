@@ -248,7 +248,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 11650,,Luke McCaffrey,WAS,WR,PR,7,Inactive,IR
 4195,00-0033787,Jake Elliott,PHI,K,K,1,Active,
 13296,,Caleb Douglas,MIA,WR,RWR,1,Active,Questionable
-7021,,Rico Dowdle,PIT,RB,RB,2,Active,Questionable
+7021,,Rico Dowdle,PIT,RB,RB,2,Active,
 11895,,Mason Tipton,NO,WR,LWR,7,Active,PUP
 11630,,Roman Wilson,PIT,WR,SWR,4,Active,
 7083,,Tyler Huntley,BAL,QB,QB,3,Inactive,IR
@@ -302,7 +302,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 12482,,Savion Williams,GB,WR,SWR,3,Active,
 8088,,Kalif Jackson,MIA,TE,,,Active,
 11384,,Owen Wright,LV,RB,,,Active,
-13423,,Eli Heidenreich,PIT,RB,RB,5,Active,
+13423,,Eli Heidenreich,PIT,RB,RB,5,Active,Out
 11959,,Bryce Oliver,HOU,WR,,,Active,
 13424,,Seth McGowan,IND,RB,RB,4,Active,Out
 8253,,Deven Thompkins,LV,WR,,,Active,
@@ -840,8 +840,8 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 4314,00-0033246,Johnny Mundt,PHI,TE,TE,4,Active,
 7527,,Mac Jones,SF,QB,QB,2,Active,Questionable
 13350,,Joe Fagnano,BAL,QB,QB,6,Active,
-13491,,Kaden Wetjen,PIT,WR,SWR,6,Active,
-13289,,Drew Allar,PIT,QB,QB,3,Active,
+13491,,Kaden Wetjen,PIT,WR,SWR,6,Active,Out
+13289,,Drew Allar,PIT,QB,QB,3,Active,Out
 11604,,Brock Bowers,LV,TE,TE,1,Active,
 12826,,Ulysses Bentley IV,CLE,RB,,,Active,
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
