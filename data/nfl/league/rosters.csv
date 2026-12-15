@@ -87,12 +87,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4241478,DeVonta Smith,WR,PHI,WR,,IND,19,0,1,17.9,0,0,0,0,-1
 14,3040151,George Kittle,TE,SF,RB/WR/TE,,LA,4,0,1,13.4,11.0,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,NYJ,5,0,1,6.6,5.5,0,0,0,-1
-14,4360310,Trevor Lawrence,QB,JAX,QB,,PIT,4,0,0,15.4,0,0,0,0,-1
+14,4360310,Trevor Lawrence,QB,JAX,QB,,PIT,4,0,0,15.4,-3.6,0,0,0,-1
 14,4432773,Brian Thomas Jr.,WR,JAX,BE,,PIT,11,0,0,5.9,0,0,0,0,-1
 14,4428557,Tyjae Spears,RB,TEN,BE,IR,DET,16,0,1,0,0,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,NO,12,0,1,11.2,17.0,0,0,0,-1
 14,4241474,Brian Robinson Jr.,RB,ATL,IR,IR,CLE,8,0,1,0,0,0,0,0,-1
-14,-16030,Jaguars D/ST,D/ST,JAX,BE,NORMAL,PIT,20,0,0,6.8,0,0,0,0,-1
+14,-16030,Jaguars D/ST,D/ST,JAX,BE,NORMAL,PIT,20,0,0,6.8,11.0,0,0,0,-1
 14,4428718,Tre Tucker,WR,LV,BE,,LAC,17,0,1,8.3,19.7,0,0,0,-1
 14,4360635,Chig Okonkwo,TE,WAS,TE,,HOU,6,0,1,8.4,4.2,0,0,0,-1
 14,2977187,Cooper Kupp,WR,SEA,BE,,NYG,15,0,1,5.0,7.2,0,0,0,-1
@@ -118,7 +118,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4429160,De'Von Achane,RB,MIA,IR,IR,CHI,17,0,1,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,BE,,CLE,9,0,1,13.4,26.6,0,0,0,-1
 9,4723086,Colston Loveland,TE,CHI,TE,OUT,MIA,24,0,1,0,0,0,0,0,-1
-9,4882093,Bhayshul Tuten,RB,JAX,RB,,PIT,14,0,0,12.3,0,0,0,0,-1
+9,4882093,Bhayshul Tuten,RB,JAX,RB,,PIT,14,0,0,12.3,1.1,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,BE,OUT,PIT,11,0,0,0,0,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,LA,7,0,1,20.0,19.5,0,0,0,-1
 9,4683062,Xavier Worthy,WR,KC,WR,,CIN,13,0,1,6.0,0,0,0,0,-1
@@ -172,7 +172,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4431459,Tyler Warren,TE,IND,TE,,PHI,5,0,1,8.9,6.4,0,0,0,-1
 12,3915511,Joe Burrow,QB,CIN,QB,,KC,3,0,1,18.6,14.7,0,0,0,-1
 12,4047365,Josh Jacobs,RB,GB,BE,,BUF,19,0,1,15.6,18.1,0,0,0,-1
-12,3916433,Jakobi Meyers,WR,JAX,BE,,PIT,11,0,0,12.5,0,0,0,0,-1
+12,3916433,Jakobi Meyers,WR,JAX,BE,,PIT,11,0,0,12.5,1.8,0,0,0,-1
 12,4688813,Josh Downs,WR,KC,WR,,CIN,13,0,1,10.9,3.7,0,0,0,-1
 12,4870653,KC Concepcion,WR,CLE,WR,,ATL,25,0,1,12.0,16.9,0,0,0,-1
 12,5081397,Dylan Sampson,RB,CLE,RB,,ATL,31,0,1,13.4,16.1,0,0,0,-1
@@ -253,7 +253,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 3,4569618,Garrett Wilson,WR,NYJ,WR,,DEN,6,0,1,13.0,9.6,0,0,0,-1
 3,4427366,Breece Hall,RB,NYJ,RB,,DEN,20,0,1,12.6,8.6,0,0,0,-1
 3,4432708,Marvin Harrison Jr.,WR,HOU,WR,,WAS,20,0,1,9.5,8.8,0,0,0,-1
-3,4569987,Jaylen Warren,RB,PIT,RB/WR/TE,,JAX,1,0,0,12.9,0,0,0,0,-1
+3,4569987,Jaylen Warren,RB,PIT,RB/WR/TE,,JAX,1,0,0,12.9,0.6,0,0,0,-1
 3,4038941,Justin Herbert,QB,LAC,QB,,LV,26,0,1,14.6,32.6,0,0,0,-1
 3,15847,Travis Kelce,TE,KC,TE,,CIN,20,0,1,10.9,23.0,0,0,0,-1
 3,3917315,Kyler Murray,QB,MIN,BE,,NE,18,0,1,0,0,0,0,0,-1
