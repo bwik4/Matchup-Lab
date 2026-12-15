@@ -9,7 +9,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4361411,Pat Freiermuth,TE,PIT,FA,,JAX,1,0,1,6.6,9.2,9.4,7.6,122.6,38.03
 ,3116165,Chris Godwin Jr.,WR,TB,FA,OUT,BAL,21,0,1,0,0,6.4,10.9,76.5,33.13
 ,3055899,Harrison Butker,K,KC,FA,,CIN,17,0,1,0,0,7.2,0,79.0,32.25
-,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.7
+,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.69
 ,4034949,Eddy Pineiro,K,SF,FA,,LA,23,0,1,6.9,11.0,6.8,8.2,89.0,30.37
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,DET,23,0,1,0,0,9.0,0,81.3,29.99
 ,4433970,J.J. McCarthy,QB,NYG,FA,,SEA,2,0,1,12.6,12.1,11.6,16.3,104.1,27.35
