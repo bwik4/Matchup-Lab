@@ -6,10 +6,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4870795,Makai Lemon,WR,PHI,FA,,IND,19,0,1,7.8,8.7,8.1,7.7,104.9,43.58
 ,4697815,Rachaad White,RB,WAS,FA,,HOU,12,0,1,2.2,3.5,6.8,3.2,82.0,40.66
 ,4685512,Jadarian Price,RB,SEA,FA,IR,NYG,13,0,1,0,0,5.9,0,47.3,40.2
-,4361411,Pat Freiermuth,TE,PIT,FA,,JAX,1,0,0,6.6,0,9.4,7.6,113.4,38.02
+,4361411,Pat Freiermuth,TE,PIT,FA,,JAX,1,0,0,6.6,0,9.4,7.6,113.4,38.03
 ,3116165,Chris Godwin Jr.,WR,TB,FA,OUT,BAL,21,0,1,0,0,6.4,10.9,76.5,33.13
 ,3055899,Harrison Butker,K,KC,FA,,CIN,17,0,1,0,0,7.2,0,79.0,32.25
-,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.71
+,4360761,Michael Wilson,WR,ARI,FA,IR,,,1,1,0,0,13.4,0,120.7,30.7
 ,4034949,Eddy Pineiro,K,SF,FA,,LA,23,0,1,6.9,11.0,6.8,8.2,89.0,30.37
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,DET,23,0,1,0,0,9.0,0,81.3,29.99
 ,4433970,J.J. McCarthy,QB,NYG,FA,,SEA,2,0,1,12.6,12.1,11.6,16.3,104.1,27.35
@@ -39,7 +39,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2573401,Tyler Higbee,TE,LA,FA,,SF,15,0,1,6.9,6.7,6.5,6.7,83.8,7.78
 ,4831959,Eli Raridon,TE,NE,FA,,MIN,8,0,1,6.8,0,6.3,6.5,76.1,6.92
 ,4367209,Greg Dulcich,TE,MIA,FA,,CHI,9,0,1,7.0,7.4,6.6,6.9,85.4,6.43
-,4699354,Harrison Wallace III,WR,ARI,FA,,,,1,1,0,0,7.8,8.9,38.9,6.2
+,4699354,Harrison Wallace III,WR,ARI,FA,,,,1,1,0,0,7.8,8.9,38.9,6.21
 ,3050478,Jake Elliott,K,PHI,FA,,IND,26,0,1,7.6,0,6.3,5.1,82.0,5.81
 ,4360423,Michael Penix Jr.,QB,ATL,FA,IR,CLE,8,0,1,0,0,11.5,0,115.3,5.61
 ,4429013,Tank Bigsby,RB,PHI,FA,,IND,23,0,1,3.5,0.5,3.5,1.5,17.6,5.31
@@ -52,14 +52,14 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685504,Sam Roush,TE,CHI,FA,,MIA,24,0,1,5.4,3.8,1.9,2.7,25.4,4.67
 ,3925357,Calvin Ridley,WR,TEN,FA,,DET,23,0,1,6.4,0,2.9,3.7,34.8,4.17
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,TB,14,0,1,6.7,11.0,4.2,3.1,38.0,3.76
-,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.61
+,3116407,Mason Rudolph,QB,PIT,FA,,JAX,10,0,0,10.9,0,3.0,15.3,24.4,3.62
 ,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,MIN,1,0,1,14.4,2.8,7.0,15.1,48.6,3.45
 ,4431492,Roman Wilson,WR,PIT,FA,,JAX,28,0,0,2.4,0,7.6,2.8,60.9,3.43
 ,5220680,Ted Hurst III,WR,TB,FA,,BAL,21,0,1,8.3,25.5,7.3,8.0,95.2,3.39
 ,4429022,Kayshon Boutte,WR,HOU,FA,OUT,WAS,20,0,1,0,0,7.5,4.2,74.9,3.29
 ,4819231,Kaleb Johnson,RB,GB,FA,,BUF,19,0,1,0.8,0,3.0,0.6,32.8,2.91
 ,3924327,Drew Lock,QB,SEA,FA,IR,NYG,29,0,1,0,0,10.4,0,62.4,2.9
-,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.83
+,3116385,Joe Mixon,RB,None,FA,,,,1,1,0,0,0,0,0,2.82
 ,-16018,Saints D/ST,D/ST,NO,FA,,CAR,14,0,1,3.5,-8.0,3.1,1.1,40.0,2.81
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,WAS,20,0,1,0,0,9.5,0,66.7,2.76
 ,4368003,Andrei Iosivas,WR,CIN,FA,,KC,1,0,1,5.2,0,3.9,3.0,19.5,2.71
@@ -100,7 +100,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685246,Kaytron Allen,RB,MIA,FA,,CHI,17,0,1,6.8,7.5,1.7,0.8,20.8,0.97
 ,4569923,Andy Borregales,K,NE,FA,,MIN,2,0,1,7.0,13.0,7.2,7.3,94.0,0.97
 ,3895856,Christian Kirk,WR,SF,FA,IR,LA,4,0,1,0,0,0,0,0,0.95
-,4241555,Elijah Mitchell,RB,None,FA,,,,1,1,0,0,6.6,0,19.7,0.92
+,4241555,Elijah Mitchell,RB,None,FA,,,,1,1,0,0,6.6,0,19.7,0.91
 ,4433971,Kyle McCord,QB,MIA,FA,,CHI,17,0,1,10.6,18.1,10.9,0,54.4,0.88
 ,4249836,Pierre Strong Jr.,RB,None,FA,,,,1,1,0,0,4.4,0,22.0,0.88
 ,2576980,Marcus Mariota,QB,WAS,FA,,HOU,14,0,1,0,0,10.7,0,53.7,0.81
@@ -138,8 +138,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4258595,Cole Kmet,TE,CHI,FA,IR,MIA,24,0,1,0,0,3.5,0,24.7,0.32
 ,4367567,Julius Chestnut,RB,TEN,FA,,DET,16,0,1,0.1,0,0,0.1,0,0.31
 ,4241479,Tua Tagovailoa,QB,None,FA,,,,1,1,0,0,-0.3,0,-0.6,0.3
+,4911851,LeQuint Allen Jr.,RB,JAX,FA,,PIT,14,0,0,1.3,0,0.6,1.4,7.0,0.29
 ,4596602,Brashard Smith,RB,KC,FA,IR,CIN,10,0,1,0,0,0.3,0,1.4,0.28
-,4911851,LeQuint Allen Jr.,RB,JAX,FA,,PIT,14,0,0,1.3,0,0.6,1.4,7.0,0.28
 ,4569371,Isaiah Williams,WR,NYJ,FA,,DEN,6,0,1,1.0,0,4.2,0.5,51.0,0.28
 ,4429676,Tyler Goodson,RB,DAL,FA,IR,,,1,1,0,0,3.2,0,22.6,0.28
 ,4249417,Jalen Tolbert,WR,MIA,FA,,CHI,8,0,1,3.7,9.6,3.6,4.8,32.4,0.27
