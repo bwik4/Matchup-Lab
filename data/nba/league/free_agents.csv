@@ -104,7 +104,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4594326,Kris Murray,MEM,PF,,ACTIVE,
 ,4397020,Luguentz Dort,ATL,SG/SF,,ACTIVE,
 ,5107968,Ja'Kobi Gillespie,SA,PG,,ACTIVE,
-,4683774,Bronny James,LAL,PG/SG,,OUT,
+,4683774,Bronny James,LAL,PG/SG,,DAY_TO_DAY,
 ,2528210,Tim Hardaway Jr.,MIA,SG/SF,,ACTIVE,
 ,3133626,Kenrich Williams,OKC,SF,,ACTIVE,
 ,5081727,Sidy Cissoko,POR,SG,,ACTIVE,
