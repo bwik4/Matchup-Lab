@@ -96,7 +96,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4684793,Kyle Filipowski,UTAH,PF/C,,ACTIVE,
 ,3032979,Dennis Schroder,CHA,PG,,ACTIVE,
 ,3934673,Donte DiVincenzo,MIN,PG/SG,,OUT,
-,5279133,Joan Beringer,MIN,C,,ACTIVE,
+,5279133,Joan Beringer,MIN,C,,DAY_TO_DAY,
 ,4898371,Maxime Raynaud,SAC,C,,ACTIVE,
 ,4065804,Sam Hauser,BOS,SF/PF,,ACTIVE,
 ,4594326,Kris Murray,MEM,PF,,ACTIVE,
