@@ -73,7 +73,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,2991662,Mack Hollins,WR,NE,BE,,KC,1,0,0,7.8,0,0,0,0,-1
 1,14880,Kirk Cousins,QB,MIN,BE,,DET,31,0,0,14.4,0,0,0,0,-1
 1,3045523,Kendrick Bourne,WR,ARI,IR,IR,NYJ,6,0,0,0,0,0,0,0,-1
-1,4360248,Kyle Pitts Sr.,TE,ATL,TE,,WAS,31,0,0,7.8,0,0,0,0,-1
+1,4360248,Kyle Pitts Sr.,TE,ATL,TE,QUESTIONABLE,WAS,31,0,0,7.8,0,0,0,0,-1
 1,4430968,Kimani Vidal,RB,LAC,BE,DOUBTFUL,SF,5,0,0,4.6,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,ARI,16,0,0,8.8,0,0,0,0,-1
 1,17372,Chris Boswell,K,PIT,K,,BAL,27,0,0,9.9,0,0,0,0,-1
