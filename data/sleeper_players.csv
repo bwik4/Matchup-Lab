@@ -8,7 +8,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
 13600,,Tyren Montgomery,TEN,WR,,,Active,
 11616,,Jacob Cowing,SF,WR,SWR,9,Active,
-9504,,Kayshon Boutte,HOU,WR,LWR,6,Active,Questionable
+9504,,Kayshon Boutte,HOU,WR,LWR,6,Active,
 12507,,Omarion Hampton,LAC,RB,RB,1,Active,
 11439,,Jaleel McLaughlin,LAC,RB,RB,6,Active,
 13302,,Adam Randall,BAL,RB,RB,5,Active,
@@ -187,7 +187,7 @@ LV,,Las Vegas Raiders,LV,DEF,,,,
 8414,,Britain Covey,PHI,WR,SWR,5,Active,
 8523,,Nick Muse,ATL,TE,TE,4,Active,
 9501,,DeMario Douglas,NE,WR,SWR,3,Active,
-8180,,Jalen Nailor,LV,WR,LWR,3,Active,
+8180,,Jalen Nailor,LV,WR,LWR,3,Active,Questionable
 1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,
 12519,,Luther Burden III,CHI,WR,RWR,2,Active,
 9486,,Dontayvion Wicks,PHI,WR,RWR,6,Inactive,IR
@@ -441,7 +441,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 12511,,Will Howard,PIT,QB,QB,2,Active,
 8002,,Shane Buechele,IND,QB,QB,2,Active,
 8207,,Tyler Goodson,DAL,RB,RB,4,Inactive,IR
-12490,,Bhayshul Tuten,JAX,RB,RB,1,Active,
+12490,,Bhayshul Tuten,JAX,RB,RB,1,Active,Questionable
 1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,
 12457,,Jaydon Blue,NO,RB,,,Active,
 7039,,Cody White,MIN,WR,SWR,4,Active,
@@ -622,7 +622,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 4454,00-0033307,Kendrick Bourne,ARI,WR,,7,Inactive,IR
 12498,,Mason Taylor,NYJ,TE,TE,1,Active,
 12481,,Cam Skattebo,NYG,RB,RB,1,Active,
-10218,,Xavier Hutchinson,HOU,WR,SWR,3,Active,
+10218,,Xavier Hutchinson,HOU,WR,SWR,3,Active,Questionable
 6154, 00-0035359,David Sills V,TB,WR,,,Active,
 6931,,DeeJay Dallas,MIN,RB,RB,3,Active,
 11623,,Jordan Whittington,LA,WR,KR,9,Inactive,IR
@@ -806,7 +806,7 @@ CIN,,Cincinnati Bengals,CIN,DEF,,,,
 13075,,Myles Price,MIN,WR,SWR,9,Active,Questionable
 DEN,,Denver Broncos,DEN,DEF,,,,
 11433,,Nate Adkins,DEN,TE,TE,3,Active,
-9502,,Tank Dell,HOU,WR,RWR,4,Active,
+9502,,Tank Dell,HOU,WR,RWR,4,Active,Questionable
 2307,00-0032268,Marcus Mariota,WAS,QB,QB,2,Active,
 11539,,Jake Bates,DET,K,K,1,Active,
 1466,00-0030506,Travis Kelce,KC,TE,TE,1,Active,
@@ -847,7 +847,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 13350,,Joe Fagnano,BAL,QB,QB,6,Active,
 13491,,Kaden Wetjen,PIT,WR,SWR,11,Active,
 13289,,Drew Allar,PIT,QB,QB,3,Active,
-11604,,Brock Bowers,LV,TE,TE,1,Active,
+11604,,Brock Bowers,LV,TE,TE,1,Active,Questionable
 12826,,Ulysses Bentley IV,CLE,RB,,,Active,
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
 6588, 00-0035544,Tom Kennedy,DET,WR,,7,Inactive,IR
