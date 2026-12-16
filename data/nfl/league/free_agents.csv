@@ -58,7 +58,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3116407,Mason Rudolph,QB,PIT,FA,,BAL,25,0,0,13.8,0,3.6,14.3,32.2,3.48
 ,4808766,Mason Taylor,TE,NYJ,FA,,ARI,29,0,0,7.2,0,6.8,6.8,74.6,3.34
 ,-16018,Saints D/ST,D/ST,NO,FA,,TB,27,0,0,4.8,0,3.1,1.2,40.0,3.23
-,4429022,Kayshon Boutte,WR,HOU,FA,QUESTIONABLE,JAX,23,0,0,2.9,0,7.5,4.3,74.9,3.21
+,4429022,Kayshon Boutte,WR,HOU,FA,,JAX,23,0,0,2.9,0,7.5,4.3,74.9,3.21
 ,4431492,Roman Wilson,WR,PIT,FA,,BAL,26,0,0,2.1,0,7.1,2.1,63.9,3.2
 ,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,KC,3,0,0,11.9,0,7.0,20.0,48.6,2.93
 ,3924327,Drew Lock,QB,SEA,FA,IR,PHI,27,0,0,0,0,10.4,0,62.4,2.8
