@@ -165,7 +165,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4360797,Tutu Atwell,WR,LA,BE,,DAL,30,0,0,4.6,0,0,0,0,-1
 6,-16028,Commanders D/ST,D/ST,WAS,D/ST,NORMAL,ATL,29,0,0,6.9,0,0,0,0,-1
 16,4262921,Justin Jefferson,WR,MIN,WR,,DET,22,0,0,20.3,0,0,0,0,-1
-16,4432665,Brock Bowers,TE,LV,TE,,DEN,28,0,0,13.4,0,0,0,0,-1
+16,4432665,Brock Bowers,TE,LV,TE,QUESTIONABLE,DEN,28,0,0,13.4,0,0,0,0,-1
 16,3916387,Lamar Jackson,QB,BAL,IR,IR,PIT,4,0,0,0,0,0,0,0,-1
 16,4596448,Bucky Irving,RB,TB,BE,QUESTIONABLE,NO,30,0,0,0,0,0,0,0,-1
 16,2976212,Stefon Diggs,WR,WAS,WR,,ATL,21,0,0,11.1,0,0,0,0,-1
@@ -197,7 +197,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,3915411,Ty Johnson,RB,BUF,BE,,CHI,18,0,0,5.9,0,0,0,0,-1
 5,4430871,Sean Tucker,RB,TB,BE,,NO,30,0,0,14.2,0,0,0,0,-1
 5,4434153,Tyson Bagent,QB,CHI,BE,,BUF,10,0,0,0,0,0,0,0,-1
-12,4241389,CeeDee Lamb,WR,DAL,BE,QUESTIONABLE,LA,4,0,0,20.4,0,0,0,0,-1
+12,4241389,CeeDee Lamb,WR,DAL,BE,,LA,4,0,0,20.4,0,0,0,0,-1
 12,4870808,Jeremiyah Love,RB,ARI,IR,IR,NYJ,24,0,0,11.0,0,0,0,0,-1
 12,4239993,Tee Higgins,WR,CIN,RB/WR/TE,,CAR,28,0,0,15.0,0,0,0,0,-1
 12,4431459,Tyler Warren,TE,IND,TE,,TEN,12,0,0,10.2,0,0,0,0,-1

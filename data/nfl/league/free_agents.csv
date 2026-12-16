@@ -130,7 +130,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4596472,Jalon Daniels,QB,TB,FA,,NO,24,0,0,0,0,7.0,0,35.0,0.41
 ,4613202,Kyle Williams,WR,NE,FA,,KC,1,0,0,0,0,3.2,0,38.0,0.41
 ,16002,Kyle Juszczyk,RB,SF,FA,,LAC,26,0,0,2.9,0,3.4,2.8,40.4,0.41
-,4427278,Xavier Gipson,WR,NYG,FA,,CLE,8,0,0,1.6,0,6.0,1.7,23.8,0.41
+,4427278,Xavier Gipson,WR,NYG,FA,QUESTIONABLE,CLE,8,0,0,1.6,0,6.0,1.7,23.8,0.41
 ,4035671,Tyler Huntley,QB,BAL,FA,IR,PIT,4,0,0,0,0,9.1,0,54.7,0.4
 ,4243371,Riley Patterson,K,BAL,FA,,PIT,25,0,0,0,0,6.2,0,56.0,0.39
 ,4429684,Anthony Gould,WR,IND,FA,,TEN,32,0,0,8.1,0,3.3,7.2,32.7,0.39
