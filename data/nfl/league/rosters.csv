@@ -235,7 +235,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4595348,Malik Nabers,WR,NYG,WR,,CLE,8,0,0,13.7,0,0,0,0,-1
 11,4569173,Rhamondre Stevenson,RB,NE,RB,,KC,7,0,0,13.5,0,0,0,0,-1
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,NO,30,0,0,0,0,0,0,0,-1
-11,3121023,Dallas Goedert,TE,PHI,BE,DOUBTFUL,SEA,10,0,0,6.9,0,0,0,0,-1
+11,3121023,Dallas Goedert,TE,PHI,BE,QUESTIONABLE,SEA,10,0,0,6.9,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,DET,16,0,0,9.0,0,0,0,0,-1
 11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LAC,17,0,0,14.3,0,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,MIA,16,0,0,20.3,0,0,0,0,-1
