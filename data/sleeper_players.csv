@@ -510,7 +510,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13275,,Ty Simpson,LA,QB,QB,3,Active,
 12969,,Lan Larison,NE,RB,RB,3,Active,
 8423,,Brittain Brown,CHI,RB,RB,6,Inactive,IR
-11653,,Charlie Smyth,NO,K,K,1,Active,
+11653,,Charlie Smyth,NO,K,K,1,Active,Questionable
 8183,,Brock Purdy,SF,QB,QB,1,Active,
 13320,,Zachariah Branch,ATL,WR,SWR,3,Active,
 12541,,Dont'e Thornton Jr.,LV,WR,LWR,7,Active,
@@ -534,7 +534,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13413,,Cyrus Allen,KC,WR,SWR,4,Active,
 12829,,Coleman Owen,GB,WR,,,Active,
 12773,,DJ Uiagalelei,LAC,QB,QB,4,Active,
-12718,,Konata Mumpfield,LA,WR,SWR,1,Active,
+12718,,Konata Mumpfield,LA,WR,SWR,1,Active,Questionable
 9481,,Luke Musgrave,GB,TE,TE,4,Active,PUP
 13419,,Jaydn Ott,KC,RB,RB,3,Active,
 12939,,Anthony Tyus III,CAR,RB,RB,4,Active,
@@ -607,7 +607,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 13297,,Reggie Virgil,ARI,WR,RWR,3,Active,
 7075,,Charlie Woerner,ATL,TE,TE,3,Active,
 12502,,Gunnar Helm,TEN,TE,TE,1,Active,
-7571,,Rashod Bateman,BAL,WR,LWR,8,Active,Questionable
+7571,,Rashod Bateman,BAL,WR,LWR,8,Active,
 13577,,Dallen Bentley,DEN,TE,TE,6,Active,
 13357,,Lance Mason,NE,TE,,,Active,
 8924,,Thomas Odukoya,KC,TE,,,Active,
@@ -724,8 +724,8 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 6039, 00-0035537,Ty Johnson,BUF,RB,RB,2,Active,
 6803,,Brandon Aiyuk,WAS,WR,,,Active,
 12544,,LeQuint Allen Jr.,JAX,RB,RB,4,Active,
-9997,,Zay Flowers,BAL,WR,SWR,1,Active,
-8172,,Greg Dulcich,MIA,TE,TE,1,Active,
+9997,,Zay Flowers,BAL,WR,SWR,1,Active,Questionable
+8172,,Greg Dulcich,MIA,TE,TE,1,Active,Questionable
 12506,,Harold Fannin Jr.,CLE,TE,TE,1,Active,Questionable
 13870,,Quentin Moore,WAS,TE,,,Active,
 11421,,Ryan Miller,NE,WR,,,Active,
@@ -839,11 +839,11 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 13435,,Joe Royer,CLE,TE,TE,5,Active,PUP
 7865,,Brandon Smith,PIT,WR,,,Active,
 13580,,Carsen Ryan,CLE,TE,TE,3,Active,
-5850, 00-0035700,Josh Jacobs,GB,RB,RB,1,Active,
+5850, 00-0035700,Josh Jacobs,GB,RB,RB,1,Active,Questionable
 9753,,Zach Charbonnet,SEA,RB,RB,1,Active,
 12267,,Qadir Ismail,CHI,TE,TE,5,Active,
 4314,00-0033246,Johnny Mundt,PHI,TE,TE,4,Active,
-7527,,Mac Jones,SF,QB,QB,2,Active,Questionable
+7527,,Mac Jones,SF,QB,QB,2,Active,
 13350,,Joe Fagnano,BAL,QB,QB,6,Active,
 13491,,Kaden Wetjen,PIT,WR,SWR,11,Active,
 13289,,Drew Allar,PIT,QB,QB,3,Active,
