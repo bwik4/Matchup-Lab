@@ -1,5 +1,4 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
-,4437244,Jalen Green,NO,SG/SF,,ACTIVE,
 ,3908845,John Collins,DET,PF/C,,ACTIVE,
 ,4432848,Jaime Jaquez Jr.,MIL,SG/SF,,OUT,
 ,3978,DeMar DeRozan,DEN,SF/PF,,ACTIVE,
@@ -28,6 +27,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,5175643,Egor Demin,BKN,PG/SG,,ACTIVE,
 ,4397424,Neemias Queta,BOS,C,,ACTIVE,
 ,6589,Draymond Green,GS,PF/C,,DAY_TO_DAY,
+,4683678,Scoot Henderson,POR,PG/SG,,ACTIVE,
 ,3138196,Cameron Johnson,DEN,SF/PF,,ACTIVE,
 ,3133603,Kelly Oubre Jr.,IND,SG/SF,,ACTIVE,
 ,5101761,Mikel Brown Jr.,BKN,PG,,ACTIVE,
