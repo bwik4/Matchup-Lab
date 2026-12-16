@@ -1,9 +1,9 @@
 season=2027
 season_label=2026-27
-through_date=2026-12-14
+through_date=2026-12-15
 d1_teams=366
 dvp_season=2027
 calibration=1.14
 lg_eff=107.01
-lg_tempo=69.14
-built_at=2026-12-16T06:45:13+00:00
+lg_tempo=69.13
+built_at=2026-12-16T21:53:39+00:00
