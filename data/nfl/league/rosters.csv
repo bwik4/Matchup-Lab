@@ -249,7 +249,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4682648,Malachi Fields,WR,NYG,BE,,CLE,8,0,0,8.4,0,0,0,0,-1
 4,4685382,Omarion Hampton,RB,LAC,RB,,SF,5,0,0,11.0,0,0,0,0,-1
 4,4047646,A.J. Brown,WR,NE,BE,IR,KC,1,0,0,0,0,0,0,0,-1
-4,4259545,D'Andre Swift,RB,CHI,RB,QUESTIONABLE,BUF,22,0,0,14.2,0,0,0,0,-1
+4,4259545,D'Andre Swift,RB,CHI,RB,,BUF,22,0,0,14.2,0,0,0,0,-1
 4,4431452,Drake Maye,QB,NE,BE,OUT,KC,3,0,0,0,0,0,0,0,-1
 4,4360078,Alec Pierce,WR,IND,IR,IR,TEN,32,0,0,0,0,0,0,0,-1
 4,4568490,RJ Harvey,RB,DEN,RB/WR/TE,,LV,25,0,0,12.1,0,0,0,0,-1
