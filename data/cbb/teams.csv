@@ -136,6 +136,7 @@ id,team,name,nick,color,color2,conf,d1
 2862,COCU,Colorado Christian Cougars,Colorado Christian,#000000,#888888,,0
 2141,COE,Coe Kohawks,Coe,#881922,#c8934a,,0
 232,COFC,Charleston Cougars,Charleston,#7a2531,#9e8959,10,1
+134253,COFO,Ozarks (MO) Bobcats,Ozarks (MO),#555555,#888888,,0
 3189,COGA,Coastal Georgia Mariner,Coastal Georgia,#555555,#888888,,0
 2144,COLC,Colorado College Tigers,Colorado College,#000000,#888888,,0
 2142,COLG,Colgate Raiders,Colgate,#821019,#ffffff,22,1
@@ -773,7 +774,6 @@ id,team,name,nick,color,color2,conf,d1
 249,UNT,North Texas Mean Green,North Texas,#068f33,#ffffff,62,1
 126794,UNTD,UNT Dallas Trailblazers,UNT Dallas,#555555,#888888,,0
 237,UNTN,Union (TN) Bulldogs,Union (TN),#762334,#000000,,0
-3109,UOFO,Ozarks (AR) Eagles,Ozarks (AR),#555555,#888888,,0
 354,UOO,Olivet Comets,Olivet,#000000,#888888,,0
 2908,UPST,South Carolina Upstate Spartans,South Carolina Upstate,#008545,#000000,6,1
 227,URI,Rhode Island Rams,Rhode Island,#091f3f,#5ab3e8,3,1
