@@ -49,7 +49,7 @@ NE,,New England Patriots,NE,DEF,,,,
 11145,,Tanner Brown,NO,K,,,Active,
 13418,,Robert Henry Jr.,WAS,RB,RB,5,Active,
 12542,,Efton Chism III,NE,WR,SWR,4,Active,
-8136,,Rachaad White,WAS,RB,RB,3,Active,
+8136,,Rachaad White,WAS,RB,RB,3,Active,Questionable
 11610,,Malik Washington,MIA,WR,,6,Inactive,IR
 4943,00-0034869,Sam Darnold,SEA,QB,QB,1,Active,
 10228,,Charlie Jones,NYG,WR,,9,Active,Out
@@ -257,7 +257,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 8137,,George Pickens,DAL,WR,RWR,2,Active,
 8135,,Treylon Burks,WAS,WR,RWR,2,Active,
 7694,,Tommy Tremble,CAR,TE,TE,1,Active,
-9484,,Tucker Kraft,GB,TE,TE,3,Active,Out
+9484,,Tucker Kraft,GB,TE,TE,3,Inactive,IR
 10215,,Jake Haener,NYG,QB,,,Active,
 11597,,Theo Johnson,NYG,TE,TE,4,Active,
 11576,,Braelon Allen,NYJ,RB,RB,2,Active,
@@ -350,7 +350,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 13110,,Zach Horton,LA,TE,,,Active,
 12036,,Ian Wheeler,LAC,RB,,,Active,
 5119,00-0034794,Jason Sanders,NYJ,K,K,1,Active,
-5967, 00-0035261,Tony Pollard,TEN,RB,RB,1,Active,
+5967, 00-0035261,Tony Pollard,TEN,RB,RB,1,Active,Questionable
 8076,,Michael Bandy,DEN,WR,,,Active,
 12756,,Stephen Gosnell,BUF,WR,,,Active,
 12048,,George Holani,SEA,RB,RB,6,Inactive,IR
@@ -726,7 +726,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 12544,,LeQuint Allen Jr.,JAX,RB,RB,4,Active,
 9997,,Zay Flowers,BAL,WR,SWR,1,Active,
 8172,,Greg Dulcich,MIA,TE,TE,1,Active,
-12506,,Harold Fannin Jr.,CLE,TE,TE,1,Active,
+12506,,Harold Fannin Jr.,CLE,TE,TE,1,Active,Questionable
 13870,,Quentin Moore,WAS,TE,,,Active,
 11421,,Ryan Miller,NE,WR,,,Active,
 7050,,Josiah Deguara,SF,TE,,,Active,
