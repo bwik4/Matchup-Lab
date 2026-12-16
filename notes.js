@@ -56,7 +56,7 @@ document.head.append(h('style', null, `
   .nt-i { display: flex; width: 100%; align-items: center; gap: 9px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: .9rem; color: var(--fg); text-align: left; cursor: pointer; } .nt-i:hover { background: var(--item); } .nt-i small { margin-left: auto; color: var(--muted); white-space: nowrap; }
   .nt-h { display: flex; align-items: center; gap: 9px; margin: 10px 0; } .nt-h b { font-size: 1.08rem; } .nt-h small { display: block; color: var(--muted); } .nt-h .nt-b { margin-left: auto; white-space: nowrap; }
   .nt-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; } .nt-tabs button { font: inherit; font-size: .87rem; border: 0; background: none; color: var(--muted); padding: 8px 9px; cursor: pointer; border-bottom: 2px solid transparent; } .nt-tabs button[aria-pressed=true] { color: var(--fg); font-weight: 700; border-color: var(--fg); }
-  .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; }
+  .nt-lk h4 { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: .9rem; } .nt-lk h4 .seg button { padding: 3px 11px; font-size: .8rem; font-weight: 600; }
   .nt-r { display: flex; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--line); font-size: .87rem; cursor: grab; } .nt-r:hover { background: var(--item); } .nt-r > span:first-of-type { flex: 1; min-width: 0; } .nt-r > b { text-align: right; }
   .nt-win { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; } .nt-win small { color: var(--muted); } .nt-win .seg button { padding: 3px 11px; font-size: .8rem; }
   .nt-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } .nt-2 > .nt-r { min-width: 0; } .nt-2 > .nt-r > span:first-of-type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -682,21 +682,55 @@ function ntLine(sp, pos, r) {
   let o = pos === 'RB' ? `${n('carries')} for ${n('rushing_yards')} yds${n('receptions') || n('targets') ? `, ${rec} rec yds` : ''}` : `${rec} yds${n('carries') >= 2 ? `, ${n('carries')} for ${n('rushing_yards')} rush yds` : ''}`;
   return td ? `${o} & ${td} TD` : o;
 }
+// This Season / This + Last (NT.seas) and Just Him / RB1 + RB2 (NT.pair), like the player page. Both stay set from player to player.
+NT.seas = tStore.get('ml-notes-seas', 'cur'); NT.pair = false;
+const ntCanPair = (pos) => pos !== 'QB' && pos !== 'K';
+// every player's game rows grouped by team-game and position, to add the team's top two together
+const NT_TG = {};
+function ntTeamGame(sp) {
+  const src = sp === 'nfl' ? DATA.logs : SPX[sp]().logs || [];
+  if (NT_TG[sp] && NT_TG[sp].src === src) return NT_TG[sp].m;
+  const m = new Map();
+  src.forEach((r) => { if (/^\s*team$/i.test(String(r.player || ''))) return; const k = ntTgKey(sp, r, r.position); if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
+  NT_TG[sp] = { src, m }; return m;
+}
+const ntTgKey = (sp, r, pos) => `${r.season}|${sp === 'nfl' ? r.week : r.game_id || r.date}|${r.team}|${pos}`;
+const NT_SKIP = new Set(['player_id', 'season', 'week', 'date', 'game_id', 'home', 'depth', 'starter', 'gkey', 'opp_rank', 'ypc']);
+// his row for that game with his team's #1 + #2 at his position added together (depth chart in the NFL, else that game's volume)
+function ntPairRow(sp, r, pos) {
+  const vk = isBB(sp) ? 'min' : NT_VOL[pos] || 'min', vol = (x) => Number(x[vk]) || 0;
+  const team = (ntTeamGame(sp).get(ntTgKey(sp, r, pos)) || []).slice().sort((a, b) => {
+    const da = Number(a.depth) || 99, db = Number(b.depth) || 99; return sp === 'nfl' && da !== db ? da - db : vol(b) - vol(a); });
+  const top = team.slice(0, 2); if (!top.length) return { ...r, who: '', solo: true };
+  const o = { ...r }, keys = new Set(); top.forEach((x) => Object.keys(x).forEach((k) => { if (!NT_SKIP.has(k) && typeof x[k] === 'number') keys.add(k); }));
+  keys.forEach((k) => { const vs = top.map((x) => x[k]).filter((v) => v != null && v !== ''); o[k] = !vs.length ? null : /^long/.test(k) ? Math.max(...vs) : Math.round(vs.reduce((t, v) => t + Number(v), 0) * 10) / 10; });
+  if (r.targets == null || r.targets === '' || top.some((x) => x.targets == null || x.targets === '')) o.targets = null;
+  if (top.some((x) => x.fga == null || x.fga === '')) o.fga = null;
+  if (o.fp_ppr != null && top.some((x) => x.fp_ppr == null)) o.fp_ppr = null;
+  const last = (n) => String(n).trim().replace(/ (Jr\.?|Sr\.?|II|III|IV|V)$/, '').split(' ').pop();
+  o.who = top.map((x) => last(x.player)).join(' + '); o.solo = top.length < 2; return o;
+}
 function ntPlayer(sp, pid) {
   const U = tUni(sp), p = U.byPid.get(String(pid)); if (!p) return [h('p', { class: 'empty' }, 'No games for this player this season.')];
   const me = { pid: p.pid, name: p.name, team: p.team, pos: p.pos }, g = NT.look.g, opp = g && (g.home_team === p.team ? g.away_team : g.away_team === p.team ? g.home_team : null) || (U.next.get(p.team) || {}).opp;
   const st = [...(isBB(sp) ? [['min', 'Minutes']] : []), ...tStats(sp, p.pos).filter(([k]) => ntF() || vFant(k))], ij = injOf(sp, p.team, p.name), ijT = ij && [ij.label || cap(ij.status), ij.detail].filter(Boolean).join(', '), all = sp === 'nfl' ? (IDX.logs.get(p.pid) || []) : SPX[sp]().byPid.get(p.pid) || SPX[sp]().byPid.get(Number(p.pid)) || p.logs;
-  const ord = (r) => (isBB(sp) ? String(r.date) : r.season * 100 + r.week), logs = all.slice().sort((a, b) => (ord(a) < ord(b) ? 1 : -1)), shown = NT.look.all ? logs : logs.filter((r) => r.season === U.season).slice(0, 8);
+  const both = NT.seas === 'both', ord = (r) => (isBB(sp) ? String(r.date) : r.season * 100 + r.week);
+  const win = all.filter((r) => r.season === U.season || (both && r.season === U.season - 1)).sort((a, b) => (ord(a) < ord(b) ? -1 : 1)); // oldest first
+  const logs = win.slice().reverse(), shown = NT.look.all ? logs : logs.slice(0, both ? 12 : 8);
+  const pair = ntCanPair(p.pos) && NT.pair, ps = `${p.pos}1 + ${p.pos}2`;
   const sel = h('div', { class: 'nt-sel' });
   const drawSel = () => { const k = NT.sel.size; sel.hidden = !k; tRC(sel, !k ? null : [h('button', { type: 'button', class: 'nt-b pri', onclick: () => { ntAdd([...NT.sel.values()]); NT.sel.clear(); ntLook(); } }, `Add ${k} To Notes`), h('button', { type: 'button', class: 'nt-b', onclick: () => { const t = [...NT.sel.values()].map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => vToast('Copied')).catch(() => vToast('Copy is blocked in this browser')); } }, 'Copy')]); };
   drawSel();
+  const sfx = both ? ' (This + Last)' : '';
   return [g ? h('button', { type: 'button', class: 'nt-back', onclick: () => ntGo({ g, tab: NT.look.tab }) }, `‹ ${g.away_team} @ ${g.home_team}`) : null,
     h('div', { class: 'nt-h' }, badge(p.team), h('span', null, h('b', null, p.name), h('small', null, `${p.pos}, ${TI(p.team).nick || p.team}`)), h('button', { type: 'button', class: 'nt-b', onclick: () => ntAddHead(h('h3', { 'data-pid': me.pid, 'data-t': me.team }, h('b', null, `${me.name} (${me.pos})`), ' '), 3, () => ntPlayerHead(me)) }, '+ Player')),
+    h('div', { class: 'nt-win' }, vSeg([['cur', 'This Season'], ['both', 'This + Last']], NT.seas, (v) => { NT.seas = v; tStore.set('ml-notes-seas', v); NT.look.all = false; NT.sel.clear(); ntLook(); }, 'Seasons')),
     ij ? ntItem({ ...me, l: 'Injury', v: ijT }, 'Injury', ijT) : null,
-    h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(p.logs, k), b = mean(p.logs.slice(-5).map((r) => tVal(r, k) || 0)); if (a == null) return null; return ntItem({ ...me, l: ntStat(sp, k), v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
+    h('h4', null, 'Per Game'), st.map(([k]) => { const a = tAvg(win, k), b = tAvg(win, k, 5); if (a == null) return null; return ntItem({ ...me, l: `${ntStat(sp, k)}${sfx}`, v: `${show(a)}/g, L5 ${show(b)}` }, ntStat(sp, k), [show(a), h('small', null, `  L5 ${show(b)}`)]); }),
     opp ? [h('h4', null, badge(opp, 'sm'), `${TI(opp).nick || opp} vs ${p.pos}s`, (() => { const x = ntGrade(sp, opp, p.pos); if (x) x.style.marginLeft = 'auto'; return x; })()),
       h('div', { class: 'nt-win' }, h('small', null, 'Defense stats'), tDvWinSeg(() => ntLook())), ntVsRows(sp, opp, p.pos, st, me)] : null,
-    ntGlTable(sp, p, me, U, shown, ord, drawSel), logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null,
+    ntGlTable(sp, p, me, U, pair ? shown.map((r) => ntPairRow(sp, r, p.pos)) : shown, ord, drawSel, pair, both),
+    logs.length > shown.length ? h('button', { type: 'button', class: 'nt-back', onclick: () => { NT.look.all = true; ntLook(); } }, `All ${logs.length} Games`) : null,
     ntVsDef(sp, p, opp), opp ? [h('h4', null, badge(opp, 'sm'), `Thresholds vs ${TI(opp).nick || opp}`), ntHits(sp, opp)] : null, ntRos(sp, p, me, st), sel];
 }
 function ntGlCols(sp, pos) {
@@ -704,7 +738,7 @@ function ntGlCols(sp, pos) {
   return isBB(sp) ? [['Min', (r) => Math.round(n(r, 'min'))], ...(sp === 'nba' ? [['FG', (r) => `${n(r, 'fgm')}/${n(r, 'fga')}`]] : []), ['Pts', (r) => n(r, 'pts')], ['Reb', (r) => n(r, 'reb')], ['Ast', (r) => n(r, 'ast')], ['3PM', (r) => n(r, 'fg3m')]]
     : pos === 'QB' ? [['C/Att', (r) => `${n(r, 'completions')}/${n(r, 'attempts')}`], ['Yds', (r) => n(r, 'passing_yards')], ['TD', (r) => n(r, 'passing_tds')], ['INT', (r) => n(r, 'passing_interceptions')], ['Rush', (r) => n(r, 'rushing_yards')]]
     : pos === 'RB' ? [['Car', (r) => n(r, 'carries')], ['Rush', (r) => n(r, 'rushing_yards')], ['Rec', (r) => n(r, 'receptions')], ['Rec Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]]
-    : [['Tgt', (r) => n(r, 'targets')], ['Rec', (r) => n(r, 'receptions')], ['Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]];
+    : [...(sp === 'nfl' ? [['Tgt', (r) => n(r, 'targets')]] : []), ['Rec', (r) => n(r, 'receptions')], ['Yds', (r) => n(r, 'receiving_yards')], ['TD', (r) => n(r, 'rushing_tds') + n(r, 'receiving_tds')]];
 }
 // what the opponent allows to his position, in the notes format: carries for rush yds, catches / targets for rec yds
 // (basketball: pts, reb, ast on one line), then the other stats, Rush + Rec Yds, and TDs last
@@ -800,18 +834,22 @@ function ntVsDef(sp, p, opp) {
 // thresholds vs a defense (shared with team pages), + drops a summary line into the notes
 const ntHits = (sp, team) => vHitsBox(sp, team, (l, v) => ntAdd([{ l, v }]), () => ntLook());
 // game log as a normal table (like the player page): tick rows to add several, + adds one, rows drag into notes
-function ntGlTable(sp, p, me, U, shown, ord, drawSel) {
-  if (!shown.length) return null;
-  const pos = p.pos, cols = ntGlCols(sp, pos);
+function ntGlTable(sp, p, me, U, shown, ord, drawSel, pair, both) {
+  const pos = p.pos, cols = ntGlCols(sp, pos), canPair = ntCanPair(pos), ps = `${pos}1 + ${pos}2`;
   if (ntF()) { const fk = isBB(sp) ? 'fpts' : 'fp_ppr'; cols.push(['FPts', (r) => show(tVal(r, fk))]); }
   const mainK = T_MAIN[pos];
-  return [h('h4', null, 'Game Log'), h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
-    h('thead', null, h('tr', null, h('th', null, ''), h('th', { class: 'l' }, isBB(sp) ? 'Date' : 'Wk'), h('th', { class: 'l' }, 'Opp'), h('th', null, 'Rk'), cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
+  const head = h('h4', null, 'Game Log', canPair ? (() => { const x = vSeg([[false, 'Just Him'], [true, ps]], !!pair, (v) => { NT.pair = v; NT.sel.clear(); ntLook(); }, 'Game log players'); x.style.marginLeft = 'auto'; return x; })() : null);
+  if (!shown.length) return [head, h('p', { class: 'empty' }, 'No games yet.')];
+  return [head, h('div', { class: 'tblwrap nt-gl' }, h('table', { class: 'dvp' },
+    h('thead', null, h('tr', null, h('th', null, ''), h('th', { class: 'l' }, isBB(sp) ? 'Date' : 'Wk'), h('th', { class: 'l' }, 'Opp'), pair ? h('th', { class: 'l' }, ps) : null, h('th', null, 'Rk'), cols.map(([l]) => h('th', null, l)), h('th', null, ''))),
     h('tbody', null, shown.map((r) => {
-      const key = `${ord(r)}|${r.opp}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', it = { ...me, key, l: `${isBB(sp) ? `${ntDay(sp, r)} ` : ''}vs ${r.opp}${old}`, v: ntLine(sp, pos, r) }, d = tDv(sp, r.opp, pos, mainK);
+      const key = `${ord(r)}|${r.opp}${pair ? '|p' : ''}`, old = r.season !== U.season && !isBB(sp) ? ` '${String(r.season).slice(2)}` : '', oldBB = r.season !== U.season && isBB(sp) ? ` '${String(r.season - 1).slice(2)}` : '';
+      const who = pair ? ` ${ps}${r.who ? ` (${r.who}${r.solo ? ', only one' : ''})` : ''}` : '';
+      const it = { ...me, key, l: `${isBB(sp) ? `${ntDay(sp, r)}${oldBB} ` : ''}vs ${r.opp}${old}${who}`, v: ntLine(sp, pos, r) }, d = r.season === U.season ? tDv(sp, r.opp, pos, mainK) : null;
       const cb = h('input', { type: 'checkbox', 'aria-label': `Select ${it.l}`, onchange: (e) => { if (e.target.checked) NT.sel.set(key, it); else NT.sel.delete(key); drawSel(); } }); cb.checked = NT.sel.has(key);
       return h('tr', { draggable: 'true', ondragstart: (e) => { const s2 = NT.sel.has(key) ? [...NT.sel.values()] : [it]; NT.drag = s2; e.dataTransfer.setData('text/plain', s2.map((x) => `${ntTxt(x, true)} ${x.v}`).join('\n')); e.dataTransfer.effectAllowed = 'copyMove'; }, ondragend: () => { NT.drag = null; ntMark(null); } },
-        h('td', null, cb), h('td', { class: 'l' }, isBB(sp) ? ntDay(sp, r) : `${r.week}${old}`), h('td', { class: 'l' }, r.home === 0 ? '@ ' : r.home === 1 ? 'vs ' : '', r.opp),
+        h('td', null, cb), h('td', { class: 'l' }, isBB(sp) ? `${ntDay(sp, r)}${oldBB}` : `${r.week}${old}`), h('td', { class: 'l' }, r.home === 0 ? '@ ' : r.home === 1 ? 'vs ' : '', r.opp),
+        pair ? h('td', { class: 'l nt-pn', title: r.who || '' }, r.who ? `${r.who}${r.solo ? ' (only one)' : ''}` : '—') : null,
         h('td', null, d ? vRk(d.rank, d.n) : '—'), cols.map(([, f]) => h('td', null, f(r))),
         h('td', null, h('button', { type: 'button', class: 'nt-p', 'aria-label': `Add ${it.l} to notes`, onclick: () => ntAdd([it]) }, '+')));
     }))))];
