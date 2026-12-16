@@ -113,7 +113,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 11,3936299,Jamal Murray,DEN,PG,PG,ACTIVE,
 11,6450,Kawhi Leonard,TOR,SF/PF,IR,OUT,
 11,4433136,Walker Kessler,LAL,C,C,ACTIVE,
-11,5037871,Dylan Harper,SA,PG/SG,SG,DAY_TO_DAY,
+11,5037871,Dylan Harper,SA,PG/SG,SG,OUT,
 11,4397002,Ayo Dosunmu,MIN,PG/SG,UT,ACTIVE,
 11,4432639,Jabari Smith Jr.,HOU,PF/C,UT,ACTIVE,
 11,5174563,Kyshawn George,WSH,SG/SF,F,ACTIVE,
