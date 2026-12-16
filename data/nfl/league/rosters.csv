@@ -76,7 +76,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4360248,Kyle Pitts Sr.,TE,ATL,TE,QUESTIONABLE,WAS,31,0,0,7.8,0,0,0,0,-1
 1,4430968,Kimani Vidal,RB,LAC,BE,OUT,SF,5,0,0,4.6,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,ARI,16,0,0,8.8,0,0,0,0,-1
-1,17372,Chris Boswell,K,PIT,K,,BAL,27,0,0,9.9,0,0,0,0,-1
+1,17372,Chris Boswell,K,PIT,K,QUESTIONABLE,BAL,27,0,0,9.9,0,0,0,0,-1
 1,4360438,Brandon Aiyuk,WR,None,BE,,,,1,1,6.4,0,0,0,0,-1
 1,4040761,Devin Singletary,RB,NYG,BE,,CLE,10,0,0,0,0,0,0,0,-1
 1,-16013,Raiders D/ST,D/ST,LV,D/ST,NORMAL,DEN,14,0,0,3.4,0,0,0,0,-1
@@ -100,7 +100,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4429160,De'Von Achane,RB,MIA,IR,IR,GB,28,0,0,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,BE,,WAS,24,0,0,15.2,0,0,0,0,-1
 9,4723086,Colston Loveland,TE,CHI,TE,OUT,BUF,17,0,0,0,0,0,0,0,-1
-9,4882093,Bhayshul Tuten,RB,JAX,RB,,HOU,13,0,0,15.2,0,0,0,0,-1
+9,4882093,Bhayshul Tuten,RB,JAX,RB,QUESTIONABLE,HOU,13,0,0,15.2,0,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,BE,QUESTIONABLE,HOU,18,0,0,14.7,0,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,LAC,15,0,0,23.0,0,0,0,0,-1
 9,4683062,Xavier Worthy,WR,KC,WR,,NE,29,0,0,5.3,0,0,0,0,-1

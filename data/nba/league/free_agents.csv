@@ -54,7 +54,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,3064482,Bobby Portis,MIA,PF/C,,ACTIVE,
 ,4066262,Malik Monk,SAC,PG/SG,,ACTIVE,
 ,4396909,Aaron Nesmith,IND,SG/SF,,ACTIVE,
-,4066436,De'Anthony Melton,GS,PG/SG,,ACTIVE,
+,4066436,De'Anthony Melton,GS,PG/SG,,DAY_TO_DAY,
 ,5061589,Yves Missi,NO,C,,ACTIVE,
 ,4684272,Ja'Kobe Walter,TOR,SG,,ACTIVE,
 ,5041951,Meleek Thomas,CLE,SG,,ACTIVE,
