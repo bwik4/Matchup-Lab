@@ -126,7 +126,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,-16034,Texans D/ST,D/ST,HOU,D/ST,NORMAL,JAX,5,0,0,4.8,0,0,0,0,-1
 15,4570037,Terrance Ferguson,TE,LA,IR,IR,DAL,11,0,0,0,0,0,0,0,-1
 15,2576925,Darren Waller,TE,CAR,TE,QUESTIONABLE,CIN,23,0,0,7.1,0,0,0,0,-1
-15,4715355,Darius Cooper,WR,PHI,BE,,SEA,2,0,0,7.3,0,0,0,0,-1
+15,4715355,Darius Cooper,WR,PHI,BE,QUESTIONABLE,SEA,2,0,0,7.3,0,0,0,0,-1
 15,-16006,Cowboys D/ST,D/ST,DAL,BE,NORMAL,LA,10,0,0,3.4,0,0,0,0,-1
 15,4599739,Kendre Miller,RB,DAL,BE,,LA,6,0,0,2.5,0,0,0,0,-1
 15,5082424,Dominic Zvada,K,NYG,K,,CLE,12,0,0,8.7,0,0,0,0,-1
