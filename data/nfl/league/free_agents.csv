@@ -98,7 +98,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4869961,Chris Bell,WR,MIA,FA,,GB,25,0,0,6.9,0,4.4,7.0,52.4,1.02
 ,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,CLE,8,0,0,5.7,0,3.8,8.5,49.1,1.02
 ,3043116,Demarcus Robinson,WR,SF,FA,,LAC,17,0,0,0.7,0,3.9,0.7,27.2,1.02
-,3123076,David Njoku,TE,LAC,FA,QUESTIONABLE,SF,18,0,0,5.7,0,4.3,7.4,30.0,1.01
+,3123076,David Njoku,TE,LAC,FA,,SF,18,0,0,5.7,0,4.3,7.4,30.0,1.01
 ,4595342,Oronde Gadsden,TE,LAC,FA,,SF,18,0,0,2.1,0,4.2,2.0,54.4,0.98
 ,4569923,Andy Borregales,K,NE,FA,,KC,17,0,0,6.5,0,7.2,7.3,94.0,0.98
 ,3895856,Christian Kirk,WR,SF,FA,IR,LAC,17,0,0,0,0,0,0,0,0.94
