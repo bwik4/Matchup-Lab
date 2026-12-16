@@ -130,7 +130,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,-16006,Cowboys D/ST,D/ST,DAL,BE,NORMAL,LA,10,0,0,3.4,0,0,0,0,-1
 15,4599739,Kendre Miller,RB,DAL,BE,,LA,6,0,0,2.5,0,0,0,0,-1
 15,5082424,Dominic Zvada,K,NYG,K,,CLE,12,0,0,8.7,0,0,0,0,-1
-15,4032473,Rashid Shaheed,WR,SEA,BE,,PHI,31,0,0,6.3,0,0,0,0,-1
+15,4032473,Rashid Shaheed,WR,SEA,BE,QUESTIONABLE,PHI,31,0,0,6.3,0,0,0,0,-1
 7,3043078,Derrick Henry,RB,BAL,RB,,PIT,15,0,0,13.4,0,0,0,0,-1
 7,4361307,Trey McBride,TE,ARI,BE,,NYJ,22,0,0,15.2,0,0,0,0,-1
 7,16800,Davante Adams,WR,LA,IR,IR,DAL,30,0,0,0,0,0,0,0,-1
