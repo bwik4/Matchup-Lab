@@ -188,7 +188,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,BAL,26,0,0,3.9,0,0,0,0,-1
 5,4431611,Caleb Williams,QB,CHI,QB,,BUF,10,0,0,16.8,0,0,0,0,-1
 5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,,BUF,22,0,0,9.6,0,0,0,0,-1
-5,4036133,T.J. Hockenson,TE,MIN,TE,,DET,32,0,0,11.7,0,0,0,0,-1
+5,4036133,T.J. Hockenson,TE,MIN,TE,QUESTIONABLE,DET,32,0,0,11.7,0,0,0,0,-1
 5,4366031,Tank Dell,WR,HOU,WR,,JAX,23,0,0,6.3,0,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,,DEN,20,0,0,5.3,0,0,0,0,-1
 5,-16021,Eagles D/ST,D/ST,PHI,D/ST,NORMAL,SEA,20,0,0,4.6,0,0,0,0,-1

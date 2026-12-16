@@ -54,7 +54,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 4,4431767,Christian Braun,DEN,SG/SF,BE,ACTIVE,
 4,5105623,Kel'el Ware,MIL,C,UT,ACTIVE,
 4,4066648,Rui Hachimura,LAC,SF/PF,PF,ACTIVE,
-4,4592492,Bones Hyland,MIN,PG,BE,ACTIVE,
+4,4592492,Bones Hyland,MIN,PG,BE,DAY_TO_DAY,
 5,3032977,Giannis Antetokounmpo,MIA,PF/C,PF,ACTIVE,
 5,3155942,Domantas Sabonis,SAC,PF/C,C,ACTIVE,
 5,3992,James Harden,CLE,PG/SG,PG,ACTIVE,
