@@ -43,10 +43,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,4038441,Justice Hill,RB,BAL,BE,,PIT,15,0,0,8.1,0,0,0,0,-1
 10,-16019,Giants D/ST,D/ST,NYG,BE,NORMAL,CLE,23,0,0,5.8,0,0,0,0,-1
 10,4832955,Emmett Johnson,RB,KC,BE,,NE,17,0,0,6.1,0,0,0,0,-1
-10,4360698,Joe Milton III,QB,PHI,QB,,SEA,2,0,0,10.8,0,0,0,0,-1
+10,4360698,Joe Milton III,QB,PHI,BE,,SEA,2,0,0,10.8,0,0,0,0,-1
 10,4361529,Isiah Pacheco,RB,DET,BE,,MIN,2,0,0,1.8,0,0,0,0,-1
 10,-16012,Chiefs D/ST,D/ST,KC,D/ST,NORMAL,NE,21,0,0,8.3,0,0,0,0,-1
-10,4426338,Bo Nix,QB,DEN,BE,,LV,29,0,0,18.9,0,0,0,0,-1
+10,4426338,Bo Nix,QB,DEN,QB,,LV,29,0,0,18.9,0,0,0,0,-1
 8,3117251,Christian McCaffrey,RB,SF,RB,,LAC,26,0,0,21.4,0,0,0,0,-1
 8,4361579,Javonte Williams,RB,DAL,RB,QUESTIONABLE,LA,6,0,0,15.5,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,,CHI,12,0,0,13.0,0,0,0,0,-1
