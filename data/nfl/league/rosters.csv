@@ -210,7 +210,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,-16005,Browns D/ST,D/ST,CLE,D/ST,NORMAL,NYG,22,0,0,7.4,0,0,0,0,-1
 12,4689936,Jake Bates,K,DET,K,,MIN,3,0,0,8.6,0,0,0,0,-1
 12,4429501,Ray Davis,RB,BUF,RB,,CHI,18,0,0,2.0,0,0,0,0,-1
-12,4870612,Zachariah Branch,WR,ATL,BE,,WAS,24,0,0,6.0,0,0,0,0,-1
+12,4870612,Zachariah Branch,WR,ATL,BE,QUESTIONABLE,WAS,24,0,0,6.0,0,0,0,0,-1
 12,4383429,Jacob Saylors,RB,DET,BE,,MIN,2,0,0,0,0,0,0,0,-1
 12,4241457,Najee Harris,RB,None,BE,,,,1,1,0,0,0,0,0,-1
 12,4430802,Darnell Washington,TE,PIT,BE,,BAL,25,0,0,4.7,0,0,0,0,-1
