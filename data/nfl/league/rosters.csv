@@ -24,7 +24,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4880281,Jordyn Tyson,WR,NO,BE,,TB,13,0,0,8.2,0,0,0,0,-1
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,ARI,16,0,0,10.1,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,BE,NORMAL,DET,1,0,0,5.1,0,0,0,0,-1
-2,4710855,Konata Mumpfield,WR,LA,BE,QUESTIONABLE,DAL,30,0,0,10.7,0,0,0,0,-1
+2,4710855,Konata Mumpfield,WR,LA,BE,,DAL,30,0,0,10.7,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,IND,18,0,0,18.1,0,0,0,0,-1
 2,5081335,Drew Stevens,K,WAS,K,,ATL,8,0,0,10.8,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,LV,27,0,0,11.7,0,0,0,0,-1
@@ -182,7 +182,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,4837248,Fernando Mendoza,QB,LV,BE,,DEN,13,0,0,14.4,0,0,0,0,-1
 16,5220680,Ted Hurst III,WR,TB,RB/WR/TE,,NO,11,0,0,9.2,0,0,0,0,-1
 5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,PHI,31,0,0,21.1,0,0,0,0,-1
-5,4430737,Kyren Williams,RB,LA,RB,QUESTIONABLE,DAL,29,0,0,14.3,0,0,0,0,-1
+5,4430737,Kyren Williams,RB,LA,RB,,DAL,29,0,0,14.3,0,0,0,0,-1
 5,4685702,Quinshon Judkins,RB,CLE,RB,QUESTIONABLE,NYG,12,0,0,0,0,0,0,0,-1
 5,4871023,Carnell Tate,WR,TEN,IR,,IND,14,0,0,16.8,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,BAL,26,0,0,3.9,0,0,0,0,-1
