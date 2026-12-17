@@ -93,7 +93,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 8,4433249,Moussa Diabate,CHA,PF/C,UT,ACTIVE,
 8,3995,Jrue Holiday,POR,PG/SG,BE,OUT,
 8,4222252,Isaiah Hartenstein,OKC,C,UT,OUT,
-8,4277847,Wendell Carter Jr.,ORL,C,C,ACTIVE,
+8,4277847,Wendell Carter Jr.,ORL,C,C,DAY_TO_DAY,
 8,4395630,Devin Vassell,SA,SG/SF,F,ACTIVE,
 10,4701230,Jalen Johnson,ATL,PF,BE,OUT,
 10,4431678,Tyrese Maxey,PHI,PG/SG,BE,ACTIVE,
