@@ -53,7 +53,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4066262,Malik Monk,SAC,PG/SG,,ACTIVE,
 ,3064482,Bobby Portis,MIA,PF/C,,ACTIVE,
 ,5105839,Brice Sensabaugh,UTAH,SG/SF,,ACTIVE,
-,2530530,T.J. McConnell,IND,PG,,ACTIVE,
+,2530530,T.J. McConnell,IND,PG,,DAY_TO_DAY,
 ,5107173,Danny Wolf,BKN,PF/C,,ACTIVE,
 ,4278594,Naji Marshall,DAL,SF/PF,,ACTIVE,
 ,4278355,Obi Toppin,IND,PF,,ACTIVE,
