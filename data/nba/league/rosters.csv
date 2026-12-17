@@ -63,7 +63,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 5,3907497,Dejounte Murray,PHX,PG/SG,BE,ACTIVE,
 5,3032976,Rudy Gobert,MIN,C,UT,ACTIVE,
 5,6440,Tobias Harris,SA,SF/PF,BE,DAY_TO_DAY,
-5,4594327,Keegan Murray,SAC,SF/PF,SF,ACTIVE,
+5,4594327,Keegan Murray,SAC,SF/PF,SF,OUT,
 5,3064290,Aaron Gordon,LAC,PF,UT,OUT,
 5,4873138,Ace Bailey,UTAH,SF/PF,F,ACTIVE,
 5,5144091,Jeremiah Fears,NO,PG/SG,BE,ACTIVE,
