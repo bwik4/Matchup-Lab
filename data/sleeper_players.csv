@@ -1,6 +1,6 @@
 sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11533,,Brandon Aubrey,DAL,K,K,1,Active,
-9487,,Parker Washington,JAX,WR,SWR,1,Active,Questionable
+9487,,Parker Washington,JAX,WR,SWR,1,Active,
 6918,,Salvon Ahmed,CHI,RB,RB,3,Active,
 6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,
 11584,,Bucky Irving,TB,RB,RB,2,Active,Questionable
@@ -321,7 +321,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 12496,,Tai Felton,MIN,WR,RWR,3,Active,
 12656,,Robbie Ouzts,SEA,RB,RB,7,Inactive,IR
 6847,,Devin Duvernay,BAL,WR,,,Active,
-2750,00-0031763,DeAndre Carter,DET,WR,SWR,5,Active,
+2750,00-0031763,DeAndre Carter,DET,WR,SWR,5,Active,Questionable
 9493,,Puka Nacua,LA,WR,,8,Inactive,IR
 13321,,Dan Villari,LA,TE,TE,8,Active,Out
 13968,,Drew Stevens,WAS,K,K,1,Active,
@@ -784,7 +784,7 @@ CIN,,Cincinnati Bengals,CIN,DEF,,,,
 9490,,Tyler Scott,LA,WR,,,Active,
 4349,00-0033373,Taquan Mizzell,NYG,RB,,,Inactive,
 6798,,Jalen Reagor,MIA,WR,RWR,5,Active,
-4035,00-0033906,Alvin Kamara,NO,RB,RB,3,Active,
+4035,00-0033906,Alvin Kamara,NO,RB,RB,3,Active,Questionable
 8756,,Brandon Johnson,PIT,WR,,,Active,
 11320,,Nikko Remigio,HOU,WR,SWR,6,Active,
 13308,,Bauer Sharp,TB,TE,TE,2,Active,
