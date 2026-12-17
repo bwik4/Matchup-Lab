@@ -3,7 +3,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3918298,Josh Allen,QB,BUF,QB,,CHI,17,0,0,21.5,0,0,0,0,-1
 13,4685472,Tetairoa McMillan,WR,CAR,WR,,CIN,9,0,0,14.7,0,0,0,0,-1
 13,4432710,TreVeyon Henderson,RB,NE,BE,IR,KC,7,0,0,0,0,0,0,0,-1
-13,16737,Mike Evans,WR,SF,WR,QUESTIONABLE,LAC,17,0,0,14.4,0,0,0,0,-1
+13,16737,Mike Evans,WR,SF,WR,,LAC,17,0,0,14.4,0,0,0,0,-1
 13,4241416,Chuba Hubbard,RB,CAR,RB,,CIN,8,0,0,22.0,0,0,0,0,-1
 13,4242355,Jake Ferguson,TE,DAL,BE,QUESTIONABLE,LA,4,0,0,4.6,0,0,0,0,-1
 13,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,ATL,31,0,0,13.6,0,0,0,0,-1
@@ -19,7 +19,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4567048,Kenneth Walker III,RB,KC,RB,,NE,17,0,0,22.6,0,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,WR,,SF,19,0,0,12.9,0,0,0,0,-1
 2,4426385,Zach Charbonnet,RB,SEA,RB,QUESTIONABLE,PHI,14,0,0,19.8,0,0,0,0,-1
-2,4832800,Denzel Boston,WR,CLE,BE,QUESTIONABLE,NYG,20,0,0,0,0,0,0,0,-1
 2,4685247,Braelon Allen,RB,NYJ,BE,,ARI,23,0,0,11.0,0,0,0,0,-1
 2,4880281,Jordyn Tyson,WR,NO,BE,,TB,13,0,0,8.2,0,0,0,0,-1
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,ARI,16,0,0,10.1,0,0,0,0,-1
@@ -31,6 +30,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4682745,Jaylen Wright,RB,MIA,BE,,GB,28,0,0,4.2,0,0,0,0,-1
 2,4361411,Pat Freiermuth,TE,PIT,TE,,BAL,25,0,0,7.6,0,0,0,0,-1
 2,-16023,Steelers D/ST,D/ST,PIT,D/ST,NORMAL,BAL,17,0,0,7.4,0,0,0,0,-1
+2,4601080,Raheim Sanders,RB,CLE,BE,,NYG,12,0,0,12.5,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,TEN,21,0,0,20.2,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,NE,29,0,0,9.6,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,QUESTIONABLE,PIT,10,0,0,13.9,0,0,0,0,-1
@@ -159,7 +159,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4430834,Jalen McMillan,WR,TB,IR,,NO,11,0,0,4.9,0,0,0,0,-1
 6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,HOU,13,0,0,0,0,0,0,0,-1
 6,4432577,C.J. Stroud,QB,HOU,BE,,JAX,9,0,0,15.3,0,0,0,0,-1
-6,4686612,Tre' Harris,WR,LAC,BE,QUESTIONABLE,SF,19,0,0,7.1,0,0,0,0,-1
+6,4686612,Tre' Harris,WR,LAC,BE,OUT,SF,19,0,0,7.1,0,0,0,0,-1
 6,4427095,DeMario Douglas,WR,NE,BE,QUESTIONABLE,KC,1,0,0,7.3,0,0,0,0,-1
 6,3917232,Tyler Bass,K,BUF,K,,CHI,4,0,0,9.5,0,0,0,0,-1
 6,4360797,Tutu Atwell,WR,LA,BE,,DAL,30,0,0,4.6,0,0,0,0,-1
@@ -237,7 +237,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,NO,30,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,OUT,SEA,10,0,0,0,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,DET,16,0,0,9.0,0,0,0,0,-1
-11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LAC,17,0,0,14.3,0,0,0,0,-1
+11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,,LAC,17,0,0,14.3,0,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,MIA,16,0,0,20.3,0,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,ARI,29,0,0,4.6,0,0,0,0,-1
 11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,GB,28,0,0,13.6,0,0,0,0,-1

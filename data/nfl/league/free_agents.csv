@@ -1,4 +1,5 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
+,4832800,Denzel Boston,WR,CLE,FA,QUESTIONABLE,NYG,20,0,0,0,0,9.3,10.9,111.4,66.1
 ,4572680,Tucker Kraft,TE,GB,FA,IR,MIA,21,0,0,0,0,8.4,0,109.1,62.65
 ,-16014,Rams D/ST,D/ST,LA,FA,,DAL,4,0,0,5.4,0,6.2,1.8,80.0,62.08
 ,4035538,David Montgomery,RB,HOU,FA,IR,JAX,1,0,0,0,0,9.5,0,75.7,53.07
@@ -24,7 +25,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4710714,De'Zhaun Stribling,WR,SF,FA,IR,LAC,17,0,0,0,0,0,0,0,16.61
 ,4362249,Jayden Reed,WR,GB,FA,IR,MIA,7,0,0,0,0,3.2,0,6.4,15.51
 ,4574716,Harrison Mevis,K,None,FA,,,,1,1,0,0,5.6,0,28.0,14.66
-,4601080,Raheim Sanders,RB,CLE,FA,,NYG,12,0,0,12.5,0,5.8,4.0,46.7,14.43
 ,4697745,Tyler Loop,K,BAL,FA,IR,PIT,25,0,0,7.0,0,8.2,7.4,66.0,14.26
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,0,9.4,0,8.2,9.1,106.0,13.08
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,0,2.5,0,3.9,0.9,51.0,12.14
@@ -186,13 +186,13 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4038524,Gardner Minshew II,QB,ARI,FA,IR,NYJ,21,0,0,0,0,8.8,0,26.6,0.15
 ,4039050,Devin Duvernay,WR,None,FA,,,,1,1,0,0,0.8,0,9.7,0.15
 ,4430191,Skyy Moore,WR,GB,FA,QUESTIONABLE,MIA,7,0,0,0.1,0,1.6,0.1,13.2,0.15
-,16731,Brandin Cooks,WR,SF,FA,,LAC,17,0,0,0,0,3.4,0,16.8,0.15
+,16731,Brandin Cooks,WR,SF,FA,OUT,LAC,17,0,0,0,0,3.4,0,16.8,0.15
 ,4685489,Jaydn Ott,RB,KC,FA,,NE,17,0,0,0,0,0.4,0,3.1,0.15
 ,4035537,Kene Nwangwu,RB,NYJ,FA,,ARI,23,0,0,0.2,0,0,0.2,0,0.14
 ,4429148,Theo Johnson,TE,NYG,FA,,CLE,20,0,0,0,0,2.5,0,19.8,0.14
 ,4696882,Devontez Walker,WR,BAL,FA,QUESTIONABLE,PIT,10,0,0,2.0,0,3.1,2.7,37.0,0.14
 ,4241372,Hollywood Brown,WR,None,FA,,,,1,1,0,0,3.1,0,12.5,0.14
-,4575665,Jacob Cowing,WR,SF,FA,,LAC,17,0,0,0,0,0.8,0,9.4,0.14
+,4575665,Jacob Cowing,WR,SF,FA,OUT,LAC,17,0,0,0,0,0.8,0,9.4,0.14
 ,4714771,Drew Allar,QB,PIT,FA,,BAL,25,0,0,0,0,0,0,0,0.14
 ,3051392,Ezekiel Elliott,RB,None,FA,,,,1,1,0,0,0,0,0,0.14
 ,3049899,Younghoe Koo,K,None,FA,,,,1,1,0,0,0,0,0,0.14
