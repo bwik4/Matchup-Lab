@@ -3,7 +3,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 1,4396993,Tyrese Haliburton,IND,PG/SG,G,DAY_TO_DAY,
 1,3917376,Jaylen Brown,PHI,SG/SF,UT,OUT,
 1,4566434,Franz Wagner,ORL,SF/PF,IR,OUT,
-1,6442,Kyrie Irving,DAL,PG,UT,ACTIVE,
+1,6442,Kyrie Irving,DAL,PG,UT,DAY_TO_DAY,
 1,4433627,Keyonte George,UTAH,PG/SG,UT,ACTIVE,
 1,5142718,AJ Dybantsa,WSH,SF,F,ACTIVE,
 1,5160992,Alex Sarr,WSH,PF/C,C,ACTIVE,
