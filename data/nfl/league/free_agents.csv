@@ -8,14 +8,14 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685512,Jadarian Price,RB,SEA,FA,IR,PHI,14,0,0,0,0,5.9,0,47.3,37.98
 ,3116165,Chris Godwin Jr.,WR,TB,FA,,NO,11,0,0,8.8,0,6.4,8.5,76.5,32.92
 ,3055899,Harrison Butker,K,KC,FA,,NE,11,0,0,0,0,7.2,0,79.0,30.86
-,4034949,Eddy Pineiro,K,SF,FA,,LAC,25,0,0,8.2,0,6.8,8.1,89.0,30.27
+,4034949,Eddy Pineiro,K,SF,FA,,LAC,25,0,0,8.2,1.0,6.4,8.1,90.0,30.27
 ,4360761,Michael Wilson,WR,ARI,FA,IR,NYJ,6,0,0,0,0,13.4,0,120.7,30.15
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,IND,14,0,0,0,0,9.0,0,81.3,29.44
 ,-16017,Patriots D/ST,D/ST,NE,FA,,KC,3,0,0,3.1,0,5.2,1.1,67.0,26.96
 ,3121422,Terry McLaurin,WR,WAS,FA,IR,ATL,21,0,0,0,0,9.2,0,46.0,26.45
 ,4433970,J.J. McCarthy,QB,NYG,FA,,CLE,8,0,0,14.1,0,11.6,16.3,104.1,25.9
 ,4360234,Evan McPherson,K,CIN,FA,,CAR,8,0,0,8.8,0,9.5,8.6,123.0,23.95
-,4429025,Quentin Johnston,WR,LAC,FA,,SF,19,0,0,8.6,0,6.8,8.0,81.1,23.65
+,4429025,Quentin Johnston,WR,LAC,FA,,SF,19,0,0,8.6,1.7,6.4,8.0,82.8,23.65
 ,4040715,Jalen Hurts,QB,PHI,FA,IR,SEA,2,0,0,0,0,16.0,0,80.0,23.45
 ,4685415,Travis Hunter,WR,JAX,FA,,HOU,18,0,0,2.8,0,2.4,2.9,31.2,22.15
 ,5081432,Antonio Williams,WR,WAS,FA,QUESTIONABLE,ATL,21,0,0,0,0,9.2,8.8,101.0,22.07
@@ -27,7 +27,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4574716,Harrison Mevis,K,None,FA,,,,1,1,0,0,5.6,0,28.0,14.66
 ,4697745,Tyler Loop,K,BAL,FA,IR,PIT,25,0,0,7.0,0,8.2,7.4,66.0,14.26
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,0,9.4,0,8.2,9.1,106.0,13.09
-,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,0,2.5,0,3.9,0.9,51.0,12.1
+,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,0,2.5,8.0,4.2,0.9,59.0,12.1
 ,4699354,Harrison Wallace III,WR,ARI,FA,,NYJ,6,0,0,9.3,0,7.8,8.9,38.9,11.79
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,0,0,0,9.1,0,99.6,11.53
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,0,7.5,0,6.1,5.9,78.9,11.32
@@ -97,7 +97,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4869748,Zavion Thomas,WR,CHI,FA,,BUF,15,0,0,4.1,0,2.8,3.8,36.0,1.01
 ,3043116,Demarcus Robinson,WR,SF,FA,,LAC,17,0,0,0.7,0,3.9,0.7,27.2,1.01
 ,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,CLE,8,0,0,5.7,0,3.8,8.4,49.1,1.0
-,3123076,David Njoku,TE,LAC,FA,,SF,18,0,0,5.7,0,4.3,5.5,30.0,0.99
+,3123076,David Njoku,TE,LAC,FA,,SF,18,0,0,5.7,2.9,4.1,5.5,32.9,0.99
 ,4595342,Oronde Gadsden,TE,LAC,FA,,SF,18,0,0,2.1,0,4.2,2.0,54.4,0.98
 ,4569923,Andy Borregales,K,NE,FA,,KC,17,0,0,6.5,0,7.2,7.3,94.0,0.98
 ,3895856,Christian Kirk,WR,SF,FA,IR,LAC,17,0,0,0,0,0,0,0,0.93
