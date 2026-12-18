@@ -237,7 +237,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,NO,30,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,OUT,SEA,10,0,0,0,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,DET,16,0,0,9.0,0,0,0,0,-1
-11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,,LAC,17,0,1,14.3,9.5,0,0,0,-1
+11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LAC,17,0,1,14.3,9.5,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,MIA,16,0,0,20.3,0,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,ARI,29,0,0,4.6,0,0,0,0,-1
 11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,GB,28,0,0,13.6,0,0,0,0,-1
