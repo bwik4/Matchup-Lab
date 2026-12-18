@@ -33,7 +33,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4372780,Tommy Tremble,TE,CAR,TE,,CIN,23,0,0,9.0,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,TEN,21,0,0,20.2,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,NE,29,0,0,9.6,0,0,0,0,-1
-10,4429615,Zay Flowers,WR,BAL,WR,QUESTIONABLE,PIT,10,0,0,13.9,0,0,0,0,-1
+10,4429615,Zay Flowers,WR,BAL,WR,,PIT,10,0,0,13.9,0,0,0,0,-1
 10,4248528,Christian Watson,WR,GB,WR,,MIA,7,0,0,16.6,0,0,0,0,-1
 10,4361050,Isaiah Likely,TE,NYG,TE,,CLE,20,0,0,12.5,0,0,0,0,-1
 10,4429059,Woody Marks,RB,HOU,RB,,JAX,1,0,0,9.1,0,0,0,0,-1
