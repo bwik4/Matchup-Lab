@@ -107,6 +107,18 @@ nav.tabs a[aria-current="page"] { color: var(--acc); }
 .search:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
 .upd { color: var(--mut); font-size: .76rem; text-align: center; margin-top: 14px; }
 @media (min-width: 700px) { .wrap { padding-top: 22px; } }
+/* computer screens: use the extra width (phones keep the one-column layout) */
+@media (min-width: 1000px) {
+  .wrap, nav.tabs .in { max-width: 1240px; padding-left: 24px; padding-right: 24px; }
+  .ggrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ggrid .card { margin: 0; }
+  .gcols { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "edges players" "dv players"; grid-template-rows: auto 1fr; column-gap: 20px; align-items: start; }
+  .gcols .a-edges { grid-area: edges; } .gcols .a-players { grid-area: players; } .gcols .a-dv { grid-area: dv; }
+  .multi { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .multi > .pl:nth-child(2) { border-top: 0; padding-top: 2px; }
+  .sheet-bg { align-items: center; }
+  .sheet { border-radius: 18px; border-bottom: 2px solid var(--line); max-height: 80vh; }
+}
 </style>
 </head>
 <body>
@@ -188,13 +200,13 @@ function edgeCount(d, gid) { return d.players.filter((p) => p.g === gid && p.e.l
 function vGames(d, s) {
   if (!d.games.length) return `<div class="empty">No ${SNAME[s]} games coming up right now.<br><span class="sm">Check back when the next slate is set.</span></div>`;
   const list = d.games.slice().sort((a, b) => (a.t || '').localeCompare(b.t || ''));
-  return `<div class="sec"><h2>${esc(d.label || 'Games')} · ${list.length} game${list.length === 1 ? '' : 's'}</h2><small>Tap a game</small></div>` + list.map((g) => {
+  return `<div class="sec"><h2>${esc(d.label || 'Games')} · ${list.length} game${list.length === 1 ? '' : 's'}</h2><small>Tap a game</small></div><div class="ggrid">` + list.map((g) => {
     const n = edgeCount(d, g.id), sp = spreadTxt(g);
     return `<a class="card gm" href="#/${s}/game/${encodeURIComponent(g.id)}">
       <div class="row"><div class="teams">${teamLine(g.a, g.an, g.ar)}${teamLine(g.h, g.hn, g.hr)}</div>
       <div class="side">${sp ? esc(sp) : ''}${g.tot != null ? `<br>O/U ${g.tot}` : ''}</div></div>
       <div class="foot"><span>${when(g.t)}${g.neu ? ' · Neutral' : ''}</span>${n ? `<span class="chip good">${n} edge${n === 1 ? '' : 's'}</span>` : '<span class="xs">No edges</span>'}</div></a>`;
-  }).join('');
+  }).join('') + '</div>';
 }
 
 function plRow(p, d, s, main) {
@@ -221,13 +233,13 @@ function vGame(d, s, id) {
   <div class="card gh"><div class="vs"><div><div class="tn">${esc(g.an)}</div><div class="at">${esc(g.a)}${g.ar ? ` · #${g.ar}` : ''}</div></div><div class="at">${g.neu ? 'vs' : '@'}</div><div><div class="tn">${esc(g.hn)}</div><div class="at">${esc(g.h)}${g.hr ? ` · #${g.hr}` : ''}</div></div></div>
   <div class="mut sm" style="margin-top:8px">${when(g.t)}</div>
   <div class="lines"><div><small>Spread</small><b>${sp ? esc(sp) : '–'}</b></div><div><small>Total</small><b>${g.tot ?? '–'}</b></div><div><small>Moneyline</small><b>${ml(g.aml)} / ${ml(g.hml)}</b></div></div></div>
-  <div class="sec"><h2>Edges in this game</h2><small>${edges.length || 'None'}</small></div>
-  <div class="card">${edges.length ? edges.slice(0, 12).map((p) => { const k = p.e[0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj · ${p.e.length > 1 ? `${p.e.length} edges` : '1 edge'}`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player edges in this game.</div>'}</div>
-  <div class="sec"><h2>Players</h2></div>
+  <div class="gcols"><div class="a-edges"><div class="sec"><h2>Edges in this game</h2><small>${edges.length || 'None'}</small></div>
+  <div class="card">${edges.length ? edges.slice(0, 12).map((p) => { const k = p.e[0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj · ${p.e.length > 1 ? `${p.e.length} edges` : '1 edge'}`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player edges in this game.</div>'}</div></div>
+  <div class="a-players"><div class="sec"><h2>Players</h2></div>
   <div class="seg" role="group" aria-label="Team">${[g.a, g.h].map((t) => `<button data-gside="${esc(t)}" aria-pressed="${t === side}">${esc(t === g.a ? g.an : g.hn)}</button>`).join('')}</div>
-  <div class="card">${teamPs.length ? teamPs.map((p) => { const k = d.stats[p.p][0][0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player data yet.</div>'}</div>
-  <div class="sec"><h2>${esc(opp)} defense vs position</h2><small>1st = toughest</small></div>
-  <div class="card">${dvTable(d, ps.filter((p) => p.tm === side))}</div>`;
+  <div class="card">${teamPs.length ? teamPs.map((p) => { const k = d.stats[p.p][0][0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player data yet.</div>'}</div></div>
+  <div class="a-dv"><div class="sec"><h2>${esc(opp)} defense vs position</h2><small>1st = toughest</small></div>
+  <div class="card">${dvTable(d, ps.filter((p) => p.tm === side))}</div></div></div>`;
 }
 
 function dvTable(d, ps) {
@@ -254,7 +266,7 @@ function vEdges(d, s) {
   return `<div class="seg" role="group" aria-label="Matchup type"><button data-side="best" aria-pressed="${best}">Best matchups</button><button data-side="tough" aria-pressed="${!best}">Toughest matchups</button></div>
   ${posSeg(d, s)}
   <div class="sec"><h2>${best ? 'Soft spots' : 'Tough spots'} · ${esc(d.label)}</h2><small>${ps.length} players</small></div>
-  <div class="card">${ps.length ? ps.slice(0, 60).map(({ p, k, n }) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]}${n > 1 ? ` +${n - 1} more` : ''}`, rank: p.r[k] })).join('') : `<div class="mut sm">No ${best ? 'edges' : 'tough matchups'} on this slate.</div>`}</div>
+  <div class="card multi">${ps.length ? ps.slice(0, 60).map(({ p, k, n }) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]}${n > 1 ? ` +${n - 1} more` : ''}`, rank: p.r[k] })).join('') : `<div class="mut sm">No ${best ? 'edges' : 'tough matchups'} on this slate.</div>`}</div>
   <p class="note">${best ? 'An edge means the defense is in the easiest ~28% against his position in that stat, he’s in the top 40% of his position in it, and he isn’t trending down.' : 'Strong players facing a defense in the toughest ~28% against their position.'}</p>`;
 }
 
@@ -267,7 +279,7 @@ function vProps(d, s) {
   return `<div class="seg" role="group" aria-label="Position">${posList.map((p) => `<button data-pos="${p}" aria-pressed="${p === pos}">${p}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="Stat">${stats.map(([x, l]) => `<button data-stat="${x}" aria-pressed="${x === k}">${esc(l)}</button>`).join('')}</div>
   <div class="sec"><h2>${esc(d.labels[k])} projections</h2><small>Proj · season · L5</small></div>
-  <div class="card">${ps.length ? ps.slice(0, 80).map((p) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${f1(p.s[k][0])} szn · ${f1(p.s[k][1])} L5`, rank: p.r[k] })).join('') : '<div class="mut sm">No players on this slate.</div>'}</div>
+  <div class="card multi">${ps.length ? ps.slice(0, 80).map((p) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${f1(p.s[k][0])} szn · ${f1(p.s[k][1])} L5`, rank: p.r[k] })).join('') : '<div class="mut sm">No players on this slate.</div>'}</div>
   <p class="note">Projection = 65% season average + 35% last 5 games, adjusted by how much the opponent allows to his position.</p>`;
 }
 
@@ -277,7 +289,7 @@ function vFantasy(d, s) {
   const ps = d.players.filter((p) => p.f != null && (pos === 'All' || p.p === pos)).sort((a, b) => b.f - a.f);
   return `${posSeg(d, s)}
   <div class="sec"><h2>Fantasy projections · ${esc(d.fantasy)}</h2><small>${esc(d.label)}</small></div>
-  <div class="card">${ps.length ? ps.slice(0, 100).map((p, i) => plRow(p, d, s, { val: f1(p.f), sub: `#${i + 1} · ${f1(p.fs)} avg`, rank: p.fr })).join('') : '<div class="mut sm">No projections on this slate.</div>'}</div>
+  <div class="card multi">${ps.length ? ps.slice(0, 100).map((p, i) => plRow(p, d, s, { val: f1(p.f), sub: `#${i + 1} · ${f1(p.fs)} avg`, rank: p.fr })).join('') : '<div class="mut sm">No projections on this slate.</div>'}</div>
   <p class="note">${s === 'nfl' ? 'PPR scoring.' : 'ESPN default points scoring.'} The rank chip shows how the opponent ranks against his position in fantasy points (higher = easier).</p>`;
 }
 
