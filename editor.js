@@ -1527,7 +1527,7 @@
     LOOK_FIELDS.forEach(([k, , v]) => { probe.style.color = ''; probe.style.color = `var(${v})`; base[k] = toHex(getComputedStyle(probe).color); });
     probe.remove();
     base.radius = parseInt(cs.getPropertyValue('--radius'), 10) || 10;
-    base.siteName = (document.querySelector('header h1') || {}).textContent || 'Matchup Lab';
+    base.siteName = (document.querySelector('header h1') || {}).textContent || 'SoftSpot';
     const foot = document.querySelector('footer');
     if (foot) foot.append(' · ', el('button', { type: 'button', class: 'ed-edit-link', onclick: () => setEditing(!editing) }, 'Edit site'),
       ' · ', el('button', { type: 'button', class: 'ed-edit-link', onclick: () => setSandbox(!SANDBOX) }, SANDBOX ? 'Exit sandbox' : 'Sandbox'));

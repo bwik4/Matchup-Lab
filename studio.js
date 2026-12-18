@@ -214,7 +214,7 @@ function stDraw() {
     h('button', { type: 'button', class: 'st-b', onclick: stPng }, 'Save as image'),
     h('button', { type: 'button', class: 'st-b', onclick: stExport }, 'Backup'), h('button', { type: 'button', class: 'st-b', onclick: stImport }, 'Restore'));
   // library
-  const tabs = h('div', { class: 'st-tabs' }, [['basic', 'Basics'], ['site', `Matchup Lab (${ST.lib.length})`]].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(ST.tab === k), onclick: () => { ST.tab = k; stSave(); stDraw(); } }, l)));
+  const tabs = h('div', { class: 'st-tabs' }, [['basic', 'Basics'], ['site', `SoftSpot (${ST.lib.length})`]].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(ST.tab === k), onclick: () => { ST.tab = k; stSave(); stDraw(); } }, l)));
   const libItem = (key, ico, label, extra) => h('div', { class: 'st-li', draggable: 'true', title: `Click or drag onto the page`, ondragstart: (e) => { e.dataTransfer.setData('text/st', key); e.dataTransfer.effectAllowed = 'copy'; }, onclick: () => stMake(key) }, ico, h('span', null, label), extra);
   const lib = h('div', { class: 'st-lib' }, tabs, ST.tab === 'basic'
     ? h('div', { class: 'st-grid' }, ST_BASIC.map(([k, l, ico]) => libItem(k, h('b', { class: 'st-ico' }, ico), l)))
@@ -259,7 +259,7 @@ function stProps(d, it) {
   const s = it.st || {};
   const tog = (k, l) => h('button', { type: 'button', class: 'st-b', 'aria-pressed': String(!!s[k]), onclick: () => sv(k)(s[k] ? '' : 1) }, l);
   const fontSel = h('select', { class: 'st-sel', onchange: (e) => sv('font')(e.target.value) }, ST_FONTS.map(([v, l]) => h('option', { value: v }, l))); fontSel.value = s.font || '';
-  const NAME = { grab: 'Matchup Lab piece', ...Object.fromEntries(ST_BASIC.map(([k, l]) => [k, l])) };
+  const NAME = { grab: 'SoftSpot piece', ...Object.fromEntries(ST_BASIC.map(([k, l]) => [k, l])) };
   if (it.g) box.append(h('div', { class: 'st-gnote' }, h('span', null, 'This piece is in a group.'),
     h('button', { type: 'button', class: 'st-b', onclick: () => { stTmp.solo = false; stStopEdit(); stDraw(); } }, 'Select whole group')));
   box.append(h('h4', null, NAME[it.t] || 'Piece'),

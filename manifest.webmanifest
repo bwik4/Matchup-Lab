@@ -1,6 +1,6 @@
 {
-  "name": "Matchup Lab",
-  "short_name": "Matchup Lab",
+  "name": "SoftSpot",
+  "short_name": "SoftSpot",
   "description": "NFL and NBA betting research: lines, props, trends, defense vs position and team stats.",
   "start_url": "./",
   "scope": "./",
