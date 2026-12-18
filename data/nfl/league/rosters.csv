@@ -73,7 +73,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,2991662,Mack Hollins,WR,NE,BE,,KC,1,0,0,7.8,0,0,0,0,-1
 1,14880,Kirk Cousins,QB,MIN,BE,,DET,31,0,0,14.4,0,0,0,0,-1
 1,3045523,Kendrick Bourne,WR,ARI,IR,IR,NYJ,6,0,0,0,0,0,0,0,-1
-1,4360248,Kyle Pitts Sr.,TE,ATL,TE,QUESTIONABLE,WAS,31,0,0,7.8,0,0,0,0,-1
+1,4360248,Kyle Pitts Sr.,TE,ATL,TE,,WAS,31,0,0,7.8,0,0,0,0,-1
 1,4430968,Kimani Vidal,RB,LAC,BE,OUT,SF,5,0,1,0,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,ARI,16,0,0,8.8,0,0,0,0,-1
 1,17372,Chris Boswell,K,PIT,K,QUESTIONABLE,BAL,27,0,0,9.9,0,0,0,0,-1
@@ -183,7 +183,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,5220680,Ted Hurst III,WR,TB,RB/WR/TE,,NO,11,0,0,9.2,0,0,0,0,-1
 5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,PHI,31,0,0,21.1,0,0,0,0,-1
 5,4430737,Kyren Williams,RB,LA,RB,,DAL,29,0,0,14.3,0,0,0,0,-1
-5,4685702,Quinshon Judkins,RB,CLE,RB,QUESTIONABLE,NYG,12,0,0,0,0,0,0,0,-1
+5,4685702,Quinshon Judkins,RB,CLE,RB,OUT,NYG,12,0,0,0,0,0,0,0,-1
 5,4871023,Carnell Tate,WR,TEN,IR,,IND,14,0,0,16.8,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,BAL,26,0,0,3.9,0,0,0,0,-1
 5,4431611,Caleb Williams,QB,CHI,QB,,BUF,10,0,0,16.8,0,0,0,0,-1
