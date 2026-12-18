@@ -1,6 +1,6 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 1,3945274,Luka Doncic,LAL,PG,PG,DAY_TO_DAY,
-1,4396993,Tyrese Haliburton,IND,PG/SG,BE,OUT,
+1,4396993,Tyrese Haliburton,IND,PG/SG,BE,DAY_TO_DAY,
 1,3917376,Jaylen Brown,PHI,SG/SF,UT,ACTIVE,
 1,4566434,Franz Wagner,ORL,SF/PF,IR,OUT,
 1,6442,Kyrie Irving,DAL,PG,BE,DAY_TO_DAY,
@@ -53,7 +53,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 4,4431680,Onyeka Okongwu,ATL,C,C,ACTIVE,
 4,4431767,Christian Braun,DEN,SG/SF,SF,ACTIVE,
 4,5105623,Kel'el Ware,MIL,C,BE,ACTIVE,
-4,4066648,Rui Hachimura,DEN,SF/PF,PF,OUT,
+4,4066648,Rui Hachimura,DEN,SF/PF,PF,DAY_TO_DAY,
 4,4592492,Bones Hyland,MIN,PG,BE,DAY_TO_DAY,
 5,3032977,Giannis Antetokounmpo,MIA,PF/C,PF,ACTIVE,
 5,3155942,Domantas Sabonis,SAC,PF/C,C,ACTIVE,
