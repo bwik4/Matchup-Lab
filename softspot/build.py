@@ -225,6 +225,192 @@ def attach(players_raw, games, stats_by_pos, D, lg, n, inj, fant=None, per_team=
     return out
 
 
+# ---------------------------------------------------------------- game page data
+# Everything the game page tabs need, for the teams on the current slate only.
+
+def rank_list(vals, high_good):
+    """1 = best. None stays None. Ties share the better rank."""
+    ok = sorted([v for v in vals if v is not None], reverse=high_good)
+    pos = {}
+    for i, v in enumerate(ok):
+        pos.setdefault(v, i + 1)
+    return [None if v is None else pos[v] for v in vals]
+
+
+def mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def r2(x, d=1):
+    return None if x is None else round(x, d)
+
+
+def team_compare(by_team, cfg, wins, keep):
+    """by_team: {team: [game rows oldest first]}; cfg: [(label, off_fn, def_fn)].
+    Off ranks: more = better. Def ranks: less allowed = better. Ranked among every team in by_team."""
+    out = {t: {} for t in keep}
+    teams = list(by_team)
+    for wk, _ in wins:
+        n = {"l3": 3, "l5": 5, "l10": 10}.get(wk)
+        rows = {}
+        for t in teams:
+            gs = by_team[t] if n is None else by_team[t][-n:]
+            rows[t] = [(mean([fo(g) for g in gs]), mean([fd(g) for g in gs])) for _, fo, fd in cfg]
+        for i in range(len(cfg)):
+            ro = rank_list([rows[t][i][0] for t in teams], True)
+            rdv = rank_list([rows[t][i][1] for t in teams], False)
+            for j, t in enumerate(teams):
+                if t in out:
+                    out[t].setdefault(wk, []).append([r2(rows[t][i][0]), ro[j], r2(rows[t][i][1]), rdv[j]])
+    return {"rows": [c[0] for c in cfg], "wins": wins, "n": len(teams), "t": out}
+
+
+def season_table(rows_cfg, stats, keep):
+    """rows_cfg: [(label, high_good, decimals)], stats: {team: [values]}."""
+    teams = list(stats)
+    out = {t: [] for t in keep}
+    for i, (_, hg, dec) in enumerate(rows_cfg):
+        vals = [stats[t][i] for t in teams]
+        rk = rank_list(vals, hg) if hg is not None else [None] * len(teams)
+        for j, t in enumerate(teams):
+            if t in out:
+                v = vals[j]
+                out[t].append([v if isinstance(v, str) or v is None else round(v, dec), rk[j]])
+    return {"rows": [[l, d] for l, _, d in rows_cfg], "n": len(teams), "t": {t: v for t, v in out.items() if v}}
+
+
+def lines_hist(games, keep, order="gameday"):
+    """ATS / over-under history this season for the slate teams. spread_line: + = home favored."""
+    out = {t: [] for t in keep}
+    fin = [g for g in games if g.get("status") == "final" and num(g.get("away_score")) is not None]
+    fin.sort(key=lambda g: ((int(num(g.get("week")) or 0), g.get("gameday") or "") if order == "week" else (g.get("gameday") or "", g.get("gametime") or "")))
+    for g in fin:
+        sl, tl = num(g.get("spread_line")), num(g.get("total_line"))
+        a, h = num(g["away_score"]), num(g["home_score"])
+        for t, home in ((g["away_team"], False), (g["home_team"], True)):
+            if t not in out:
+                continue
+            pf, pa = (h, a) if home else (a, h)
+            sp = None if sl is None else (-sl if home else sl)
+            cov = None if sp is None else pf - pa + sp
+            ou = None if tl is None else pf + pa - tl
+            out[t].append([g["game_id"], g.get("week") or g.get("gameday"), g["away_team"] if home else g["home_team"], home,
+                           int(pf), int(pa), sp, r2(cov), tl, r2(ou)])
+    return out
+
+
+def records(games):
+    rec = defaultdict(lambda: [0, 0, 0])
+    for g in games:
+        if g.get("status") != "final":
+            continue
+        a, h = num(g.get("away_score")), num(g.get("home_score"))
+        if a is None or h is None:
+            continue
+        ra, rh = rec[g["away_team"]], rec[g["home_team"]]
+        if a > h:
+            ra[0] += 1; rh[1] += 1
+        elif h > a:
+            rh[0] += 1; ra[1] += 1
+        else:
+            ra[2] += 1; rh[2] += 1
+    return {t: f"{w}-{l}" + (f"-{d}" if d else "") for t, (w, l, d) in rec.items()}
+
+
+def add_game_extras(G, games_raw, rec):
+    raw = {g["game_id"]: g for g in games_raw}
+    for o in G:
+        g = raw.get(o["id"], {})
+        o["arec"] = g.get("away_record") or rec.get(o["a"], "")
+        o["hrec"] = g.get("home_record") or rec.get(o["h"], "")
+        for k, c in (("aso", "away_spread_odds"), ("hso", "home_spread_odds"), ("oo", "over_odds"), ("uo", "under_odds")):
+            o[k] = num(g.get(c))
+
+
+def team_colors(rows, keep):
+    return {r["team"]: [r.get("color") or "#3a4656", r.get("color2") or ""] for r in rows if r["team"] in keep}
+
+
+def dv_table(D, rows, keep):
+    out = {}
+    for t in keep:
+        v = {}
+        for pos, _, st, _ in rows:
+            x = D.get((t, pos, st))
+            if x:
+                v[f"{pos}|{st}"] = [r2(x[0]), x[1]]
+        out[t] = v
+    return {"rows": rows, "t": out}
+
+
+def team_game_totals(logs, games, keys, order):
+    """Sum player logs into team-game rows with the opponent's sums as defense: {team: [rows oldest first]}."""
+    tot = {}
+    for r in logs:
+        k = (r["game_id"], r["team"])
+        o = tot.get(k)
+        if o is None:
+            o = tot[k] = {"gid": r["game_id"], "team": r["team"], "opp": r["opp"], "ord": r[order], **{x: 0.0 for x in keys}}
+        for x in keys:
+            o[x] += num(r.get(x)) or 0
+    fin = {g["game_id"]: g for g in games if g.get("status") == "final"}
+    by = defaultdict(list)
+    for (gid, t), o in tot.items():
+        opp = tot.get((gid, o["opp"]))
+        row = {"ord": o["ord"]}
+        for x in keys:
+            row["o_" + x] = o[x]
+            row["d_" + x] = opp[x] if opp else None
+        g = fin.get(gid)
+        if g and num(g.get("home_score")) is not None:
+            home = g["home_team"] == t
+            row["pf"], row["pa"] = (num(g["home_score"]), num(g["away_score"])) if home else (num(g["away_score"]), num(g["home_score"]))
+        else:
+            row["pf"] = row["pa"] = None
+        by[t].append(row)
+    for v in by.values():
+        v.sort(key=lambda x: (num(x["ord"]) if str(x["ord"]).isdigit() else 0, str(x["ord"])))
+    return by
+
+
+FB_DV = [["QB", "QBs", "passing_yards", "Pass Yds"], ["QB", "QBs", "passing_tds", "Pass TD"], ["QB", "QBs", "rushing_yards", "Rush Yds"],
+         ["RB", "RBs", "rushing_yards", "Rush Yds"], ["RB", "RBs", "carries", "Carries"], ["RB", "RBs", "receiving_yards", "Rec Yds"], ["RB", "RBs", "receptions", "Receptions"],
+         ["WR", "WRs", "receiving_yards", "Rec Yds"], ["WR", "WRs", "receptions", "Receptions"], ["WR", "WRs", "targets", "Targets"],
+         ["TE", "TEs", "receiving_yards", "Rec Yds"], ["TE", "TEs", "receptions", "Receptions"], ["TE", "TEs", "targets", "Targets"]]
+BB_DV = [[p, lab, st, unit] for p, lab in (("G", "Guards"), ("F", "Forwards"), ("C", "Centers"))
+         for st, unit in (("pts", "Pts"), ("reb", "Reb"), ("ast", "Ast"), ("fg3m", "3PM"), ("pra", "PRA"))]
+
+
+def usage(logs, keep):
+    """NFL: each player's share of his team's targets / carries (overall and red zone) over L3 / L5 / season."""
+    tg = defaultdict(lambda: defaultdict(list))  # team -> week -> rows
+    for r in logs:
+        if r["team"] in keep:
+            tg[r["team"]][int(r["week"])].append(r)
+    out = {}
+    for t, weeks in tg.items():
+        wl = sorted(weeks)
+        out[t] = {}
+        for wk, n in (("l3", 3), ("l5", 5), ("season", None)):
+            use = wl if n is None else wl[-n:]
+            rs = [r for w in use for r in weeks[w]]
+            res = {}
+            for key in ("targets", "carries", "rz_targets", "rz_carries"):
+                tot = sum(num(r.get(key)) or 0 for r in rs)
+                by = defaultdict(float)
+                pos = {}
+                for r in rs:
+                    v = num(r.get(key)) or 0
+                    if v:
+                        by[r["player"].strip()] += v
+                        pos[r["player"].strip()] = r["position"]
+                lst = sorted(by.items(), key=lambda x: -x[1])
+                res[key] = [[nm, pos[nm], round(100 * v / tot, 1), round(v / len(use), 1)] for nm, v in lst if tot and v / tot >= 0.03][:9]
+            out[t][wk] = res
+    return out
+
+
 def write(sport, obj):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"{sport}.json"), "w") as f:
@@ -253,8 +439,42 @@ def nfl():
     P = attach(raw, G, NFL_STATS, D, lg, 32, injuries(os.path.join(DATA, "injuries.csv")), fant="fp_ppr",
                per_team=lambda o: (o.get("fs") or 0))
     edges_for(P, NFL_STATS, 32)
+    keep = {x for g in G for x in (g["a"], g["h"])}
+    add_game_extras(G, games, records(games))
+    tgs = defaultdict(list)
+    for r in rd(os.path.join(DATA, "team_games.csv")):
+        if r["season"] == season:
+            tgs[r["team"]].append({k: (num(v) if k not in ("team", "opp", "game_id") else v) for k, v in r.items()})
+    for v in tgs.values():
+        v.sort(key=lambda x: x["week"])
+    z = lambda x: x or 0
+    cfg = [("Total Yds", lambda g: g["off_total_yds"], lambda g: g["def_total_yds"]),
+           ("Offensive TDs", lambda g: z(g["off_pass_td"]) + z(g["off_rush_td"]), lambda g: z(g["def_pass_td"]) + z(g["def_rush_td"])),
+           ("Pass Yds", lambda g: g["off_pass_yds"], lambda g: g["def_pass_yds"]), ("Rush Yds", lambda g: g["off_rush_yds"], lambda g: g["def_rush_yds"]),
+           ("Pass TDs", lambda g: g["off_pass_td"], lambda g: g["def_pass_td"]), ("Rush TDs", lambda g: g["off_rush_td"], lambda g: g["def_rush_td"]),
+           ("Points", lambda g: g["pf"], lambda g: g["pa"])]
+    tc = team_compare(tgs, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], keep)
+    rec = records(games)
+    def sm(gs, k):
+        return sum(z(g[k]) for g in gs)
+    def pct(a, b):
+        return 100 * a / b if b else None
+    fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Total Yds", True, 1), ("Yds Allowed", False, 1),
+              ("Pass Yds", True, 1), ("Pass Yds Allowed", False, 1), ("Rush Yds", True, 1), ("Rush Yds Allowed", False, 1),
+              ("Giveaways", False, 1), ("Takeaways", True, 1), ("Sacks", True, 1), ("Sacks Allowed", False, 1),
+              ("3rd Down %", True, 1), ("3rd Down % Allowed", False, 1), ("Red Zone TD %", True, 1), ("Red Zone TD % Allowed", False, 1)]
+    st = {}
+    for t, gs in tgs.items():
+        mn = lambda k: mean([g[k] for g in gs])
+        st[t] = [rec.get(t, ""), mn("pf"), mn("pa"), mn("off_total_yds"), mn("def_total_yds"), mn("off_pass_yds"), mn("def_pass_yds"),
+                 mn("off_rush_yds"), mn("def_rush_yds"), mn("giveaways"), mn("takeaways"), mn("sacks"), mn("sacks_taken"),
+                 pct(sm(gs, "off_third_conv"), sm(gs, "off_third_conv") + sm(gs, "off_third_fail")),
+                 pct(sm(gs, "def_third_conv"), sm(gs, "def_third_conv") + sm(gs, "def_third_fail")),
+                 pct(sm(gs, "off_rz_tds"), sm(gs, "off_rz_drives")), pct(sm(gs, "def_rz_tds"), sm(gs, "def_rz_drives"))]
     write("nfl", {"built": built(), "label": f"Week {wk}" if wk else "", "n": 32, "stats": NFL_STATS, "games": G, "players": P,
-                  "fantasy": "PPR"})
+                  "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
+                  "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
+                  "lines": lines_hist(games, keep, "week"), "us": usage(logs, keep)})
 
 
 def espn_fp(r):
@@ -290,8 +510,63 @@ def basketball(sport, fantasy):
     P = attach(raw, G, BB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")), fant="pra" if fantasy else None,
                per_team=lambda o: o["s"].get("pra", [0])[0] or 0)
     edges_for(P, BB_STATS, n)
+    keep = {x for g in G for x in (g["a"], g["h"])}
+    games_raw = rd(os.path.join(base, "games.csv"))
+    add_game_extras(G, games_raw, records(games_raw))
+    rec = records(games_raw)
+    extra = {}
+    if sport == "nba":
+        keys = ["pts", "reb", "ast", "fg3m", "stl", "blk", "tov"]
+        by = team_game_totals(logs, games_raw, keys, "date")
+        g_ = lambda k: (lambda r: r["o_" + k]), (lambda r: r["d_" + k])
+        cfg = [("Points", lambda r: r["pf"] if r["pf"] is not None else r["o_pts"], lambda r: r["pa"] if r["pa"] is not None else r["d_pts"])]
+        for lab, k in (("Rebounds", "reb"), ("Assists", "ast"), ("3PM", "fg3m"), ("Steals", "stl"), ("Blocks", "blk")):
+            cfg.append((lab, (lambda k: lambda r: r["o_" + k])(k), (lambda k: lambda r: r["d_" + k])(k)))
+        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], keep)
+        eff = {r["team"]: r for r in rd(os.path.join(base, "team_eff.csv"))}
+        fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Off Rating", True, 1), ("Def Rating", False, 1),
+                  ("Pace", True, 1), ("Rebounds", True, 1), ("Rebounds Allowed", False, 1), ("Assists", True, 1), ("3PM", True, 1),
+                  ("3PM Allowed", False, 1), ("Steals", True, 1), ("Blocks", True, 1), ("Turnovers", False, 1)]
+        st = {}
+        for t, gs in by.items():
+            mn = lambda f: mean([f(r) for r in gs])
+            e = eff.get(t, {})
+            st[t] = [rec.get(t, ""), mn(cfg[0][1]), mn(cfg[0][2]), num(e.get("off_eff")), num(e.get("def_eff")), num(e.get("pace")),
+                     mn(lambda r: r["o_reb"]), mn(lambda r: r["d_reb"]), mn(lambda r: r["o_ast"]), mn(lambda r: r["o_fg3m"]),
+                     mn(lambda r: r["d_fg3m"]), mn(lambda r: r["o_stl"]), mn(lambda r: r["o_blk"]), mn(lambda r: r["o_tov"])]
+    else:
+        tot = [r for r in rd(os.path.join(base, "totals.csv")) if r["season"] == season]
+        d1 = {r["team"] for r in teams if r.get("d1") == "1"}
+        rows = {}
+        for r in tot:
+            rows[(r["game_id"], r["team"])] = {k: (num(v) if k not in ("team", "opp", "game_id", "date", "site", "ou") else v) for k, v in r.items()}
+        by = defaultdict(list)
+        efg = lambda r: ((r["fgm"] or 0) + 0.5 * (r["fg3m"] or 0)) / r["fga"] * 100 if r and r.get("fga") else None
+        for (gid, t), r in rows.items():
+            r["o"] = rows.get((gid, r["opp"]))
+            if t in d1:
+                by[t].append(r)
+        for v in by.values():
+            v.sort(key=lambda x: x["date"])
+        o_ = lambda r, k: r["o"][k] if r.get("o") else None
+        cfg = [("Points", lambda r: r["pf"], lambda r: r["pa"]), ("Pts per 100 Poss", lambda r: r["off_eff"], lambda r: r["def_eff"]),
+               ("Effective FG%", efg, lambda r: efg(r.get("o"))), ("3PM", lambda r: r["fg3m"], lambda r: o_(r, "fg3m")),
+               ("FT Attempts", lambda r: r["fta"], lambda r: o_(r, "fta")), ("Off Rebounds", lambda r: r["orb"], lambda r: o_(r, "orb"))]
+        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], keep)
+        rt = {r["team"]: r for r in rd(os.path.join(base, "ratings.csv"))}
+        fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Adj Offense", True, 1), ("Adj Defense", False, 1),
+                  ("Adj Tempo", True, 1), ("Effective FG%", True, 1), ("Opp Effective FG%", False, 1), ("3PM", True, 1), ("3PM Allowed", False, 1),
+                  ("FT Attempts", True, 1), ("Off Rebounds", True, 1), ("Turnovers", False, 1)]
+        st = {}
+        for t, gs in by.items():
+            mn = lambda f: mean([f(r) for r in gs])
+            e = rt.get(t, {})
+            st[t] = [rec.get(t, ""), mn(cfg[0][1]), mn(cfg[0][2]), num(e.get("adj_o")), num(e.get("adj_d")), num(e.get("adj_t")),
+                     mn(efg), mn(lambda r: efg(r.get("o"))), mn(lambda r: r["fg3m"]), mn(lambda r: o_(r, "fg3m")),
+                     mn(lambda r: r["fta"]), mn(lambda r: r["orb"]), mn(lambda r: r["tov"])]
     write(sport, {"built": built(), "label": "Today", "n": n, "stats": BB_STATS, "games": G, "players": P,
-                  "fantasy": "ESPN points" if fantasy else None})
+                  "fantasy": "ESPN points" if fantasy else None, "colors": team_colors(teams, keep),
+                  "tc": tc, "dv": dv_table(D, BB_DV, keep), "fs": season_table(fs_cfg, st, keep), "lines": lines_hist(games_raw, keep)})
 
 
 def cfb():
@@ -313,7 +588,31 @@ def cfb():
     P = attach(raw, G, CFB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")),
                per_team=lambda o: sum((v[0] or 0) for v in o["s"].values()))
     edges_for(P, CFB_STATS, n)
-    write("cfb", {"built": built(), "label": "Bowls" if G else "", "n": n, "stats": CFB_STATS, "games": G, "players": P, "fantasy": None})
+    keep = {x for g in G for x in (g["a"], g["h"])}
+    rec = records(games)
+    add_game_extras(G, games, rec)
+    tinfo = rd(os.path.join(base, "teams.csv"))
+    fbs = {r["team"] for r in tinfo if r.get("fbs") == "1"}
+    keys = ["passing_yards", "rushing_yards", "passing_tds", "rushing_tds"]
+    by = {t: v for t, v in team_game_totals(logs, games, keys, "week").items() if t in fbs or t in keep}
+    z = lambda x: x or 0
+    cfg = [("Total Yds", lambda r: r["o_passing_yards"] + r["o_rushing_yards"], lambda r: None if r["d_passing_yards"] is None else r["d_passing_yards"] + r["d_rushing_yards"]),
+           ("Pass Yds", lambda r: r["o_passing_yards"], lambda r: r["d_passing_yards"]), ("Rush Yds", lambda r: r["o_rushing_yards"], lambda r: r["d_rushing_yards"]),
+           ("Pass TDs", lambda r: r["o_passing_tds"], lambda r: r["d_passing_tds"]), ("Rush TDs", lambda r: r["o_rushing_tds"], lambda r: r["d_rushing_tds"]),
+           ("Points", lambda r: r["pf"], lambda r: r["pa"])]
+    tc = team_compare(by, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], keep)
+    fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Total Yds", True, 1), ("Yds Allowed", False, 1),
+              ("Pass Yds", True, 1), ("Pass Yds Allowed", False, 1), ("Rush Yds", True, 1), ("Rush Yds Allowed", False, 1),
+              ("Pass TDs", True, 1), ("Rush TDs", True, 1), ("TDs Allowed", False, 1)]
+    st = {}
+    for t, gs in by.items():
+        mn = lambda f: mean([f(r) for r in gs])
+        st[t] = [rec.get(t, ""), mn(cfg[5][1]), mn(cfg[5][2]), mn(cfg[0][1]), mn(cfg[0][2]), mn(cfg[1][1]), mn(cfg[1][2]),
+                 mn(cfg[2][1]), mn(cfg[2][2]), mn(cfg[3][1]), mn(cfg[4][1]),
+                 mn(lambda r: None if r["d_passing_tds"] is None else r["d_passing_tds"] + r["d_rushing_tds"])]
+    write("cfb", {"built": built(), "label": "Bowls" if G else "", "n": n, "stats": CFB_STATS, "games": G, "players": P, "fantasy": None,
+                  "colors": team_colors(tinfo, keep), "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
+                  "lines": lines_hist(games, keep, "week")})
 
 
 if __name__ == "__main__":
