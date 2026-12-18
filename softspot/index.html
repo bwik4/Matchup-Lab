@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoftSpot</title>
+<meta name="description" content="Matchup data, player edges, props and fantasy projections for NFL, NBA, college football and college basketball.">
+<meta name="theme-color" content="#141a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SoftSpot">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root {
+  --bg: #141a22; --card: #1b222c; --card2: #212a36; --line: #333e4c; --line2: #2a333f;
+  --fg: #e8edf3; --mut: #95a2b2; --acc: #8fc1ff; --acc-ink: #10202f;
+  --good: #6fdc9c; --good-bg: rgba(111, 220, 156, .14); --bad: #ff8a84; --bad-bg: rgba(255, 138, 132, .14);
+  --mid: #c9d2dd; --r: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.4 var(--font); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; overflow-x: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--acc); }
+.wrap { max-width: 720px; margin: 0 auto; padding: calc(var(--safe-t) + 10px) 14px calc(var(--safe-b) + 92px); }
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; color: #fff; text-decoration: none; }
+.logo svg { width: 28px; height: 28px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--mut); }
+.icon-btn svg { width: 20px; height: 20px; }
+/* sport tabs */
+.sports { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+.sports button { padding: 9px 0; border-radius: 10px; border: 1px solid var(--line); color: var(--mut); font-weight: 600; font-size: .92rem; }
+.sports button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+/* sections */
+.sec { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 2px 8px; }
+.sec h2 { margin: 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+.sec small { color: var(--mut); font-size: .8rem; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin-bottom: 8px; }
+a.card, button.card { display: block; width: 100%; text-align: left; text-decoration: none; color: inherit; }
+a.card:active, button.card:active { background: var(--card2); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mut { color: var(--mut); } .sm { font-size: .84rem; } .xs { font-size: .76rem; }
+.b { font-weight: 600; }
+.chip { display: inline-block; font-size: .74rem; font-weight: 600; padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
+.chip.good { background: var(--good-bg); color: var(--good); } .chip.bad { background: var(--bad-bg); color: var(--bad); }
+.chip.neu { background: var(--card2); color: var(--mut); }
+.good { color: var(--good); } .bad { color: var(--bad); }
+.empty { text-align: center; color: var(--mut); padding: 36px 12px; }
+.note { color: var(--mut); font-size: .8rem; margin: 18px 4px 0; line-height: 1.5; }
+/* game card */
+.gm .teams { display: grid; gap: 4px; }
+.gm .t { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ab { display: inline-grid; place-items: center; min-width: 38px; height: 24px; padding: 0 5px; border-radius: 6px; background: var(--card2); font-size: .72rem; font-weight: 700; color: var(--mid); letter-spacing: .02em; }
+.rk { color: var(--mut); font-size: .74rem; font-weight: 600; }
+.gm .side { text-align: right; font-size: .84rem; color: var(--mut); line-height: 1.5; }
+.gm .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line2); font-size: .84rem; color: var(--mut); }
+/* segmented + filters */
+.seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: 10px; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); color: var(--mut); font-size: .86rem; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--card2); border-color: var(--acc); color: var(--fg); }
+/* player rows */
+.pl { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 0; border-top: 1px solid var(--line2); }
+.pl:first-child { border-top: 0; padding-top: 2px; }
+.pl .who { flex: 1; min-width: 0; }
+.pl .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl .num { text-align: right; flex: none; }
+.pl .num b { font-size: 1.05rem; display: block; }
+.pos { display: inline-block; min-width: 26px; font-size: .7rem; font-weight: 700; color: var(--acc); }
+.inj { color: #ffc670; font-size: .72rem; font-weight: 700; margin-left: 4px; }
+/* game page */
+.back { display: inline-flex; align-items: center; gap: 4px; color: var(--acc); font-weight: 600; margin: 2px 0 12px; font-size: .95rem; }
+.gh { text-align: center; padding: 16px 12px; }
+.gh .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.gh .tn { font-weight: 700; font-size: 1.05rem; } .gh .at { color: var(--mut); font-size: .85rem; }
+.lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.lines div { background: var(--card2); border-radius: 10px; padding: 8px 4px; }
+.lines small { display: block; color: var(--mut); font-size: .72rem; }
+.lines b { font-size: .95rem; }
+table.dv { width: 100%; border-collapse: collapse; font-size: .86rem; }
+table.dv th { text-align: left; color: var(--mut); font-weight: 600; font-size: .74rem; padding: 6px 4px; }
+table.dv td { padding: 7px 4px; border-top: 1px solid var(--line2); }
+table.dv td:last-child, table.dv th:last-child { text-align: right; }
+/* bottom nav */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(20, 26, 34, .96); border-top: 1px solid var(--line); padding: 6px 8px calc(var(--safe-b) + 6px); }
+nav.tabs .in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+nav.tabs a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; color: var(--mut); text-decoration: none; font-size: .72rem; font-weight: 600; }
+nav.tabs a svg { width: 22px; height: 22px; }
+nav.tabs a[aria-current="page"] { color: var(--acc); }
+/* sheet */
+.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 720px; max-height: 86vh; overflow-y: auto; background: var(--card); border: 2px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 10px 16px calc(var(--safe-b) + 18px); -webkit-overflow-scrolling: touch; }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.sheet h3 { margin: 0; font-size: 1.2rem; }
+.st { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .88rem; }
+.st th { color: var(--mut); font-weight: 600; font-size: .72rem; text-align: right; padding: 4px; }
+.st th:first-child, .st td:first-child { text-align: left; }
+.st td { text-align: right; padding: 9px 4px; border-top: 1px solid var(--line2); }
+/* search */
+.search { width: 100%; font-size: 16px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); margin-bottom: 10px; }
+.search:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+.upd { color: var(--mut); font-size: .76rem; text-align: center; margin-top: 14px; }
+@media (min-width: 700px) { .wrap { padding-top: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#/" aria-label="SoftSpot home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#212a36"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8fc1ff" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="#8fc1ff" stroke-width="2.4" opacity=".55"/><circle cx="20.5" cy="11.5" r="3.4" fill="#6fdc9c"/></svg>
+      SoftSpot
+    </a>
+    <button class="icon-btn" id="sbtn" aria-label="Search players and teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </header>
+  <div class="sports" id="sports" role="group" aria-label="Sport"></div>
+  <main id="app" aria-live="polite"></main>
+  <p class="note">SoftSpot is sports data for research and entertainment. It isn't betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
+</div>
+<nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
+<script>
+'use strict';
+const SPORTS = ['nfl', 'nba', 'cbb', 'cfb'];
+const SNAME = { nfl: 'NFL', nba: 'NBA', cbb: 'CBB', cfb: 'CFB' };
+const TABS = [
+  ['games', 'Games', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+  ['edges', 'Edges', '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
+  ['props', 'Props', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  ['fantasy', 'Fantasy', '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'],
+];
+const cache = {}, ui = { pos: {}, stat: {}, side: 'best' };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const f1 = (x) => (x == null ? '–' : (Math.round(x * 10) / 10).toFixed(Math.abs(x) >= 100 ? 0 : 1));
+const ml = (x) => (x == null ? '–' : x > 0 ? `+${Math.round(x)}` : String(Math.round(x)));
+
+function route() {
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  let sport = SPORTS.includes(p[0]) ? p[0] : (store.get('ss-sport') || 'nba');
+  if (!SPORTS.includes(sport)) sport = 'nba';
+  const view = SPORTS.includes(p[0]) ? (p[1] || 'games') : 'games';
+  return { sport, view, id: p[2] ? decodeURIComponent(p[2]) : null };
+}
+const go = (s) => { location.hash = s; };
+
+async function load(sport) {
+  if (cache[sport]) return cache[sport];
+  const r = await fetch(`data/${sport}.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const d = await r.json();
+  // games that tipped off more than 3 hours ago are over: drop them and their players
+  const cut = Date.now() - 3 * 3600 * 1000;
+  d.games = d.games.filter((g) => !g.t || Date.parse(g.t) > cut);
+  const live = new Set(d.games.map((g) => g.id));
+  d.players = d.players.filter((p) => live.has(p.g));
+  d.byGame = {}; d.games.forEach((g) => { d.byGame[g.id] = g; });
+  d.labels = {}; Object.values(d.stats).forEach((l) => l.forEach(([k, n]) => { d.labels[k] = n; }));
+  return (cache[sport] = d);
+}
+
+// rank colors: rank 1 = defense allows the least (tough), rank n = allows the most (soft)
+function rkCls(r, n) { if (r == null) return 'neu'; return r > n - Math.round(n * 0.28) ? 'good' : r <= Math.round(n * 0.28) ? 'bad' : 'neu'; }
+function rkChip(r, n) { return r == null ? '' : `<span class="chip ${rkCls(r, n)}">vs ${ord(r)}</span>`; }
+
+function when(t) {
+  if (!t) return 'TBA';
+  const d = new Date(t), now = new Date();
+  const day = d.toDateString() === now.toDateString() ? 'Today' : d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  return `${day} · ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+}
+function spreadTxt(g) {
+  if (g.sp == null) return null;
+  if (g.sp === 0) return 'PK';
+  return g.sp > 0 ? `${g.h} −${g.sp}` : `${g.a} −${Math.abs(g.sp)}`;
+}
+function teamLine(abbr, nm, rank) { return `<div class="t"><span class="ab">${esc(abbr)}</span><span>${rank ? `<span class="rk">${rank}</span> ` : ''}${esc(nm)}</span></div>`; }
+
+function edgeCount(d, gid) { return d.players.filter((p) => p.g === gid && p.e.length).length; }
+
+// ---------- views ----------
+function vGames(d, s) {
+  if (!d.games.length) return `<div class="empty">No ${SNAME[s]} games coming up right now.<br><span class="sm">Check back when the next slate is set.</span></div>`;
+  const list = d.games.slice().sort((a, b) => (a.t || '').localeCompare(b.t || ''));
+  return `<div class="sec"><h2>${esc(d.label || 'Games')} · ${list.length} game${list.length === 1 ? '' : 's'}</h2><small>Tap a game</small></div>` + list.map((g) => {
+    const n = edgeCount(d, g.id), sp = spreadTxt(g);
+    return `<a class="card gm" href="#/${s}/game/${encodeURIComponent(g.id)}">
+      <div class="row"><div class="teams">${teamLine(g.a, g.an, g.ar)}${teamLine(g.h, g.hn, g.hr)}</div>
+      <div class="side">${sp ? esc(sp) : ''}${g.tot != null ? `<br>O/U ${g.tot}` : ''}</div></div>
+      <div class="foot"><span>${when(g.t)}${g.neu ? ' · Neutral' : ''}</span>${n ? `<span class="chip good">${n} edge${n === 1 ? '' : 's'}</span>` : '<span class="xs">No edges</span>'}</div></a>`;
+  }).join('');
+}
+
+function plRow(p, d, s, main) {
+  // main: {k, val, sub, rank}
+  return `<button class="pl" data-pl="${esc(p.n)}|${esc(p.tm)}">
+    <span class="pos">${esc(p.p)}</span>
+    <span class="who"><div class="nm">${esc(p.n)}${p.inj ? `<span class="inj">${esc(p.inj.slice(0, 1).toUpperCase())}</span>` : ''}</div>
+    <div class="mut xs">${esc(p.tm)} ${p.home ? 'vs' : '@'} ${esc(p.op)}${main.sub ? ` · ${main.sub}` : ''}</div></span>
+    <span class="num"><b>${main.val}</b>${rkChip(main.rank, d.n)}</span></button>`;
+}
+
+function vGame(d, s, id) {
+  const g = d.byGame[id];
+  if (!g) return `<a class="back" href="#/${s}/games">‹ Games</a><div class="empty">That game isn't on the current slate.</div>`;
+  const ps = d.players.filter((p) => p.g === g.id);
+  const sp = spreadTxt(g);
+  const side = ui.gside === g.h ? g.h : g.a;
+  const edges = ps.filter((p) => p.e.length).sort((a, b) => b.e.length - a.e.length);
+  const teamPs = ps.filter((p) => p.tm === side);
+  const posOrder = Object.keys(d.stats);
+  teamPs.sort((a, b) => posOrder.indexOf(a.p) - posOrder.indexOf(b.p) || ((b.f ?? b.s[Object.keys(b.s)[0]][0]) - (a.f ?? a.s[Object.keys(a.s)[0]][0])));
+  const opp = side === g.a ? g.h : g.a;
+  return `<a class="back" href="#/${s}/games">‹ Games</a>
+  <div class="card gh"><div class="vs"><div><div class="tn">${esc(g.an)}</div><div class="at">${esc(g.a)}${g.ar ? ` · #${g.ar}` : ''}</div></div><div class="at">${g.neu ? 'vs' : '@'}</div><div><div class="tn">${esc(g.hn)}</div><div class="at">${esc(g.h)}${g.hr ? ` · #${g.hr}` : ''}</div></div></div>
+  <div class="mut sm" style="margin-top:8px">${when(g.t)}</div>
+  <div class="lines"><div><small>Spread</small><b>${sp ? esc(sp) : '–'}</b></div><div><small>Total</small><b>${g.tot ?? '–'}</b></div><div><small>Moneyline</small><b>${ml(g.aml)} / ${ml(g.hml)}</b></div></div></div>
+  <div class="sec"><h2>Edges in this game</h2><small>${edges.length || 'None'}</small></div>
+  <div class="card">${edges.length ? edges.slice(0, 12).map((p) => { const k = p.e[0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj · ${p.e.length > 1 ? `${p.e.length} edges` : '1 edge'}`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player edges in this game.</div>'}</div>
+  <div class="sec"><h2>Players</h2></div>
+  <div class="seg" role="group" aria-label="Team">${[g.a, g.h].map((t) => `<button data-gside="${esc(t)}" aria-pressed="${t === side}">${esc(t === g.a ? g.an : g.hn)}</button>`).join('')}</div>
+  <div class="card">${teamPs.length ? teamPs.map((p) => { const k = d.stats[p.p][0][0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj`, rank: p.r[k] }); }).join('') : '<div class="mut sm">No player data yet.</div>'}</div>
+  <div class="sec"><h2>${esc(opp)} defense vs position</h2><small>1st = toughest</small></div>
+  <div class="card">${dvTable(d, ps.filter((p) => p.tm === side))}</div>`;
+}
+
+function dvTable(d, ps) {
+  // the opponent's rank against each position in its main stats, read from this team's players
+  const rows = [];
+  Object.entries(d.stats).forEach(([pos, list]) => list.slice(0, 2).forEach(([k, lab]) => {
+    const p = ps.find((x) => x.p === pos && x.r[k] != null);
+    if (p) rows.push(`<tr><td>${esc(pos)} ${esc(lab)}</td><td><span class="chip ${rkCls(p.r[k], d.n)}">${ord(p.r[k])} of ${d.n}</span></td></tr>`);
+  }));
+  return rows.length ? `<table class="dv"><tr><th>Allowed to</th><th>Rank</th></tr>${rows.join('')}</table>` : '<div class="mut sm">No defense data yet.</div>';
+}
+
+function posSeg(d, s, key) {
+  const cur = ui.pos[s] || 'All';
+  return `<div class="seg" role="group" aria-label="Position">${['All', ...Object.keys(d.stats)].map((p) => `<button data-pos="${p}" aria-pressed="${p === cur}">${p}</button>`).join('')}</div>`;
+}
+
+function vEdges(d, s) {
+  const pos = ui.pos[s] || 'All', best = ui.side !== 'tough';
+  const score = (p, list) => list.reduce((a, k) => a + Math.abs(p.r[k] / d.n - (best ? 0 : 1)), 0) / Math.max(1, list.length);
+  let ps = d.players.filter((p) => (best ? p.e : p.t).length && (pos === 'All' || p.p === pos));
+  ps = ps.map((p) => ({ p, k: (best ? p.e : p.t).slice().sort((a, b) => (best ? p.r[b] - p.r[a] : p.r[a] - p.r[b]))[0], n: (best ? p.e : p.t).length }))
+    .sort((a, b) => b.n - a.n || (best ? b.p.r[b.k] - a.p.r[a.k] : a.p.r[a.k] - b.p.r[b.k]));
+  return `<div class="seg" role="group" aria-label="Matchup type"><button data-side="best" aria-pressed="${best}">Best matchups</button><button data-side="tough" aria-pressed="${!best}">Toughest matchups</button></div>
+  ${posSeg(d, s)}
+  <div class="sec"><h2>${best ? 'Soft spots' : 'Tough spots'} · ${esc(d.label)}</h2><small>${ps.length} players</small></div>
+  <div class="card">${ps.length ? ps.slice(0, 60).map(({ p, k, n }) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]}${n > 1 ? ` +${n - 1} more` : ''}`, rank: p.r[k] })).join('') : `<div class="mut sm">No ${best ? 'edges' : 'tough matchups'} on this slate.</div>`}</div>
+  <p class="note">${best ? 'An edge means the defense is in the easiest ~28% against his position in that stat, he’s in the top 40% of his position in it, and he isn’t trending down.' : 'Strong players facing a defense in the toughest ~28% against their position.'}</p>`;
+}
+
+const propPos = (d, s) => (Object.keys(d.stats).includes(ui.pos[s]) ? ui.pos[s] : Object.keys(d.stats)[0]);
+function vProps(d, s) {
+  const posList = Object.keys(d.stats), pos = propPos(d, s);
+  const stats = d.stats[pos];
+  const k = stats.some(([x]) => x === ui.stat[s + pos]) ? ui.stat[s + pos] : stats[0][0];
+  const ps = d.players.filter((p) => p.p === pos && p.pj[k] != null).sort((a, b) => b.pj[k] - a.pj[k]);
+  return `<div class="seg" role="group" aria-label="Position">${posList.map((p) => `<button data-pos="${p}" aria-pressed="${p === pos}">${p}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Stat">${stats.map(([x, l]) => `<button data-stat="${x}" aria-pressed="${x === k}">${esc(l)}</button>`).join('')}</div>
+  <div class="sec"><h2>${esc(d.labels[k])} projections</h2><small>Proj · season · L5</small></div>
+  <div class="card">${ps.length ? ps.slice(0, 80).map((p) => plRow(p, d, s, { val: f1(p.pj[k]), sub: `${f1(p.s[k][0])} szn · ${f1(p.s[k][1])} L5`, rank: p.r[k] })).join('') : '<div class="mut sm">No players on this slate.</div>'}</div>
+  <p class="note">Projection = 65% season average + 35% last 5 games, adjusted by how much the opponent allows to his position.</p>`;
+}
+
+function vFantasy(d, s) {
+  if (!d.fantasy) return `<div class="empty">Fantasy is for NFL and NBA.<br><span class="sm">Switch sports above, or check Props for college projections.</span></div>`;
+  const pos = ui.pos[s] || 'All';
+  const ps = d.players.filter((p) => p.f != null && (pos === 'All' || p.p === pos)).sort((a, b) => b.f - a.f);
+  return `${posSeg(d, s)}
+  <div class="sec"><h2>Fantasy projections · ${esc(d.fantasy)}</h2><small>${esc(d.label)}</small></div>
+  <div class="card">${ps.length ? ps.slice(0, 100).map((p, i) => plRow(p, d, s, { val: f1(p.f), sub: `#${i + 1} · ${f1(p.fs)} avg`, rank: p.fr })).join('') : '<div class="mut sm">No projections on this slate.</div>'}</div>
+  <p class="note">${s === 'nfl' ? 'PPR scoring.' : 'ESPN default points scoring.'} The rank chip shows how the opponent ranks against his position in fantasy points (higher = easier).</p>`;
+}
+
+function vSearch(d, s) {
+  return `<input class="search" id="q" type="search" placeholder="Search ${SNAME[s]} players or teams" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="qres"></div>`;
+}
+function searchRes(d, s, q) {
+  q = q.trim().toLowerCase();
+  if (q.length < 2) return '<div class="mut sm" style="padding:4px">Type at least 2 letters.</div>';
+  const ps = d.players.filter((p) => p.n.toLowerCase().includes(q) || p.tm.toLowerCase() === q).slice(0, 30);
+  const gs = d.games.filter((g) => [g.a, g.h, g.an, g.hn].some((x) => String(x).toLowerCase().includes(q))).slice(0, 8);
+  if (!ps.length && !gs.length) return `<div class="empty">Nothing on this ${SNAME[s]} slate matches “${esc(q)}”.</div>`;
+  return (gs.length ? `<div class="sec"><h2>Games</h2></div>${gs.map((g) => `<a class="card" href="#/${s}/game/${encodeURIComponent(g.id)}"><div class="row"><span class="b">${esc(g.an)} @ ${esc(g.hn)}</span><span class="mut sm">${when(g.t)}</span></div></a>`).join('')}` : '')
+    + (ps.length ? `<div class="sec"><h2>Players</h2></div><div class="card">${ps.map((p) => { const k = d.stats[p.p][0][0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj`, rank: p.r[k] }); }).join('')}</div>` : '');
+}
+
+function sheet(d, s, key) {
+  const [n, tm] = key.split('|');
+  const p = d.players.find((x) => x.n === n && x.tm === tm);
+  if (!p) return;
+  const g = d.byGame[p.g];
+  const rows = d.stats[p.p].filter(([k]) => p.s[k]).map(([k, l]) => `<tr><td>${esc(l)}${p.e.includes(k) ? ' <span class="chip good">Edge</span>' : p.t.includes(k) ? ' <span class="chip bad">Tough</span>' : ''}</td><td class="b">${f1(p.pj[k])}</td><td>${f1(p.s[k][0])}</td><td>${f1(p.s[k][1])}</td><td>${p.r[k] != null ? `<span class="chip ${rkCls(p.r[k], d.n)}">${ord(p.r[k])}</span>` : '–'}</td></tr>`).join('');
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(p.n)}"><div class="grab"></div>
+    <div class="row"><div><h3>${esc(p.n)}</h3><div class="mut sm">${esc(p.p)} · ${esc(p.tm)} ${p.home ? 'vs' : '@'} ${esc(p.op)}${g ? ` · ${when(g.t)}` : ''}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}</div></div>
+    <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    ${p.f != null ? `<div class="lines" style="grid-template-columns:repeat(2,1fr)"><div><small>Fantasy proj (${esc(d.fantasy)})</small><b>${f1(p.f)}</b></div><div><small>Season avg</small><b>${f1(p.fs)}</b></div></div>` : ''}
+    <table class="st"><tr><th>Stat</th><th>Proj</th><th>Szn</th><th>L5</th><th>Opp rank</th></tr>${rows}</table>
+    <p class="note" style="margin-top:12px">Opp rank: how ${esc(p.op)} ranks against ${esc(p.p)}s in that stat, out of ${d.n}. 1st = allows the least.${g ? ` <a href="#/${s}/game/${encodeURIComponent(g.id)}" data-close>Open the game</a>` : ''}</p></div>`;
+  const close = () => { bg.remove(); document.body.style.overflow = ''; };
+  bg.addEventListener('click', (e) => { if (e.target === bg || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  document.body.appendChild(bg); document.body.style.overflow = 'hidden';
+}
+
+// ---------- render ----------
+let searching = false;
+async function render() {
+  const { sport, view, id } = route();
+  store.set('ss-sport', sport);
+  $('#sports').innerHTML = SPORTS.map((s) => `<button data-sport="${s}" aria-pressed="${s === sport}">${SNAME[s]}</button>`).join('');
+  const tab = view === 'game' ? 'games' : view;
+  $('#tabs').innerHTML = TABS.map(([k, l, ic]) => `<a href="#/${sport}/${k}" ${!searching && k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</a>`).join('');
+  const app = $('#app');
+  let d;
+  try { d = await load(sport); } catch (e) {
+    app.innerHTML = `<div class="empty">Couldn't load ${SNAME[sport]} data.<br><span class="sm">Check your connection and pull to refresh.</span></div>`; return;
+  }
+  if (route().sport !== sport) return; // user switched while loading
+  if (searching) {
+    app.innerHTML = vSearch(d, sport);
+    const q = $('#q'); q.value = ui.q || '';
+    const run = () => { ui.q = q.value; $('#qres').innerHTML = searchRes(d, sport, q.value); };
+    q.addEventListener('input', run); run(); q.focus();
+    return;
+  }
+  const V = { games: vGames, game: (dd, s) => vGame(dd, s, id), edges: vEdges, props: vProps, fantasy: vFantasy }[view] || vGames;
+  app.innerHTML = V(d, sport) + `<div class="upd">Updated ${new Date(d.built).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  const { sport } = route();
+  if (t.dataset.sport) { searching = false; ui.gside = null; go(`/${t.dataset.sport}/${route().view === 'game' ? 'games' : route().view}`); return; }
+  if (t.id === 'sbtn') { searching = !searching; render(); return; }
+  if (t.closest('nav.tabs')) { searching = false; if (t.getAttribute('href') === location.hash) render(); return; }
+  if (t.dataset.pos) { ui.pos[sport] = t.dataset.pos; render(); return; }
+  if (t.dataset.stat) { ui.stat[sport + propPos(cache[sport], sport)] = t.dataset.stat; render(); return; }
+  if (t.dataset.side) { ui.side = t.dataset.side; render(); return; }
+  if (t.dataset.gside) { ui.gside = t.dataset.gside; render(); return; }
+  if (t.dataset.pl) { sheet(cache[sport], sport, t.dataset.pl); return; }
+  if (t.matches('a.card') || t.classList.contains('logo')) searching = false;
+});
+window.addEventListener('hashchange', () => { document.querySelectorAll('.sheet-bg').forEach((x) => x.remove()); document.body.style.overflow = ''; ui.gside = null; window.scrollTo(0, 0); render(); });
+// fresh data when the app comes back to the screen after a while
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (Date.now() - hiddenAt > 10 * 60 * 1000) { Object.keys(cache).forEach((k) => delete cache[k]); render(); }
+});
+render();
+</script>
+</body>
+</html>

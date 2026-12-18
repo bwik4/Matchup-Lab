@@ -26,11 +26,14 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas pdfplumber
       - run: python injuries.py --debug
+      - name: SoftSpot public site data (keeps its injuries and slate fresh; never blocks this job)
+        run: python softspot/build.py
+        continue-on-error: true
       - name: Commit injuries
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in data/injuries.csv data/nba/injuries.csv data/cfb/injuries.csv data/cbb/injuries.csv data/sleeper_players.csv data/sleeper_trending.csv; do [ -f "$f" ] && git add "$f"; done
+          for f in data/injuries.csv data/nba/injuries.csv data/cfb/injuries.csv data/cbb/injuries.csv data/sleeper_players.csv data/sleeper_trending.csv softspot/data/nfl.json softspot/data/nba.json softspot/data/cbb.json softspot/data/cfb.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Injury report refresh"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
