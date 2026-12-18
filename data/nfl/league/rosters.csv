@@ -150,10 +150,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,4690013,Rasheen Ali,RB,BAL,BE,,PIT,15,0,0,0,0,0,0,0,-1
 6,3929630,Saquon Barkley,RB,PHI,RB,,SEA,3,0,0,8.3,0,0,0,0,-1
 6,4258173,Nico Collins,WR,HOU,WR,,JAX,23,0,0,12.2,0,0,0,0,-1
-6,4696981,Cam Skattebo,RB,NYG,BE,,CLE,10,0,0,9.9,0,0,0,0,-1
+6,4696981,Cam Skattebo,RB,NYG,RB,,CLE,10,0,0,9.9,0,0,0,0,-1
 6,4431299,Rome Odunze,WR,CHI,WR,,BUF,15,0,0,12.8,0,0,0,0,-1
 6,4430027,Sam LaPorta,TE,DET,TE,,MIN,6,0,0,9.5,0,0,0,0,-1
-6,4038815,Rico Dowdle,RB,PIT,RB,,BAL,11,0,0,7.8,0,0,0,0,-1
+6,4038815,Rico Dowdle,RB,PIT,BE,,BAL,11,0,0,7.8,0,0,0,0,-1
 6,3046779,Jared Goff,QB,DET,QB,,MIN,1,0,0,15.0,0,0,0,0,-1
 6,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,DET,22,0,0,9.1,0,0,0,0,-1
 6,4430834,Jalen McMillan,WR,TB,IR,,NO,11,0,0,4.9,0,0,0,0,-1
