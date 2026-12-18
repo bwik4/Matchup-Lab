@@ -135,7 +135,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,4361307,Trey McBride,TE,ARI,RB/WR/TE,,NYJ,22,0,0,15.2,0,0,0,0,-1
 7,16800,Davante Adams,WR,LA,IR,IR,DAL,30,0,0,0,0,0,0,0,-1
 7,4426388,Jameson Williams,WR,DET,WR,,MIN,3,0,0,12.2,0,0,0,0,-1
-7,5083076,Harold Fannin Jr.,TE,CLE,TE,QUESTIONABLE,NYG,14,0,0,13.2,0,0,0,0,-1
+7,5083076,Harold Fannin Jr.,TE,CLE,TE,,NYG,14,0,0,13.2,0,0,0,0,-1
 7,4678008,Jonathon Brooks,RB,CAR,BE,,CIN,8,0,0,5.8,0,0,0,0,-1
 7,4241985,J.K. Dobbins,RB,JAX,BE,,HOU,13,0,0,4.8,0,0,0,0,-1
 7,3052587,Baker Mayfield,QB,TB,QB,,NO,24,0,0,18.0,0,0,0,0,-1
@@ -202,7 +202,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4239993,Tee Higgins,WR,CIN,RB/WR/TE,,CAR,28,0,0,15.0,0,0,0,0,-1
 12,4431459,Tyler Warren,TE,IND,TE,,TEN,12,0,0,10.2,0,0,0,0,-1
 12,3915511,Joe Burrow,QB,CIN,QB,,CAR,20,0,0,21.9,0,0,0,0,-1
-12,4047365,Josh Jacobs,RB,GB,BE,QUESTIONABLE,MIA,27,0,0,17.7,0,0,0,0,-1
+12,4047365,Josh Jacobs,RB,GB,BE,,MIA,27,0,0,17.7,0,0,0,0,-1
 12,3916433,Jakobi Meyers,WR,JAX,BE,,HOU,18,0,0,9.3,0,0,0,0,-1
 12,4688813,Josh Downs,WR,KC,WR,,NE,29,0,0,9.7,0,0,0,0,-1
 12,4870653,KC Concepcion,WR,CLE,WR,,NYG,20,0,0,13.6,0,0,0,0,-1
