@@ -262,5 +262,5 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4695193,Efton Chism III,WR,NE,BE,,KC,1,0,0,1.6,0,0,0,0,-1
 4,4362081,Cameron Dicker,K,LAC,K,,SF,18,0,1,8.6,0,0,0,0,-1
 4,4883647,Elic Ayomanor,WR,TEN,WR,,IND,14,0,0,7.5,0,0,0,0,-1
-4,4427728,Bam Knight,RB,ARI,BE,QUESTIONABLE,NYJ,24,0,0,0,0,0,0,0,-1
+4,4427728,Bam Knight,RB,ARI,BE,,NYJ,24,0,0,0,0,0,0,0,-1
 4,-16009,Packers D/ST,D/ST,GB,D/ST,NORMAL,MIA,30,0,0,6.9,0,0,0,0,-1
