@@ -523,11 +523,11 @@ function nlTabMatchup(X, me) {
   return [
     h('div', { class: 'stats' },
       tile(`${show(sc.me)} – ${show(sc.op)}`, `So far vs ${nlTeam(opp).name}`),
-      tile(`${show(A.mean)} – ${show(B.mean)}`, 'Projected final (SoftSpot)'),
+      tile(`${show(A.mean)} – ${show(B.mean)}`, 'Projected final (Matchup Lab)'),
       tile(`${Math.round(win * 100)}%`, 'Win chance', win >= 0.5 ? 'g' : 'r'),
       tile(`${show(pj.me)} – ${show(pj.op)}`, 'ESPN projected final'),
       tile(`${lineup(me).filter((p) => !p.played && !p.bye).length} / ${lineup(opp).filter((p) => !p.played && !p.bye).length}`, 'Players left, you / them')),
-    h('p', { class: 'note' }, 'Win chance is SoftSpot\'s own: points already scored, plus each starter left at the average of ESPN\'s and the site\'s projection (opponent-adjusted, in your league\'s scoring), with each player\'s own week-to-week swings and his injury status (Q ~85% to play, D ~25%) as the risk.'),
+    h('p', { class: 'note' }, 'Win chance is Matchup Lab\'s own: points already scored, plus each starter left at the average of ESPN\'s and the site\'s projection (opponent-adjusted, in your league\'s scoring), with each player\'s own week-to-week swings and his injury status (Q ~85% to play, D ~25%) as the risk.'),
     h('div', { class: 'lg-two' },
       h('div', null, h('h3', null, nlTeam(me).name), nlTable('nlmme', cols, lineup(me), { sort: { f: 'so', dir: 'asc' }, onClick: nlClick })),
       h('div', null, h('h3', null, nlTeam(opp).name), nlTable('nlmop', cols, lineup(opp), { sort: { f: 'so', dir: 'asc' }, onClick: nlClick }))),

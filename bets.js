@@ -234,7 +234,7 @@ function bTools() {
   };
   const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async (e) => {
     const fl = e.target.files[0]; if (!fl) return;
-    try { const got = JSON.parse(await fl.text()); bMerge(Array.isArray(got) ? got : got.bets || []); vToast('Bets imported'); render(); } catch (er) { vToast('That file isn\'t a SoftSpot bets backup'); }
+    try { const got = JSON.parse(await fl.text()); bMerge(Array.isArray(got) ? got : got.bets || []); vToast('Bets imported'); render(); } catch (er) { vToast('That file isn\'t a Matchup Lab bets backup'); }
   } });
   const unit = h('input', { type: 'number', min: '1', step: '1', value: bUnit(), class: 'num', 'aria-label': 'Unit size', onchange: (e) => { tStore.set('ml-bets-unit', Number(e.target.value) || 10); render(); } });
   const repo = tStore.get('ml-bets-repo', '');
@@ -247,7 +247,7 @@ function bTools() {
       h('button', { type: 'button', onclick: () => dl(`matchup-lab-bets-${bToday()}.csv`, csv(), 'text/csv') }, 'Download CSV')),
     h('p', { class: 'note' }, 'Bets live in this browser. Export on one device and Import on another, or use GitHub backup to keep phone and laptop in sync.'),
     h('details', { class: 'bt-gh' }, h('summary', null, 'GitHub backup (sync between devices)'),
-      h('p', { class: 'note' }, 'Uses the same GitHub token as Edit mode. Use a PRIVATE repo (for example yourname/my-bets), since the site\'s repo is public.'),
+      h('p', { class: 'note' }, 'Uses the same GitHub token as Edit mode. Use a PRIVATE repo (for example yourname/my-bets), since the Matchup Lab repo is public.'),
       h('div', { class: 'bt-trow' },
         h('input', { type: 'text', class: 'search', placeholder: 'owner/private-repo', value: repo, onchange: (e) => tStore.set('ml-bets-repo', e.target.value.trim()) }),
         h('button', { type: 'button', disabled: !hasTok, onclick: () => bGh('push') }, 'Back Up Now'),
