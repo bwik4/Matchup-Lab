@@ -175,6 +175,44 @@ table.cmp .chip { margin-left: 4px; }
 @media (max-width: 420px) { .ghead, .gc .gr { grid-template-columns: 1fr repeat(3, 58px); gap: 5px; } .gc .gr { padding: 10px 12px; } .ghead { padding: 0 14px 6px; } .cell b { font-size: .84rem; } }
 @media (min-width: 600px) { .wide { display: inline; } .gtabs { display: flex; } .gtabs button { padding: 7px 13px; font-size: .86rem; } }
 .pteam.off { display: none; }
+/* player profile */
+.ph { display: flex; gap: 14px; align-items: center; }
+.ph h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
+.ph .sub { color: var(--mut); font-size: .86rem; margin-top: 3px; }
+.etiles { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
+.etiles::-webkit-scrollbar { display: none; }
+.et { flex: none; min-width: 132px; background: var(--good-bg); border: 1px solid rgba(111,220,156,.35); border-radius: 12px; padding: 8px 11px; }
+.et.t { background: var(--bad-bg); border-color: rgba(255,138,132,.35); }
+.et small { display: block; color: var(--mut); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.et b { font-size: 1.15rem; display: block; margin: 1px 0; }
+.et span { font-size: .76rem; font-weight: 600; color: var(--good); }
+.et.t span { color: var(--bad); }
+.pctl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.pctl .seg { margin: 0; }
+.sel { font: inherit; font-size: .9rem; font-weight: 600; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 30px 7px 11px; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mut) 50%), linear-gradient(135deg, var(--mut) 50%, transparent 50%); background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card2); }
+.step button { width: 32px; height: 34px; color: var(--acc); font-size: 1.1rem; font-weight: 700; }
+.step input { width: 58px; text-align: center; font: inherit; font-weight: 700; font-size: .92rem; color: var(--fg); background: transparent; border: 0; border-left: 1px solid var(--line2); border-right: 1px solid var(--line2); height: 34px; -moz-appearance: textfield; }
+.step input::-webkit-outer-spin-button, .step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.step label { font-size: .74rem; color: var(--mut); padding: 0 8px; font-weight: 600; }
+.ht { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.ht div { background: var(--card2); border-radius: 10px; padding: 8px 6px; text-align: center; }
+.ht b { display: block; font-size: 1.08rem; }
+.ht small { display: block; color: var(--mut); font-size: .7rem; line-height: 1.3; }
+.chart { margin-top: 14px; }
+.chart svg { width: 100%; display: block; }
+table.lg { width: 100%; border-collapse: collapse; font-size: .84rem; }
+table.lg th { color: var(--mut); font-weight: 600; font-size: .72rem; padding: 6px 6px; text-align: right; white-space: nowrap; }
+table.lg td { padding: 7px 6px; border-top: 1px solid var(--line2); text-align: right; white-space: nowrap; }
+table.lg th.l, table.lg td.l { text-align: left; }
+table.lg td.hi { font-weight: 700; }
+table.lg td.ov { color: var(--good); } table.lg td.un { color: var(--bad); }
+table.lg td.sel, table.lg th.sel { background: rgba(143,193,255,.07); }
+.opp { display: inline-flex; align-items: center; gap: 6px; }
+.rkc { display: inline-block; min-width: 30px; text-align: center; font-size: .7rem; font-weight: 700; padding: 2px 5px; border-radius: 6px; background: var(--card2); color: var(--mut); }
+.rkc.good { background: var(--good-bg); color: var(--good); } .rkc.bad { background: var(--bad-bg); color: var(--bad); }
+.pl { cursor: pointer; }
+@media (min-width: 1000px) { .ht { grid-template-columns: repeat(8, 1fr); }  }
 /* search */
 .search { width: 100%; font-size: 16px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); margin-bottom: 10px; }
 .search:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
@@ -318,7 +356,7 @@ function vGames(d, s) {
 
 function plRow(p, d, s, main) {
   // main: {k, val, sub, rank}
-  return `<button class="pl" data-pl="${esc(p.n)}|${esc(p.tm)}">
+  return `<button class="pl" data-pl="${esc(p.id)}">
     <span class="pos">${esc(p.p)}</span>
     <span class="who"><div class="nm">${esc(p.n)}${p.inj ? `<span class="inj">${esc(p.inj.slice(0, 1).toUpperCase())}</span>` : ''}</div>
     <div class="mut xs">${badge(d, p.tm, 'mini')} ${p.home ? 'vs' : '@'} ${esc(p.op)}${main.sub ? ` · ${main.sub}` : ''}</div></span>
@@ -516,25 +554,122 @@ function searchRes(d, s, q) {
     + (ps.length ? `<div class="sec"><h2>Players</h2></div><div class="card">${ps.map((p) => { const k = d.stats[p.p][0][0]; return plRow(p, d, s, { val: f1(p.pj[k]), sub: `${d.labels[k]} proj`, rank: p.r[k] }); }).join('')}</div>` : '');
 }
 
-function sheet(d, s, key) {
-  const [n, tm] = key.split('|');
-  const p = d.players.find((x) => x.n === n && x.tm === tm);
-  if (!p) return;
-  const g = d.byGame[p.g];
-  const rows = d.stats[p.p].filter(([k]) => p.s[k]).map(([k, l]) => `<tr><td>${esc(l)}${p.e.includes(k) ? ' <span class="chip good">Edge</span>' : p.t.includes(k) ? ' <span class="chip bad">Tough</span>' : ''}</td><td class="b">${f1(p.pj[k])}</td><td>${f1(p.s[k][0])}</td><td>${f1(p.s[k][1])}</td><td>${p.r[k] != null ? `<span class="chip ${rkCls(p.r[k], d.n)}">${ord(p.r[k])}</span>` : '–'}</td></tr>`).join('');
-  const bg = document.createElement('div');
-  bg.className = 'sheet-bg';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(p.n)}"><div class="grab"></div>
-    <div class="row"><div><h3>${esc(p.n)}</h3><div class="mut sm">${esc(p.p)} · ${esc(p.tm)} ${p.home ? 'vs' : '@'} ${esc(p.op)}${g ? ` · ${when(g.t)}` : ''}${p.inj ? ` · <span class="inj">${esc(p.inj)}</span>` : ''}</div></div>
-    <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    ${p.f != null ? `<div class="lines" style="grid-template-columns:repeat(2,1fr)"><div><small>Fantasy proj (${esc(d.fantasy)})</small><b>${f1(p.f)}</b></div><div><small>Season avg</small><b>${f1(p.fs)}</b></div></div>` : ''}
-    <table class="st"><tr><th>Stat</th><th>Proj</th><th>Szn</th><th>L5</th><th>Opp rank</th></tr>${rows}</table>
-    <p class="note" style="margin-top:12px">Opp rank: how ${esc(p.op)} ranks against ${esc(p.p)}s in that stat, out of ${d.n}. 1st = allows the least.${g ? ` <a href="#/${s}/game/${encodeURIComponent(g.id)}" data-close>Open the game</a>` : ''}</p></div>`;
-  const close = () => { bg.remove(); document.body.style.overflow = ''; };
-  bg.addEventListener('click', (e) => { if (e.target === bg || e.target.closest('[data-close]')) close(); });
-  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
-  document.body.appendChild(bg); document.body.style.overflow = 'hidden';
+// ---------- player profile ----------
+const pcache = {};
+async function loadP(sport, gid) {
+  const k = `${sport}/${gid}`;
+  if (pcache[k]) return pcache[k];
+  const r = await fetch(`data/p/${sport}/${encodeURIComponent(gid)}.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return (pcache[k] = await r.json());
 }
+ui.pp = { stat: {}, line: {}, win: 'season', both: false, role: '1' };
+const med = (a) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+function pval(P, row, k, off) {
+  const D = P.derived[k];
+  const ix = (c) => P.cols.findIndex(([x]) => x === c);
+  if (D) { let t = 0; for (const c of D) { const v = row[off + ix(c)]; if (v == null) return null; t += v; } return t; }
+  const i = ix(k); return i < 0 ? null : row[off + i];
+}
+const STAT_NAME = { pra: 'Pts + Reb + Ast', pr: 'Pts + Reb', pa: 'Pts + Ast', ra: 'Reb + Ast', sb: 'Stl + Blk', stl: 'Steals', blk: 'Blocks', pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: '3-Pointers Made' };
+function statName(P, k) { return STAT_NAME[k] || (P.cols.find(([x]) => x === k) || [k, k])[1]; }
+const POSN = { QB: 'QBs', RB: 'RBs', WR: 'WRs', TE: 'TEs', G: 'Guards', F: 'Forwards', C: 'Centers' };
+function gameLbl(s, o, opp) { return s === 'nfl' || s === 'cfb' ? `W${o}` : new Date(`${o}T12:00`).toLocaleDateString([], { month: 'numeric', day: 'numeric' }); }
+
+function vPlayer(d, s, id, P) {
+  const p = d.players.find((x) => String(x.id) === String(id));
+  if (!p) return `<button class="back" data-back>‹ Back</button><div class="empty">That player isn't on the current slate.</div>`;
+  const g = d.byGame[p.g], opp = p.op, pos = p.p;
+  const picks = P.pick[pos] || [];
+  const k = picks.includes(ui.pp.stat[pos]) ? ui.pp.stat[pos] : picks[0];
+  const name = statName(P, k);
+  // games
+  const all = (P.p[p.id] || []).filter((r) => ui.pp.both || r[0] === 1);
+  const vals = all.map((r) => ({ r, v: pval(P, r, k, 4) })).filter((x) => x.v != null);
+  const n = { l5: 5, l10: 10 }[ui.pp.win];
+  const win = n ? vals.slice(-n) : vals;
+  const seasonAvg = avg(vals.filter((x) => x.r[0] === 1).map((x) => x.v));
+  const proj = p.pj[k] ?? (seasonAvg != null ? Math.round(seasonAvg * 10) / 10 : null);
+  const lkey = `${p.id}|${k}`;
+  const line = ui.pp.line[lkey] ?? (proj != null ? Math.floor(proj) + 0.5 : 0.5);
+  const over = (a) => a.filter((x) => x.v > line).length;
+  const pct = (a) => (a.length ? ` (${Math.round(100 * over(a) / a.length)}%)` : '');
+  const l5 = vals.slice(-5), l3 = vals.slice(-3), wv = win.map((x) => x.v);
+  const al = (P.allow[opp] || {})[`${pos}|${k}`];
+  const im = implied(g), myImp = im ? (p.home ? im[1] : im[0]) : null;
+  // edge tiles (edges first, then tough spots)
+  const tiles = [...p.e.map((x) => [x, '']), ...p.t.map((x) => [x, ' t'])].map(([x, c]) => {
+    const a = (P.allow[opp] || {})[`${pos}|${x}`];
+    return `<div class="et${c}"><small>${c ? 'Tough' : 'Edge'} · ${esc(d.labels[x] || statName(P, x))}</small><b>${a ? f1(a[0]) : f1(p.pj[x])}</b><span>${a ? `${esc(opp)} allows · ${ord(a[1])} of ${d.n}` : `Proj`}</span></div>`;
+  }).join('');
+  // chart
+  const chart = (() => {
+    const W = Math.max(300, Math.min(1100, (document.querySelector('.wrap') || document.body).clientWidth - 60));
+    const pts = win.slice(-Math.max(5, Math.min(20, Math.floor((W - 26) / 46))));
+    if (!pts.length) return '';
+    const H = W < 600 ? 180 : 220, pad = 26, top = 10, mx = Math.max(line, ...pts.map((x) => x.v)) * 1.12 || 1;
+    const bw = (W - pad) / pts.length, y = (v) => top + (H - top - 22) * (1 - v / mx);
+    const ticks = [0, mx / 2, mx].map((t) => `<text x="0" y="${y(t) + 4}" fill="#95a2b2" font-size="11">${Math.round(t)}</text><line x1="${pad}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#2a333f"/>`).join('');
+    const bars = pts.map((x, i) => { const v = Math.max(x.v, 0), h = Math.max(2, y(0) - y(v)); const c = x.v > line ? '#3f9e6a' : '#c0504b';
+      return `<rect x="${pad + i * bw + (bw - Math.min(bw * 0.72, 90)) / 2}" y="${y(0) - h}" width="${Math.min(bw * 0.72, 90)}" height="${h}" rx="4" fill="${c}"/><text x="${pad + i * bw + bw / 2}" y="${y(0) - h - 5}" text-anchor="middle" fill="#e8edf3" font-size="12" font-weight="600">${f1(x.v).replace(/\.0$/, '')}</text><text x="${pad + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle" fill="#95a2b2" font-size="11">${W < 600 ? esc(x.r[2]) : `${esc(gameLbl(s, x.r[1]))} ${esc(x.r[2])}`}</text>`; }).join('');
+    return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="height:auto" role="img" aria-label="${esc(name)} by game">${ticks}${bars}<line x1="${pad}" x2="${W}" y1="${y(line)}" y2="${y(line)}" stroke="#8fc1ff" stroke-width="2" stroke-dasharray="7 6"/><text x="${W - 4}" y="${y(line) - 6}" text-anchor="end" fill="#8fc1ff" font-size="12" font-weight="600">Line ${line}</text></svg></div>`;
+  })();
+  // game log
+  const show = P.show[pos] || [];
+  const sel = (c) => (c === k ? ' sel' : '');
+  const showK = show.includes(k) ? show : [k, ...show];
+  const rk = (o) => { const r = (P.dr[o] || {})[`${pos}|${k}`]; return r == null ? '' : `<span class="rkc ${rkCls(r, d.n)}">${ord(r)}</span>`; };
+  const cell = (r, c, off) => { const v = pval(P, r, c, off); const cls = c === k && v != null ? (v > line ? ' ov hi' : ' un hi') : ''; return `<td class="${sel(c)}${cls}">${v == null ? '–' : (c === 'target_share' ? `${f1(v)}` : String(v))}</td>`; };
+  const colL = (c) => (P.cols.find(([x]) => x === c) || [c, statName(P, c)])[1];
+  const head = (pre) => `<tr>${pre}${showK.map((c) => `<th class="${sel(c)}">${esc(colL(c))}</th>`).join('')}</tr>`;
+  const fb = s === 'nfl' || s === 'cfb';
+  const when = (r) => (r[0] ? '' : `<span class="mut">’${String(Number(s === 'nfl' || s === 'cfb' ? 2026 : 2027) - 1).slice(2)} </span>`) + (fb ? `${r[1]}` : gameLbl(s, r[1]));
+  const logRows = all.slice().reverse().map((r) => `<tr><td class="l">${when(r)}</td><td class="l"><span class="opp">${r[3] === 0 ? '@' : r[3] === 1 ? 'vs' : ''} ${esc(r[2])} ${rk(r[2])}</span></td>${showK.map((c) => cell(r, c, 4)).join('')}</tr>`).join('');
+  const hist = all.filter((r) => r[2] === opp);
+  // position vs this defense
+  const role = ui.pp.role;
+  const dgr = ((P.dg[opp] || {})[pos] || []).filter((r) => (ui.pp.both || r[0] === 1) && (role === 'all' || String(r[4]) === role));
+  const dv = dgr.map((r) => pval(P, r, k, 5)).filter((v) => v != null);
+  const roles = [['1', `${pos}1`], ['2', `${pos}2`], ['all', `All ${POSN[pos] || pos}`]];
+  const tbl = (cls, pre, rows) => `<div class="tw"><table class="lg">${pre}${rows}</table></div>`;
+  return `<button class="back" data-back>‹ Back</button>
+  <div class="card">
+    <div class="ph">${badge(d, p.tm, 'lg')}<div><h1>${esc(p.n)}${p.inj ? ` <span class="inj" style="font-size:.8rem">${esc(p.inj)}</span>` : ''}</h1>
+      <div class="sub">${esc(pos)} · ${esc(nick(d, g, p.tm) || p.tm)} · Next ${p.home ? 'vs' : '@'} ${esc(opp)} · ${when2g(g)}${myImp != null ? ` · ${esc(p.tm)} implied ${f1(myImp)}` : ''}</div></div></div>
+    ${tiles ? `<div class="etiles">${tiles}</div>` : ''}
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="pctl">
+      <select class="sel" id="pstat" aria-label="Stat">${picks.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${esc(statName(P, x))}</option>`).join('')}</select>
+      <span class="step"><label for="pline">Line</label><button data-lstep="-1" aria-label="Lower line">−</button><input id="pline" type="number" step="0.5" inputmode="decimal" value="${line}"><button data-lstep="1" aria-label="Raise line">+</button></span>
+      <div class="seg" role="group" aria-label="Games">${[['l5', 'L5'], ['l10', 'L10'], ['season', 'All']].map(([v, l]) => `<button data-pwin="${v}" aria-pressed="${v === ui.pp.win}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Seasons"><button data-pboth="0" aria-pressed="${!ui.pp.both}">This Season</button><button data-pboth="1" aria-pressed="${ui.pp.both}">This + Last</button></div>
+    </div>
+    <div class="ht">
+      <div><b>${over(win)}/${win.length}</b><small>Over ${line}${pct(win)}</small></div>
+      <div><b>${over(l5)}/${l5.length}</b><small>L5${pct(l5)}</small></div>
+      <div><b>${over(l3)}/${l3.length}</b><small>L3${pct(l3)}</small></div>
+      <div><b>${f1(avg(wv))}</b><small>Average</small></div>
+      <div><b>${f1(med(wv))}</b><small>Median</small></div>
+      <div><b>${wv.length ? `${Math.min(...wv)}–${Math.max(...wv)}` : '–'}</b><small>Low–High</small></div>
+      <div><b>${f1(proj)}</b><small>Projection</small></div>
+      <div><b>${al ? f1(al[0]) : '–'}</b><small>${esc(opp)} allows${al ? ` · ${ord(al[1])}` : ''}</small></div>
+    </div>
+    ${chart || '<div class="mut sm" style="margin-top:12px">No games yet.</div>'}
+  </div>
+  <div class="sec"><h2>Game Log</h2><small>Opp rank vs ${esc(POSN[pos] || pos)} in ${esc(name)}</small></div>
+  <div class="card">${logRows ? tbl('', head('<th class="l">' + (fb ? 'Wk' : 'Date') + '</th><th class="l">Opp</th>'), logRows) : '<div class="mut sm">No games yet.</div>'}</div>
+  <div class="sec"><h2>History vs ${esc(opp)}</h2><small>Last two seasons</small></div>
+  <div class="card">${hist.length ? tbl('', head('<th class="l">' + (fb ? 'Wk' : 'Date') + '</th>'), hist.slice().reverse().map((r) => `<tr><td class="l">${when(r)}</td>${showK.map((c) => cell(r, c, 4)).join('')}</tr>`).join('')) : `<div class="mut sm">No games against ${esc(opp)} in the last two seasons.</div>`}</div>
+  <div class="sec"><h2>${esc(POSN[pos] || pos)} vs ${esc(opp)} Defense</h2></div>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Role">${roles.map(([v, l]) => `<button data-prole="${v}" aria-pressed="${v === role}">${l}</button>`).join('')}</div>
+    ${dv.length ? `<p class="sum" style="margin:2px 0 8px">Went over ${line} ${esc(name.toLowerCase())} in <b class="g">${dv.filter((v) => v > line).length} of ${dv.length}</b> games · avg ${f1(avg(dv))} · median ${f1(med(dv))}</p>` : ''}
+    ${dgr.length ? tbl('', head(`<th class="l">Game</th><th class="l">Team</th><th class="l">Player</th>`), dgr.map((r) => `<tr><td class="l">${when(r)}</td><td class="l">${esc(r[2])}</td><td class="l">${esc(r[3])}</td>${showK.map((c) => cell(r, c, 5)).join('')}</tr>`).join('')) : `<div class="mut sm">No games yet.</div>`}
+  </div>`;
+}
+function when2g(g) { return g ? when(g.t) : ''; }
 
 // ---------- render ----------
 let searching = false;
@@ -542,7 +677,7 @@ async function render() {
   const { sport, view, id } = route();
   store.set('ss-sport', sport);
   $('#sports').innerHTML = SPORTS.map((s) => `<button data-sport="${s}" aria-pressed="${s === sport}">${SNAME[s]}</button>`).join('');
-  const tab = view === 'game' ? 'games' : view;
+  const tab = view === 'game' || view === 'player' ? 'games' : view;
   $('#tabs').innerHTML = TABS.map(([k, l, ic]) => `<a href="#/${sport}/${k}" ${!searching && k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</a>`).join('');
   const app = $('#app');
   let d;
@@ -557,6 +692,16 @@ async function render() {
     q.addEventListener('input', run); run(); q.focus();
     return;
   }
+  if (view === 'player') {
+    const p = d.players.find((x) => String(x.id) === String(id));
+    let P = null;
+    if (p) { try { P = await loadP(sport, p.g); } catch (e) { app.innerHTML = `<button class="back" data-back>‹ Back</button><div class="empty">Couldn't load this player.</div>`; return; } }
+    if (route().id !== id) return;
+    app.innerHTML = P ? vPlayer(d, sport, id, P) : vPlayer(d, sport, id, { p: {} });
+    const st = $('#pstat'); if (st) st.onchange = () => { ui.pp.stat[p.p] = st.value; render(); };
+    const li = $('#pline'); if (li) li.onchange = () => { const v = parseFloat(li.value); if (!Number.isNaN(v)) { ui.pp.line[`${p.id}|${st.value}`] = v; render(); } };
+    return;
+  }
   const V = { games: vGames, game: (dd, s) => vGame(dd, s, id, route().tab), edges: vEdges, props: vProps, fantasy: vFantasy }[view] || vGames;
   app.innerHTML = V(d, sport) + `<div class="upd">Updated ${new Date(d.built).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>`;
 }
@@ -565,7 +710,7 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
   if (!t) return;
   const { sport } = route();
-  if (t.dataset.sport) { searching = false; ui.gside = null; go(`/${t.dataset.sport}/${route().view === 'game' ? 'games' : route().view}`); return; }
+  if (t.dataset.sport) { searching = false; ui.gside = null; go(`/${t.dataset.sport}/${['game', 'player'].includes(route().view) ? 'games' : route().view}`); return; }
   if (t.id === 'sbtn') { searching = !searching; render(); return; }
   if (t.closest('nav.tabs')) { searching = false; if (t.getAttribute('href') === location.hash) render(); return; }
   if (t.dataset.pos) { ui.pos[sport] = t.dataset.pos; render(); return; }
@@ -579,7 +724,12 @@ document.addEventListener('click', (e) => {
   if (t.dataset.ust) { ui.ust = t.dataset.ust; render(); return; }
   if (t.dataset.usz != null && t.hasAttribute('data-usz')) { ui.usz = t.dataset.usz; render(); return; }
   if (t.dataset.glall) { ui.glAll[t.dataset.glall] = !ui.glAll[t.dataset.glall]; render(); return; }
-  if (t.dataset.pl) { sheet(cache[sport], sport, t.dataset.pl); return; }
+  if (t.dataset.pl) { searching = false; go(`/${sport}/player/${encodeURIComponent(t.dataset.pl)}`); return; }
+  if (t.hasAttribute('data-back')) { if (history.length > 1) history.back(); else go(`/${sport}/games`); return; }
+  if (t.dataset.pwin) { ui.pp.win = t.dataset.pwin; render(); return; }
+  if (t.dataset.pboth) { ui.pp.both = t.dataset.pboth === '1'; render(); return; }
+  if (t.dataset.prole) { ui.pp.role = t.dataset.prole; render(); return; }
+  if (t.dataset.lstep) { const li = $('#pline'), st = $('#pstat'); const v = (parseFloat(li.value) || 0) + 0.5 * Number(t.dataset.lstep); const r = route(); ui.pp.line[`${r.id}|${st.value}`] = Math.max(0, v); render(); return; }
   if (t.matches('a.card') || t.classList.contains('logo')) searching = false;
 });
 window.addEventListener('hashchange', () => { document.querySelectorAll('.sheet-bg').forEach((x) => x.remove()); document.body.style.overflow = ''; ui.gside = null; ui.flip = false; window.scrollTo(0, 0); render(); });

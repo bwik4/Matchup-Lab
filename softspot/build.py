@@ -201,7 +201,7 @@ def attach(players_raw, games, stats_by_pos, D, lg, n, inj, fant=None, per_team=
         s, pj, rk = summarize(pl, stats_by_pos[pl["p"]], D, lg, n, opp, home, st)
         if not s:
             continue
-        o = {"n": pl["n"], "tm": pl["tm"], "op": opp, "g": g["id"], "p": pl["p"], "home": home, "gp": len(pl["games"]),
+        o = {"id": pl["id"], "n": pl["n"], "tm": pl["tm"], "op": opp, "g": g["id"], "p": pl["p"], "home": home, "gp": len(pl["games"]),
              "s": s, "pj": pj, "r": rk}
         if st:
             o["inj"] = st
@@ -411,6 +411,103 @@ def usage(logs, keep):
     return out
 
 
+# ---------------------------------------------------------------- player profiles (loaded only when a profile opens)
+PROF = {
+    "nfl": {"cols": [["attempts", "Att"], ["completions", "Cmp"], ["passing_yards", "Pass Yds"], ["passing_tds", "Pass TD"], ["passing_interceptions", "INT"],
+                     ["carries", "Rush Att"], ["rushing_yards", "Rush Yds"], ["ypc", "YPC"], ["rushing_tds", "Rush TD"], ["long_rush", "Long Rush"],
+                     ["targets", "Tgts"], ["target_share", "Tgt %"], ["receptions", "Rec"], ["receiving_yards", "Rec Yds"], ["receiving_tds", "Rec TD"],
+                     ["long_reception", "Long Rec"], ["rz_carries", "RZ Att"], ["rz_targets", "RZ Tgts"], ["rush_rec_yds", "Rush + Rec Yds"], ["pass_rush_yds", "Pass + Rush Yds"]],
+            "show": {"QB": ["attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds"],
+                     "RB": ["carries", "rushing_yards", "ypc", "rushing_tds", "long_rush", "targets", "target_share", "receptions", "receiving_yards", "rz_carries"],
+                     "WR": ["targets", "target_share", "receptions", "receiving_yards", "receiving_tds", "long_reception", "rz_targets"],
+                     "TE": ["targets", "target_share", "receptions", "receiving_yards", "receiving_tds", "long_reception", "rz_targets"]},
+            "pick": {"QB": ["passing_yards", "completions", "attempts", "passing_tds", "rushing_yards", "pass_rush_yds"],
+                     "RB": ["rushing_yards", "carries", "receptions", "receiving_yards", "rush_rec_yds", "rushing_tds"],
+                     "WR": ["receiving_yards", "receptions", "targets", "receiving_tds", "long_reception"],
+                     "TE": ["receiving_yards", "receptions", "targets", "receiving_tds", "long_reception"]},
+            "vol": {"QB": "attempts", "RB": "carries", "WR": "targets", "TE": "targets"}},
+    "cfb": {"cols": [["attempts", "Att"], ["completions", "Cmp"], ["passing_yards", "Pass Yds"], ["passing_tds", "Pass TD"], ["passing_interceptions", "INT"],
+                     ["carries", "Rush Att"], ["rushing_yards", "Rush Yds"], ["rushing_tds", "Rush TD"], ["long_rush", "Long Rush"],
+                     ["receptions", "Rec"], ["receiving_yards", "Rec Yds"], ["receiving_tds", "Rec TD"], ["long_reception", "Long Rec"],
+                     ["rush_rec_yds", "Rush + Rec Yds"], ["pass_rush_yds", "Pass + Rush Yds"]],
+            "show": {"QB": ["attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds"],
+                     "RB": ["carries", "rushing_yards", "rushing_tds", "long_rush", "receptions", "receiving_yards"],
+                     "WR": ["receptions", "receiving_yards", "receiving_tds", "long_reception"],
+                     "TE": ["receptions", "receiving_yards", "receiving_tds", "long_reception"]},
+            "pick": {"QB": ["passing_yards", "completions", "passing_tds", "rushing_yards", "pass_rush_yds"],
+                     "RB": ["rushing_yards", "carries", "receiving_yards", "rush_rec_yds"],
+                     "WR": ["receiving_yards", "receptions"], "TE": ["receiving_yards", "receptions"]},
+            "vol": {"QB": "attempts", "RB": "carries", "WR": "receptions", "TE": "receptions"}},
+}
+_BB = {"cols": [["min", "Min"], ["pts", "Pts"], ["reb", "Reb"], ["ast", "Ast"], ["fg3m", "3PM"], ["stl", "Stl"], ["blk", "Blk"], ["tov", "TO"]],
+       "pick": ["pts", "reb", "ast", "fg3m", "pra", "pr", "pa", "ra", "sb", "stl", "blk"], "vol": "min"}
+for _sp in ("nba", "cbb"):
+    PROF[_sp] = {"cols": _BB["cols"], "show": {p: [c[0] for c in _BB["cols"]] for p in ("G", "F", "C")},
+                 "pick": {p: _BB["pick"] for p in ("G", "F", "C")}, "vol": {p: "min" for p in ("G", "F", "C")}}
+DERIVED = {"pra": ("pts", "reb", "ast"), "pr": ("pts", "reb"), "pa": ("pts", "ast"), "ra": ("reb", "ast"), "sb": ("stl", "blk")}
+
+
+def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True):
+    """Write {sport}_p.json: game logs (this + last season) for slate players, the opponent ranks for those
+    games, and every game players at each position had against the slate defenses."""
+    cfg = PROF[sport]
+    keys = [c[0] for c in cfg["cols"]]
+    seasons = sorted({r["season"] for r in logs_all})
+    keep_s = {cur, str(int(cur) - 1)} if cur else set(seasons[-2:])
+    ids = {o["id"] for o in P}
+    pl, dg = defaultdict(list), defaultdict(lambda: defaultdict(list))
+    grp = defaultdict(list)
+    for r in logs_all:
+        if r["season"] not in keep_s or not ok(r):
+            continue
+        row = [1 if r["season"] == cur else 0, r[order] if order != "week" else int(num(r["week"]) or 0), r["opp"],
+               1 if r.get("home") in ("1", "1.0", "True", "true") else (0 if r.get("home") not in (None, "") else None)]
+        vals = []
+        for k in keys:
+            v = num(r.get(k))
+            vals.append(None if v is None else (round(v, 1) if v != int(v) else int(v)))
+        if r["player_id"] in ids:
+            pl[r["player_id"]].append(row + vals)
+        if r["opp"] in keep and r["position"] in cfg["vol"]:
+            grp[(r["season"], r.get("game_id") or f'{r["week"]}|{r["team"]}', r["team"], r["position"], r["opp"])].append((r, row, vals))
+    vi = {p: keys.index(k) for p, k in cfg["vol"].items()}
+    for (season, gid, team, pos, opp), rs in grp.items():
+        rs.sort(key=lambda x: -(x[2][vi[pos]] or 0))
+        for role, (r, row, vals) in enumerate(rs[:3], 1):
+            if not (vals[vi[pos]] or 0):
+                continue
+            dg[opp][pos].append([row[0], row[1], team, r["player"].strip(), role] + vals)
+    for v in pl.values():
+        v.sort(key=lambda x: (x[0], str(x[1]).zfill(12)))
+    for d in dg.values():
+        for v in d.values():
+            v.sort(key=lambda x: (x[0], str(x[1]).zfill(12)), reverse=True)
+    # opponent rank vs position for each pickable stat (this season), for every defense
+    picks = {k for v in cfg["pick"].values() for k in v}
+    dr = defaultdict(dict)
+    for (dfn, pos, st), (pg, rk) in D.items():
+        if st in picks:
+            dr[dfn][f"{pos}|{st}"] = rk
+    # one small file per game so a profile only downloads its own game
+    import shutil
+    pdir = os.path.join(OUT, "p", sport)
+    shutil.rmtree(pdir, ignore_errors=True)
+    os.makedirs(pdir, exist_ok=True)
+    by_g = defaultdict(list)
+    for o in P:
+        by_g[o["g"]].append(o)
+    for gid, ps in by_g.items():
+        teams = {o["tm"] for o in ps} | {o["op"] for o in ps}
+        logs = {o["id"]: pl.get(o["id"], []) for o in ps}
+        opps = {x[2] for v in logs.values() for x in v} | teams
+        obj = {"cols": cfg["cols"], "show": cfg["show"], "pick": cfg["pick"], "derived": DERIVED, "p": logs,
+               "dg": {t: dg.get(t, {}) for t in teams}, "dr": {t: dr.get(t, {}) for t in opps if t in dr},
+               "allow": {t: {f"{pos}|{st}": [r2(pg), rk] for (dfn, pos, st), (pg, rk) in D.items() if dfn == t and st in picks} for t in teams}}
+        with open(os.path.join(pdir, f"{gid}.json"), "w") as f:
+            json.dump(obj, f, separators=(",", ":"))
+    print(f"softspot {sport} profiles: {len(by_g)} game files")
+
+
 def write(sport, obj):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"{sport}.json"), "w") as f:
@@ -475,6 +572,7 @@ def nfl():
                   "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
                   "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
                   "lines": lines_hist(games, keep, "week"), "us": usage(logs, keep)})
+    profiles("nfl", rd(os.path.join(DATA, "logs.csv")), season, P, D, "week", keep)
 
 
 def espn_fp(r):
@@ -567,6 +665,7 @@ def basketball(sport, fantasy):
     write(sport, {"built": built(), "label": "Today", "n": n, "stats": BB_STATS, "games": G, "players": P,
                   "fantasy": "ESPN points" if fantasy else None, "colors": team_colors(teams, keep),
                   "tc": tc, "dv": dv_table(D, BB_DV, keep), "fs": season_table(fs_cfg, st, keep), "lines": lines_hist(games_raw, keep)})
+    profiles(sport, rd(os.path.join(base, "logs.csv")), season, P, D, "date", keep, ok=lambda r: (num(r.get("min")) or 0) > 0)
 
 
 def cfb():
@@ -613,6 +712,7 @@ def cfb():
     write("cfb", {"built": built(), "label": "Bowls" if G else "", "n": n, "stats": CFB_STATS, "games": G, "players": P, "fantasy": None,
                   "colors": team_colors(tinfo, keep), "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
                   "lines": lines_hist(games, keep, "week")})
+    profiles("cfb", rd(os.path.join(base, "logs.csv")), season, P, D, "week", keep, ok=lambda r: not r["player"].strip().endswith("Team"))
 
 
 if __name__ == "__main__":
