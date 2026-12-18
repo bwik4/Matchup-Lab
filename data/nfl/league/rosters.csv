@@ -27,10 +27,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4688380,Cam Ward,QB,TEN,QB,,IND,18,0,0,18.1,0,0,0,0,-1
 2,5081335,Drew Stevens,K,WAS,K,,ATL,8,0,0,10.8,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,LV,27,0,0,11.7,0,0,0,0,-1
-2,4682745,Jaylen Wright,RB,MIA,BE,,GB,28,0,0,4.2,0,0,0,0,-1
-2,4361411,Pat Freiermuth,TE,PIT,TE,,BAL,25,0,0,7.6,0,0,0,0,-1
+2,4361411,Pat Freiermuth,TE,PIT,BE,,BAL,25,0,0,7.6,0,0,0,0,-1
 2,-16023,Steelers D/ST,D/ST,PIT,D/ST,NORMAL,BAL,17,0,0,7.4,0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,NYG,12,0,0,12.5,0,0,0,0,-1
+2,4372780,Tommy Tremble,TE,CAR,TE,,CIN,23,0,0,9.0,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,TEN,21,0,0,20.2,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,NE,29,0,0,9.6,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,QUESTIONABLE,PIT,10,0,0,13.9,0,0,0,0,-1
