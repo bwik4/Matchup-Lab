@@ -506,6 +506,82 @@ def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True):
         with open(os.path.join(pdir, f"{gid}.json"), "w") as f:
             json.dump(obj, f, separators=(",", ":"))
     print(f"softspot {sport} profiles: {len(by_g)} game files")
+    trends(sport, cfg, keys, pl, P, D, keep)
+
+
+TR_STATS = {
+    "nfl": {"QB": [("passing_yards", 10), ("completions", 5), ("attempts", 10), ("passing_tds", 0.6), ("rushing_yards", 8), ("pass_rush_yds", 20)],
+            "RB": [("rushing_yards", 15), ("carries", 5), ("receptions", 1.5), ("receiving_yards", 8), ("rush_rec_yds", 20), ("anytime_td", None)],
+            "WR": [("receiving_yards", 15), ("receptions", 1.5), ("targets", 2.5), ("anytime_td", None)],
+            "TE": [("receiving_yards", 12), ("receptions", 1.5), ("targets", 2.5), ("anytime_td", None)]},
+    "cfb": {"QB": [("passing_yards", 60), ("completions", 6), ("passing_tds", 0.6), ("rushing_yards", 10), ("pass_rush_yds", 60)],
+            "RB": [("rushing_yards", 20), ("carries", 5), ("receiving_yards", 8), ("rush_rec_yds", 25), ("anytime_td", None)],
+            "WR": [("receiving_yards", 15), ("receptions", 1.5), ("anytime_td", None)],
+            "TE": [("receiving_yards", 10), ("receptions", 1.5), ("anytime_td", None)]},
+}
+_BBT = [("pts", 6), ("reb", 2.5), ("ast", 1.5), ("fg3m", 0.6), ("pra", 10), ("pr", 8), ("pa", 8), ("ra", 4)]
+TR_STATS["nba"] = TR_STATS["cbb"] = {p: _BBT for p in ("G", "F", "C")}
+TR_LABEL = {"anytime_td": "Anytime TD", "completions": "Completions", "attempts": "Pass Attempts", "carries": "Rush Attempts", "receptions": "Receptions",
+            "targets": "Targets", "passing_tds": "Pass TDs", "pts": "Points", "reb": "Rebounds", "ast": "Assists", "fg3m": "3-Pointers", "pra": "Pts + Reb + Ast", "pr": "Pts + Reb", "pa": "Pts + Ast", "ra": "Reb + Ast"}
+TR_WINS = ["l5", "l10", "cur", "prev", "h2h"]
+GRADES = ["F", "D-", "D", "D+", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"]
+
+
+def trends(sport, cfg, keys, pl, P, D, keep):
+    """Hit rates over / under one line per player per stat (the line = his L10 median, set to the next .5),
+    with a matchup grade from how the opponent ranks against his position. Written to {sport}_trends.json."""
+    ix = {k: i + 4 for i, k in enumerate(keys)}
+    def val(r, k):
+        if k == "anytime_td":
+            return (r[ix["rushing_tds"]] or 0) + (r[ix["receiving_tds"]] or 0) if "receiving_tds" in ix else None
+        if k in DERIVED:
+            vs = [r[ix[c]] for c in DERIVED[k]]
+            return None if any(v is None for v in vs) else sum(vs)
+        return r[ix[k]] if k in ix else None
+    n_def = len({k[0] for k in D}) or 32
+    labels = dict(cfg["cols"])
+    items = []
+    for o in P:
+        logs = pl.get(o["id"], [])
+        cur = [r for r in logs if r[0] == 1]
+        if len(cur) < 3:
+            continue
+        for k, mn in TR_STATS[sport].get(o["p"], []):
+            def series(rs):
+                return [v for v in (val(r, k) for r in rs) if v is not None]
+            l10 = series(cur[-10:])
+            if len(l10) < 3:
+                continue
+            if k == "anytime_td":
+                if sum(1 for v in l10 if v > 0) / len(l10) < 0.2:
+                    continue
+                line = 0.5
+            else:
+                b = sorted(l10)
+                m = b[len(b) // 2] if len(b) % 2 else (b[len(b) // 2 - 1] + b[len(b) // 2]) / 2
+                if m < mn:
+                    continue
+                base = (m + sum(l10) / len(l10)) / 2  # between his median and average, like a book line
+                line = int(base) + 0.5
+            mstat = {"anytime_td": "rushing_tds" if o["p"] in ("RB", "QB") else "receiving_tds"}.get(k, k)
+            dv = D.get((o["op"], o["p"], mstat))
+            rk = dv[1] if dv else None
+            sets = {"l5": series(cur[-5:]), "l10": l10, "cur": series(cur), "prev": series([r for r in logs if r[0] == 0]),
+                    "h2h": series([r for r in logs if r[2] == o["op"]])}
+            for side in ("over", "under"):
+                if side == "under" and k == "anytime_td":
+                    continue
+                hit = (lambda v: v > line) if side == "over" else (lambda v: v < line)
+                w = [x for wk in TR_WINS for x in (sum(1 for v in sets[wk] if hit(v)), len(sets[wk]))]
+                gr = None
+                if rk is not None:
+                    r_ = rk if side == "over" else n_def + 1 - rk
+                    gr = GRADES[round((r_ - 1) / max(1, n_def - 1) * 12)]
+                items.append([o["id"], k, line, side[0], w, gr, rk, r2(sum(l10) / len(l10)), "".join("1" if hit(v) else "0" for v in sets["l5"])])
+    lab = {k: TR_LABEL.get(k) or labels.get(k, k) for pos in TR_STATS[sport].values() for k, _ in pos}
+    with open(os.path.join(OUT, f"{sport}_trends.json"), "w") as f:
+        json.dump({"n": n_def, "labels": lab, "wins": TR_WINS, "items": items}, f, separators=(",", ":"))
+    print(f"softspot {sport} trends: {len(items)}")
 
 
 def write(sport, obj):
