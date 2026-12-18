@@ -85,7 +85,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4241478,DeVonta Smith,WR,PHI,WR,,SEA,2,0,0,14.7,0,0,0,0,-1
 14,3040151,George Kittle,TE,SF,TE,,LAC,13,0,1,14.1,13.8,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,LV,27,0,0,8.2,0,0,0,0,-1
-14,4360310,Trevor Lawrence,QB,JAX,QB,QUESTIONABLE,HOU,14,0,0,16.4,0,0,0,0,-1
+14,4360310,Trevor Lawrence,QB,JAX,QB,OUT,HOU,14,0,0,16.4,0,0,0,0,-1
 14,4432773,Brian Thomas Jr.,WR,JAX,BE,,HOU,18,0,0,4.7,0,0,0,0,-1
 14,4428557,Tyjae Spears,RB,TEN,BE,IR,IND,19,0,0,0,0,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,CIN,9,0,0,12.8,0,0,0,0,-1
