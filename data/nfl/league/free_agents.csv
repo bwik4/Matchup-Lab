@@ -1,5 +1,5 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
-,4832800,Denzel Boston,WR,CLE,FA,QUESTIONABLE,NYG,20,0,0,0,0,9.3,10.9,111.4,64.72
+,4832800,Denzel Boston,WR,CLE,FA,QUESTIONABLE,NYG,20,0,0,10.7,0,9.3,14.5,111.4,64.72
 ,-16014,Rams D/ST,D/ST,LA,FA,,DAL,4,0,0,5.4,0,6.2,1.8,80.0,61.54
 ,4572680,Tucker Kraft,TE,GB,FA,IR,MIA,21,0,0,0,0,8.4,0,109.1,58.19
 ,4035538,David Montgomery,RB,HOU,FA,IR,JAX,1,0,0,0,0,9.5,0,75.7,51.75
@@ -31,20 +31,20 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,0,9.4,0,8.2,9.1,106.0,13.14
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.9,61.0,12.05
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,0,0,0,9.1,0,99.6,11.3
-,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,0,7.5,0,6.1,5.9,78.9,11.2
+,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,0,5.5,0,6.1,5.4,78.9,11.2
 ,4869461,Trey Smack,K,GB,FA,,MIA,28,0,0,9.7,0,8.1,9.2,105.0,10.83
 ,4258620,Andre Szmyt,K,CLE,FA,,NYG,10,0,0,9.4,0,9.0,9.3,117.0,10.73
 ,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,10.63
-,4431431,Corey Kiner,RB,NE,FA,,KC,7,0,0,2.5,0,3.1,3.1,40.0,8.1
+,4431431,Corey Kiner,RB,NE,FA,,KC,7,0,0,2.4,0,3.1,2.9,40.0,8.1
 ,4568024,Josh Williams,RB,TB,FA,,NO,30,0,0,6.6,0,1.3,3.1,7.7,7.82
 ,8439,Aaron Rodgers,QB,None,FA,,,,1,1,0,0,14.9,0,148.7,7.81
 ,2576336,Ameer Abdullah,RB,JAX,FA,,HOU,13,0,0,0.0,0,2.2,0.0,28.4,6.8
-,4242512,Malik Willis,QB,MIA,FA,,GB,7,0,0,13.7,0,13.1,9.3,105.0,5.25
+,4242512,Malik Willis,QB,MIA,FA,,GB,7,0,0,13.7,0,13.1,13.9,105.0,5.25
 ,4367209,Greg Dulcich,TE,MIA,FA,,GB,3,0,0,6.9,0,6.6,6.9,85.4,5.14
 ,4360423,Michael Penix Jr.,QB,ATL,FA,IR,WAS,23,0,0,0,0,11.5,0,115.3,5.04
 ,-16011,Colts D/ST,D/ST,IND,FA,,TEN,15,0,0,3.9,0,4.1,1.0,53.0,4.94
 ,3050478,Jake Elliott,K,PHI,FA,,SEA,2,0,0,4.8,0,6.3,5.1,82.0,4.93
-,4831959,Eli Raridon,TE,NE,FA,,KC,24,0,0,5.9,0,6.3,6.5,76.1,4.68
+,4831959,Eli Raridon,TE,NE,FA,,KC,24,0,0,6.0,0,6.3,6.5,76.1,4.68
 ,4686468,Seth McGowan,RB,IND,FA,,TEN,21,0,0,3.4,0,4.4,3.3,48.2,4.58
 ,4360238,Dameon Pierce,RB,PHI,FA,,SEA,3,0,0,0,0,10.0,0,30.0,4.5
 ,3124084,Joey Slye,K,TEN,FA,,IND,21,0,0,8.8,0,8.2,8.6,106.0,4.23
@@ -56,7 +56,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4808766,Mason Taylor,TE,NYJ,FA,,ARI,29,0,0,7.2,0,6.8,6.8,74.6,3.58
 ,-16018,Saints D/ST,D/ST,NO,FA,,TB,27,0,0,4.7,0,3.1,1.2,40.0,3.53
 ,4685504,Sam Roush,TE,CHI,FA,,BUF,17,0,0,6.5,0,1.9,4.3,25.4,3.5
-,4599739,Kendre Miller,RB,DAL,FA,,LA,6,0,0,2.5,0,5.8,2.7,40.4,3.47
+,4599739,Kendre Miller,RB,DAL,FA,,LA,6,0,0,0,0,5.8,0,40.4,3.47
 ,3116407,Mason Rudolph,QB,PIT,FA,,BAL,25,0,0,13.8,0,3.6,14.3,32.2,3.42
 ,16339,Brandon McManus,K,LA,FA,,DAL,28,0,0,9.5,0,9.0,8.3,63.0,3.39
 ,4429022,Kayshon Boutte,WR,HOU,FA,,JAX,23,0,0,2.9,0,7.5,3.2,74.9,3.13
@@ -163,7 +163,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5081508,Eli Heidenreich,RB,PIT,FA,,BAL,11,0,0,0,0,0,0,0,0.21
 ,4685522,Ty Simpson,QB,LA,FA,,DAL,30,0,0,0,0,0,0,0,0.21
 ,15168,Case Keenum,QB,CHI,FA,,BUF,10,0,0,0,0,8.4,0,25.2,0.21
-,4035886,Khalil Herbert,RB,ATL,FA,,WAS,9,0,0,3.0,0,2.5,3.2,17.8,0.21
+,4035886,Khalil Herbert,RB,ATL,FA,,WAS,9,0,0,0.0,0,2.5,0.0,17.8,0.21
 ,4683153,Skyler Bell,WR,BUF,FA,,CHI,12,0,0,0,0,0,0,0,0.2
 ,4685279,Jaydon Blue,RB,None,FA,,,,1,1,0,0,-0.0,0,-0.1,0.2
 ,4685526,Adam Randall,RB,BAL,FA,,PIT,15,0,0,0,0,0,0,0,0.19
@@ -180,8 +180,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4683243,Mitchell Evans,TE,CAR,FA,,CIN,23,0,0,4.6,0,4.6,3.6,59.7,0.16
 ,3916945,Darius Slayton,WR,None,FA,,,,1,1,0,0,0,0,0,0.16
 ,4372066,Jake Moody,K,ATL,FA,,WAS,18,0,0,5.5,0,4.0,5.9,20.0,0.16
-,4698253,Lan Larison,RB,NE,FA,,KC,7,0,0,1.1,0,1.5,1.2,14.6,0.16
-,4372519,Jashaun Corbin,RB,DAL,FA,,LA,6,0,0,0,0,3.4,0,6.8,0.16
+,4698253,Lan Larison,RB,NE,FA,,KC,7,0,0,0.1,0,1.5,0.0,14.6,0.16
+,4372519,Jashaun Corbin,RB,DAL,FA,,LA,6,0,0,2.6,0,3.4,2.9,6.8,0.16
 ,3127310,Drew Sample,TE,CIN,FA,,CAR,16,0,0,1.9,0,2.7,1.8,35.6,0.15
 ,4879276,Bryce Lance,WR,NO,FA,,TB,13,0,0,0,0,1.7,0,20.8,0.15
 ,4038524,Gardner Minshew II,QB,ARI,FA,IR,NYJ,21,0,0,0,0,8.8,0,26.6,0.15
