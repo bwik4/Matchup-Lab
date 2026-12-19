@@ -447,7 +447,7 @@ for _sp in ("nba", "cbb"):
 DERIVED = {"pra": ("pts", "reb", "ast"), "pr": ("pts", "reb"), "pa": ("pts", "ast"), "ra": ("reb", "ast"), "sb": ("stl", "blk")}
 
 
-def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True):
+def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True, book=None):
     """Write {sport}_p.json: game logs (this + last season) for slate players, the opponent ranks for those
     games, and every game players at each position had against the slate defenses."""
     cfg = PROF[sport]
@@ -506,7 +506,7 @@ def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True):
         with open(os.path.join(pdir, f"{gid}.json"), "w") as f:
             json.dump(obj, f, separators=(",", ":"))
     print(f"softspot {sport} profiles: {len(by_g)} game files")
-    trends(sport, cfg, keys, pl, P, D, keep)
+    trends(sport, cfg, keys, pl, P, D, keep, book)
 
 
 TR_STATS = {
@@ -523,11 +523,26 @@ _BBT = [("pts", 6), ("reb", 2.5), ("ast", 1.5), ("fg3m", 0.6), ("pra", 10), ("pr
 TR_STATS["nba"] = TR_STATS["cbb"] = {p: _BBT for p in ("G", "F", "C")}
 TR_LABEL = {"anytime_td": "Anytime TD", "completions": "Completions", "attempts": "Pass Attempts", "carries": "Rush Attempts", "receptions": "Receptions",
             "targets": "Targets", "passing_tds": "Pass TDs", "pts": "Points", "reb": "Rebounds", "ast": "Assists", "fg3m": "3-Pointers", "pra": "Pts + Reb + Ast", "pr": "Pts + Reb", "pa": "Pts + Ast", "ra": "Reb + Ast"}
+def book_lines(path, gids=None):
+    """data/props.csv -> {(player_id, stat): [line, over_price, under_price, book]} (NFL, from The Odds API)."""
+    out = {}
+    for r in rd(path):
+        if gids is not None and r.get("game_id") not in gids:
+            continue
+        ln = num(r.get("line"))
+        if ln is None:
+            continue
+        out[(r["player_id"], r["stat"])] = [ln, num(r.get("over_price")), num(r.get("under_price")), {"draftkings": "DK", "fanduel": "FD"}.get(r.get("book") or "", (r.get("book") or "")[:2].upper())]
+    return out
+
+
+BOOK = {}
 TR_WINS = ["l5", "l10", "cur", "prev", "h2h"]
 GRADES = ["F", "D-", "D", "D+", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"]
 
 
-def trends(sport, cfg, keys, pl, P, D, keep):
+def trends(sport, cfg, keys, pl, P, D, keep, book=None):
+    book = book or {}
     """Hit rates over / under one line per player per stat (the line = his L10 median, set to the next .5),
     with a matchup grade from how the opponent ranks against his position. Written to {sport}_trends.json."""
     ix = {k: i + 4 for i, k in enumerate(keys)}
@@ -552,7 +567,10 @@ def trends(sport, cfg, keys, pl, P, D, keep):
             l10 = series(cur[-10:])
             if len(l10) < 3:
                 continue
-            if k == "anytime_td":
+            bk = book.get((o["id"], k))
+            if bk:
+                line = bk[0]
+            elif k == "anytime_td":
                 if sum(1 for v in l10 if v > 0) / len(l10) < 0.2:
                     continue
                 line = 0.5
@@ -577,7 +595,13 @@ def trends(sport, cfg, keys, pl, P, D, keep):
                 if rk is not None:
                     r_ = rk if side == "over" else n_def + 1 - rk
                     gr = GRADES[round((r_ - 1) / max(1, n_def - 1) * 12)]
-                items.append([o["id"], k, line, side[0], w, gr, rk, r2(sum(l10) / len(l10)), "".join("1" if hit(v) else "0" for v in sets["l5"])])
+                it = [o["id"], k, line, side[0], w, gr, rk, r2(sum(l10) / len(l10)), "".join("1" if hit(v) else "0" for v in sets["l5"])]
+                if bk:
+                    price = bk[1] if side == "over" else bk[2]
+                    if price is None:
+                        continue
+                    it += [price, bk[3]]
+                items.append(it)
     lab = {k: TR_LABEL.get(k) or labels.get(k, k) for pos in TR_STATS[sport].values() for k, _ in pos}
     with open(os.path.join(OUT, f"{sport}_trends.json"), "w") as f:
         json.dump({"n": n_def, "labels": lab, "wins": TR_WINS, "items": items}, f, separators=(",", ":"))
@@ -613,6 +637,12 @@ def nfl():
                per_team=lambda o: (o.get("fs") or 0))
     edges_for(P, NFL_STATS, 32)
     keep = {x for g in G for x in (g["a"], g["h"])}
+    global BOOK
+    BOOK = book_lines(os.path.join(DATA, "props.csv"), {g["id"] for g in G})
+    for o in P:
+        bk = {st: v for (pid, st), v in BOOK.items() if pid == o["id"]}
+        if bk:
+            o["bk"] = bk
     add_game_extras(G, games, records(games))
     tgs = defaultdict(list)
     for r in rd(os.path.join(DATA, "team_games.csv")):
@@ -648,7 +678,7 @@ def nfl():
                   "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
                   "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
                   "lines": lines_hist(games, keep, "week"), "us": usage(logs, keep)})
-    profiles("nfl", rd(os.path.join(DATA, "logs.csv")), season, P, D, "week", keep)
+    profiles("nfl", rd(os.path.join(DATA, "logs.csv")), season, P, D, "week", keep, book=BOOK)
 
 
 def espn_fp(r):

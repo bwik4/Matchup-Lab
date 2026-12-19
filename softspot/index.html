@@ -248,6 +248,8 @@ table.lg td.sel, table.lg th.sel { background: rgba(143,193,255,.07); }
 .hi-c { color: var(--good); } .mid-c { color: #ffc670; } .lo-c { color: var(--bad); }
 .prop { display: inline-flex; align-items: baseline; gap: 6px; margin: 10px 0 8px; padding: 6px 11px; border-radius: 10px; background: var(--card2); font-weight: 700; font-size: .95rem; }
 .prop .sd { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; }
+.prop .odds { margin-left: 4px; color: var(--mut); font-weight: 600; font-size: .82rem; }
+.prop .odds small { font-size: .68rem; color: var(--acc); }
 .prop .sd.o { color: var(--good); } .prop .sd.u { color: var(--bad); }
 .r3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .78rem; color: var(--mut); }
 .dots { display: inline-flex; gap: 4px; align-items: center; }
@@ -629,7 +631,8 @@ function vPlayer(d, s, id, P) {
   const seasonAvg = avg(vals.filter((x) => x.r[0] === 1).map((x) => x.v));
   const proj = p.pj[k] ?? (seasonAvg != null ? Math.round(seasonAvg * 10) / 10 : null);
   const lkey = `${p.id}|${k}`;
-  const line = ui.pp.line[lkey] ?? (proj != null ? Math.floor(proj) + 0.5 : 0.5);
+  const bk = (p.bk || {})[k];
+  const line = ui.pp.line[lkey] ?? (bk ? bk[0] : proj != null ? Math.floor(proj) + 0.5 : 0.5);
   const over = (a) => a.filter((x) => x.v > line).length;
   const pct = (a) => (a.length ? ` (${Math.round(100 * over(a) / a.length)}%)` : '');
   const l5 = vals.slice(-5), l3 = vals.slice(-3), wv = win.map((x) => x.v);
@@ -650,7 +653,7 @@ function vPlayer(d, s, id, P) {
     const ticks = [0, mx / 2, mx].map((t) => `<text x="0" y="${y(t) + 4}" fill="#95a2b2" font-size="11">${Math.round(t)}</text><line x1="${pad}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#2a333f"/>`).join('');
     const bars = pts.map((x, i) => { const v = Math.max(x.v, 0), h = Math.max(2, y(0) - y(v)); const c = x.v > line ? '#3f9e6a' : '#c0504b';
       return `<rect x="${pad + i * bw + (bw - Math.min(bw * 0.72, 90)) / 2}" y="${y(0) - h}" width="${Math.min(bw * 0.72, 90)}" height="${h}" rx="4" fill="${c}"/><text x="${pad + i * bw + bw / 2}" y="${y(0) - h - 5}" text-anchor="middle" fill="#e8edf3" font-size="12" font-weight="600">${f1(x.v).replace(/\.0$/, '')}</text><text x="${pad + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle" fill="#95a2b2" font-size="11">${W < 600 ? esc(x.r[2]) : `${esc(gameLbl(s, x.r[1]))} ${esc(x.r[2])}`}</text>`; }).join('');
-    return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="height:auto" role="img" aria-label="${esc(name)} by game">${ticks}${bars}<line x1="${pad}" x2="${W}" y1="${y(line)}" y2="${y(line)}" stroke="#8fc1ff" stroke-width="2" stroke-dasharray="7 6"/><text x="${W - 4}" y="${y(line) - 6}" text-anchor="end" fill="#8fc1ff" font-size="12" font-weight="600">Line ${line}</text></svg></div>`;
+    return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="height:auto" role="img" aria-label="${esc(name)} by game">${ticks}${bars}<line x1="${pad}" x2="${W}" y1="${y(line)}" y2="${y(line)}" stroke="#8fc1ff" stroke-width="2" stroke-dasharray="7 6"/><text x="${pad + 4}" y="${y(line) - 6}" text-anchor="start" fill="#8fc1ff" font-size="12" font-weight="600">Line ${line}</text></svg></div>`;
   })();
   // game log
   const show = P.show[pos] || [];
@@ -680,6 +683,7 @@ function vPlayer(d, s, id, P) {
     <div class="pctl">
       <select class="sel" id="pstat" aria-label="Stat">${picks.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${esc(statName(P, x))}</option>`).join('')}</select>
       <span class="step"><label for="pline">Line</label><button data-lstep="-1" aria-label="Lower line">−</button><input id="pline" type="number" step="0.5" inputmode="decimal" value="${line}"><button data-lstep="1" aria-label="Raise line">+</button></span>
+      ${bk ? `<span class="mut sm">Book ${bk[0]} · O ${ml(bk[1])} / U ${ml(bk[2])} <span style="color:var(--acc);font-weight:600">${esc(bk[3])}</span></span>` : ''}
       <div class="seg" role="group" aria-label="Games">${[['l5', 'L5'], ['l10', 'L10'], ['season', 'All']].map(([v, l]) => `<button data-pwin="${v}" aria-pressed="${v === ui.pp.win}">${l}</button>`).join('')}</div>
       <div class="seg" role="group" aria-label="Seasons"><button data-pboth="0" aria-pressed="${!ui.pp.both}">This Season</button><button data-pboth="1" aria-pressed="${ui.pp.both}">This + Last</button></div>
     </div>
@@ -716,8 +720,8 @@ async function loadT(sport) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return (tcache[sport] = await r.json());
 }
-const TR_DEF = () => ({ win: 'l10', sort: 'hit', pos: [], stats: [], sides: [], grades: [], home: [], min: 60, max: 100, game: 'all' });
-const trState = (s) => { if (!ui.tr) ui.tr = {}; if (!ui.tr[s]) { let o = {}; try { o = JSON.parse(store.get(`ss-tr-${s}`) || '{}'); } catch (e) { o = {}; } ui.tr[s] = Object.assign(TR_DEF(), o); } return ui.tr[s]; };
+const TR_DEF = () => ({ win: 'l10', sort: 'hit', pos: [], stats: [], sides: [], grades: [], home: [], src: [], min: 60, max: 100, game: 'all' });
+const trState = (s) => { if (!ui.tr) ui.tr = {}; if (!ui.tr[s]) { let o = {}; try { o = JSON.parse(store.get(`ss-tr-${s}`) || '{}'); } catch (e) { o = {}; } ui.tr[s] = Object.assign(TR_DEF(), o); if (!ui.tr[s].src) ui.tr[s].src = []; } return ui.tr[s]; };
 const trSave = (s) => store.set(`ss-tr-${s}`, JSON.stringify(ui.tr[s]));
 const TRW = [['l5', 'L5'], ['l10', 'L10'], ['cur', 'Season'], ['prev', 'Last Season'], ['h2h', 'H2H']];
 const pctCls = (p) => (p >= 70 ? 'hi-c' : p >= 50 ? 'mid-c' : 'lo-c');
@@ -742,6 +746,7 @@ function vTrends(d, s, T) {
     if (F.sides.length && !F.sides.includes(t[3])) continue;
     if (F.grades.length && !(t[5] && F.grades.includes(t[5][0]))) continue;
     if (F.home.length && !F.home.includes(p.home ? 'h' : 'a')) continue;
+    if (F.src.length && !F.src.includes(t[9] != null ? 'b' : 'e')) continue;
     rows.push({ t, p, h, n, pc });
   }
   const gi = (g) => (g ? 12 - ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F'].indexOf(g) : -1);
@@ -749,16 +754,17 @@ function vTrends(d, s, T) {
   const shown = rows.slice(0, ui.trShown || 40);
   const wl = (TRW.find(([k]) => k === F.win) || [])[1];
   const chips = (key, opts) => `<div class="chips">${opts.map(([v, l]) => `<button data-trf="${key}" data-v="${esc(v)}" aria-pressed="${F[key].includes(v)}">${esc(l)}</button>`).join('')}</div>`;
-  const nOn = ['pos', 'stats', 'sides', 'grades', 'home'].filter((k) => F[k].length).length + (F.game !== 'all') + (F.min !== 60 || F.max !== 100);
+  const nOn = ['pos', 'stats', 'sides', 'grades', 'home', 'src'].filter((k) => F[k].length).length + (F.game !== 'all') + (F.min !== 60 || F.max !== 100);
+  const nBook = T.items.filter((t) => t[9] != null).length / 2;
   const steps = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
   const games = d.games.slice().sort((a, b) => (a.t || '').localeCompare(b.t || ''));
   const card = ({ t, p, h, n, pc }) => {
-    const [, k, line, sd, , gr, rk, av, l5] = t;
+    const [, k, line, sd, , gr, rk, av, l5, price, bk] = t;
     return `<button class="tcard" data-trg="${esc(p.id)}|${esc(k)}|${line}">
       <div class="r1">${badge(d, p.tm)}<div class="who"><div class="nm">${esc(p.n)}${p.inj ? `<span class="inj">${esc(p.inj.slice(0, 1).toUpperCase())}</span>` : ''}</div>
         <div class="meta">${esc(p.p)} · ${p.home ? 'vs' : '@'} ${esc(p.op)} · ${when(d.byGame[p.g] && d.byGame[p.g].t)}</div></div>
         <div class="hp"><b class="${pctCls(pc)}">${Math.round(pc)}%</b><small>${h}/${n} ${esc(wl)}</small></div></div>
-      <div class="prop"><span class="sd ${sd}">${sd === 'o' ? 'Over' : 'Under'}</span>${k === 'anytime_td' ? '' : `${line} `}${esc(T.labels[k] || k)}</div>
+      <div class="prop"><span class="sd ${sd}">${sd === 'o' ? 'Over' : 'Under'}</span>${k === 'anytime_td' ? '' : `${line} `}${esc(T.labels[k] || k)}${price != null ? `<span class="odds">${ml(price)} <small>${esc(bk)}</small></span>` : ''}</div>
       <div class="r3"><span class="dots" title="Last 5, newest right">${[...l5].map((c) => `<i class="${c === '1' ? 'y' : 'n'}"></i>`).join('')}</span>
         ${gr ? `<span class="grade ${gr[0]}">${esc(gr)} <small>matchup${rk ? ` · ${ord(rk)}` : ''}</small></span>` : ''}
         <span>L10 avg <b style="color:var(--fg)">${f1(av)}</b></span></div></button>`;
@@ -778,6 +784,7 @@ function vTrends(d, s, T) {
       <div class="fg"><h4>Over / Under</h4>${chips('sides', [['o', 'Over'], ['u', 'Under']])}</div>
       <div class="fg"><h4>Matchup Grade</h4>${chips('grades', ['A', 'B', 'C', 'D', 'F'].map((x) => [x, x]))}</div>
       <div class="fg"><h4>Home / Away</h4>${chips('home', [['h', 'Home'], ['a', 'Away']])}</div>
+      ${nBook ? `<div class="fg"><h4>Line Source</h4>${chips('src', [['b', 'Sportsbook'], ['e', 'Estimated']])}</div>` : ''}
     </div></div>
     <div>
       <div class="sec" style="margin-top:4px"><h2>${rows.length} trends · ${esc(d.label)}</h2><small>${F.sort === 'grade' ? 'By matchup' : `By ${esc(wl)} hit rate`}</small></div>
@@ -785,7 +792,7 @@ function vTrends(d, s, T) {
       ${rows.length > shown.length ? `<button class="more" data-trmore>Show more (${rows.length - shown.length} left)</button>` : ''}
     </div>
   </div>
-  <p class="note">Lines are set from each player's L10 median until sportsbook lines are added. Matchup grade: how the opponent ranks against his position in that stat (A = easiest).</p>`;
+  <p class="note">${nBook ? `${Math.round(nBook)} real sportsbook lines (DK = DraftKings, FD = FanDuel). ` : ''}Lines without odds are estimated from the player's last 10 games. Matchup grade: how the opponent ranks against his position in that stat (A = easiest).</p>`;
 }
 
 // ---------- render ----------
