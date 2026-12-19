@@ -86,7 +86,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4397886,Charles Bassey,GS,C,,ACTIVE,
 ,4873153,Morez Johnson Jr.,DAL,PF/C,,ACTIVE,
 ,3136776,D'Angelo Russell,FA,PG/SG,,ACTIVE,
-,4432170,Isaiah Jackson,LAC,PF/C,,ACTIVE,
+,4432170,Isaiah Jackson,LAC,PF/C,,DAY_TO_DAY,
 ,3914044,Landry Shamet,NY,SG,,OUT,
 ,4432810,Isaiah Stewart,MEM,PF/C,,ACTIVE,
 ,4397020,Luguentz Dort,ATL,SG/SF,,ACTIVE,
