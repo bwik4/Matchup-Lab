@@ -98,7 +98,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 10,4701230,Jalen Johnson,ATL,PF,BE,OUT,
 10,4431678,Tyrese Maxey,PHI,PG/SG,BE,ACTIVE,
 10,3149673,Pascal Siakam,IND,PF,PF,ACTIVE,
-10,4433621,Jalen Duren,DET,C,UT,ACTIVE,
+10,4433621,Jalen Duren,DET,C,UT,DAY_TO_DAY,
 10,4845367,Stephon Castle,SA,PG/SG,G,ACTIVE,
 10,4066328,Jarrett Allen,CLE,C,UT,ACTIVE,
 10,4065733,Ty Jerome,MEM,PG/SG,SG,OUT,
