@@ -75,7 +75,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,4017837,Ivica Zubac,IND,C,BE,ACTIVE,
 7,6606,Damian Lillard,POR,PG,BE,OUT,
 7,4066383,Miles Bridges,PHX,SF/PF,F,ACTIVE,
-7,3913176,Brandon Ingram,LAC,SF/PF,SF,OUT,
+7,3913176,Brandon Ingram,LAC,SF/PF,SF,DAY_TO_DAY,
 7,4433247,Jonathan Kuminga,MIN,SF/PF,UT,ACTIVE,
 7,4278049,Daniel Gafford,DAL,C,BE,ACTIVE,
 7,5174983,Aday Mara,OKC,C,C,ACTIVE,
