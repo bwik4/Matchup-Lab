@@ -28,7 +28,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 2,5175737,Yaxel Lendeborg,GS,SF/PF,SF,ACTIVE,
 2,4395712,Andrew Nembhard,IND,PG/SG,UT,ACTIVE,
 3,4594268,Anthony Edwards,MIN,SG/SF,IR,OUT,
-3,4433134,Scottie Barnes,TOR,SG/SF,BE,DAY_TO_DAY,
+3,4433134,Scottie Barnes,TOR,SG/SF,BE,OUT,
 3,6583,Anthony Davis,WSH,PF/C,C,DAY_TO_DAY,
 3,4066457,Austin Reaves,LAL,PG/SG,PG,ACTIVE,
 3,4869342,Dyson Daniels,ATL,PG/SG,UT,ACTIVE,
