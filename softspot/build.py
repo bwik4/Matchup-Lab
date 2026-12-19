@@ -821,9 +821,24 @@ def cfb():
     profiles("cfb", rd(os.path.join(base, "logs.csv")), season, P, D, "week", keep, ok=lambda r: not r["player"].strip().endswith("Team"))
 
 
+def file_list():
+    """softspot/data/files.txt: every file the public site needs, for the public repo's deploy to copy."""
+    site = os.path.dirname(OUT)
+    keep = []
+    for root, _, files in os.walk(site):
+        for f in files:
+            rel = os.path.relpath(os.path.join(root, f), site)
+            if rel.endswith((".py", ".pyc", ".txt")) or rel.startswith(".") or "__pycache__" in rel:
+                continue
+            keep.append(rel.replace(os.sep, "/"))
+    with open(os.path.join(OUT, "files.txt"), "w") as f:
+        f.write("\n".join(sorted(keep)) + "\n")
+
+
 if __name__ == "__main__":
     for fn in (nfl, lambda: basketball("nba", True), lambda: basketball("cbb", False), cfb):
         try:
             fn()
         except Exception as e:  # one sport failing never breaks the others or the daily update
             print("softspot build error:", repr(e))
+    file_list()
