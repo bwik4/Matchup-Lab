@@ -1,5 +1,5 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
-1,3945274,Luka Doncic,LAL,PG,PG,DAY_TO_DAY,
+1,3945274,Luka Doncic,LAL,PG,PG,ACTIVE,
 1,4396993,Tyrese Haliburton,IND,PG/SG,G,OUT,
 1,3917376,Jaylen Brown,PHI,SG/SF,BE,ACTIVE,
 1,4566434,Franz Wagner,ORL,SF/PF,IR,OUT,
@@ -70,7 +70,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,3908809,Donovan Mitchell,CLE,PG/SG,PG,ACTIVE,
 7,5041939,Cooper Flagg,DAL,SF/PF,UT,ACTIVE,
 7,4066261,Bam Adebayo,MIA,PF/C,PF,ACTIVE,
-7,4395725,Tyler Herro,MIL,PG/SG,G,DAY_TO_DAY,
+7,4395725,Tyler Herro,MIL,PG/SG,G,OUT,
 7,4433255,Chet Holmgren,OKC,PF/C,IR,OUT,
 7,4017837,Ivica Zubac,IND,C,BE,ACTIVE,
 7,6606,Damian Lillard,POR,PG,BE,OUT,
