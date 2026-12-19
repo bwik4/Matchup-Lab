@@ -1,4 +1,5 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
+,4900671,Ajay Mitchell,OKC,PG/SG,,DAY_TO_DAY,
 ,3908845,John Collins,DET,PF/C,,ACTIVE,
 ,4431767,Christian Braun,DEN,SG/SF,,ACTIVE,
 ,3978,DeMar DeRozan,DEN,SF/PF,,ACTIVE,
@@ -22,7 +23,6 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,3157465,Duncan Robinson,DET,SG/SF,,ACTIVE,
 ,6430,Jimmy Butler III,GS,SG/SF,,OUT,
 ,6478,Nikola Vucevic,ORL,C,,ACTIVE,
-,4432165,Jalen Suggs,ORL,PG/SG,,ACTIVE,
 ,4397183,Aaron Wiggins,ATL,SG/SF,,OUT,
 ,4278078,P.J. Washington,DAL,SF/PF,,OUT,
 ,4395702,Isaiah Joe,DET,SG,,ACTIVE,
