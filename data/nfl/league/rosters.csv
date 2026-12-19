@@ -233,7 +233,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4362628,Ja'Marr Chase,WR,CIN,WR,,CAR,28,0,0,21.5,0,0,0,0,-1
 11,4426354,George Pickens,WR,DAL,BE,,LA,4,0,0,14.0,0,0,0,0,-1
 11,4595348,Malik Nabers,WR,NYG,WR,,CLE,8,0,0,13.7,0,0,0,0,-1
-11,4569173,Rhamondre Stevenson,RB,NE,RB,QUESTIONABLE,KC,7,0,0,13.5,0,0,0,0,-1
+11,4569173,Rhamondre Stevenson,RB,NE,RB,,KC,7,0,0,13.5,0,0,0,0,-1
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,NO,30,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,OUT,SEA,10,0,0,0,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,DET,16,0,0,9.0,0,0,0,0,-1
