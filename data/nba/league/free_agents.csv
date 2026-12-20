@@ -1,4 +1,5 @@
 team_id,espn_id,player,pro_team,positions,slot,injury,return_date
+,6606,Damian Lillard,POR,PG,,OUT,
 ,3908845,John Collins,DET,PF/C,,ACTIVE,
 ,4431767,Christian Braun,DEN,SG/SF,,ACTIVE,
 ,3978,DeMar DeRozan,DEN,SF/PF,,ACTIVE,
@@ -39,7 +40,6 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4395626,Tre Jones,CHI,PG,,ACTIVE,
 ,4683678,Scoot Henderson,POR,PG/SG,,ACTIVE,
 ,2991139,Kris Dunn,DEN,PG/SG,,ACTIVE,
-,5093267,Collin Murray-Boyles,TOR,PF,,ACTIVE,
 ,4277956,Jordan Poole,BKN,PG/SG,,ACTIVE,
 ,4065732,De'Andre Hunter,SAC,SF/PF,,ACTIVE,
 ,4601023,Oso Ighodaro,PHX,PF,,ACTIVE,
