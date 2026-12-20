@@ -1,7 +1,7 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4832800,Denzel Boston,WR,CLE,FA,QUESTIONABLE,NYG,20,0,0,10.7,0,9.3,14.5,111.4,64.62
 ,-16014,Rams D/ST,D/ST,LA,FA,,DAL,4,0,0,5.4,0,6.2,1.8,80.0,61.39
-,4572680,Tucker Kraft,TE,GB,FA,IR,MIA,21,0,0,0,0,8.4,0,109.1,57.08
+,4572680,Tucker Kraft,TE,GB,FA,IR,MIA,21,0,0,0,0,8.4,0,109.1,57.07
 ,4035538,David Montgomery,RB,HOU,FA,IR,JAX,1,0,0,0,0,9.5,0,75.7,51.39
 ,4361411,Pat Freiermuth,TE,PIT,FA,,BAL,25,0,0,7.6,0,9.4,7.8,122.6,41.13
 ,4870795,Makai Lemon,WR,PHI,FA,,SEA,2,0,1,7.7,10.4,8.2,7.8,115.3,41.12
@@ -31,12 +31,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,IND,19,0,0,0,0,4.4,0,30.9,13.7
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,0,9.4,0,8.2,9.1,106.0,13.24
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.9,61.0,12.05
-,4869461,Trey Smack,K,GB,FA,,MIA,28,0,0,9.7,0,8.1,9.2,105.0,11.66
+,4869461,Trey Smack,K,GB,FA,,MIA,28,0,0,9.7,0,8.1,9.2,105.0,11.67
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,0,0,0,9.1,0,99.6,11.22
-,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,11.18
+,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,11.19
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,0,5.5,0,6.1,5.4,78.9,11.15
 ,4258620,Andre Szmyt,K,CLE,FA,,NYG,10,0,0,9.4,0,9.0,9.3,117.0,10.79
-,4568024,Josh Williams,RB,TB,FA,,NO,30,0,0,9.5,0,1.3,3.8,7.7,8.41
+,4568024,Josh Williams,RB,TB,FA,,NO,30,0,0,9.5,0,1.3,3.8,7.7,8.42
 ,4431431,Corey Kiner,RB,NE,FA,,KC,7,0,0,2.4,0,3.1,2.9,40.0,8.01
 ,8439,Aaron Rodgers,QB,None,FA,,,,1,1,0,0,14.9,0,148.7,7.72
 ,2576336,Ameer Abdullah,RB,JAX,FA,,HOU,13,0,0,0.0,0,2.2,0.0,28.4,6.67
@@ -52,7 +52,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4429013,Tank Bigsby,RB,PHI,FA,,SEA,3,0,1,1.3,1.3,3.1,1.5,18.9,4.12
 ,3925357,Calvin Ridley,WR,TEN,FA,,IND,14,0,0,3.8,0,2.9,3.8,34.8,4.07
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,CLE,10,0,0,6.6,0,4.3,7.2,34.1,4.05
-,16339,Brandon McManus,K,LA,FA,,DAL,28,0,0,9.5,0,9.0,8.3,63.0,3.84
+,16339,Brandon McManus,K,LA,FA,,DAL,28,0,0,9.5,0,9.0,8.3,63.0,3.85
 ,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,3.77
 ,4870847,Ja'Kobi Lane,WR,BAL,FA,,PIT,10,0,0,3.6,0,4.2,3.7,38.0,3.63
 ,4808766,Mason Taylor,TE,NYJ,FA,,ARI,29,0,0,7.2,0,6.8,6.8,74.6,3.59
@@ -112,8 +112,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4695404,Isaiah Davis,RB,NYJ,FA,,ARI,23,0,0,0.0,0,1.2,0.0,16.2,0.73
 ,4433971,Kyle McCord,QB,MIA,FA,,GB,7,0,0,0,0,10.9,0,54.4,0.72
 ,4685201,Tanner McKee,QB,PHI,FA,,SEA,2,0,1,0,0.8,6.5,0,32.8,0.7
+,3123052,Michael Badgley,K,PIT,FA,,BAL,27,0,0,9.7,0,0,9.7,0,0.7
 ,16733,Odell Beckham Jr.,WR,MIN,FA,,DET,22,0,0,0,0,0,0,0,0.69
-,3123052,Michael Badgley,K,PIT,FA,,BAL,27,0,0,9.7,0,0,9.7,0,0.69
 ,4429684,Anthony Gould,WR,IND,FA,,TEN,32,0,0,8.1,0,3.3,7.2,32.7,0.67
 ,4912218,Cyrus Allen,WR,KC,FA,,NE,29,0,0,6.0,0,3.6,6.1,47.2,0.66
 ,3051889,Laquon Treadwell,WR,IND,FA,,TEN,32,0,0,7.8,0,4.8,6.9,61.7,0.62
@@ -125,7 +125,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685555,Nicholas Singleton,RB,TEN,FA,,IND,19,0,0,2.9,0,0.5,2.7,3.4,0.52
 ,4259619,Blake Grupe,K,LA,FA,IR,DAL,28,0,0,0,0,4.0,0,4.0,0.49
 ,4430034,Xavier Legette,WR,CAR,FA,IR,CIN,9,0,0,0,0,1.7,0,8.4,0.47
-,4889929,Quinn Ewers,QB,JAX,FA,,HOU,14,0,0,13.3,0,0.1,6.7,0.3,0.44
+,4889929,Quinn Ewers,QB,JAX,FA,,HOU,14,0,0,13.3,0,0.1,6.7,0.3,0.45
 ,2573079,Carson Wentz,QB,MIN,FA,,DET,31,0,0,0,0,4.8,0,23.9,0.43
 ,4366963,Dylan Laube,RB,LV,FA,,DEN,20,0,0,0.2,0,1.4,0.2,18.2,0.42
 ,4708049,Gavin Bartholomew,TE,MIN,FA,IR,DET,32,0,0,0,0,2.1,0,27.5,0.42
