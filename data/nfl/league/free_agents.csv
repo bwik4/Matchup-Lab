@@ -94,7 +94,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3676833,KaVontae Turpin,WR,DAL,FA,QUESTIONABLE,LA,4,0,0,3.0,0,4.1,4.3,37.0,1.24
 ,4869961,Chris Bell,WR,MIA,FA,,GB,25,0,0,6.9,0,4.4,7.0,52.4,1.02
 ,4685246,Kaytron Allen,RB,MIA,FA,,GB,28,0,0,0.9,0,1.7,0.8,20.8,1.0
-,4869748,Zavion Thomas,WR,CHI,FA,,BUF,15,0,0,4.1,0,2.6,3.8,36.0,1.0
+,4869748,Zavion Thomas,WR,CHI,FA,,BUF,15,0,0,4.1,1.6,2.7,3.8,37.6,1.0
 ,3043116,Demarcus Robinson,WR,SF,FA,,LAC,17,0,1,0.7,0,3.4,0.7,27.2,1.0
 ,4869132,Reggie Virgil,WR,ARI,FA,,NYJ,6,0,0,8.2,0,3.8,7.9,33.8,1.0
 ,3123076,David Njoku,TE,LAC,FA,,SF,18,0,1,6.1,10.8,5.1,5.7,40.8,0.99
