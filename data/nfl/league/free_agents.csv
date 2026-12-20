@@ -1,6 +1,6 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,4832800,Denzel Boston,WR,CLE,FA,,NYG,20,0,1,10.7,2.6,8.8,10.8,114.0,64.53
-,-16014,Rams D/ST,D/ST,LA,FA,,DAL,4,0,0,5.4,11.0,6.5,1.8,91.0,61.25
+,-16014,Rams D/ST,D/ST,LA,FA,,DAL,4,0,0,5.4,7.0,6.2,1.8,87.0,61.25
 ,4572680,Tucker Kraft,TE,GB,FA,IR,MIA,21,0,1,0,0,8.4,0,109.1,56.33
 ,4035538,David Montgomery,RB,HOU,FA,IR,JAX,1,0,1,0,0,9.5,0,75.7,51.13
 ,4870795,Makai Lemon,WR,PHI,FA,,SEA,2,0,1,7.7,10.4,8.2,8.0,115.3,41.09
@@ -48,7 +48,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4831959,Eli Raridon,TE,NE,FA,,KC,24,0,0,5.9,0,6.3,6.5,76.1,4.62
 ,4686468,Seth McGowan,RB,IND,FA,,TEN,21,0,1,3.4,11.5,5.0,3.3,59.7,4.5
 ,4360238,Dameon Pierce,RB,PHI,FA,,SEA,3,0,1,0,0,10.0,0,30.0,4.49
-,16339,Brandon McManus,K,LA,FA,,DAL,28,0,0,9.5,4.0,8.4,8.3,67.0,4.43
+,16339,Brandon McManus,K,LA,FA,,DAL,28,0,0,9.5,5.0,8.5,8.3,68.0,4.43
 ,3124084,Joey Slye,K,TEN,FA,,IND,21,0,1,8.8,8.0,8.1,8.6,114.0,4.21
 ,4429013,Tank Bigsby,RB,PHI,FA,,SEA,3,0,1,1.3,1.3,3.1,1.6,18.9,4.12
 ,3925357,Calvin Ridley,WR,TEN,FA,,IND,14,0,1,3.8,2.2,2.9,3.8,37.0,4.07
@@ -83,7 +83,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428512,Kedon Slovis,QB,ARI,FA,OUT,NYJ,21,0,0,14.1,2.7,10.3,7.1,30.9,1.8
 ,4428209,Ricky Pearsall,WR,SF,FA,IR,LAC,17,0,1,0,0,0,0,0,1.79
 ,3045147,James Conner,RB,ARI,FA,IR,NYJ,24,0,0,0,0,0,0,0,1.77
-,-16022,Cardinals D/ST,D/ST,ARI,FA,,NYJ,16,0,0,4.0,6.0,3.2,0.9,45.0,1.7
+,-16022,Cardinals D/ST,D/ST,ARI,FA,,NYJ,16,0,0,4.0,3.0,3.0,0.9,42.0,1.7
 ,4384852,Dohnte Meyers,WR,CIN,FA,,CAR,28,0,1,2.8,2.1,4.5,2.7,62.4,1.61
 ,4877706,Jayden Higgins,WR,HOU,FA,IR,JAX,23,0,1,0,0,0,0,0,1.55
 ,4603186,Jack Bech,WR,LV,FA,OUT,DEN,5,0,0,0,0,5.8,3.9,52.2,1.49
@@ -95,7 +95,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,10621,Nick Folk,K,None,FA,,,,1,1,0,0,6.3,0,57.0,1.28
 ,3676833,KaVontae Turpin,WR,DAL,FA,,LA,4,0,0,3.1,0.2,3.7,4.3,37.2,1.24
 ,4869961,Chris Bell,WR,MIA,FA,,GB,25,0,1,6.9,4.9,4.4,6.9,57.3,1.02
-,4869132,Reggie Virgil,WR,ARI,FA,,NYJ,6,0,0,8.2,6.1,4.0,7.9,39.9,1.02
+,4869132,Reggie Virgil,WR,ARI,FA,,NYJ,6,0,0,8.2,15.3,4.9,7.9,49.1,1.02
 ,4869748,Zavion Thomas,WR,CHI,FA,,BUF,15,0,1,4.1,1.6,2.7,3.8,37.6,1.0
 ,3043116,Demarcus Robinson,WR,SF,FA,,LAC,17,0,1,0.7,0,3.4,0.7,27.2,1.0
 ,3123076,David Njoku,TE,LAC,FA,,SF,18,0,1,6.1,10.8,5.1,5.7,40.8,0.99
@@ -118,7 +118,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4912218,Cyrus Allen,WR,KC,FA,,NE,29,0,0,6.0,0,3.6,6.1,47.2,0.66
 ,3051889,Laquon Treadwell,WR,IND,FA,,TEN,32,0,1,7.8,2.2,4.6,6.9,63.9,0.62
 ,4686248,Nate Boerkircher,TE,JAX,FA,,HOU,8,0,1,2.6,0,3.2,2.9,44.6,0.59
-,4430841,Carson Beck,QB,ARI,FA,,NYJ,21,0,0,0,6.0,3.2,6.8,6.5,0.58
+,4430841,Carson Beck,QB,ARI,FA,,NYJ,21,0,0,0,12.8,6.6,6.8,13.2,0.58
 ,3051909,Daniel Carlson,K,MIA,FA,,GB,5,0,1,8.1,1.0,6.8,8.2,81.0,0.56
 ,4431466,Jordan Watkins,WR,SF,FA,,LAC,17,0,1,0.8,1.4,5.1,0.8,56.5,0.55
 ,4686472,Marvin Mims Jr.,WR,DEN,FA,,LV,27,0,0,2.5,0,2.6,2.3,31.5,0.52
@@ -222,7 +222,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4427834,Erick All Jr.,TE,CIN,FA,IR,CAR,16,0,1,0,0,2.3,0,13.6,0.09
 ,4429275,Trey Benson,RB,ARI,FA,IR,NYJ,24,0,0,0,0,0,0,0,0.09
 ,4431588,Ja'Tavion Sanders,TE,CAR,FA,,CIN,23,0,1,2.2,0,0,2.2,0,0.09
-,4833029,Max Klare,TE,LA,FA,,DAL,11,0,0,4.3,0,1.1,3.7,10.7,0.09
+,4833029,Max Klare,TE,LA,FA,,DAL,11,0,0,4.3,2.0,1.1,3.7,12.7,0.09
 ,4426844,Elijah Higgins,TE,ARI,FA,,NYJ,22,0,0,3.7,3.3,3.2,3.6,44.9,0.09
 ,4569382,Jordan Whittington,WR,LA,FA,IR,DAL,30,0,0,0,0,0.4,0,3.2,0.09
 ,3115293,Kyle Allen,QB,BUF,FA,,CHI,17,0,1,0,0,-0.1,0,-0.7,0.09
@@ -244,7 +244,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3911853,Adam Trautman,TE,DEN,FA,,LV,30,0,0,2.8,8.3,2.6,2.7,36.5,0.07
 ,4241263,Charlie Kolar,TE,LAC,FA,,SF,18,0,1,3.1,16.2,4.1,2.8,49.2,0.07
 ,4573699,Jackson Hawes,TE,BUF,FA,,CHI,9,0,1,0.9,0,0.2,0.6,3.5,0.07
-,4386544,Xavier Smith,WR,LA,FA,,DAL,30,0,0,5.5,6.5,3.1,3.5,24.5,0.07
+,4386544,Xavier Smith,WR,LA,FA,,DAL,30,0,0,5.5,7.8,3.2,3.5,25.8,0.07
 ,14163,Tyrod Taylor,QB,GB,FA,,MIA,16,0,1,0,0.4,0.1,0,0.4,0.07
 ,4040612,Luke Farrell,TE,SF,FA,,LAC,13,0,1,1.8,0,1.4,1.7,19.3,0.07
 ,4685413,Cade Klubnik,QB,NYJ,FA,,ARI,26,0,0,0,5.7,3.9,0,11.8,0.07
