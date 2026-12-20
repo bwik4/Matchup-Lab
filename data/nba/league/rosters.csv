@@ -115,7 +115,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 11,4433136,Walker Kessler,LAL,C,BE,ACTIVE,
 11,5037871,Dylan Harper,SA,PG/SG,PG,ACTIVE,
 11,4397002,Ayo Dosunmu,MIN,PG/SG,BE,ACTIVE,
-11,4432639,Jabari Smith Jr.,HOU,PF/C,C,ACTIVE,
+11,4432639,Jabari Smith Jr.,HOU,PF/C,C,DAY_TO_DAY,
 11,5174563,Kyshawn George,WSH,SG/SF,SG,ACTIVE,
 11,4397189,Jalen Smith,CHI,PF/C,BE,DAY_TO_DAY,
 11,4903027,Cedric Coward,MEM,SG/SF,G,ACTIVE,
