@@ -58,7 +58,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,LAC,32,0,1,8.8,8.0,0,0,0,-1
 8,4429086,Michael Mayer,TE,LV,TE,,DEN,28,0,0,6.0,0,0,0,0,-1
 8,4567156,Treylon Burks,WR,WAS,BE,,ATL,21,0,0,5.6,0,0,0,0,-1
-8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,GB,25,0,0,10.9,0,0,0,0,-1
+8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,GB,25,0,0,10.8,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,NYG,28,0,0,16.5,0,0,0,0,-1
 8,4887558,Emanuel Wilson,RB,SEA,BE,,PHI,14,0,1,7.6,11.6,0,0,0,-1
 8,4571557,Spencer Shrader,K,IND,K,,TEN,32,0,0,11.5,0,0,0,0,-1
@@ -207,7 +207,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4688813,Josh Downs,WR,KC,WR,,NE,29,0,0,9.7,0,0,0,0,-1
 12,4870653,KC Concepcion,WR,CLE,WR,,NYG,20,0,0,12.7,0,0,0,0,-1
 12,5081397,Dylan Sampson,RB,CLE,RB,,NYG,12,0,0,11.5,0,0,0,0,-1
-12,-16005,Browns D/ST,D/ST,CLE,D/ST,NORMAL,NYG,22,0,0,7.4,0,0,0,0,-1
+12,-16005,Browns D/ST,D/ST,CLE,D/ST,NORMAL,NYG,22,0,0,7.3,0,0,0,0,-1
 12,4689936,Jake Bates,K,DET,K,,MIN,3,0,0,8.6,0,0,0,0,-1
 12,4429501,Ray Davis,RB,BUF,RB,,CHI,18,0,1,2.0,-0.3,0,0,0,-1
 12,4870612,Zachariah Branch,WR,ATL,BE,,WAS,24,0,0,5.9,0,0,0,0,-1
@@ -240,7 +240,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,LAC,17,0,1,14.3,9.5,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,MIA,16,0,0,20.3,0,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,ARI,29,0,0,4.6,0,0,0,0,-1
-11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,GB,28,0,0,13.6,0,0,0,0,-1
+11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,GB,28,0,0,0,0,0,0,0,-1
 11,4685397,Jordan James,RB,SF,BE,,LAC,26,0,1,0.0,2.0,0,0,0,-1
 11,4635008,Keon Coleman,WR,BUF,BE,,CHI,12,0,1,4.6,11.3,0,0,0,-1
 11,5208518,Charlie Smyth,K,NO,K,,TB,23,0,0,6.8,0,0,0,0,-1
@@ -263,4 +263,4 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4362081,Cameron Dicker,K,LAC,K,,SF,18,0,1,8.6,0,0,0,0,-1
 4,4883647,Elic Ayomanor,WR,TEN,WR,,IND,14,0,0,7.5,0,0,0,0,-1
 4,4427728,Bam Knight,RB,ARI,BE,,NYJ,24,0,0,9.3,0,0,0,0,-1
-4,-16009,Packers D/ST,D/ST,GB,D/ST,NORMAL,MIA,30,0,0,6.9,0,0,0,0,-1
+4,-16009,Packers D/ST,D/ST,GB,D/ST,NORMAL,MIA,30,0,0,7.1,0,0,0,0,-1
