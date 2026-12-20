@@ -76,7 +76,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4360248,Kyle Pitts Sr.,TE,ATL,TE,,WAS,31,0,0,7.8,0,0,0,0,-1
 1,4430968,Kimani Vidal,RB,LAC,BE,OUT,SF,5,0,1,0,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,ARI,16,0,0,8.8,0,0,0,0,-1
-1,17372,Chris Boswell,K,PIT,K,QUESTIONABLE,BAL,27,0,0,0,0,0,0,0,-1
+1,17372,Chris Boswell,K,PIT,K,OUT,BAL,27,0,0,0,0,0,0,0,-1
 1,4360438,Brandon Aiyuk,WR,None,BE,,,,1,1,0,0,0,0,0,-1
 1,4040761,Devin Singletary,RB,NYG,BE,,CLE,10,0,0,0,0,0,0,0,-1
 1,-16013,Raiders D/ST,D/ST,LV,D/ST,NORMAL,DEN,14,0,0,3.4,0,0,0,0,-1
