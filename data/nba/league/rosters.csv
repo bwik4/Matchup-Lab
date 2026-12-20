@@ -36,7 +36,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 3,4279888,Ja Morant,POR,PG,BE,ACTIVE,
 3,2595516,Norman Powell,CHI,SG/SF,BE,ACTIVE,
 3,4431671,Jaden McDaniels,MIN,SF/PF,PF,ACTIVE,
-3,4278053,Davion Mitchell,MIA,PG,G,DAY_TO_DAY,
+3,4278053,Davion Mitchell,MIA,PG,G,ACTIVE,
 3,4712849,Anthony Black,ORL,PG/SG,BE,ACTIVE,
 3,4433083,Cam Spencer,MEM,PG/SG,UT,ACTIVE,
 3,4437244,Jalen Green,NO,SG/SF,SF,ACTIVE,
