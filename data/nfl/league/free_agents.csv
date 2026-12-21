@@ -236,7 +236,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5092508,Colbie Young,WR,CIN,FA,,CAR,28,0,1,2.0,3.2,2.1,1.9,25.0,0.08
 ,4876132,Josh Cuevas,TE,BAL,FA,,PIT,7,0,1,3.0,0,4.0,3.1,56.4,0.08
 ,3044720,Joshua Dobbs,QB,DET,FA,,MIN,1,0,0,0,0,0.0,0,0.1,0.08
-,4426485,Jonathan Mingo,WR,DAL,FA,,LA,4,0,1,0,0,1.0,0,9.3,0.08
+,4426485,Jonathan Mingo,WR,DAL,FA,,LA,4,0,1,0,0,0.9,0,9.3,0.08
 ,4039057,Lil'Jordan Humphrey,WR,DEN,FA,OUT,LV,27,0,1,0,0,0.9,0,5.3,0.08
 ,5091739,Chris Brazzell II,WR,CAR,FA,IR,CIN,9,0,1,0,0,0,0,0,0.08
 ,4709392,Anthony Tyus III,RB,CAR,FA,,CIN,8,0,1,0.0,0,0.7,0.0,8.3,0.08
