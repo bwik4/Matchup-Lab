@@ -32,7 +32,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,1,9.4,9.0,8.2,8.2,115.0,13.42
 ,4869461,Trey Smack,K,GB,FA,,MIA,28,0,1,9.7,4.0,7.8,8.3,109.0,12.68
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.8,61.0,12.05
-,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.01
+,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.03
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,1,0,0,9.1,0,99.6,11.16
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,1,5.5,2.4,5.8,4.3,81.3,11.1
 ,4258620,Andre Szmyt,K,CLE,FA,,NYG,10,0,1,9.4,7.0,8.9,7.9,124.0,10.9
@@ -239,7 +239,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4426485,Jonathan Mingo,WR,DAL,FA,,LA,4,0,1,0,0,0.9,0,9.3,0.08
 ,4039057,Lil'Jordan Humphrey,WR,DEN,FA,OUT,LV,27,0,1,0,0,0.9,0,5.3,0.08
 ,5091739,Chris Brazzell II,WR,CAR,FA,IR,CIN,9,0,1,0,0,0,0,0,0.08
-,4240631,DeeJay Dallas,RB,MIN,FA,,DET,16,0,0,1.0,0,1.2,0.9,16.1,0.08
+,4240631,DeeJay Dallas,RB,MIN,FA,,DET,16,0,0,1.0,0,1.1,0.9,16.1,0.08
 ,4709392,Anthony Tyus III,RB,CAR,FA,,CIN,8,0,1,0.0,0,0.7,0.0,8.3,0.08
 ,3043275,Austin Hooper,TE,ATL,FA,,WAS,31,0,1,1.4,1.4,2.0,1.6,27.4,0.07
 ,3911853,Adam Trautman,TE,DEN,FA,,LV,30,0,1,2.8,8.3,2.6,3.3,36.5,0.07
