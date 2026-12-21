@@ -1,5 +1,5 @@
 season=2027
-games=415
-shots=72976
-through_date=2026-12-19
-built_at=2026-12-20T17:54:16+00:00
+games=425
+shots=74771
+through_date=2026-12-20
+built_at=2026-12-21T21:48:00+00:00
