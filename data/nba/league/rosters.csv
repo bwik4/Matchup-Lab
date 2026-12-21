@@ -70,7 +70,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,3908809,Donovan Mitchell,CLE,PG/SG,PG,ACTIVE,
 7,5041939,Cooper Flagg,DAL,SF/PF,UT,ACTIVE,
 7,4066261,Bam Adebayo,MIA,PF/C,PF,ACTIVE,
-7,4395725,Tyler Herro,MIL,PG/SG,UT,DAY_TO_DAY,
+7,4395725,Tyler Herro,MIL,PG/SG,UT,OUT,
 7,4433255,Chet Holmgren,OKC,PF/C,IR,OUT,
 7,4017837,Ivica Zubac,IND,C,C,ACTIVE,
 7,4066383,Miles Bridges,PHX,SF/PF,SF,ACTIVE,
