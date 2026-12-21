@@ -31,7 +31,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,IND,19,0,1,0,0,4.4,0,30.9,13.67
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,1,9.4,9.0,8.2,8.2,115.0,13.42
 ,4869461,Trey Smack,K,GB,FA,,MIA,28,0,1,9.7,4.0,7.8,8.3,109.0,12.68
-,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.06
+,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.07
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.8,61.0,12.05
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,1,0,0,9.1,0,99.6,11.16
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,1,5.5,2.4,5.8,4.3,81.3,11.1
@@ -64,7 +64,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,JAX,23,0,1,0,0,9.5,0,66.7,2.69
 ,3924327,Drew Lock,QB,SEA,FA,IR,PHI,27,0,1,0,0,10.4,0,62.4,2.68
 ,4426339,Spencer Rattler,QB,NO,FA,,TB,5,0,1,14.3,13.8,9.6,9.4,57.8,2.67
-,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,KC,3,0,0,11.9,0,7.0,9.6,48.6,2.6
+,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,KC,3,0,0,11.9,0,7.0,9.6,48.6,2.61
 ,3930086,Dawson Knox,TE,BUF,FA,,CHI,9,0,1,4.3,0,2.8,3.9,39.3,2.5
 ,4819231,Kaleb Johnson,RB,GB,FA,,MIA,27,0,1,0.7,0.3,2.8,1.0,33.1,2.48
 ,4241464,Mac Jones,QB,SF,FA,,LAC,15,0,1,0,-0.2,2.3,0,16.2,2.33

@@ -15,7 +15,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3068267,Austin Ekeler,RB,WAS,BE,,ATL,31,0,1,7.8,2.5,0,0,0,-1
 13,4702555,Jonah Coleman,RB,DEN,RB,,LV,25,0,1,18.2,18.2,0,0,0,-1
 13,3116164,Mike Gesicki,TE,CIN,TE,,CAR,16,0,1,6.9,0,0,0,0,-1
-2,4374302,Amon-Ra St. Brown,WR,DET,WR,OUT,MIN,3,0,1,17.6,6.4,0,0,0,-1
+2,4374302,Amon-Ra St. Brown,WR,DET,WR,QUESTIONABLE,MIN,3,0,1,17.6,6.4,0,0,0,-1
 2,4567048,Kenneth Walker III,RB,KC,RB,,NE,17,0,0,22.6,0,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,WR,,SF,19,0,1,12.8,4.3,0,0,0,-1
 2,4426385,Zach Charbonnet,RB,SEA,RB,QUESTIONABLE,PHI,14,0,1,19.8,7.7,0,0,0,-1
