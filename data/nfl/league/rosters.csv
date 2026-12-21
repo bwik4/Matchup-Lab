@@ -25,7 +25,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,-16016,Vikings D/ST,D/ST,MIN,BE,NORMAL,DET,1,0,1,4.9,3.0,0,0,0,-1
 2,4710855,Konata Mumpfield,WR,LA,BE,,DAL,30,0,1,10.7,16.9,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,IND,18,0,1,18.1,18.8,0,0,0,-1
-2,5081335,Drew Stevens,K,WAS,K,,ATL,8,0,1,10.8,2.0,0,0,0,-1
+2,5081335,Drew Stevens,K,WAS,K,OUT,ATL,8,0,1,10.8,2.0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,LV,27,0,1,11.7,21.4,0,0,0,-1
 2,-16023,Steelers D/ST,D/ST,PIT,D/ST,NORMAL,BAL,17,0,1,7.4,10.0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,NYG,12,0,1,12.4,12.2,0,0,0,-1
@@ -57,7 +57,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,NO,25,0,1,7.8,5.0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,LAC,32,0,1,8.8,8.0,0,0,0,-1
 8,4429086,Michael Mayer,TE,LV,TE,,DEN,28,0,1,6.0,3.8,0,0,0,-1
-8,4567156,Treylon Burks,WR,WAS,BE,,ATL,21,0,1,5.6,13.4,0,0,0,-1
+8,4567156,Treylon Burks,WR,WAS,BE,DOUBTFUL,ATL,21,0,1,5.6,13.4,0,0,0,-1
 8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,GB,25,0,1,10.8,3.6,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,NYG,28,0,1,16.5,4.5,0,0,0,-1
 8,4887558,Emanuel Wilson,RB,SEA,BE,,PHI,14,0,1,7.6,11.6,0,0,0,-1
@@ -96,7 +96,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,-16003,Bears D/ST,D/ST,CHI,BE,NORMAL,BUF,6,0,1,4.0,1.0,0,0,0,-1
 14,3150744,Chase McLaughlin,K,TB,K,,NO,30,0,1,8.4,10.0,0,0,0,-1
 14,4243315,Salvon Ahmed,RB,CHI,BE,,BUF,22,0,1,0,0,0,0,0,-1
-14,3116407,Mason Rudolph,QB,PIT,QB,QUESTIONABLE,BAL,25,0,1,13.8,16.3,0,0,0,-1
+14,3116407,Mason Rudolph,QB,PIT,QB,OUT,BAL,25,0,1,13.8,16.3,0,0,0,-1
 9,4429160,De'Von Achane,RB,MIA,IR,IR,GB,28,0,1,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,BE,QUESTIONABLE,WAS,24,0,1,15.0,0,0,0,0,-1
 9,4723086,Colston Loveland,TE,CHI,TE,OUT,BUF,17,0,1,0,0,0,0,0,-1

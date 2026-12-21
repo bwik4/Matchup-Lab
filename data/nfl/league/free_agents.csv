@@ -31,7 +31,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,IND,19,0,1,0,0,4.4,0,30.9,13.67
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,1,9.4,9.0,8.2,8.8,115.0,13.45
 ,4869461,Trey Smack,K,GB,FA,,MIA,28,0,1,9.7,4.0,7.8,8.3,109.0,12.71
-,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.18
+,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.19
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.8,61.0,12.05
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,1,0,0,9.1,0,99.6,11.18
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,1,5.5,2.4,5.8,4.7,81.3,11.11
@@ -147,9 +147,9 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4241479,Tua Tagovailoa,QB,None,FA,,,,1,1,0,0,-0.3,0,-0.6,0.3
 ,4596602,Brashard Smith,RB,KC,FA,IR,NE,17,0,0,0,0,0.3,0,1.4,0.28
 ,4911851,LeQuint Allen Jr.,RB,JAX,FA,QUESTIONABLE,HOU,13,0,1,1.4,0,0.7,0.9,9.1,0.28
+,4240472,Noah Gray,TE,KC,FA,,NE,5,0,0,4.5,0,4.7,4.7,60.9,0.28
 ,4569371,Isaiah Williams,WR,NYJ,FA,,ARI,16,0,1,0.6,0,3.9,0.3,51.0,0.28
 ,4249417,Jalen Tolbert,WR,MIA,FA,,GB,25,0,1,4.8,0,3.2,4.4,32.4,0.27
-,4240472,Noah Gray,TE,KC,FA,,NE,5,0,0,4.5,0,4.7,4.7,60.9,0.27
 ,15835,Zach Ertz,TE,PHI,FA,,SEA,10,0,1,4.4,3.2,2.0,1.4,16.4,0.27
 ,4429676,Tyler Goodson,RB,DAL,FA,IR,LA,6,0,1,0,0,3.2,0,22.6,0.27
 ,4431280,Troy Franklin,WR,DEN,FA,,LV,27,0,1,1.8,14.6,3.0,3.0,42.3,0.26
