@@ -128,7 +128,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,2576925,Darren Waller,TE,CAR,BE,OUT,CIN,23,0,1,0,0,0,0,0,-1
 15,4715355,Darius Cooper,WR,PHI,BE,OUT,SEA,2,0,1,0,0,0,0,0,-1
 15,-16006,Cowboys D/ST,D/ST,DAL,BE,NORMAL,LA,10,0,1,3.4,-2.0,0,0,0,-1
-15,5082424,Dominic Zvada,K,NYG,K,OUT,CLE,12,0,1,0,0,0,0,0,-1
+15,5082424,Dominic Zvada,K,NYG,K,,CLE,12,0,1,0,0,0,0,0,-1
 15,4032473,Rashid Shaheed,WR,SEA,BE,,PHI,31,0,1,6.3,1.8,0,0,0,-1
 15,2573401,Tyler Higbee,TE,LA,TE,,DAL,11,0,1,8.3,1.4,0,0,0,-1
 7,3043078,Derrick Henry,RB,BAL,RB,,PIT,15,0,1,13.4,13.4,0,0,0,-1
