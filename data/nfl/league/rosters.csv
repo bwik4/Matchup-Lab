@@ -25,7 +25,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,-16016,Vikings D/ST,D/ST,MIN,BE,NORMAL,DET,1,0,1,4.9,3.0,0,0,0,-1
 2,4710855,Konata Mumpfield,WR,LA,BE,,DAL,30,0,1,10.7,16.9,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,IND,18,0,1,18.1,18.8,0,0,0,-1
-2,5081335,Drew Stevens,K,WAS,K,OUT,ATL,8,0,1,10.8,2.0,0,0,0,-1
+2,5081335,Drew Stevens,K,WAS,K,IR,ATL,8,0,1,10.8,2.0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,LV,27,0,1,11.7,21.4,0,0,0,-1
 2,-16023,Steelers D/ST,D/ST,PIT,D/ST,NORMAL,BAL,17,0,1,7.4,10.0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,NYG,12,0,1,12.4,12.2,0,0,0,-1
