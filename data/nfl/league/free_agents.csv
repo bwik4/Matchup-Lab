@@ -12,7 +12,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360761,Michael Wilson,WR,ARI,FA,IR,NYJ,6,0,1,0,0,13.4,0,120.7,29.79
 ,3055899,Harrison Butker,K,KC,FA,,NE,11,0,0,0,0,7.2,0,79.0,29.72
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,IND,14,0,1,0,0,9.0,0,81.3,29.08
-,-16017,Patriots D/ST,D/ST,NE,FA,,KC,3,0,0,3.1,0,5.2,1.0,67.0,26.78
+,-16017,Patriots D/ST,D/ST,NE,FA,,KC,3,0,0,3.1,0,5.2,1.0,67.0,26.79
 ,3121422,Terry McLaurin,WR,WAS,FA,IR,ATL,21,0,1,0,0,9.2,0,46.0,26.2
 ,4433970,J.J. McCarthy,QB,NYG,FA,,CLE,8,0,1,14.1,8.5,11.3,8.7,112.6,25.44
 ,4360234,Evan McPherson,K,CIN,FA,,CAR,8,0,1,8.8,10.0,9.5,7.7,133.0,24.6
@@ -31,7 +31,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,IND,19,0,1,0,0,4.4,0,30.9,13.67
 ,2985659,Wil Lutz,K,DEN,FA,,LV,6,0,1,9.4,9.0,8.2,8.2,115.0,13.45
 ,4869461,Trey Smack,K,GB,FA,,MIA,28,0,1,9.7,4.0,7.8,8.3,109.0,12.71
-,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.14
+,15683,Justin Tucker,K,KC,FA,,NE,11,0,0,9.6,0,9.0,9.7,18.0,12.15
 ,-16024,Chargers D/ST,D/ST,LAC,FA,,SF,2,0,1,2.5,10.0,4.4,0.8,61.0,12.05
 ,4569603,Malik Washington,WR,MIA,FA,IR,GB,25,0,1,0,0,9.1,0,99.6,11.18
 ,4241463,Jerry Jeudy,WR,CLE,FA,,NYG,20,0,1,5.5,2.4,5.8,4.3,81.3,11.11
