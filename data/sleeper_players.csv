@@ -33,7 +33,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11579,,Audric Estime,NO,RB,RB,2,Active,
 HOU,,Houston Texans,HOU,DEF,,,,
 3294,00-0033077,Dak Prescott,DAL,QB,QB,1,Active,
-13301,,Antonio Williams,WAS,WR,LWR,2,Active,
+13301,,Antonio Williams,WAS,WR,LWR,2,Active,Questionable
 421,00-0026498,Matthew Stafford,LA,QB,QB,1,Active,
 11636,,Johnny Wilson,PHI,WR,,8,Inactive,IR
 8134,,Khalil Shakir,BUF,WR,SWR,2,Active,
@@ -563,7 +563,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13760,,Jaden Bradley,WAS,WR,RWR,4,Active,
 11802,,Tejhaun Palmer,LAC,WR,,,Active,
 11563,,Bo Nix,DEN,QB,QB,1,Active,
-2449,00-0031588,Stefon Diggs,WAS,WR,SWR,1,Active,
+2449,00-0031588,Stefon Diggs,WAS,WR,SWR,1,Active,Questionable
 7567,,Kenny Gainwell,TB,RB,RB,5,Inactive,IR
 6540, 00-0035385,DeAndre Thompkins,GB,WR,,,Inactive,
 7543,,Travis Etienne Jr.,NO,RB,RB,1,Active,
