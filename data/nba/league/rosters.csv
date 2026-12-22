@@ -118,7 +118,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 11,4432639,Jabari Smith Jr.,HOU,PF/C,UT,OUT,
 11,5174563,Kyshawn George,WSH,SG/SF,SG,ACTIVE,
 11,4397189,Jalen Smith,CHI,PF/C,BE,OUT,
-11,4903027,Cedric Coward,MEM,SG/SF,G,ACTIVE,
+11,4903027,Cedric Coward,MEM,SG/SF,G,DAY_TO_DAY,
 11,3202,Kevin Durant,HOU,SF/PF,PF,ACTIVE,
 11,4066354,Payton Pritchard,BOS,PG/SG,BE,ACTIVE,
 11,4591725,Ryan Rollins,MIL,PG/SG,BE,ACTIVE,
