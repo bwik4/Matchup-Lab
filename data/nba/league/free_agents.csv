@@ -139,7 +139,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4277869,Jose Alvarado,NY,PG,,ACTIVE,
 ,5106258,Gradey Dick,LAC,SG/SF,,ACTIVE,
 ,4277813,Herbert Jones,NO,SF/PF,,ACTIVE,
-,2990992,Marcus Smart,HOU,PG/SG,,ACTIVE,
+,2990992,Marcus Smart,HOU,PG/SG,,DAY_TO_DAY,
 ,2583632,Royce O'Neale,CHA,SF/PF,,ACTIVE,
 ,5238230,Tre Johnson,WSH,SG,,DAY_TO_DAY,
 ,3213,Al Horford,GS,PF/C,,OUT,
