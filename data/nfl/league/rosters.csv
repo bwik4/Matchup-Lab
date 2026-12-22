@@ -9,7 +9,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,MIN,5,0,0,9.8,0,0,0,0,-1
 13,-16026,Seahawks D/ST,D/ST,SEA,D/ST,NORMAL,LA,9,0,0,7.0,0,0,0,0,-1
 13,3953687,Brandon Aubrey,K,DAL,K,,JAX,14,0,0,8.4,0,0,0,0,-1
-13,4360939,Rashod Bateman,WR,BAL,BE,,CLE,8,0,0,4.0,0,0,0,0,-1
+13,4360939,Rashod Bateman,WR,BAL,BE,OUT,CLE,8,0,0,4.0,0,0,0,0,-1
 13,2578570,Jacoby Brissett,QB,BAL,BE,,CLE,6,0,0,12.1,0,0,0,0,-1
 13,-16020,Jets D/ST,D/ST,NYJ,BE,NORMAL,NE,20,0,0,7.0,0,0,0,0,-1
 13,3068267,Austin Ekeler,RB,WAS,BE,,MIN,5,0,0,6.2,0,0,0,0,-1
