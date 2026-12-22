@@ -34,7 +34,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,4242335,Jonathan Taylor,RB,IND,RB,,CIN,10,0,0,17.6,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,SF,18,0,0,8.8,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,CLE,8,0,0,14.0,0,0,0,0,-1
-10,4248528,Christian Watson,WR,GB,WR,,CHI,20,0,0,16.3,0,0,0,0,-1
+10,4248528,Christian Watson,WR,GB,WR,QUESTIONABLE,CHI,20,0,0,16.3,0,0,0,0,-1
 10,4361050,Isaiah Likely,TE,NYG,TE,,DET,32,0,0,13.9,0,0,0,0,-1
 10,4429059,Woody Marks,RB,HOU,RB,,PHI,15,0,0,10.2,0,0,0,0,-1
 10,-16007,Broncos D/ST,D/ST,DEN,BE,NORMAL,BUF,4,0,0,4.0,0,0,0,0,-1
@@ -153,7 +153,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,CAR,29,0,0,3.3,0,0,0,0,-1
 5,4431611,Caleb Williams,QB,CHI,QB,,GB,7,0,0,19.6,0,0,0,0,-1
 5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,,GB,26,0,0,11.7,0,0,0,0,-1
-5,4036133,T.J. Hockenson,TE,MIN,TE,,WAS,31,0,0,11.6,0,0,0,0,-1
+5,4036133,T.J. Hockenson,TE,MIN,TE,QUESTIONABLE,WAS,31,0,0,11.6,0,0,0,0,-1
 5,4366031,Tank Dell,WR,HOU,WR,QUESTIONABLE,PHI,31,0,0,8.8,0,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,,TEN,19,0,0,7.2,0,0,0,0,-1
 5,-16021,Eagles D/ST,D/ST,PHI,D/ST,NORMAL,HOU,11,0,0,4.2,0,0,0,0,-1
