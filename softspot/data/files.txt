@@ -92,7 +92,6 @@ data/p/cbb/401929376.json
 data/p/cbb/401929402.json
 data/p/cbb/401929446.json
 data/p/cfb/401874299.json
-data/p/cfb/401874409.json
 data/p/cfb/401874410.json
 data/p/cfb/401874411.json
 data/p/cfb/401874412.json
