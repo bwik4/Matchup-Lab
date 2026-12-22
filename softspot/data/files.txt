@@ -14,7 +14,6 @@ data/p/cbb/401909724.json
 data/p/cbb/401909736.json
 data/p/cbb/401909769.json
 data/p/cbb/401909794.json
-data/p/cbb/401911061.json
 data/p/cbb/401911062.json
 data/p/cbb/401911063.json
 data/p/cbb/401911064.json
@@ -38,7 +37,6 @@ data/p/cbb/401917587.json
 data/p/cbb/401917588.json
 data/p/cbb/401917589.json
 data/p/cbb/401918063.json
-data/p/cbb/401918082.json
 data/p/cbb/401918990.json
 data/p/cbb/401919000.json
 data/p/cbb/401919054.json
@@ -62,7 +60,6 @@ data/p/cbb/401920863.json
 data/p/cbb/401920874.json
 data/p/cbb/401920898.json
 data/p/cbb/401921040.json
-data/p/cbb/401921103.json
 data/p/cbb/401921147.json
 data/p/cbb/401921164.json
 data/p/cbb/401921738.json
@@ -77,8 +74,6 @@ data/p/cbb/401924740.json
 data/p/cbb/401925635.json
 data/p/cbb/401925666.json
 data/p/cbb/401925759.json
-data/p/cbb/401925778.json
-data/p/cbb/401925836.json
 data/p/cbb/401925844.json
 data/p/cbb/401925885.json
 data/p/cbb/401925903.json
