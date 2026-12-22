@@ -116,7 +116,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,-16013,Raiders D/ST,D/ST,LV,D/ST,NORMAL,TEN,15,0,0,3.0,0,0,0,0,-1
 9,4429160,De'Von Achane,RB,MIA,IR,IR,LAC,29,0,0,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,BE,QUESTIONABLE,TB,11,0,0,15.6,0,0,0,0,-1
-9,4723086,Colston Loveland,TE,CHI,TE,DOUBTFUL,GB,3,0,0,0,0,0,0,0,-1
+9,4723086,Colston Loveland,TE,CHI,TE,QUESTIONABLE,GB,3,0,0,0,0,0,0,0,-1
 9,4882093,Bhayshul Tuten,RB,JAX,RB,,DAL,32,0,0,18.2,0,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,BE,,DAL,30,0,0,16.7,0,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,KC,3,0,0,19.2,0,0,0,0,-1
