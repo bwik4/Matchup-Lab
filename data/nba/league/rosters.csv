@@ -33,7 +33,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 3,4066457,Austin Reaves,LAL,PG/SG,PG,ACTIVE,
 3,4869342,Dyson Daniels,ATL,PG/SG,BE,ACTIVE,
 3,3064514,Julius Randle,BKN,PF,F,ACTIVE,
-3,4279888,Ja Morant,POR,PG,UT,ACTIVE,
+3,4279888,Ja Morant,POR,PG,UT,OUT,
 3,2595516,Norman Powell,CHI,SG/SF,SG,ACTIVE,
 3,4431671,Jaden McDaniels,MIN,SF/PF,PF,ACTIVE,
 3,4278053,Davion Mitchell,MIA,PG,G,ACTIVE,
