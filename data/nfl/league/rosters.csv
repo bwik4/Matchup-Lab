@@ -109,7 +109,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,MIN,24,0,1,6.0,19.0,0,0,0,-1
 9,4686361,Cam Little,K,JAX,K,,HOU,18,0,1,9.8,12.0,0,0,0,-1
 9,4430539,Brenton Strange,TE,JAX,BE,,HOU,8,0,1,6.3,4.0,0,0,0,-1
-9,4686422,Xavier Hutchinson,WR,HOU,BE,,JAX,23,0,1,8.6,6.4,0,0,0,-1
+9,4686422,Xavier Hutchinson,WR,HOU,BE,QUESTIONABLE,JAX,23,0,1,8.6,6.4,0,0,0,-1
 9,4568263,Ryan Fitzgerald,K,CAR,BE,,CIN,16,0,1,7.9,10.0,0,0,0,-1
 9,3122840,Deshaun Watson,QB,CLE,BE,IR,NYG,28,0,1,0,0,0,0,0,-1
 9,4879194,Josh Cameron,WR,JAX,WR,,HOU,18,0,1,5.0,4.5,0,0,0,-1
@@ -189,7 +189,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4431611,Caleb Williams,QB,CHI,QB,,BUF,10,0,1,16.8,32.5,0,0,0,-1
 5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,,BUF,22,0,1,9.6,12.9,0,0,0,-1
 5,4036133,T.J. Hockenson,TE,MIN,TE,,DET,32,0,1,11.7,15.2,0,0,0,-1
-5,4366031,Tank Dell,WR,HOU,WR,,JAX,23,0,1,7.3,11.8,0,0,0,-1
+5,4366031,Tank Dell,WR,HOU,WR,QUESTIONABLE,JAX,23,0,1,7.3,11.8,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,,DEN,20,0,1,5.3,6.4,0,0,0,-1
 5,-16021,Eagles D/ST,D/ST,PHI,D/ST,NORMAL,SEA,20,0,1,4.5,2.0,0,0,0,-1
 5,4428850,Dontayvion Wicks,WR,PHI,BE,IR,SEA,2,0,1,0,0,0,0,0,-1
