@@ -10,7 +10,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3116165,Chris Godwin Jr.,WR,TB,FA,,NO,11,0,1,8.8,0,5.9,4.8,76.5,32.83
 ,4034949,Eddy Pineiro,K,SF,FA,,LAC,25,0,1,8.2,5.0,6.7,8.4,94.0,30.24
 ,4360761,Michael Wilson,WR,ARI,FA,IR,NYJ,6,0,1,0,0,13.4,0,120.7,29.79
-,3055899,Harrison Butker,K,KC,FA,,NE,11,0,0,0,0,7.2,0,79.0,29.69
+,3055899,Harrison Butker,K,KC,FA,OUT,NE,11,0,0,0,0,7.2,0,79.0,29.69
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,IND,14,0,1,0,0,9.0,0,81.3,29.08
 ,-16017,Patriots D/ST,D/ST,NE,FA,,KC,3,0,0,3.1,0,5.2,1.0,67.0,26.8
 ,3121422,Terry McLaurin,WR,WAS,FA,IR,ATL,21,0,1,0,0,9.2,0,46.0,26.2
@@ -64,7 +64,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,JAX,23,0,1,0,0,9.5,0,66.7,2.69
 ,4426339,Spencer Rattler,QB,NO,FA,,TB,5,0,1,14.3,13.8,9.6,8.7,57.8,2.68
 ,3924327,Drew Lock,QB,SEA,FA,IR,PHI,27,0,1,0,0,10.4,0,62.4,2.68
-,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,KC,3,0,0,11.9,0,7.0,9.9,48.6,2.62
+,4240391,Tommy DeVito,QB,NE,FA,,KC,3,0,0,11.9,0,7.0,9.9,48.6,2.62
 ,3930086,Dawson Knox,TE,BUF,FA,,CHI,9,0,1,4.3,0,2.8,3.9,39.3,2.5
 ,4819231,Kaleb Johnson,RB,GB,FA,,MIA,27,0,1,0.7,0.3,2.8,1.0,33.1,2.49
 ,4241464,Mac Jones,QB,SF,FA,,LAC,15,0,1,0,-0.2,2.3,0,16.2,2.33

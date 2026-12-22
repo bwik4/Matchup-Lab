@@ -160,7 +160,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,HOU,13,0,1,0,1.5,0,0,0,-1
 6,4432577,C.J. Stroud,QB,HOU,BE,,JAX,9,0,1,15.2,8.9,0,0,0,-1
 6,4686612,Tre' Harris,WR,LAC,BE,OUT,SF,19,0,1,0,0,0,0,0,-1
-6,4427095,DeMario Douglas,WR,NE,BE,QUESTIONABLE,KC,1,0,0,7.3,0,0,0,0,-1
+6,4427095,DeMario Douglas,WR,NE,BE,,KC,1,0,0,7.3,0,0,0,0,-1
 6,3917232,Tyler Bass,K,BUF,K,,CHI,4,0,1,9.5,9.0,0,0,0,-1
 6,4360797,Tutu Atwell,WR,LA,BE,,DAL,30,0,1,4.6,0,0,0,0,-1
 6,-16028,Commanders D/ST,D/ST,WAS,D/ST,NORMAL,ATL,29,0,1,6.9,9.0,0,0,0,-1
