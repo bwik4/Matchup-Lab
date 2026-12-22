@@ -199,7 +199,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,4432665,Brock Bowers,TE,LV,TE,,TEN,12,0,0,16.7,0,0,0,0,-1
 16,3916387,Lamar Jackson,QB,BAL,IR,IR,CLE,6,0,0,0,0,0,0,0,-1
 16,4596448,Bucky Irving,RB,TB,BE,QUESTIONABLE,ATL,28,0,0,0,0,0,0,0,-1
-16,2976212,Stefon Diggs,WR,WAS,WR,,MIN,3,0,0,10.4,0,0,0,0,-1
+16,2976212,Stefon Diggs,WR,WAS,WR,QUESTIONABLE,MIN,3,0,0,10.4,0,0,0,0,-1
 16,3042519,Aaron Jones Sr.,RB,MIN,RB,QUESTIONABLE,WAS,9,0,0,10.5,0,0,0,0,-1
 16,3139477,Patrick Mahomes,QB,KC,QB,,SF,12,0,0,14.9,0,0,0,0,-1
 16,4429096,Blake Corum,RB,LA,RB,,SEA,2,0,0,15.9,0,0,0,0,-1
