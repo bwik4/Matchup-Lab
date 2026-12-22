@@ -2,8 +2,9 @@ name: Update NFL data
 
 on:
   schedule:
-    # Every day at 13:30 UTC (7:30am Central in winter, 8:30am in summer)
-    - cron: "30 13 * * *"
+    # Three times a day, so new betting lines show up the day they post
+    # (7:30am, 11:30am and 3:30pm Central in winter; GitHub often starts these late)
+    - cron: "30 13,17,21 * * *"
   workflow_dispatch:
     inputs:
       force_props:

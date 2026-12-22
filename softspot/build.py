@@ -27,6 +27,7 @@ import csv
 import datetime as dt
 import json
 import os
+import sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
@@ -170,11 +171,31 @@ def edges_for(players, stats_by_pos, n):
         p["e"], p["t"] = e, t
 
 
-def slate_days(games, today, days=2):
-    """Games from today on, the next `days` dates that have games."""
-    up = sorted({g["gameday"] for g in games if g["gameday"] >= today and g.get("status") != "final"})
-    keep = set(up[:days])
-    return [g for g in games if g["gameday"] in keep and g.get("status") != "final"]
+def upcoming(games, now=None):
+    """Games that aren't over, soonest first. A game counts as over once it has a score or 3 hours after it
+    starts (same cutoff as the page), so a score that lands late never holds the next slate back.
+    A game never needs a betting line to show."""
+    cut = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%MZ")
+    up = [g for g in games if g.get("status") != "final" and (iso(g["gameday"], g.get("gametime")) or "") > cut]
+    return sorted(up, key=lambda g: iso(g["gameday"], g.get("gametime")))
+
+
+def slate_days(games, days=2, now=None):
+    """The next `days` dates that still have games."""
+    up = upcoming(games, now)
+    keep = set(sorted({g["gameday"] for g in up})[:days])
+    return [g for g in up if g["gameday"] in keep]
+
+
+def nfl_slate(games, now=None):
+    """This week's remaining games. Once the week is down to its last few (Sunday night / Monday),
+    next week's games join it, so there is always a slate up."""
+    up = upcoming(games, now)
+    weeks = sorted({int(g["week"]) for g in up})
+    keep = weeks[:1]
+    if len(weeks) > 1 and sum(int(g["week"]) == weeks[0] for g in up) <= 4:
+        keep = weeks[:2]
+    return keep, [g for g in up if int(g["week"]) in keep]
 
 
 def game_obj(g, names):
@@ -610,7 +631,14 @@ def trends(sport, cfg, keys, pl, P, D, keep, book=None):
 
 def write(sport, obj):
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, f"{sport}.json"), "w") as f:
+    path = os.path.join(OUT, f"{sport}.json")
+    try:  # nothing new since the last build: keep its time stamp, so there is nothing to commit
+        old = json.load(open(path))
+        if json.loads(json.dumps(dict(obj, built=old.get("built")))) == old:
+            obj = dict(obj, built=old["built"])
+    except (OSError, ValueError, KeyError):
+        pass
+    with open(path, "w") as f:
         json.dump(obj, f, separators=(",", ":"))
     print(f"softspot {sport}: {len(obj['games'])} games, {len(obj['players'])} players")
 
@@ -623,10 +651,9 @@ def nfl():
     m = meta(os.path.join(DATA, "meta.txt"))
     season = m.get("season")
     games = rd(os.path.join(DATA, "games.csv"))
-    weeks = sorted({int(g["week"]) for g in games if g.get("status") != "final"})
-    wk = weeks[0] if weeks else None
+    wks, slate = nfl_slate(games)
     names = {r["team"]: r["nick"] for r in rd(os.path.join(DATA, "team_info.csv"))}
-    G = [game_obj(g, names) for g in games if wk and int(g["week"]) == wk and g.get("status") != "final"]
+    G = [dict(game_obj(g, names), wk=int(g["week"])) for g in slate]
     D, lg = defense(rd(os.path.join(DATA, "matchups.csv")), "season")
     keys = {k for v in NFL_STATS.values() for k, _ in v}
     logs = [r for r in rd(os.path.join(DATA, "logs.csv")) if r["season"] == season]
@@ -674,7 +701,7 @@ def nfl():
                  pct(sm(gs, "off_third_conv"), sm(gs, "off_third_conv") + sm(gs, "off_third_fail")),
                  pct(sm(gs, "def_third_conv"), sm(gs, "def_third_conv") + sm(gs, "def_third_fail")),
                  pct(sm(gs, "off_rz_tds"), sm(gs, "off_rz_drives")), pct(sm(gs, "def_rz_tds"), sm(gs, "def_rz_drives"))]
-    write("nfl", {"built": built(), "label": f"Week {wk}" if wk else "", "n": 32, "stats": NFL_STATS, "games": G, "players": P,
+    write("nfl", {"built": built(), "label": f"Week {wks[0]}" if wks else "", "n": 32, "stats": NFL_STATS, "games": G, "players": P,
                   "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
                   "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
                   "lines": lines_hist(games, keep, "week"), "us": usage(logs, keep)})
@@ -701,7 +728,7 @@ def basketball(sport, fantasy):
     today = dt.datetime.now(ET).date().isoformat()
     teams = rd(os.path.join(base, "teams.csv"))
     names = {r["team"]: r.get("nick") or r["team"] for r in teams}
-    G = [game_obj(g, names) for g in slate_days(rd(os.path.join(base, "games.csv")), today, 2)]
+    G = [game_obj(g, names) for g in slate_days(rd(os.path.join(base, "games.csv")), 2)]
     D, lg = defense(rd(os.path.join(base, "dvp.csv")))
     n = len({k[0] for k in D}) or 30
     logs = [r for r in rd(os.path.join(base, "logs.csv")) if r["season"] == season]
@@ -779,9 +806,7 @@ def cfb():
     today = dt.datetime.now(ET).date().isoformat()
     names = {r["team"]: r.get("nick") or r["team"] for r in rd(os.path.join(base, "teams.csv"))}
     games = rd(os.path.join(base, "games.csv"))
-    up = sorted({g["gameday"] for g in games if g["gameday"] >= today and g.get("status") != "final"})
-    keep = set(up[:7])  # bowl season: the next week of games
-    G = [game_obj(g, names) for g in games if g["gameday"] in keep and g.get("status") != "final"]
+    G = [game_obj(g, names) for g in slate_days(games, 7)]  # bowl season: the next week of games
     D, lg = defense(rd(os.path.join(base, "dvp.csv")))
     n = len({k[0] for k in D}) or 136
     keys = {k for v in CFB_STATS.values() for k, _ in v}
@@ -836,6 +861,8 @@ def file_list():
 
 
 if __name__ == "__main__":
+    if os.environ.get("PYTHONHASHSEED") != "0":  # fixed set order: same data in, same files out (no empty commits)
+        os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
     for fn in (nfl, lambda: basketball("nba", True), lambda: basketball("cbb", False), cfb):
         try:
             fn()

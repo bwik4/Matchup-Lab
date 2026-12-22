@@ -33,8 +33,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in data/injuries.csv data/nba/injuries.csv data/cfb/injuries.csv data/cbb/injuries.csv data/sleeper_players.csv data/sleeper_trending.csv softspot/data/nfl.json softspot/data/nba.json softspot/data/cbb.json softspot/data/cfb.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/injuries.csv data/nba/injuries.csv data/cfb/injuries.csv data/cbb/injuries.csv data/sleeper_players.csv data/sleeper_trending.csv; do [ -f "$f" ] && git add "$f"; done
+          git add -A softspot/data   # the whole folder: anything left uncommitted makes the pull below fail
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Injury report refresh"
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          git checkout -q -- .
+          for i in 1 2 3 4 5; do git pull --rebase -q -X theirs && git push && exit 0; sleep 5; done
           exit 1

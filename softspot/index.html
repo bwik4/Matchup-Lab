@@ -339,6 +339,12 @@ async function load(sport) {
   // games that tipped off more than 3 hours ago are over: drop them and their players
   const cut = Date.now() - 3 * 3600 * 1000;
   d.games = d.games.filter((g) => !g.t || Date.parse(g.t) > cut);
+  const wks = [...new Set(d.games.map((g) => g.wk).filter(Boolean))].sort((a, b) => a - b);
+  if (wks.length) d.label = wks.length > 1 ? `Weeks ${wks[0]}–${wks[wks.length - 1]}` : `Week ${wks[0]}`;
+  else if (d.label === 'Today' && d.games.length) {
+    const first = d.games.map((g) => g.t).filter(Boolean).sort()[0];
+    if (first && new Date(first) > new Date() && new Date(first).toDateString() !== new Date().toDateString()) d.label = 'Upcoming';
+  }
   const live = new Set(d.games.map((g) => g.id));
   d.players = d.players.filter((p) => live.has(p.g));
   d.byGame = {}; d.games.forEach((g) => { d.byGame[g.id] = g; });
@@ -397,13 +403,19 @@ function vGames(d, s) {
     return `<div class="gr"><div class="who">${badge(d, t)}<div style="min-width:0"><div class="nm">${rk ? `<span class="rk">#${rk}</span> ` : ''}${esc(home ? g.hn : g.an)}</div><div class="rec">${esc((home ? g.hrec : g.arec) || '')}</div></div></div>
       ${cell(sgn(sp), (home ? g.hso : g.aso) != null ? ml(home ? g.hso : g.aso) : '')}${cell(ml(home ? g.hml : g.aml))}${cell(g.tot == null ? '–' : `${home ? 'U' : 'O'}${g.tot}`, (home ? g.uo : g.oo) != null ? ml(home ? g.uo : g.oo) : '')}</div>`;
   };
-  return `<div class="sec"><h2>${esc(d.label || 'Games')} · ${list.length} game${list.length === 1 ? '' : 's'}</h2></div>
-  <div class="gheads">${head('')}${head(' dk')}</div>
-  <div class="ggrid">` + list.map((g) => {
+  const card = (g) => {
     const n = edgeCount(d, g.id);
     return `<a class="card gc" href="#/${s}/game/${encodeURIComponent(g.id)}">${row(g, false)}${row(g, true)}
       <div class="gfoot">${CLOCK}<span class="sp">${when(g.t)}${g.neu ? ' · Neutral' : ''}</span>${n ? `<span class="chip good">${n} edge${n === 1 ? '' : 's'}</span>` : ''}<span class="goto">Research ›</span></div></a>`;
-  }).join('') + '</div>';
+  };
+  // NFL: one section per week (Sunday night and Monday, next week's games are already up)
+  const wks = [...new Set(list.map((g) => g.wk || 0))].sort((a, b) => a - b);
+  return wks.map((w) => {
+    const gs = list.filter((g) => (g.wk || 0) === w);
+    return `<div class="sec"><h2>${esc(w ? `Week ${w}` : d.label || 'Games')} · ${gs.length} game${gs.length === 1 ? '' : 's'}</h2></div>
+  <div class="gheads">${head('')}${head(' dk')}</div>
+  <div class="ggrid">${gs.map(card).join('')}</div>`;
+  }).join('');
 }
 
 function plRow(p, d, s, main) {
