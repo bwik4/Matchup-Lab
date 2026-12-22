@@ -54,12 +54,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4685247,Braelon Allen,RB,NYJ,BE,,NE,20,0,0,11.5,0,0,0,0,-1
 2,4880281,Jordyn Tyson,WR,NO,BE,,ARI,14,0,0,8.1,0,0,0,0,-1
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,NE,24,0,0,8.4,0,0,0,0,-1
-2,-16016,Vikings D/ST,D/ST,MIN,BE,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
+2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4710855,Konata Mumpfield,WR,LA,BE,,SEA,2,0,0,6.4,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
 2,5081335,Drew Stevens,K,WAS,K,IR,MIN,5,0,0,0,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,BUF,21,0,0,12.7,0,0,0,0,-1
-2,-16023,Steelers D/ST,D/ST,PIT,D/ST,NORMAL,CAR,9,0,0,6.4,0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,BAL,8,0,0,0.5,0,0,0,0,-1
 2,4372780,Tommy Tremble,TE,CAR,TE,,PIT,7,0,0,6.7,0,0,0,0,-1
 2,4699354,Harrison Wallace III,WR,ARI,BE,,NO,7,0,0,10.2,0,0,0,0,-1
