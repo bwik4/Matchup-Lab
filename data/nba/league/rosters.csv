@@ -55,7 +55,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 4,4066648,Rui Hachimura,DEN,SF/PF,BE,ACTIVE,
 4,4592492,Bones Hyland,MIN,PG,BE,DAY_TO_DAY,
 5,3032977,Giannis Antetokounmpo,MIA,PF/C,PF,ACTIVE,
-5,3155942,Domantas Sabonis,SAC,PF/C,C,DAY_TO_DAY,
+5,3155942,Domantas Sabonis,SAC,PF/C,C,ACTIVE,
 5,3992,James Harden,CLE,PG/SG,PG,ACTIVE,
 5,3975,Stephen Curry,GS,PG,G,DAY_TO_DAY,
 5,5061575,Kon Knueppel,CHA,SG/SF,SG,OUT,
