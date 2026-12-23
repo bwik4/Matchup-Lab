@@ -57,11 +57,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4710855,Konata Mumpfield,WR,LA,BE,,SEA,2,0,0,6.4,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
-2,5081335,Drew Stevens,K,WAS,K,IR,MIN,5,0,0,0,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,BUF,21,0,0,12.7,0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,BAL,8,0,0,0.5,0,0,0,0,-1
 2,4372780,Tommy Tremble,TE,CAR,TE,,PIT,7,0,0,6.7,0,0,0,0,-1
 2,4699354,Harrison Wallace III,WR,ARI,BE,,NO,7,0,0,10.2,0,0,0,0,-1
+2,4249087,Matt Gay,K,LV,K,,TEN,30,0,0,10.8,0,0,0,0,-1
+2,4361411,Pat Freiermuth,TE,PIT,BE,,CAR,11,0,0,7.4,0,0,0,0,-1
 14,4429795,Jahmyr Gibbs,RB,DET,RB,,NYG,11,0,0,26.5,0,0,0,0,-1
 14,4239996,Travis Etienne Jr.,RB,NO,RB,,ARI,24,0,0,14.9,0,0,0,0,-1
 14,4241478,DeVonta Smith,WR,PHI,WR,,HOU,12,0,0,15.1,0,0,0,0,-1

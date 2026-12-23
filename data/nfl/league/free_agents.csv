@@ -4,7 +4,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.9,0,6.2,1.4,87.0,61.2
 ,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,0,0,0,8.4,0,109.1,55.88
 ,4035538,David Montgomery,RB,HOU,FA,IR,PHI,15,0,0,0,0,9.5,0,75.7,50.88
-,4361411,Pat Freiermuth,TE,PIT,FA,,CAR,11,0,0,7.4,0,9.4,7.3,132.0,41.1
+,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,9.4,128.0,45.13
 ,4870795,Makai Lemon,WR,PHI,FA,,HOU,12,0,0,7.5,0,8.2,7.8,115.3,41.09
 ,4697815,Rachaad White,RB,WAS,FA,,MIN,5,0,0,2.7,0,6.7,2.9,87.4,38.6
 ,4685512,Jadarian Price,RB,SEA,FA,IR,LA,4,0,0,0,0,5.9,0,47.3,37.15
@@ -21,7 +21,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4040715,Jalen Hurts,QB,PHI,FA,IR,HOU,10,0,0,0,0,16.0,0,80.0,23.27
 ,5081432,Antonio Williams,WR,WAS,FA,QUESTIONABLE,MIN,3,0,0,8.8,0,9.6,9.5,115.6,22.61
 ,4685415,Travis Hunter,WR,JAX,FA,,DAL,30,0,0,2.9,0,2.3,2.6,32.8,22.03
-,4249087,Matt Gay,K,LV,FA,,TEN,30,0,0,10.8,0,10.1,10.1,142.0,21.87
 ,4682745,Jaylen Wright,RB,MIA,FA,QUESTIONABLE,LAC,29,0,0,3.5,0,2.5,5.1,30.4,19.87
 ,4689114,Jaxson Dart,QB,NYG,FA,IR,DET,31,0,0,0,0,13.7,0,27.4,18.66
 ,4710714,De'Zhaun Stribling,WR,SF,FA,IR,KC,1,0,0,0,0,0,0,0,16.57
@@ -249,3 +248,4 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,14163,Tyrod Taylor,QB,GB,FA,,CHI,22,0,0,0,0,0.1,0,0.4,0.07
 ,4040612,Luke Farrell,TE,SF,FA,,KC,29,0,0,1.1,0,1.4,1.2,19.3,0.07
 ,4685413,Cade Klubnik,QB,NYJ,FA,,NE,11,0,0,0,0,3.9,0,11.8,0.07
+,2975417,Patrick Ricard,RB,NYG,FA,,DET,13,0,0,0.5,0,0.3,0.5,4.1,0.07
