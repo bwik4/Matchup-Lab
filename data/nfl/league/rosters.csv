@@ -125,7 +125,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,NYG,22,0,0,7.1,0,0,0,0,-1
 9,4686361,Cam Little,K,JAX,K,,DAL,29,0,0,11.4,0,0,0,0,-1
 9,4430539,Brenton Strange,TE,JAX,BE,,DAL,15,0,0,7.3,0,0,0,0,-1
-9,4686422,Xavier Hutchinson,WR,HOU,BE,QUESTIONABLE,PHI,31,0,0,9.5,0,0,0,0,-1
+9,4686422,Xavier Hutchinson,WR,HOU,BE,,PHI,31,0,0,9.5,0,0,0,0,-1
 9,4568263,Ryan Fitzgerald,K,CAR,BE,,PIT,26,0,0,7.2,0,0,0,0,-1
 9,3122840,Deshaun Watson,QB,CLE,BE,IR,BAL,25,0,0,0,0,0,0,0,-1
 9,4879194,Josh Cameron,WR,JAX,WR,,DAL,30,0,0,5.3,0,0,0,0,-1

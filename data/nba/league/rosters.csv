@@ -72,7 +72,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,4066261,Bam Adebayo,MIA,PF/C,F,ACTIVE,
 7,4395725,Tyler Herro,MIL,PG/SG,SG,OUT,
 7,4433255,Chet Holmgren,OKC,PF/C,IR,OUT,
-7,4017837,Ivica Zubac,IND,C,BE,ACTIVE,
+7,4017837,Ivica Zubac,IND,C,BE,DAY_TO_DAY,
 7,4066383,Miles Bridges,PHX,SF/PF,UT,ACTIVE,
 7,3913176,Brandon Ingram,LAC,SF/PF,UT,ACTIVE,
 7,4433247,Jonathan Kuminga,MIN,SF/PF,BE,ACTIVE,
