@@ -33,7 +33,6 @@ data/p/cbb/401920208.json
 data/p/cbb/401920303.json
 data/p/cbb/401920314.json
 data/p/cbb/401920574.json
-data/p/cbb/401920575.json
 data/p/cbb/401920576.json
 data/p/cbb/401920577.json
 data/p/cbb/401920578.json
