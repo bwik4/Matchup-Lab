@@ -10,9 +10,7 @@ data/p/cbb/401906813.json
 data/p/cbb/401909511.json
 data/p/cbb/401911194.json
 data/p/cbb/401911354.json
-data/p/cbb/401911478.json
 data/p/cbb/401911529.json
-data/p/cbb/401911831.json
 data/p/cbb/401917585.json
 data/p/cbb/401917586.json
 data/p/cbb/401917589.json
