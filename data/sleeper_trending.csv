@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,11435,1074573,Emanuel Wilson,SEA,RB,,
-add,NO,604485,NO,NO,DEF,,
-add,8154,514830,Brian Robinson Jr.,ATL,RB,,
-add,12499,380924,Elic Ayomanor,TEN,WR,,
-add,13269,345640,Fernando Mendoza,LV,QB,,
-add,12502,316414,Gunnar Helm,TEN,TE,,
-add,7694,220672,Tommy Tremble,CAR,TE,,
-add,HOU,211270,HOU,HOU,DEF,,
-add,4147,198592,Samaje Perine,CIN,RB,00-0033526,Questionable
-add,6083,176845,Matt Gay,LV,K, 00-0035269,
-add,12511,175640,Will Howard,PIT,QB,,
-add,DET,167058,DET,DET,DEF,,
-add,9225,158963,Tank Bigsby,PHI,RB,,
-add,9230,131872,Tanner McKee,PHI,QB,,
-add,12492,131504,Pat Bryant,DEN,WR,,
-add,11562,105512,Spencer Rattler,NO,QB,,
-add,9756,96768,Jordan Addison,MIN,WR,,
-add,9754,92309,Quentin Johnston,LAC,WR,,
-add,12520,78408,Xavier Restrepo,TEN,WR,,
-add,7553,67480,Kyle Pitts Sr.,ATL,TE,,
-add,13421,67032,Eli Raridon,NE,TE,,
-add,12535,59200,Isaac TeSlaa,DET,WR,,
-add,11539,56504,Jake Bates,DET,K,,
-add,5995,52596,Justice Hill,BAL,RB, 00-0034975,Questionable
-add,BAL,52086,BAL,BAL,DEF,,
-drop,12787,434016,Josh Williams,TB,RB,,
-drop,8111,233886,Cade Otton,TB,TE,,
-drop,WAS,191401,WAS,WAS,DEF,,
-drop,8205,160672,Isiah Pacheco,DET,RB,,Out
-drop,13337,155655,Emmett Johnson,KC,RB,,
-drop,12472,155416,Raheim Sanders,CLE,RB,,
-drop,13317,151218,Ted Hurst III,TB,WR,,
-drop,3271,138132,Tyler Higbee,LA,TE,00-0033110,
-drop,11729,134764,Sione Vaki,DET,RB,,Out
-drop,CLE,123837,CLE,CLE,DEF,,
-drop,13276,122456,Omar Cooper Jr.,NYJ,WR,,
-drop,12718,121734,Konata Mumpfield,LA,WR,,
-drop,12533,117513,Jacory Croskey-Merritt,WAS,RB,,Questionable
-drop,12524,114968,Shedeur Sanders,CLE,QB,,
-drop,10219,85203,Chris Rodriguez Jr.,JAX,RB,,
-drop,11566,82080,Jayden Daniels,WAS,QB,,Questionable
-drop,13281,78224,Jordyn Tyson,NO,WR,,
-drop,12469,77885,Dylan Sampson,CLE,RB,,
-drop,421,74088,Matthew Stafford,LA,QB,00-0026498,
-drop,10218,71001,Xavier Hutchinson,HOU,WR,,Questionable
-drop,11834,70630,Devaughn Vele,NO,WR,,
-drop,2505,70398,Darren Waller,CAR,TE,00-0031610,Out
-drop,11625,68040,Adonai Mitchell,NYJ,WR,,
-drop,9500,66625,Josh Downs,KC,WR,,
-drop,13968,66304,Drew Stevens,WAS,K,,IR
+add,11435,1085733,Emanuel Wilson,SEA,RB,,
+add,NO,617605,NO,NO,DEF,,
+add,8154,521676,Brian Robinson Jr.,ATL,RB,,
+add,12499,387536,Elic Ayomanor,TEN,WR,,
+add,13269,349056,Fernando Mendoza,LV,QB,,
+add,12502,323008,Gunnar Helm,TEN,TE,,
+add,7694,219752,Tommy Tremble,CAR,TE,,
+add,HOU,215245,HOU,HOU,DEF,,
+add,4147,202784,Samaje Perine,CIN,RB,00-0033526,Questionable
+add,6083,178795,Matt Gay,LV,K, 00-0035269,
+add,12511,176050,Will Howard,PIT,QB,,
+add,DET,171648,DET,DET,DEF,,
+add,9225,165319,Tank Bigsby,PHI,RB,,
+add,9230,134776,Tanner McKee,PHI,QB,,
+add,12492,132000,Pat Bryant,DEN,WR,,
+add,11562,107240,Spencer Rattler,NO,QB,,
+add,9756,95913,Jordan Addison,MIN,WR,,
+add,9754,93548,Quentin Johnston,LAC,WR,,
+add,12520,80630,Xavier Restrepo,TEN,WR,,
+add,7553,67879,Kyle Pitts Sr.,ATL,TE,,
+add,13421,62846,Eli Raridon,NE,TE,,
+add,12535,60632,Isaac TeSlaa,DET,WR,,
+add,11539,57496,Jake Bates,DET,K,,
+add,5995,54270,Justice Hill,BAL,RB, 00-0034975,Questionable
+add,BAL,53340,BAL,BAL,DEF,,
+drop,12787,448479,Josh Williams,TB,RB,,
+drop,8111,241716,Cade Otton,TB,TE,,
+drop,WAS,196987,WAS,WAS,DEF,,
+drop,8205,165432,Isiah Pacheco,DET,RB,,Out
+drop,12472,161600,Raheim Sanders,CLE,RB,,
+drop,13337,160614,Emmett Johnson,KC,RB,,
+drop,13317,156438,Ted Hurst III,TB,WR,,
+drop,3271,142326,Tyler Higbee,LA,TE,00-0033110,
+drop,11729,139797,Sione Vaki,DET,RB,,Out
+drop,CLE,128891,CLE,CLE,DEF,,
+drop,12718,126711,Konata Mumpfield,LA,WR,,
+drop,13276,126464,Omar Cooper Jr.,NYJ,WR,,
+drop,12533,121752,Jacory Croskey-Merritt,WAS,RB,,Questionable
+drop,12524,118584,Shedeur Sanders,CLE,QB,,
+drop,10219,87921,Chris Rodriguez Jr.,JAX,RB,,
+drop,11566,84848,Jayden Daniels,WAS,QB,,Questionable
+drop,13281,81392,Jordyn Tyson,NO,WR,,
+drop,12469,80725,Dylan Sampson,CLE,RB,,
+drop,421,75969,Matthew Stafford,LA,QB,00-0026498,
+drop,10218,73262,Xavier Hutchinson,HOU,WR,,Questionable
+drop,11834,72982,Devaughn Vele,NO,WR,,
+drop,2505,72621,Darren Waller,CAR,TE,00-0031610,Out
+drop,11625,70544,Adonai Mitchell,NYJ,WR,,
+drop,9500,68930,Josh Downs,KC,WR,,
+drop,13968,67684,Drew Stevens,WAS,K,,IR
