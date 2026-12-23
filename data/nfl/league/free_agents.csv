@@ -234,7 +234,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4808759,Camden Brown,WR,DAL,FA,,JAX,26,0,0,0,0,0.4,0,2.9,0.09
 ,3930066,Van Jefferson,WR,WAS,FA,,MIN,3,0,0,1.7,0,2.4,1.2,21.9,0.09
 ,4426875,Sam Howell,QB,DAL,FA,,JAX,8,0,0,0,0,0.8,0,0.8,0.08
-,5092508,Colbie Young,WR,CIN,FA,,IND,15,0,0,2.6,0,2.1,2.2,25.0,0.08
+,5092508,Colbie Young,WR,CIN,FA,QUESTIONABLE,IND,15,0,0,2.6,0,2.1,2.2,25.0,0.08
 ,4876132,Josh Cuevas,TE,BAL,FA,,CLE,18,0,0,2.6,0,4.0,2.7,56.4,0.08
 ,3044720,Joshua Dobbs,QB,DET,FA,,NYG,26,0,0,0,0,0.0,0,0.1,0.08
 ,4426485,Jonathan Mingo,WR,DAL,FA,,JAX,26,0,0,0,0,0.9,0,9.3,0.08
