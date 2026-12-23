@@ -16,7 +16,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 13295,,Behren Morton,NE,QB,QB,4,Active,
 12493,,Oronde Gadsden,LAC,TE,TE,2,Active,
 12699,,LaJohntay Wester,NYG,WR,,10,Active,Out
-7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,
+7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,Questionable
 11304,,E.J. Jenkins,ATL,TE,,,Active,
 19,00-0026158,Joe Flacco,CIN,QB,QB,2,Active,
 4054,00-0033217,Mo Alie-Cox,IND,TE,TE,5,Inactive,IR
@@ -132,6 +132,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 5773,00-0034854,KhaDarel Hodge,SF,WR,,,Active,
 11520,,Lucky Jackson,DET,WR,,,Active,
 13833,,Dominic Zvada,NYG,K,K,1,Active,
+4574,00-0033662,Cooper Rush,PIT,QB,,,Active,
 9998,,Hendon Hooker,TEN,QB,,,Active,
 4037,00-0033921,Chris Godwin Jr.,TB,WR,SWR,3,Active,
 13516,,Max Bredeson,MIN,RB,RB,4,Active,
@@ -147,7 +148,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 13249,,Thomas Gordon,DET,TE,,,Active,
 8205,,Isiah Pacheco,DET,RB,RB,3,Active,Questionable
 1166,00-0029604,Kirk Cousins,MIN,QB,QB,1,Active,
-8110,,Jake Ferguson,DAL,TE,TE,1,Active,IR
+8110,,Jake Ferguson,DAL,TE,TE,1,Inactive,IR
 7842,,Luke Farrell,SF,TE,TE,2,Active,
 7048,,Benny LeMay,CLE,RB,,,Active,
 3239,00-0033117,Bronson Kaufusi,GB,TE,,,Active,
@@ -823,7 +824,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 12510,,Jalen Milroe,SEA,QB,QB,4,Active,
 2505,00-0031610,Darren Waller,CAR,TE,TE,2,Active,Questionable
 11034,,Jalen Brooks,ARI,WR,,10,Inactive,IR
-12045,,Jack Westover,WAS,TE,,,Active,
+12045,,Jack Westover,NE,TE,,,Active,
 6451, 00-0035039,Stephen Carlson,CHI,TE,TE,5,Inactive,IR
 8210,,Chig Okonkwo,WAS,TE,TE,1,Active,
 12670,,KeAndre Lambert-Smith,LAC,WR,LWR,5,Active,
