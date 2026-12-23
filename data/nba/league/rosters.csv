@@ -58,7 +58,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 5,3032977,Giannis Antetokounmpo,MIA,PF/C,PF,ACTIVE,
 5,3155942,Domantas Sabonis,SAC,PF/C,C,DAY_TO_DAY,
 5,3992,James Harden,CLE,PG/SG,PG,ACTIVE,
-5,3975,Stephen Curry,GS,PG,G,OUT,
+5,3975,Stephen Curry,GS,PG,G,DAY_TO_DAY,
 5,5061575,Kon Knueppel,CHA,SG/SF,SG,OUT,
 5,3907497,Dejounte Murray,PHX,PG/SG,BE,ACTIVE,
 5,3032976,Rudy Gobert,MIN,C,UT,ACTIVE,
