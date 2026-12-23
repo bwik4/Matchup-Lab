@@ -8,7 +8,6 @@ data/nfl.json
 data/nfl_trends.json
 data/p/cbb/401911194.json
 data/p/cbb/401911529.json
-data/p/cbb/401917585.json
 data/p/cbb/401917586.json
 data/p/cbb/401917589.json
 data/p/cbb/401920127.json
@@ -20,9 +19,6 @@ data/p/cbb/401920725.json
 data/p/cbb/401920863.json
 data/p/cbb/401920874.json
 data/p/cbb/401921738.json
-data/p/cbb/401921745.json
-data/p/cbb/401921762.json
-data/p/cbb/401922520.json
 data/p/cbb/401925666.json
 data/p/cbb/401926775.json
 data/p/cbb/401928827.json
