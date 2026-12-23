@@ -39,7 +39,7 @@ HOU,,Houston Texans,HOU,DEF,,,,
 8134,,Khalil Shakir,BUF,WR,SWR,2,Active,
 7828,,Noah Gray,KC,TE,TE,2,Active,
 NE,,New England Patriots,NE,DEF,,,,
-11557,,Joe Milton,PHI,QB,QB,3,Active,Out
+11557,,Joe Milton,PHI,QB,QB,3,Inactive,IR
 5995, 00-0034975,Justice Hill,BAL,RB,RB,2,Active,
 12925,,Jamaal Pritchett,NYJ,WR,,,Active,
 12517,,Colston Loveland,CHI,TE,TE,1,Active,
@@ -227,7 +227,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,
 12946,,Dontae Fleming,NYG,WR,,,Active,
 14026,,DJ Herman,MIA,RB,RB,4,Active,
-11651,,Isaac Guerendo,SF,RB,RB,5,Active,PUP
+11651,,Isaac Guerendo,SF,RB,RB,5,Inactive,PUP
 14020,,Dean Patterson IV,TB,WR,,,Active,
 13272,,Carson Beck,ARI,QB,QB,1,Active,
 12700,,Gavin Bartholomew,MIN,TE,TE,5,Inactive,IR
@@ -345,7 +345,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 6699, 00-0035645,Gunner Olszewski,NYG,WR,,7,Inactive,IR
 4263,00-0033295,Elijah McGuire,KC,RB,,,Active,
 7591,,Justin Fields,KC,QB,QB,2,Active,
-4866,00-0034844,Saquon Barkley,PHI,RB,RB,1,Active,IR
+4866,00-0034844,Saquon Barkley,PHI,RB,RB,1,Inactive,IR
 8170,,James Mitchell,DAL,TE,TE,3,Active,
 13110,,Zach Horton,LA,TE,,,Active,
 12036,,Ian Wheeler,LAC,RB,,,Active,
