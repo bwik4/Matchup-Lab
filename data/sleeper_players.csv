@@ -68,7 +68,7 @@ NE,,New England Patriots,NE,DEF,,,,
 13554,,CJ Williams,JAX,WR,RWR,5,Active,
 13270,,CJ Daniels,LA,WR,LWR,4,Active,
 11647,,Kimani Vidal,LAC,RB,RB,7,Active,Questionable
-13273,,Josh Cuevas,BAL,TE,TE,2,Active,
+13273,,Josh Cuevas,BAL,TE,TE,2,Active,Questionable
 13282,,Jack Endries,CIN,TE,TE,3,Active,
 7608,,Khalil Herbert,ATL,RB,RB,3,Active,
 4227,00-0033303,Harrison Butker,KC,K,K,2,Active,
@@ -329,7 +329,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 10226,,Andrei Iosivas,CIN,WR,SWR,3,Active,
 13116,,Tre Watson,MIA,TE,,,Active,
 12765,,Keleki Latu,BUF,TE,TE,3,Active,Questionable
-11617,,Malachi Corley,CLE,WR,SWR,6,Active,
+11617,,Malachi Corley,CLE,WR,SWR,6,Active,Questionable
 TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 4981,00-0034837,Calvin Ridley,TEN,WR,LWR,4,Active,
 7946,,Jack Stoll,LA,TE,TE,4,Active,
@@ -340,7 +340,7 @@ TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 11577,,Will Shipley,PHI,RB,RB,3,Active,Out
 12540,,Chimere Dike,TEN,WR,,9,Inactive,IR
 CLE,,Cleveland Browns,CLE,DEF,,,,
-13307,,Marlin Klein,HOU,TE,TE,2,Active,Questionable
+13307,,Marlin Klein,HOU,TE,TE,2,Active,Out
 5859, 00-0035676,A.J. Brown,NE,WR,LWR,6,Inactive,IR
 4034,00-0033280,Christian McCaffrey,SF,RB,RB,1,Active,
 6699, 00-0035645,Gunner Olszewski,NYG,WR,,7,Inactive,IR
@@ -549,7 +549,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 12538,,Brady Cook,MIA,QB,QB,2,Active,
 13010,,Jordan Waters,LA,RB,,,Active,
 7720,,Kene Nwangwu,NYJ,RB,RB,5,Active,
-13726,,Camden Brown,DAL,WR,RWR,6,Active,
+13726,,Camden Brown,DAL,WR,RWR,6,Active,Questionable
 12536,,Jaylin Noel,HOU,WR,,7,Inactive,IR
 12492,,Pat Bryant,DEN,WR,SWR,1,Active,
 6826,,Cole Kmet,CHI,TE,TE,6,Inactive,IR
@@ -767,7 +767,7 @@ CHI,,Chicago Bears,CHI,DEF,,,,
 8200,,Kevin Austin Jr.,NO,WR,,,Active,
 CIN,,Cincinnati Bengals,CIN,DEF,,,,
 12711,,Tyler Loop,BAL,K,K,1,Active,
-9482,,Michael Mayer,LV,TE,TE,2,Active,
+9482,,Michael Mayer,LV,TE,TE,2,Active,Questionable
 138,00-0022924,Ben Roethlisberger,PIT,QB,,,Active,
 2020,00-0031203,Cairo Santos,CHI,K,K,1,Active,
 7042,,Tyler Bass,BUF,K,K,1,Active,
