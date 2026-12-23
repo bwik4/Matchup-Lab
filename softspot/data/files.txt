@@ -27,7 +27,6 @@ data/p/cbb/401916295.json
 data/p/cbb/401917179.json
 data/p/cbb/401917585.json
 data/p/cbb/401917586.json
-data/p/cbb/401917587.json
 data/p/cbb/401917588.json
 data/p/cbb/401917589.json
 data/p/cbb/401918063.json
@@ -72,7 +71,6 @@ data/p/cbb/401929173.json
 data/p/cbb/401929402.json
 data/p/cbb/401929446.json
 data/p/cfb/401874299.json
-data/p/cfb/401874410.json
 data/p/cfb/401874411.json
 data/p/cfb/401874412.json
 data/p/cfb/401874413.json
