@@ -116,7 +116,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,16733,Odell Beckham Jr.,WR,MIN,FA,,WAS,25,0,0,0,0,0,0,0,0.69
 ,4433971,Kyle McCord,QB,MIA,FA,,LAC,14,0,0,0,0,10.9,0,54.4,0.67
 ,4912218,Cyrus Allen,WR,KC,FA,,SF,18,0,0,4.9,0,3.5,5.2,49.7,0.66
-,4429684,Anthony Gould,WR,IND,FA,,CIN,16,0,0,7.8,0,3.4,7.3,37.7,0.58
+,4429684,Anthony Gould,WR,IND,FA,QUESTIONABLE,CIN,16,0,0,7.8,0,3.4,7.3,37.7,0.58
 ,4686248,Nate Boerkircher,TE,JAX,FA,,DAL,15,0,0,2.4,0,3.2,2.2,44.6,0.57
 ,3051889,Laquon Treadwell,WR,IND,FA,,CIN,16,0,0,7.4,0,4.6,6.9,63.9,0.57
 ,3051909,Daniel Carlson,K,MIA,FA,,LAC,24,0,0,7.6,0,6.8,7.2,81.0,0.56
@@ -201,7 +201,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685489,Jaydn Ott,RB,KC,FA,,SF,3,0,0,0,0,0.4,0,3.1,0.14
 ,4678006,Elijah Arroyo,TE,SEA,FA,IR,LA,2,0,0,0,0,0.5,0,2.7,0.13
 ,4696882,Devontez Walker,WR,BAL,FA,IR,CLE,8,0,0,0,0,3.1,0,37.0,0.12
-,3917914,Olamide Zaccheaus,WR,ATL,FA,,TB,11,0,0,0,0,1.0,0,12.3,0.12
+,3917914,Olamide Zaccheaus,WR,ATL,FA,QUESTIONABLE,TB,11,0,0,0,0,1.0,0,12.3,0.12
 ,4383396,Hunter Luepke,RB,DAL,FA,,JAX,1,0,0,0.8,0,0.8,0.8,10.9,0.12
 ,3128720,Nick Chubb,RB,None,FA,,,,1,1,0,0,0,0,0,0.12
 ,4429202,Israel Abanikanda,RB,DAL,FA,,JAX,1,0,0,0,0,2.0,0,2.0,0.12
