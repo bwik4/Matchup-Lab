@@ -96,7 +96,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,5082424,Dominic Zvada,K,NYG,K,,DET,1,0,0,0,0,0,0,0,-1
 15,4032473,Rashid Shaheed,WR,SEA,BE,,LA,5,0,0,5.1,0,0,0,0,-1
 15,2573401,Tyler Higbee,TE,LA,TE,,SEA,10,0,0,5.2,0,0,0,0,-1
-1,4362238,Chase Brown,RB,CIN,RB,QUESTIONABLE,IND,18,0,0,0,0,0,0,0,-1
+1,4362238,Chase Brown,RB,CIN,BE,QUESTIONABLE,IND,18,0,0,0,0,0,0,0,-1
 1,4890973,Ashton Jeanty,RB,LV,RB,,TEN,19,0,0,18.9,0,0,0,0,-1
 1,4372016,Jaylen Waddle,WR,DEN,WR,,BUF,21,0,0,9.8,0,0,0,0,-1
 1,4047650,DK Metcalf,WR,PIT,RB/WR/TE,,CAR,29,0,0,10.7,0,0,0,0,-1
@@ -107,7 +107,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,14880,Kirk Cousins,QB,MIN,BE,,WAS,24,0,0,14.4,0,0,0,0,-1
 1,3045523,Kendrick Bourne,WR,ARI,IR,IR,NO,7,0,0,0,0,0,0,0,-1
 1,4360248,Kyle Pitts Sr.,TE,ATL,TE,,TB,26,0,0,7.6,0,0,0,0,-1
-1,4430968,Kimani Vidal,RB,LAC,BE,DOUBTFUL,MIA,27,0,0,4.2,0,0,0,0,-1
+1,4430968,Kimani Vidal,RB,LAC,RB,DOUBTFUL,MIA,27,0,0,4.2,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,NE,24,0,0,7.9,0,0,0,0,-1
 1,17372,Chris Boswell,K,PIT,K,QUESTIONABLE,CAR,11,0,0,9.9,0,0,0,0,-1
 1,4360438,Brandon Aiyuk,WR,None,BE,,,,1,1,3.8,0,0,0,0,-1
