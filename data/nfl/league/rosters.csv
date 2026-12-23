@@ -24,7 +24,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,3117256,Dalton Schultz,TE,HOU,BE,,PHI,4,0,0,8.1,0,0,0,0,-1
 8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,ATL,29,0,0,6.9,0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,KC,3,0,0,5.2,0,0,0,0,-1
-8,4429086,Michael Mayer,TE,LV,TE,,TEN,12,0,0,8.1,0,0,0,0,-1
+8,4429086,Michael Mayer,TE,LV,TE,QUESTIONABLE,TEN,12,0,0,8.1,0,0,0,0,-1
 8,4567156,Treylon Burks,WR,WAS,BE,DOUBTFUL,MIN,3,0,0,0,0,0,0,0,-1
 8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,LAC,16,0,0,10.4,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,BAL,25,0,0,15.0,0,0,0,0,-1
