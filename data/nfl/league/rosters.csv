@@ -52,7 +52,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4612826,Ladd McConkey,WR,LAC,WR,,MIA,10,0,0,13.4,0,0,0,0,-1
 2,4426385,Zach Charbonnet,RB,SEA,RB,QUESTIONABLE,LA,4,0,0,15.7,0,0,0,0,-1
 2,4685247,Braelon Allen,RB,NYJ,BE,,NE,20,0,0,11.5,0,0,0,0,-1
-2,4880281,Jordyn Tyson,WR,NO,BE,,ARI,14,0,0,8.1,0,0,0,0,-1
+2,4880281,Jordyn Tyson,WR,NO,BE,QUESTIONABLE,ARI,14,0,0,8.1,0,0,0,0,-1
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,NE,24,0,0,8.4,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
@@ -238,7 +238,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4047365,Josh Jacobs,RB,GB,BE,QUESTIONABLE,CHI,16,0,0,15.9,0,0,0,0,-1
 12,3916433,Jakobi Meyers,WR,JAX,BE,,DAL,30,0,0,11.5,0,0,0,0,-1
 12,4688813,Josh Downs,WR,KC,WR,,SF,18,0,0,8.4,0,0,0,0,-1
-12,4870653,KC Concepcion,WR,CLE,WR,,BAL,22,0,0,11.2,0,0,0,0,-1
+12,4870653,KC Concepcion,WR,CLE,WR,QUESTIONABLE,BAL,22,0,0,11.2,0,0,0,0,-1
 12,5081397,Dylan Sampson,RB,CLE,RB,,BAL,8,0,0,8.7,0,0,0,0,-1
 12,-16005,Browns D/ST,D/ST,CLE,D/ST,NORMAL,BAL,19,0,0,6.9,0,0,0,0,-1
 12,4689936,Jake Bates,K,DET,K,,NYG,10,0,0,9.7,0,0,0,0,-1
