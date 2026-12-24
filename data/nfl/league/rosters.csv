@@ -68,18 +68,17 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4241478,DeVonta Smith,WR,PHI,WR,,HOU,12,0,0,15.1,0,0,0,0,-1
 14,3040151,George Kittle,TE,SF,TE,,KC,29,0,0,12.3,0,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,BUF,21,0,0,6.3,0,0,0,0,-1
-14,4360310,Trevor Lawrence,QB,JAX,IR,QUESTIONABLE,DAL,29,0,0,19.4,0,0,0,0,-1
+14,4360310,Trevor Lawrence,QB,JAX,QB,QUESTIONABLE,DAL,29,0,0,19.4,0,0,0,0,-1
 14,4432773,Brian Thomas Jr.,WR,JAX,BE,,DAL,30,0,0,5.2,0,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,PIT,9,0,0,11.2,0,0,0,0,-1
 14,4241474,Brian Robinson Jr.,RB,ATL,BE,,TB,7,0,0,5.4,0,0,0,0,-1
 14,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,DAL,5,0,0,5.0,0,0,0,0,-1
-14,4428718,Tre Tucker,WR,LV,BE,,TEN,32,0,0,9.0,0,0,0,0,-1
-14,4360635,Chig Okonkwo,TE,WAS,RB/WR/TE,,MIN,8,0,0,6.8,0,0,0,0,-1
+14,4428718,Tre Tucker,WR,LV,RB/WR/TE,,TEN,32,0,0,9.0,0,0,0,0,-1
+14,4360635,Chig Okonkwo,TE,WAS,BE,,MIN,8,0,0,6.8,0,0,0,0,-1
 14,2977187,Cooper Kupp,WR,SEA,BE,,LA,5,0,0,7.2,0,0,0,0,-1
 14,-16003,Bears D/ST,D/ST,CHI,BE,NORMAL,GB,12,0,0,4.9,0,0,0,0,-1
 14,3150744,Chase McLaughlin,K,TB,K,,ATL,7,0,0,7.9,0,0,0,0,-1
 14,4243315,Salvon Ahmed,RB,CHI,BE,,GB,26,0,0,0,0,0,0,0,-1
-14,3116407,Mason Rudolph,QB,PIT,QB,OUT,CAR,18,0,0,0,0,0,0,0,-1
 15,4379399,James Cook III,RB,BUF,RB,,DEN,21,0,0,16.0,0,0,0,0,-1
 15,4361370,Chris Olave,WR,NO,WR,,ARI,14,0,0,15.4,0,0,0,0,-1
 15,4567750,Emeka Egbuka,WR,TB,WR,,ATL,23,0,0,9.9,0,0,0,0,-1
