@@ -47,8 +47,10 @@ data/p/cbb/401928803.json
 data/p/cbb/401929454.json
 data/p/cbb/401930569.json
 data/p/cfb/401874299.json
+data/p/cfb/401874320.json
+data/p/cfb/401874321.json
+data/p/cfb/401874342.json
 data/p/cfb/401874396.json
-data/p/cfb/401874414.json
 data/p/cfb/401874415.json
 data/p/cfb/401874416.json
 data/p/cfb/401874417.json
@@ -70,7 +72,6 @@ data/p/nba/401909097.json
 data/p/nba/401909098.json
 data/p/nba/401909099.json
 data/p/nba/401909100.json
-data/p/nba/401910183.json
 data/p/nba/401910184.json
 data/p/nba/401910185.json
 data/p/nba/401910186.json
