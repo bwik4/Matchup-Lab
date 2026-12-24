@@ -196,7 +196,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 3,4576297,AJ Barner,TE,SEA,BE,,LA,2,0,0,7.2,0,0,0,0,-1
 3,4431545,Will Shipley,RB,PHI,BE,OUT,HOU,13,0,0,0,0,0,0,0,-1
 16,4262921,Justin Jefferson,WR,MIN,WR,,WAS,25,0,0,19.6,0,0,0,0,-1
-16,4432665,Brock Bowers,TE,LV,TE,QUESTIONABLE,TEN,12,0,0,16.7,0,0,0,0,-1
+16,4432665,Brock Bowers,TE,LV,TE,,TEN,12,0,0,16.7,0,0,0,0,-1
 16,3916387,Lamar Jackson,QB,BAL,IR,IR,CLE,6,0,0,0,0,0,0,0,-1
 16,4596448,Bucky Irving,RB,TB,BE,DOUBTFUL,ATL,28,0,0,0,0,0,0,0,-1
 16,2976212,Stefon Diggs,WR,WAS,WR,,MIN,3,0,0,10.4,0,0,0,0,-1
