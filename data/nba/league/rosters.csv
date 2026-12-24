@@ -44,7 +44,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 4,5104157,Victor Wembanyama,SA,C,UT,ACTIVE,
 4,4871145,Josh Giddey,CHI,PG/SG,SG,ACTIVE,
 4,3136195,Karl-Anthony Towns,NY,C,UT,ACTIVE,
-4,4396907,Darius Garland,LAC,PG,G,ACTIVE,
+4,4396907,Darius Garland,LAC,PG,G,DAY_TO_DAY,
 4,4066320,Desmond Bane,ORL,SG/SF,F,ACTIVE,
 4,4397688,Trey Murphy III,BKN,SG/SF,SF,ACTIVE,
 4,5041935,Cameron Boozer,MEM,PF,PF,ACTIVE,
