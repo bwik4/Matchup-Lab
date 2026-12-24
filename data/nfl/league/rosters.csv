@@ -229,7 +229,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4362081,Cameron Dicker,K,LAC,K,,MIA,27,0,0,8.3,0,0,0,0,-1
 4,4883647,Elic Ayomanor,WR,TEN,WR,,LV,28,0,0,12.0,0,0,0,0,-1
 4,4427728,Bam Knight,RB,ARI,BE,,NO,31,0,0,0.9,0,0,0,0,-1
-4,-16009,Packers D/ST,D/ST,GB,D/ST,NORMAL,CHI,8,0,0,3.6,0,0,0,0,-1
+4,-16018,Saints D/ST,D/ST,NO,D/ST,NORMAL,ARI,26,0,0,7.9,0,0,0,0,-1
 12,4241389,CeeDee Lamb,WR,DAL,BE,,JAX,26,0,0,19.6,0,0,0,0,-1
 12,4870808,Jeremiyah Love,RB,ARI,IR,IR,NO,31,0,0,9.7,0,0,0,0,-1
 12,4239993,Tee Higgins,WR,CIN,RB/WR/TE,,IND,15,0,0,14.0,0,0,0,0,-1
