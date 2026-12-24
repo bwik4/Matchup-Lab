@@ -33,7 +33,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11579,,Audric Estime,NO,RB,RB,2,Active,
 HOU,,Houston Texans,HOU,DEF,,,,
 3294,00-0033077,Dak Prescott,DAL,QB,QB,1,Active,
-13301,,Antonio Williams,WAS,WR,LWR,2,Active,Questionable
+13301,,Antonio Williams,WAS,WR,LWR,2,Active,
 421,00-0026498,Matthew Stafford,LA,QB,QB,1,Active,
 11636,,Johnny Wilson,PHI,WR,,7,Inactive,IR
 8134,,Khalil Shakir,BUF,WR,SWR,2,Active,
@@ -188,7 +188,7 @@ LV,,Las Vegas Raiders,LV,DEF,,,,
 11237,,Jacob Saylors,DET,RB,RB,4,Active,
 8414,,Britain Covey,PHI,WR,SWR,4,Active,
 8523,,Nick Muse,ATL,TE,TE,4,Active,
-9501,,DeMario Douglas,NE,WR,SWR,3,Active,Questionable
+9501,,DeMario Douglas,NE,WR,SWR,3,Active,
 8180,,Jalen Nailor,LV,WR,LWR,3,Active,
 1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,
 12519,,Luther Burden III,CHI,WR,RWR,2,Active,
@@ -393,7 +393,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 12470,,Riley Leonard,IND,QB,QB,3,Active,
 12473,,Mitchell Evans,CAR,TE,TE,3,Active,
 ATL,,Atlanta Falcons,ATL,DEF,,,,
-10219,,Chris Rodriguez Jr.,JAX,RB,RB,3,Active,Questionable
+10219,,Chris Rodriguez Jr.,JAX,RB,RB,3,Active,
 13277,,CJ Donaldson,NO,RB,RB,7,Inactive,IR
 5917, 00-0035140,Mecole Hardman Jr.,IND,WR,,,Active,
 4983,00-0034827,DJ Moore,BUF,WR,LWR,1,Active,
@@ -564,7 +564,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13760,,Jaden Bradley,WAS,WR,RWR,4,Active,
 11802,,Tejhaun Palmer,LAC,WR,,,Active,
 11563,,Bo Nix,DEN,QB,QB,1,Active,
-2449,00-0031588,Stefon Diggs,WAS,WR,SWR,1,Active,Questionable
+2449,00-0031588,Stefon Diggs,WAS,WR,SWR,1,Active,
 7567,,Kenny Gainwell,TB,RB,RB,5,Inactive,IR
 6540, 00-0035385,DeAndre Thompkins,GB,WR,,,Inactive,
 7543,,Travis Etienne Jr.,NO,RB,RB,1,Active,
@@ -614,7 +614,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 8924,,Thomas Odukoya,KC,TE,,,Active,
 11306,,Xavier Gipson,NYG,WR,SWR,4,Active,
 5927, 00-0035659,Terry McLaurin,WAS,WR,,5,Inactive,IR
-4199,00-0033293,Aaron Jones Sr.,MIN,RB,RB,1,Active,Questionable
+4199,00-0033293,Aaron Jones Sr.,MIN,RB,RB,1,Active,
 4950,00-0034775,Christian Kirk,SF,WR,SWR,8,Inactive,IR
 12472,,Raheim Sanders,CLE,RB,RB,3,Active,
 12865,,AJ Henning,MIA,WR,,,Active,
@@ -842,7 +842,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 7865,,Brandon Smith,PIT,WR,,,Active,
 13580,,Carsen Ryan,CLE,TE,TE,3,Active,
 5850, 00-0035700,Josh Jacobs,GB,RB,RB,1,Active,
-9753,,Zach Charbonnet,SEA,RB,RB,2,Active,Questionable
+9753,,Zach Charbonnet,SEA,RB,RB,2,Active,Out
 12267,,Qadir Ismail,CHI,TE,TE,4,Active,
 4314,00-0033246,Johnny Mundt,PHI,TE,TE,5,Active,
 7527,,Mac Jones,SF,QB,QB,2,Active,
