@@ -72,8 +72,7 @@ data/p/nba/401909097.json
 data/p/nba/401909098.json
 data/p/nba/401909099.json
 data/p/nba/401909100.json
-data/p/nba/401910184.json
-data/p/nba/401910185.json
+data/p/nba/401909101.json
 data/p/nba/401910186.json
 data/p/nfl/2026_16_ARI_NO.json
 data/p/nfl/2026_16_BUF_DEN.json
