@@ -25,7 +25,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,ATL,29,0,0,6.9,0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,KC,3,0,0,5.2,0,0,0,0,-1
 8,4429086,Michael Mayer,TE,LV,TE,QUESTIONABLE,TEN,12,0,0,8.1,0,0,0,0,-1
-8,4567156,Treylon Burks,WR,WAS,BE,DOUBTFUL,MIN,3,0,0,0,0,0,0,0,-1
+8,4567156,Treylon Burks,WR,WAS,BE,OUT,MIN,3,0,0,0,0,0,0,0,-1
 8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,LAC,16,0,0,10.4,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,BAL,25,0,0,15.0,0,0,0,0,-1
 8,4887558,Emanuel Wilson,RB,SEA,BE,,LA,4,0,0,13.3,0,0,0,0,-1
@@ -130,12 +130,12 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,3122840,Deshaun Watson,QB,CLE,BE,IR,BAL,25,0,0,0,0,0,0,0,-1
 9,4879194,Josh Cameron,WR,JAX,WR,,DAL,30,0,0,5.3,0,0,0,0,-1
 9,3149687,Chris Brooks,RB,GB,RB,,CHI,16,0,0,5.6,0,0,0,0,-1
-6,3929630,Saquon Barkley,RB,PHI,RB,IR,HOU,13,0,0,0,0,0,0,0,-1
+6,3929630,Saquon Barkley,RB,PHI,BE,IR,HOU,13,0,0,0,0,0,0,0,-1
 6,4258173,Nico Collins,WR,HOU,WR,,PHI,31,0,0,12.4,0,0,0,0,-1
 6,4696981,Cam Skattebo,RB,NYG,RB,,DET,13,0,0,9.9,0,0,0,0,-1
 6,4431299,Rome Odunze,WR,CHI,WR,,GB,19,0,0,12.5,0,0,0,0,-1
 6,4430027,Sam LaPorta,TE,DET,TE,,NYG,19,0,0,9.8,0,0,0,0,-1
-6,4038815,Rico Dowdle,RB,PIT,BE,,CAR,30,0,0,9.7,0,0,0,0,-1
+6,4038815,Rico Dowdle,RB,PIT,RB,,CAR,30,0,0,9.7,0,0,0,0,-1
 6,3046779,Jared Goff,QB,DET,QB,,NYG,26,0,0,17.5,0,0,0,0,-1
 6,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,WAS,25,0,0,11.3,0,0,0,0,-1
 6,4430834,Jalen McMillan,WR,TB,IR,,ATL,23,0,0,5.2,0,0,0,0,-1
