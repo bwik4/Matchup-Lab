@@ -31,13 +31,10 @@ data/p/cfb/401874428.json
 data/p/cfb/401874429.json
 data/p/cfb/401874430.json
 data/p/cfb/401874431.json
-data/p/cfb/401915245.json
 data/p/cfb/401915453.json
-data/p/nba/401910175.json
-data/p/nba/401910176.json
-data/p/nba/401910177.json
-data/p/nba/401910178.json
-data/p/nba/401910179.json
+data/p/nba/401909097.json
+data/p/nba/401909098.json
+data/p/nba/401909099.json
 data/p/nba/401910180.json
 data/p/nba/401910181.json
 data/p/nba/401910182.json
