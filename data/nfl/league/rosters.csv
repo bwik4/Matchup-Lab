@@ -47,7 +47,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,4361529,Isiah Pacheco,RB,DET,BE,QUESTIONABLE,NYG,11,0,0,2.0,0,0,0,0,-1
 10,-16012,Chiefs D/ST,D/ST,KC,D/ST,NORMAL,SF,2,0,0,3.5,0,0,0,0,-1
 10,4426338,Bo Nix,QB,DEN,QB,,BUF,13,0,0,17.1,0,0,0,0,-1
-2,4374302,Amon-Ra St. Brown,WR,DET,WR,QUESTIONABLE,NYG,13,0,0,18.6,0,0,0,0,-1
+2,4374302,Amon-Ra St. Brown,WR,DET,RB/WR/TE,QUESTIONABLE,NYG,13,0,0,18.6,0,0,0,0,-1
 2,4567048,Kenneth Walker III,RB,KC,RB,,SF,3,0,0,19.5,0,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,WR,,MIA,10,0,0,13.4,0,0,0,0,-1
 2,4426385,Zach Charbonnet,RB,SEA,BE,OUT,LA,4,0,0,0,0,0,0,0,-1
@@ -56,7 +56,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,NE,24,0,0,8.4,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
-2,4600981,Pat Bryant,WR,DEN,RB/WR/TE,,BUF,21,0,0,12.7,0,0,0,0,-1
+2,4600981,Pat Bryant,WR,DEN,WR,,BUF,21,0,0,12.7,0,0,0,0,-1
 2,4601080,Raheim Sanders,RB,CLE,BE,,BAL,8,0,0,0.5,0,0,0,0,-1
 2,4699354,Harrison Wallace III,WR,ARI,BE,,NO,7,0,0,10.2,0,0,0,0,-1
 2,4249087,Matt Gay,K,LV,K,,TEN,30,0,0,10.8,0,0,0,0,-1
