@@ -8,9 +8,7 @@ data/nfl.json
 data/nfl_trends.json
 data/p/cbb/401911194.json
 data/p/cbb/401911260.json
-data/p/cbb/401917589.json
 data/p/cbb/401920083.json
-data/p/cbb/401920576.json
 data/p/cbb/401920577.json
 data/p/cbb/401920863.json
 data/p/cbb/401921738.json
