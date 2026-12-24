@@ -109,7 +109,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4360248,Kyle Pitts Sr.,TE,ATL,TE,QUESTIONABLE,TB,26,0,0,7.7,0,0,0,0,-1
 1,4430968,Kimani Vidal,RB,LAC,RB,QUESTIONABLE,MIA,27,0,0,0,0,0,0,0,-1
 1,4723820,Omar Cooper Jr.,WR,NYJ,BE,,NE,24,0,0,7.9,0,0,0,0,-1
-1,17372,Chris Boswell,K,PIT,K,QUESTIONABLE,CAR,11,0,0,9.9,0,0,0,0,-1
+1,17372,Chris Boswell,K,PIT,K,,CAR,11,0,0,9.9,0,0,0,0,-1
 1,4360438,Brandon Aiyuk,WR,None,BE,,,,1,1,0,0,0,0,0,-1
 1,4040761,Devin Singletary,RB,NYG,BE,,DET,13,0,0,0,0,0,0,0,-1
 1,-16013,Raiders D/ST,D/ST,LV,D/ST,NORMAL,TEN,15,0,0,3.0,0,0,0,0,-1
@@ -200,7 +200,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,3916387,Lamar Jackson,QB,BAL,IR,IR,CLE,6,0,0,0,0,0,0,0,-1
 16,4596448,Bucky Irving,RB,TB,BE,DOUBTFUL,ATL,28,0,0,0,0,0,0,0,-1
 16,2976212,Stefon Diggs,WR,WAS,WR,QUESTIONABLE,MIN,3,0,0,10.4,0,0,0,0,-1
-16,3042519,Aaron Jones Sr.,RB,MIN,RB,QUESTIONABLE,WAS,9,0,0,10.5,0,0,0,0,-1
+16,3042519,Aaron Jones Sr.,RB,MIN,RB,,WAS,9,0,0,10.5,0,0,0,0,-1
 16,3139477,Patrick Mahomes,QB,KC,BE,,SF,12,0,0,14.9,0,0,0,0,-1
 16,4429096,Blake Corum,RB,LA,RB,,SEA,2,0,0,16.4,0,0,0,0,-1
 16,15818,Keenan Allen,WR,SF,BE,,KC,1,0,0,6.2,0,0,0,0,-1
@@ -230,7 +230,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4427728,Bam Knight,RB,ARI,BE,,NO,31,0,0,0.9,0,0,0,0,-1
 4,-16018,Saints D/ST,D/ST,NO,D/ST,NORMAL,ARI,26,0,0,7.9,0,0,0,0,-1
 12,4241389,CeeDee Lamb,WR,DAL,BE,,JAX,26,0,0,19.6,0,0,0,0,-1
-12,4870808,Jeremiyah Love,RB,ARI,IR,IR,NO,31,0,0,9.7,0,0,0,0,-1
+12,4870808,Jeremiyah Love,RB,ARI,IR,QUESTIONABLE,NO,31,0,0,9.7,0,0,0,0,-1
 12,4239993,Tee Higgins,WR,CIN,RB/WR/TE,,IND,15,0,0,14.0,0,0,0,0,-1
 12,4431459,Tyler Warren,TE,IND,TE,,CIN,25,0,0,10.2,0,0,0,0,-1
 12,3915511,Joe Burrow,QB,CIN,QB,,IND,16,0,0,19.5,0,0,0,0,-1
