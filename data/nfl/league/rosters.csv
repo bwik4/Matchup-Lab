@@ -68,7 +68,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4241478,DeVonta Smith,WR,PHI,WR,,HOU,12,0,0,15.1,0,0,0,0,-1
 14,3040151,George Kittle,TE,SF,TE,,KC,29,0,0,12.3,0,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,BUF,21,0,0,6.3,0,0,0,0,-1
-14,4360310,Trevor Lawrence,QB,JAX,QB,QUESTIONABLE,DAL,29,0,0,19.4,0,0,0,0,-1
+14,4360310,Trevor Lawrence,QB,JAX,QB,,DAL,29,0,0,19.4,0,0,0,0,-1
 14,4432773,Brian Thomas Jr.,WR,JAX,BE,,DAL,30,0,0,5.2,0,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,PIT,9,0,0,11.2,0,0,0,0,-1
 14,4241474,Brian Robinson Jr.,RB,ATL,BE,,TB,7,0,0,5.4,0,0,0,0,-1
@@ -201,17 +201,17 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,4596448,Bucky Irving,RB,TB,BE,DOUBTFUL,ATL,28,0,0,0,0,0,0,0,-1
 16,2976212,Stefon Diggs,WR,WAS,WR,QUESTIONABLE,MIN,3,0,0,10.4,0,0,0,0,-1
 16,3042519,Aaron Jones Sr.,RB,MIN,RB,QUESTIONABLE,WAS,9,0,0,10.5,0,0,0,0,-1
-16,3139477,Patrick Mahomes,QB,KC,QB,,SF,12,0,0,14.9,0,0,0,0,-1
+16,3139477,Patrick Mahomes,QB,KC,BE,,SF,12,0,0,14.9,0,0,0,0,-1
 16,4429096,Blake Corum,RB,LA,RB,,SEA,2,0,0,16.4,0,0,0,0,-1
 16,15818,Keenan Allen,WR,SF,BE,,KC,1,0,0,6.2,0,0,0,0,-1
 16,3046439,Hunter Henry,TE,NE,BE,,NYJ,21,0,0,8.2,0,0,0,0,-1
 16,2971573,Ka'imi Fairbairn,K,HOU,BE,,PHI,32,0,0,9.4,0,0,0,0,-1
 16,4361409,Jahan Dotson,WR,ATL,BE,,TB,11,0,0,6.8,0,0,0,0,-1
-16,-16004,Bengals D/ST,D/ST,CIN,D/ST,NORMAL,IND,31,0,0,4.8,0,0,0,0,-1
+16,-16004,Bengals D/ST,D/ST,CIN,BE,NORMAL,IND,31,0,0,4.8,0,0,0,0,-1
 16,3124679,Jason Sanders,K,NYJ,K,,NE,13,0,0,12.7,0,0,0,0,-1
-16,4569682,Audric Estime,RB,NO,BE,,ARI,24,0,0,5.8,0,0,0,0,-1
-16,4837248,Fernando Mendoza,QB,LV,BE,,TEN,32,0,0,21.2,0,0,0,0,-1
+16,4837248,Fernando Mendoza,QB,LV,QB,,TEN,32,0,0,21.2,0,0,0,0,-1
 16,5220680,Ted Hurst III,WR,TB,RB/WR/TE,,ATL,23,0,0,10.3,0,0,0,0,-1
+16,-16024,Chargers D/ST,D/ST,LAC,D/ST,NORMAL,MIA,30,0,0,7.0,0,0,0,0,-1
 4,4685382,Omarion Hampton,RB,LAC,RB,,MIA,27,0,0,15.3,0,0,0,0,-1
 4,4047646,A.J. Brown,WR,NE,BE,IR,NYJ,6,0,0,0,0,0,0,0,-1
 4,4259545,D'Andre Swift,RB,CHI,RB,,GB,26,0,0,15.9,0,0,0,0,-1
