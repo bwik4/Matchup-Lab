@@ -50,9 +50,9 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4374302,Amon-Ra St. Brown,WR,DET,WR,QUESTIONABLE,NYG,13,0,0,18.6,0,0,0,0,-1
 2,4567048,Kenneth Walker III,RB,KC,RB,,SF,3,0,0,19.5,0,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,WR,,MIA,10,0,0,13.4,0,0,0,0,-1
-2,4426385,Zach Charbonnet,RB,SEA,RB,QUESTIONABLE,LA,4,0,0,0,0,0,0,0,-1
-2,4685247,Braelon Allen,RB,NYJ,BE,,NE,20,0,0,11.5,0,0,0,0,-1
-2,4880281,Jordyn Tyson,WR,NO,BE,QUESTIONABLE,ARI,14,0,0,8.1,0,0,0,0,-1
+2,4426385,Zach Charbonnet,RB,SEA,BE,QUESTIONABLE,LA,4,0,0,0,0,0,0,0,-1
+2,4685247,Braelon Allen,RB,NYJ,RB,,NE,20,0,0,11.5,0,0,0,0,-1
+2,4880281,Jordyn Tyson,WR,NO,BE,,ARI,14,0,0,8.1,0,0,0,0,-1
 2,4597500,Adonai Mitchell,WR,NYJ,BE,,NE,24,0,0,8.4,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
