@@ -113,7 +113,7 @@ BAL,,Baltimore Ravens,BAL,DEF,,,,
 11806,,Casey Washington,CAR,WR,,,Active,
 6111, 00-0035100,Jake Browning,LAC,QB,QB,2,Active,
 11273,,Ben VanSumeren,KC,RB,RB,4,Inactive,IR
-7583,,Sam Ehlinger,DEN,QB,QB,3,Active,
+7583,,Sam Ehlinger,DEN,QB,QB,3,Active,Out
 13438,,DeaMonte Trayanum,NYJ,RB,RB,6,Inactive,
 4744,,Barrett Burns,BAL,TE,,,Active,
 11620,,Rome Odunze,CHI,WR,LWR,1,Active,
@@ -420,7 +420,7 @@ JAX,,Jacksonville Jaguars,JAX,DEF,,,,
 9226,,De'Von Achane,MIA,RB,RB,6,Inactive,IR
 9494,,Marvin Mims Jr.,DEN,WR,SWR,5,Active,
 11559,,Michael Penix Jr.,ATL,QB,QB,2,Inactive,IR
-13279,,Carnell Tate,TEN,WR,RWR,1,Active,Questionable
+13279,,Carnell Tate,TEN,WR,RWR,1,Active,Out
 4993,00-0034829,Mike Gesicki,CIN,TE,TE,1,Active,
 LAR,,Los Angeles Rams,LA,DEF,,,,
 12928,,Amar Johnson,LAC,RB,,,Active,
@@ -609,7 +609,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 7075,,Charlie Woerner,ATL,TE,TE,3,Active,
 12502,,Gunnar Helm,TEN,TE,TE,1,Active,
 7571,,Rashod Bateman,BAL,WR,,6,Active,NA
-13577,,Dallen Bentley,DEN,TE,TE,4,Active,
+13577,,Dallen Bentley,DEN,TE,TE,4,Active,Out
 13357,,Lance Mason,NE,TE,,,Active,
 8924,,Thomas Odukoya,KC,TE,,,Active,
 11306,,Xavier Gipson,NYG,WR,SWR,4,Active,
@@ -756,7 +756,7 @@ CHI,,Chicago Bears,CHI,DEF,,,,
 11789,,Joshua Karty,LA,K,K,3,Active,
 13208,,Kyrese Rowan,NO,WR,,,Active,
 6850,,Harrison Bryant,IND,TE,TE,4,Active,
-13402,,Skyler Bell,BUF,WR,SWR,6,Active,
+13402,,Skyler Bell,BUF,WR,SWR,6,Active,Out
 8127,,Charlie Kolar,LAC,TE,TE,3,Active,
 12883,,Joshua Simon,CAR,TE,,,Active,
 3200,00-0032385,Sterling Shepard,NYJ,WR,,,Active,
