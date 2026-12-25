@@ -1,7 +1,7 @@
 sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11533,,Brandon Aubrey,DAL,K,K,1,Active,
 9487,,Parker Washington,JAX,WR,SWR,1,Active,
-6918,,Salvon Ahmed,CHI,RB,RB,4,Active,
+6918,,Salvon Ahmed,CHI,RB,RB,4,Active,Out
 6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,
 11584,,Bucky Irving,TB,RB,RB,3,Active,Doubtful
 11649,,Kendall Milton,CIN,RB,,,Active,
@@ -190,7 +190,7 @@ LV,,Las Vegas Raiders,LV,DEF,,,,
 8523,,Nick Muse,ATL,TE,TE,4,Active,
 9501,,DeMario Douglas,NE,WR,SWR,3,Active,
 8180,,Jalen Nailor,LV,WR,LWR,3,Active,
-1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,
+1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,Out
 12519,,Luther Burden III,CHI,WR,RWR,2,Active,
 9486,,Dontayvion Wicks,PHI,WR,RWR,6,Inactive,IR
 NYJ,,New York Jets,NYJ,DEF,,,,
@@ -280,7 +280,7 @@ WAS,,Washington Commanders,WAS,DEF,,,,
 11586,,Blake Corum,LA,RB,RB,1,Active,
 8225,,Daniel Bellinger,TEN,TE,TE,2,Active,
 5938, 00-0035406,Lil'Jordan Humphrey,DEN,WR,,,Active,
-12504,,Kaleb Johnson,GB,RB,RB,4,Active,
+12504,,Kaleb Johnson,GB,RB,RB,4,Active,Out
 12079,,Treyton Welch,NO,TE,,,Active,
 12474,,Woody Marks,HOU,RB,RB,1,Active,Questionable
 11644,,Cody Schrader,DEN,RB,,,Active,
