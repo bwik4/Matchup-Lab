@@ -1,52 +1,52 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
-,-16023,Steelers D/ST,D/ST,PIT,FA,,CAR,9,0,0,6.3,0,8.6,1.3,121.0,84.94
-,4571557,Spencer Shrader,K,IND,FA,,CIN,18,0,0,9.9,0,9.7,9.3,136.0,68.33
-,4832800,Denzel Boston,WR,CLE,FA,,BAL,22,0,0,11.6,0,8.8,11.6,114.0,63.74
-,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.9,0,6.2,1.4,87.0,62.28
-,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,0,0,0,8.4,0,109.1,52.39
+,-16023,Steelers D/ST,D/ST,PIT,FA,,CAR,9,0,0,6.3,0,8.6,1.3,121.0,84.93
+,4571557,Spencer Shrader,K,IND,FA,,CIN,18,0,0,9.9,0,9.7,9.3,136.0,68.34
+,4832800,Denzel Boston,WR,CLE,FA,,BAL,22,0,0,11.6,0,8.8,11.6,114.0,63.76
+,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.9,0,6.2,1.4,87.0,62.29
+,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,0,0,0,8.4,0,109.1,52.37
 ,4035538,David Montgomery,RB,HOU,FA,IR,PHI,15,0,1,0,0,9.5,0,75.7,49.15
 ,4870795,Makai Lemon,WR,PHI,FA,,HOU,12,0,1,7.5,7.4,8.2,7.8,122.7,40.2
-,4697815,Rachaad White,RB,WAS,FA,,MIN,5,0,0,2.8,0,6.7,2.9,87.4,37.73
-,-16009,Packers D/ST,D/ST,GB,FA,,CHI,8,0,0,3.6,0,6.6,0.7,93.0,37.18
-,4685512,Jadarian Price,RB,SEA,FA,IR,LA,4,0,0,0,0,5.9,0,47.3,36.15
-,3116165,Chris Godwin Jr.,WR,TB,FA,,ATL,23,0,0,4.9,0,5.9,4.8,76.5,32.16
+,4697815,Rachaad White,RB,WAS,FA,,MIN,5,0,0,2.8,0,6.7,2.9,87.4,37.71
+,-16009,Packers D/ST,D/ST,GB,FA,,CHI,8,0,0,3.6,0,6.6,0.7,93.0,37.13
+,4685512,Jadarian Price,RB,SEA,FA,IR,LA,4,0,0,0,0,5.9,0,47.3,36.14
+,3116165,Chris Godwin Jr.,WR,TB,FA,,ATL,23,0,0,4.9,0,5.9,4.8,76.5,32.18
 ,4034949,Eddy Pineiro,K,SF,FA,,KC,19,0,0,7.5,0,6.7,8.5,94.0,29.77
 ,4360761,Michael Wilson,WR,ARI,FA,IR,NO,7,0,0,0,0,13.4,0,120.7,29.43
-,3055899,Harrison Butker,K,KC,FA,,SF,15,0,0,0,0,7.2,0,79.0,28.74
+,3055899,Harrison Butker,K,KC,FA,,SF,15,0,0,0,0,7.2,0,79.0,28.73
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,LV,28,0,0,0,0,9.0,0,81.3,28.7
 ,-16017,Patriots D/ST,D/ST,NE,FA,,NYJ,16,0,0,3.9,0,5.1,0.9,71.0,26.64
 ,4360234,Evan McPherson,K,CIN,FA,,IND,19,0,0,8.2,0,9.5,8.5,133.0,26.58
 ,3121422,Terry McLaurin,WR,WAS,FA,IR,MIN,3,0,0,0,0,9.2,0,46.0,25.9
-,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,0,128.0,25.4
-,4372780,Tommy Tremble,TE,CAR,FA,,PIT,7,0,0,9.6,0,8.6,8.1,120.7,24.84
+,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,0,128.0,25.34
+,4372780,Tommy Tremble,TE,CAR,FA,,PIT,7,0,0,9.6,0,8.6,8.1,120.7,24.9
 ,4433970,J.J. McCarthy,QB,NYG,FA,,DET,31,0,0,14.7,0,11.3,8.4,112.6,24.76
-,4429025,Quentin Johnston,WR,LAC,FA,,MIA,10,0,0,9.0,0,7.2,7.8,93.3,24.17
-,4710855,Konata Mumpfield,WR,LA,FA,,SEA,2,0,0,9.0,0,6.3,7.4,88.1,23.7
+,4429025,Quentin Johnston,WR,LAC,FA,,MIA,10,0,0,9.0,0,7.2,7.8,93.3,24.18
+,4710855,Konata Mumpfield,WR,LA,FA,,SEA,2,0,0,9.0,0,6.3,7.4,88.1,23.69
 ,4040715,Jalen Hurts,QB,PHI,FA,IR,HOU,10,0,1,0,0,16.0,0,80.0,23.07
-,5081432,Antonio Williams,WR,WAS,FA,,MIN,3,0,0,9.3,0,9.6,10.0,115.6,22.43
-,4685415,Travis Hunter,WR,JAX,FA,QUESTIONABLE,DAL,30,0,0,2.9,0,2.3,4.0,32.8,21.93
+,5081432,Antonio Williams,WR,WAS,FA,,MIN,3,0,0,9.3,0,9.6,10.0,115.6,22.42
+,4685415,Travis Hunter,WR,JAX,FA,QUESTIONABLE,DAL,30,0,0,2.9,0,2.3,4.0,32.8,21.92
 ,4689114,Jaxson Dart,QB,NYG,FA,IR,DET,31,0,0,0,0,13.7,0,27.4,18.57
 ,4710714,De'Zhaun Stribling,WR,SF,FA,IR,KC,1,0,0,0,0,0,0,0,16.6
-,4682745,Jaylen Wright,RB,MIA,FA,QUESTIONABLE,LAC,29,0,0,3.5,0,2.5,5.1,30.4,16.55
-,-16029,Panthers D/ST,D/ST,CAR,FA,,PIT,21,0,0,6.2,0,3.8,1.0,53.0,16.5
+,4682745,Jaylen Wright,RB,MIA,FA,QUESTIONABLE,LAC,29,0,0,3.5,0,2.5,5.1,30.4,16.53
+,-16029,Panthers D/ST,D/ST,CAR,FA,,PIT,21,0,0,6.2,0,3.8,1.0,53.0,16.49
 ,4362249,Jayden Reed,WR,GB,FA,IR,CHI,20,0,0,0,0,3.2,0,6.4,15.31
 ,4574716,Harrison Mevis,K,None,FA,,,,1,1,0,0,5.6,0,28.0,14.29
 ,4697745,Tyler Loop,K,BAL,FA,,CLE,9,0,0,7.8,0,8.3,7.6,75.0,13.72
-,4569682,Audric Estime,RB,NO,FA,,ARI,24,0,0,5.8,0,8.5,5.4,59.5,13.62
+,4569682,Audric Estime,RB,NO,FA,,ARI,24,0,0,5.8,0,8.5,5.4,59.5,13.61
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,LV,25,0,0,0,0,4.4,0,30.9,13.52
 ,2985659,Wil Lutz,K,DEN,FA,,BUF,11,0,0,8.7,0,8.2,8.8,115.0,13.46
-,15683,Justin Tucker,K,KC,FA,,SF,15,0,0,8.8,0,8.7,9.3,26.0,11.83
+,15683,Justin Tucker,K,KC,FA,,SF,15,0,0,8.8,0,8.7,9.3,26.0,11.82
 ,4869461,Trey Smack,K,GB,FA,,CHI,4,0,0,8.0,0,7.8,8.3,109.0,11.01
-,4569603,Malik Washington,WR,MIA,FA,IR,LAC,16,0,0,0,0,9.1,0,99.6,10.83
-,4241463,Jerry Jeudy,WR,CLE,FA,,BAL,22,0,0,4.7,0,5.8,4.7,81.3,10.58
+,4569603,Malik Washington,WR,MIA,FA,IR,LAC,16,0,0,0,0,9.1,0,99.6,10.82
+,4241463,Jerry Jeudy,WR,CLE,FA,,BAL,22,0,0,4.7,0,5.8,4.7,81.3,10.57
 ,4431431,Corey Kiner,RB,NE,FA,,NYJ,23,0,0,3.0,0,3.0,2.8,42.2,7.56
 ,8439,Aaron Rodgers,QB,None,FA,,,,1,1,0,0,14.9,0,148.7,7.37
 ,4568024,Josh Williams,RB,TB,FA,,ATL,28,0,0,8.2,0,2.3,4.3,15.9,7.23
-,4426339,Spencer Rattler,QB,NO,FA,,ARI,27,0,0,17.4,0,9.6,8.7,57.8,6.34
+,4426339,Spencer Rattler,QB,NO,FA,,ARI,27,0,0,17.4,0,9.6,8.7,57.8,6.35
 ,2576336,Ameer Abdullah,RB,JAX,FA,,DAL,32,0,0,0.0,0,2.0,0.0,28.4,5.99
 ,3124084,Joey Slye,K,TEN,FA,,LV,8,0,0,9.2,0,8.1,8.4,114.0,5.82
 ,4831959,Eli Raridon,TE,NE,FA,,NYJ,21,0,0,7.3,0,7.1,7.2,92.6,5.23
-,4242512,Malik Willis,QB,MIA,FA,,LAC,14,0,0,15.2,0,13.0,7.0,117.2,5.2
+,4242512,Malik Willis,QB,MIA,FA,,LAC,14,0,0,15.2,0,13.0,7.0,117.2,5.22
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,DET,13,0,0,7.4,0,5.2,8.4,47.2,5.04
 ,4360423,Michael Penix Jr.,QB,ATL,FA,IR,TB,5,0,0,0,0,11.5,0,115.3,4.77
 ,3050478,Jake Elliott,K,PHI,FA,,HOU,19,0,1,4.8,9.0,6.4,5.2,96.0,4.76
@@ -61,9 +61,9 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,3.49
 ,4808766,Mason Taylor,TE,NYJ,FA,,NE,9,0,0,7.2,0,7.4,7.0,88.3,3.4
 ,4599739,Kendre Miller,RB,DAL,FA,,JAX,1,0,0,0,0,5.8,0,40.4,3.36
-,16339,Brandon McManus,K,LA,FA,,SEA,2,0,0,7.6,0,8.6,8.0,69.0,3.13
+,16339,Brandon McManus,K,LA,FA,,SEA,2,0,0,7.6,0,8.6,8.0,69.0,3.12
 ,4429022,Kayshon Boutte,WR,HOU,FA,,PHI,31,0,1,6.3,0,6.8,6.3,74.9,2.94
-,4685504,Sam Roush,TE,CHI,FA,,GB,3,0,0,1.5,0,2.2,1.5,30.6,2.91
+,4685504,Sam Roush,TE,CHI,FA,,GB,3,0,0,1.5,0,2.2,1.5,30.6,2.9
 ,4431492,Roman Wilson,WR,PIT,FA,,CAR,29,0,0,2.5,0,6.4,2.4,63.9,2.84
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,PHI,31,0,1,0,0,9.5,0,66.7,2.66
 ,3116407,Mason Rudolph,QB,PIT,FA,OUT,CAR,18,0,0,0,0,4.8,0,48.5,2.66
@@ -75,7 +75,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4426386,Roschon Johnson,RB,CHI,FA,,GB,26,0,0,0.0,0,2.5,0.0,31.9,2.21
 ,3051876,Evan Engram,TE,DEN,FA,,BUF,16,0,0,4.1,0,4.9,4.1,68.1,2.18
 ,4241464,Mac Jones,QB,SF,FA,,KC,3,0,0,0,0,2.3,0,16.2,2.17
-,4431268,Chimere Dike,WR,TEN,FA,IR,LV,28,0,0,0,0,4.7,0,51.7,2.09
+,4431268,Chimere Dike,WR,TEN,FA,IR,LV,28,0,0,0,0,4.7,0,51.7,2.08
 ,4362478,Emari Demercado,RB,HOU,FA,,PHI,15,0,1,6.4,7.2,1.9,6.4,19.5,2.06
 ,4368003,Andrei Iosivas,WR,CIN,FA,,IND,15,0,0,2.8,0,3.6,2.8,21.7,1.92
 ,2969939,Jameis Winston,QB,NYG,FA,,DET,31,0,0,1.8,0,7.0,1.1,90.6,1.88
@@ -90,7 +90,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4877706,Jayden Higgins,WR,HOU,FA,IR,PHI,31,0,1,0,0,0,0,0,1.54
 ,4569923,Andy Borregales,K,NE,FA,,NYJ,6,0,0,7.7,0,7.7,7.9,108.0,1.44
 ,4429835,George Holani,RB,SEA,FA,IR,LA,4,0,0,0,0,3.6,0,36.5,1.4
-,4685246,Kaytron Allen,RB,MIA,FA,,LAC,29,0,0,1.3,0,1.6,1.2,21.5,1.4
+,4685246,Kaytron Allen,RB,MIA,FA,,LAC,29,0,0,1.3,0,1.6,1.2,21.5,1.39
 ,4603186,Jack Bech,WR,LV,FA,,TEN,32,0,0,4.4,0,5.8,4.0,52.2,1.37
 ,3676833,KaVontae Turpin,WR,DAL,FA,,JAX,26,0,0,3.7,0,3.7,3.9,37.2,1.34
 ,4430656,Myles Price,WR,MIN,FA,,WAS,25,0,0,3.4,0,3.9,3.4,47.1,1.32
@@ -109,13 +109,13 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4430841,Carson Beck,QB,ARI,FA,,NO,17,0,0,13.8,0,6.5,7.0,13.0,0.84
 ,4249836,Pierre Strong Jr.,RB,None,FA,,,,1,1,0,0,4.4,0,22.0,0.82
 ,4685201,Tanner McKee,QB,PHI,FA,,HOU,10,0,1,10.9,5.3,6.3,5.6,38.0,0.81
-,4360739,Simi Fehoko,WR,ARI,FA,,NO,7,0,0,6.1,0,2.0,6.2,28.4,0.81
+,4360739,Simi Fehoko,WR,ARI,FA,,NO,7,0,0,6.1,0,2.0,6.2,28.4,0.8
 ,4241555,Elijah Mitchell,RB,None,FA,,,,1,1,0,0,6.6,0,19.7,0.77
 ,4695404,Isaiah Davis,RB,NYJ,FA,,NE,20,0,0,0.0,0,1.2,0.0,16.2,0.72
 ,2576980,Marcus Mariota,QB,WAS,FA,,MIN,1,0,0,0,0,9.1,0,54.6,0.71
 ,16733,Odell Beckham Jr.,WR,MIN,FA,,WAS,25,0,0,0,0,0,0,0,0.69
 ,4912218,Cyrus Allen,WR,KC,FA,,SF,18,0,0,4.9,0,3.5,5.2,49.7,0.65
-,3054212,Jonnu Smith,TE,GB,FA,,CHI,5,0,0,5.5,0,1.4,5.5,18.7,0.65
+,3054212,Jonnu Smith,TE,GB,FA,,CHI,5,0,0,5.5,0,1.4,5.5,18.7,0.64
 ,4433971,Kyle McCord,QB,MIA,FA,,LAC,14,0,0,0,0,10.9,0,54.4,0.63
 ,14012,Andy Dalton,QB,ATL,FA,,TB,5,0,0,0,0,10.1,0,50.7,0.63
 ,3051909,Daniel Carlson,K,MIA,FA,,LAC,24,0,0,7.6,0,6.8,7.2,81.0,0.56
@@ -151,11 +151,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4569371,Isaiah Williams,WR,NYJ,FA,,NE,24,0,0,0.3,0,3.9,0.3,51.0,0.28
 ,4249417,Jalen Tolbert,WR,MIA,FA,,LAC,16,0,0,4.6,0,3.2,4.4,32.4,0.27
 ,4911851,LeQuint Allen Jr.,RB,JAX,FA,QUESTIONABLE,DAL,32,0,0,0.9,0,0.7,1.3,9.1,0.27
-,4240472,Noah Gray,TE,KC,FA,,SF,22,0,0,4.8,0,4.6,5.0,63.9,0.27
 ,4685350,Trevor Etienne,RB,CAR,FA,,PIT,17,0,0,0.1,0,1.1,0.1,10.6,0.27
 ,15835,Zach Ertz,TE,PHI,FA,,HOU,6,0,1,1.4,0,1.8,1.4,16.4,0.27
 ,4429676,Tyler Goodson,RB,DAL,FA,IR,JAX,1,0,0,2.4,0,3.2,3.9,22.6,0.27
 ,4685307,Kevin Coleman Jr.,WR,MIA,FA,,LAC,16,0,0,7.1,0,4.3,6.8,59.8,0.26
+,4240472,Noah Gray,TE,KC,FA,,SF,22,0,0,4.8,0,4.6,5.0,63.9,0.26
 ,4431280,Troy Franklin,WR,DEN,FA,,BUF,21,0,0,3.0,0,3.0,3.0,42.3,0.26
 ,4242433,Joshua Palmer,WR,BUF,FA,IR,DEN,4,0,0,0,0,4.6,0,27.7,0.24
 ,4239934,AJ Dillon,RB,PHI,FA,,HOU,13,0,1,6.9,7.8,2.8,3.4,17.0,0.24
@@ -212,7 +212,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3917914,Olamide Zaccheaus,WR,ATL,FA,,TB,11,0,0,0,0,1.0,0,12.3,0.11
 ,4372096,Luke Schoonmaker,TE,DAL,FA,,JAX,1,0,0,2.1,0,1.1,2.2,12.7,0.11
 ,4360763,Brycen Tremayne,WR,CAR,FA,,PIT,9,0,0,1.5,0,1.6,1.6,22.8,0.11
-,5081338,Kaden Wetjen,WR,PIT,FA,,CAR,29,0,0,0,0,0,0,0,0.11
 ,4567096,John Metchie III,WR,CAR,FA,,PIT,9,0,0,5.5,0,4.7,4.7,61.3,0.11
 ,4037235,Greg Dortch,WR,BUF,FA,,DEN,4,0,0,0.1,0,0.1,0.1,0.7,0.11
 ,11394,Josh Johnson,QB,ARI,FA,,NO,17,0,0,0,0,3.3,0,9.8,0.11
@@ -220,6 +219,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5088338,Elijah Sarratt,WR,BAL,FA,,CLE,8,0,0,1.7,0,0.8,1.8,2.3,0.1
 ,4242392,Brock Wright,TE,DET,FA,,NYG,19,0,0,1.6,0,1.3,1.6,18.6,0.1
 ,5160110,Jahdae Walker,WR,CHI,FA,,GB,19,0,0,1.1,0,0.9,1.1,12.0,0.1
+,5081338,Kaden Wetjen,WR,PIT,FA,,CAR,29,0,0,0,0,0,0,0,0.1
 ,4372716,Nikko Remigio,WR,HOU,FA,,PHI,31,0,1,0.1,0,-0.1,0.1,-0.8,0.1
 ,4427834,Erick All Jr.,TE,CIN,FA,IR,IND,20,0,0,0,0,2.3,0,13.6,0.09
 ,4429275,Trey Benson,RB,ARI,FA,IR,NO,31,0,0,0,0,0,0,0,0.09
@@ -228,7 +228,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4808839,Isaiah Bond,WR,CLE,FA,,BAL,22,0,0,0,0,1.1,0,13.6,0.09
 ,4569382,Jordan Whittington,WR,LA,FA,IR,SEA,2,0,0,0,0,0.4,0,3.2,0.09
 ,3115293,Kyle Allen,QB,BUF,FA,,DEN,15,0,0,0,0,-0.1,0,-0.7,0.09
-,3127586,Jeremy McNichols,RB,WAS,FA,IR,MIN,5,0,0,0,0,2.5,0,5.1,0.09
 ,4432734,Jalen Milroe,QB,SEA,FA,,LA,9,0,0,0,0,0,0,0,0.09
 ,4808759,Camden Brown,WR,DAL,FA,QUESTIONABLE,JAX,26,0,0,0,0,0.4,0,2.9,0.09
 ,4833029,Max Klare,TE,LA,FA,,SEA,10,0,0,3.5,0,1.4,3.2,15.2,0.08
@@ -238,6 +237,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5092508,Colbie Young,WR,CIN,FA,QUESTIONABLE,IND,15,0,0,2.1,0,2.1,3.1,25.0,0.08
 ,3044720,Joshua Dobbs,QB,DET,FA,,NYG,26,0,0,0,0,0.0,0,0.1,0.08
 ,4426485,Jonathan Mingo,WR,DAL,FA,,JAX,26,0,0,0,0,0.9,0,9.3,0.08
+,3127586,Jeremy McNichols,RB,WAS,FA,IR,MIN,5,0,0,0,0,2.5,0,5.1,0.08
 ,4039057,Lil'Jordan Humphrey,WR,DEN,FA,,BUF,21,0,0,0,0,0.9,0,5.3,0.08
 ,5091739,Chris Brazzell II,WR,CAR,FA,IR,PIT,9,0,0,0,0,0,0,0,0.08
 ,5085189,Jack Endries,TE,CIN,FA,,IND,20,0,0,3.6,0,2.7,3.6,29.5,0.08
