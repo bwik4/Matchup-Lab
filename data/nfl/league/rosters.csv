@@ -154,7 +154,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4431611,Caleb Williams,QB,CHI,QB,,GB,7,0,0,19.6,0,0,0,0,-1
 5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,,GB,26,0,0,11.2,0,0,0,0,-1
 5,4036133,T.J. Hockenson,TE,MIN,TE,,WAS,31,0,0,11.6,0,0,0,0,-1
-5,4366031,Tank Dell,WR,HOU,WR,QUESTIONABLE,PHI,31,0,0,8.4,0,0,0,0,-1
+5,4366031,Tank Dell,WR,HOU,WR,OUT,PHI,31,0,0,8.4,0,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,,TEN,19,0,0,7.2,0,0,0,0,-1
 5,-16021,Eagles D/ST,D/ST,PHI,D/ST,NORMAL,HOU,11,0,0,4.6,0,0,0,0,-1
 5,4428850,Dontayvion Wicks,WR,PHI,BE,IR,HOU,12,0,0,0,0,0,0,0,-1
