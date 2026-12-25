@@ -87,7 +87,6 @@ data/p/nfl/2026_16_BUF_DEN.json
 data/p/nfl/2026_16_CAR_PIT.json
 data/p/nfl/2026_16_CIN_IND.json
 data/p/nfl/2026_16_CLE_BAL.json
-data/p/nfl/2026_16_GB_CHI.json
 data/p/nfl/2026_16_JAX_DAL.json
 data/p/nfl/2026_16_LAC_MIA.json
 data/p/nfl/2026_16_LA_SEA.json

@@ -3,7 +3,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 9487,,Parker Washington,JAX,WR,SWR,1,Active,
 6918,,Salvon Ahmed,CHI,RB,RB,4,Active,Out
 6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,
-11584,,Bucky Irving,TB,RB,RB,3,Active,Doubtful
+11584,,Bucky Irving,TB,RB,RB,3,Active,Out
 11649,,Kendall Milton,CIN,RB,,,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
 13600,,Tyren Montgomery,TEN,WR,,,Active,
@@ -16,7 +16,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 13295,,Behren Morton,NE,QB,QB,4,Active,
 12493,,Oronde Gadsden,LAC,TE,TE,2,Active,
 12699,,LaJohntay Wester,NYG,WR,,10,Active,Out
-7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,Questionable
+7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,
 11304,,E.J. Jenkins,ATL,TE,,,Active,
 19,00-0026158,Joe Flacco,CIN,QB,QB,2,Active,
 4054,00-0033217,Mo Alie-Cox,IND,TE,TE,5,Inactive,IR
@@ -434,7 +434,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 6869,,Adam Trautman,DEN,TE,TE,2,Active,
 13830,,Kyle Dixon,NE,WR,,,Active,
 13923,,Joshua Pitsenberger,HOU,RB,,,Active,
-9509,,Bijan Robinson,ATL,RB,RB,1,Active,Questionable
+9509,,Bijan Robinson,ATL,RB,RB,1,Active,Out
 7525,,DeVonta Smith,PHI,WR,LWR,1,Active,
 11292,,Tommy DeVito,NE,QB,QB,1,Active,Questionable
 12476,,Devin Neal,WAS,RB,,,Active,
@@ -445,7 +445,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,
 12457,,Jaydon Blue,NO,RB,,,Active,
 7039,,Cody White,MIN,WR,SWR,5,Active,
-8112,,Drake London,ATL,WR,LWR,1,Active,Questionable
+8112,,Drake London,ATL,WR,LWR,1,Active,Out
 11632,,Malik Nabers,NYG,WR,LWR,1,Active,
 4177,00-0033555,Mack Hollins,NE,WR,RWR,2,Active,
 13825,,Malik McClain,NYJ,WR,RWR,10,Active,
