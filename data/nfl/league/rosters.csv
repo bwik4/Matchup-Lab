@@ -256,7 +256,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,OUT,KC,1,0,0,12.6,0,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,CHI,22,0,1,17.8,15.2,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,NE,9,0,0,5.7,0,0,0,0,-1
-11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,LAC,29,0,0,13.3,0,0,0,0,-1
+11,4711533,Ollie Gordon II,RB,MIA,RB,,LAC,29,0,0,13.3,0,0,0,0,-1
 11,4685397,Jordan James,RB,SF,BE,,KC,5,0,0,0.0,0,0,0,0,-1
 11,4635008,Keon Coleman,WR,BUF,BE,,DEN,4,0,0,6.1,0,0,0,0,-1
 11,5208518,Charlie Smyth,K,NO,K,,ARI,22,0,0,8.6,0,0,0,0,-1
