@@ -3,7 +3,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3918298,Josh Allen,QB,BUF,QB,,DEN,15,0,0,20.8,0,0,0,0,-1
 13,4685472,Tetairoa McMillan,WR,CAR,WR,,PIT,9,0,0,13.7,0,0,0,0,-1
 13,4432710,TreVeyon Henderson,RB,NE,BE,IR,NYJ,23,0,0,0,0,0,0,0,-1
-13,16737,Mike Evans,WR,SF,WR,QUESTIONABLE,KC,1,0,0,12.4,0,0,0,0,-1
+13,16737,Mike Evans,WR,SF,WR,OUT,KC,1,0,0,12.4,0,0,0,0,-1
 13,4241416,Chuba Hubbard,RB,CAR,RB,,PIT,17,0,0,18.9,0,0,0,0,-1
 13,4242355,Jake Ferguson,TE,DAL,BE,IR,JAX,1,0,0,0,0,0,0,0,-1
 13,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,MIN,5,0,0,9.8,0,0,0,0,-1
@@ -34,7 +34,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,4242335,Jonathan Taylor,RB,IND,RB,,CIN,10,0,0,17.6,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,SF,18,0,0,8.8,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,CLE,8,0,0,14.0,0,0,0,0,-1
-10,4248528,Christian Watson,WR,GB,WR,,CHI,20,0,1,16.3,8.4,0,0,0,-1
+10,4248528,Christian Watson,WR,GB,WR,,CHI,20,0,1,16.3,10.1,0,0,0,-1
 10,4361050,Isaiah Likely,TE,NYG,TE,,DET,32,0,0,13.9,0,0,0,0,-1
 10,4429059,Woody Marks,RB,HOU,RB,,PHI,15,0,1,12.2,9.9,0,0,0,-1
 10,-16007,Broncos D/ST,D/ST,DEN,BE,NORMAL,BUF,4,0,0,4.0,0,0,0,0,-1
@@ -76,7 +76,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4428718,Tre Tucker,WR,LV,RB/WR/TE,,TEN,32,0,0,9.0,0,0,0,0,-1
 14,4360635,Chig Okonkwo,TE,WAS,BE,,MIN,8,0,0,6.8,0,0,0,0,-1
 14,2977187,Cooper Kupp,WR,SEA,BE,,LA,5,0,0,7.2,0,0,0,0,-1
-14,-16003,Bears D/ST,D/ST,CHI,BE,NORMAL,GB,12,0,1,4.8,11.0,0,0,0,-1
+14,-16003,Bears D/ST,D/ST,CHI,BE,NORMAL,GB,12,0,1,4.8,8.0,0,0,0,-1
 14,3150744,Chase McLaughlin,K,TB,K,,ATL,7,0,0,7.9,0,0,0,0,-1
 14,4243315,Salvon Ahmed,RB,CHI,BE,OUT,GB,26,0,1,0,0,0,0,0,-1
 15,4379399,James Cook III,RB,BUF,RB,,DEN,21,0,0,16.0,0,0,0,0,-1
@@ -151,8 +151,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4685702,Quinshon Judkins,RB,CLE,RB,,BAL,8,0,0,12.2,0,0,0,0,-1
 5,4871023,Carnell Tate,WR,TEN,IR,OUT,LV,28,0,0,0,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,CAR,29,0,0,3.3,0,0,0,0,-1
-5,4431611,Caleb Williams,QB,CHI,QB,,GB,7,0,1,19.6,7.6,0,0,0,-1
-5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,OUT,GB,26,0,1,11.2,8.3,0,0,0,-1
+5,4431611,Caleb Williams,QB,CHI,QB,,GB,7,0,1,19.6,7.4,0,0,0,-1
+5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,QUESTIONABLE,GB,26,0,1,11.2,8.3,0,0,0,-1
 5,4036133,T.J. Hockenson,TE,MIN,TE,,WAS,31,0,0,11.6,0,0,0,0,-1
 5,4366031,Tank Dell,WR,HOU,WR,OUT,PHI,31,0,1,0,0,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,,TEN,19,0,0,7.2,0,0,0,0,-1
@@ -177,7 +177,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 7,15864,Geno Smith,QB,NYJ,BE,,NE,11,0,0,16.0,0,0,0,0,-1
 7,4363538,Chad Ryland,K,ARI,K,,NO,31,0,0,7.4,0,0,0,0,-1
 7,-16015,Dolphins D/ST,D/ST,MIA,D/ST,NORMAL,LAC,32,0,0,6.5,0,0,0,0,-1
-7,4431487,Savion Williams,WR,GB,BE,,CHI,20,0,1,9.4,10.7,0,0,0,-1
+7,4431487,Savion Williams,WR,GB,BE,,CHI,20,0,1,9.4,22.5,0,0,0,-1
 7,4690013,Rasheen Ali,RB,BAL,BE,,CLE,12,0,0,0,0,0,0,0,-1
 3,4430807,Bijan Robinson,RB,ATL,RB,OUT,TB,7,0,0,18.6,0,0,0,0,-1
 3,4569618,Garrett Wilson,WR,NYJ,WR,,NE,24,0,0,12.5,0,0,0,0,-1
@@ -253,8 +253,8 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,ATL,28,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,,HOU,6,0,1,7.2,6.9,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,WAS,9,0,0,7.9,0,0,0,0,-1
-11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,KC,1,0,0,12.6,0,0,0,0,-1
-11,4036378,Jordan Love,QB,GB,QB,,CHI,22,0,1,17.8,9.4,0,0,0,-1
+11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,OUT,KC,1,0,0,12.6,0,0,0,0,-1
+11,4036378,Jordan Love,QB,GB,QB,,CHI,22,0,1,17.8,15.2,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,NE,9,0,0,5.7,0,0,0,0,-1
 11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,LAC,29,0,0,13.3,0,0,0,0,-1
 11,4685397,Jordan James,RB,SF,BE,,KC,5,0,0,0.0,0,0,0,0,-1
