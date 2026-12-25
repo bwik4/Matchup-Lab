@@ -126,7 +126,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4432181,Julian Strawther,DEN,SF,,ACTIVE,
 ,4683747,Jaylon Tyson,CLE,SG/SF,,OUT,
 ,4997528,Nikola Jovic,MIA,PF,,ACTIVE,
-,4431893,Jamison Battle,TOR,SF,,OUT,
+,4431893,Jamison Battle,TOR,SF,,DAY_TO_DAY,
 ,6580,Bradley Beal,LAC,SG/SF,,OUT,
 ,4845374,Bub Carrington,WSH,PG/SG,,ACTIVE,
 ,4594326,Kris Murray,MEM,PF,,ACTIVE,
