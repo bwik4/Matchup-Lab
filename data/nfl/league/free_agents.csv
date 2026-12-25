@@ -1,24 +1,24 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,-16023,Steelers D/ST,D/ST,PIT,FA,,CAR,9,0,0,6.3,0,8.6,1.3,121.0,84.93
-,4571557,Spencer Shrader,K,IND,FA,,CIN,18,0,0,9.9,0,9.7,9.3,136.0,68.34
+,4571557,Spencer Shrader,K,IND,FA,,CIN,18,0,0,9.9,0,9.7,9.3,136.0,68.33
 ,4832800,Denzel Boston,WR,CLE,FA,,BAL,22,0,0,11.6,0,8.8,11.6,114.0,63.76
 ,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.9,0,6.2,1.4,87.0,62.29
-,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,0,0,0,8.4,0,109.1,52.37
+,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,0,0,0,8.4,0,109.1,52.36
 ,4035538,David Montgomery,RB,HOU,FA,IR,PHI,15,0,1,0,0,9.5,0,75.7,49.15
 ,4870795,Makai Lemon,WR,PHI,FA,,HOU,12,0,1,7.5,7.4,8.2,7.8,122.7,40.2
 ,4697815,Rachaad White,RB,WAS,FA,,MIN,5,0,0,2.8,0,6.7,2.9,87.4,37.71
-,-16009,Packers D/ST,D/ST,GB,FA,,CHI,8,0,0,3.6,0,6.6,0.7,93.0,37.13
+,-16009,Packers D/ST,D/ST,GB,FA,,CHI,8,0,0,3.6,0,6.6,0.7,93.0,37.12
 ,4685512,Jadarian Price,RB,SEA,FA,IR,LA,4,0,0,0,0,5.9,0,47.3,36.14
-,3116165,Chris Godwin Jr.,WR,TB,FA,,ATL,23,0,0,4.9,0,5.9,4.8,76.5,32.18
+,3116165,Chris Godwin Jr.,WR,TB,FA,,ATL,23,0,0,4.9,0,5.9,4.8,76.5,32.17
 ,4034949,Eddy Pineiro,K,SF,FA,,KC,19,0,0,7.5,0,6.7,8.5,94.0,29.77
 ,4360761,Michael Wilson,WR,ARI,FA,IR,NO,7,0,0,0,0,13.4,0,120.7,29.43
 ,3055899,Harrison Butker,K,KC,FA,,SF,15,0,0,0,0,7.2,0,79.0,28.73
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,LV,28,0,0,0,0,9.0,0,81.3,28.7
 ,-16017,Patriots D/ST,D/ST,NE,FA,,NYJ,16,0,0,3.9,0,5.1,0.9,71.0,26.64
-,4360234,Evan McPherson,K,CIN,FA,,IND,19,0,0,8.2,0,9.5,8.5,133.0,26.58
+,4360234,Evan McPherson,K,CIN,FA,,IND,19,0,0,8.2,0,9.5,8.5,133.0,26.59
 ,3121422,Terry McLaurin,WR,WAS,FA,IR,MIN,3,0,0,0,0,9.2,0,46.0,25.9
-,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,0,128.0,25.34
-,4372780,Tommy Tremble,TE,CAR,FA,,PIT,7,0,0,9.6,0,8.6,8.1,120.7,24.9
+,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,0,128.0,25.32
+,4372780,Tommy Tremble,TE,CAR,FA,,PIT,7,0,0,9.6,0,8.6,8.1,120.7,24.91
 ,4433970,J.J. McCarthy,QB,NYG,FA,,DET,31,0,0,14.7,0,11.3,8.4,112.6,24.76
 ,4429025,Quentin Johnston,WR,LAC,FA,,MIA,10,0,0,9.0,0,7.2,7.8,93.3,24.18
 ,4710855,Konata Mumpfield,WR,LA,FA,,SEA,2,0,0,9.0,0,6.3,7.4,88.1,23.69
@@ -28,7 +28,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4689114,Jaxson Dart,QB,NYG,FA,IR,DET,31,0,0,0,0,13.7,0,27.4,18.57
 ,4710714,De'Zhaun Stribling,WR,SF,FA,IR,KC,1,0,0,0,0,0,0,0,16.6
 ,4682745,Jaylen Wright,RB,MIA,FA,QUESTIONABLE,LAC,29,0,0,3.5,0,2.5,5.1,30.4,16.53
-,-16029,Panthers D/ST,D/ST,CAR,FA,,PIT,21,0,0,6.2,0,3.8,1.0,53.0,16.49
+,-16029,Panthers D/ST,D/ST,CAR,FA,,PIT,21,0,0,6.2,0,3.8,1.0,53.0,16.5
 ,4362249,Jayden Reed,WR,GB,FA,IR,CHI,20,0,0,0,0,3.2,0,6.4,15.31
 ,4574716,Harrison Mevis,K,None,FA,,,,1,1,0,0,5.6,0,28.0,14.29
 ,4697745,Tyler Loop,K,BAL,FA,,CLE,9,0,0,7.8,0,8.3,7.6,75.0,13.72
@@ -36,7 +36,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,LV,25,0,0,0,0,4.4,0,30.9,13.52
 ,2985659,Wil Lutz,K,DEN,FA,,BUF,11,0,0,8.7,0,8.2,8.8,115.0,13.46
 ,15683,Justin Tucker,K,KC,FA,,SF,15,0,0,8.8,0,8.7,9.3,26.0,11.82
-,4869461,Trey Smack,K,GB,FA,,CHI,4,0,0,8.0,0,7.8,8.3,109.0,11.01
+,4869461,Trey Smack,K,GB,FA,,CHI,4,0,0,8.0,0,7.8,8.3,109.0,11.0
 ,4569603,Malik Washington,WR,MIA,FA,IR,LAC,16,0,0,0,0,9.1,0,99.6,10.82
 ,4241463,Jerry Jeudy,WR,CLE,FA,,BAL,22,0,0,4.7,0,5.8,4.7,81.3,10.57
 ,4431431,Corey Kiner,RB,NE,FA,,NYJ,23,0,0,3.0,0,3.0,2.8,42.2,7.56
@@ -105,7 +105,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4595342,Oronde Gadsden,TE,LAC,FA,,MIA,17,0,0,2.7,0,4.0,2.5,56.1,0.96
 ,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,DET,27,0,0,5.8,0,3.8,9.2,49.1,0.93
 ,3895856,Christian Kirk,WR,SF,FA,IR,KC,1,0,0,0,0,0,0,0,0.91
-,4429955,Will Howard,QB,PIT,FA,,CAR,18,0,0,13.9,0,0,6.7,0,0.87
+,4429955,Will Howard,QB,PIT,FA,,CAR,18,0,0,13.9,0,0,6.7,0,0.88
 ,4430841,Carson Beck,QB,ARI,FA,,NO,17,0,0,13.8,0,6.5,7.0,13.0,0.84
 ,4249836,Pierre Strong Jr.,RB,None,FA,,,,1,1,0,0,4.4,0,22.0,0.82
 ,4685201,Tanner McKee,QB,PHI,FA,,HOU,10,0,1,10.9,5.3,6.3,5.6,38.0,0.81
