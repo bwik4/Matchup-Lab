@@ -70,7 +70,6 @@ data/p/cfb/401874432.json
 data/p/cfb/401874433.json
 data/p/cfb/401915453.json
 data/p/cfb/401923399.json
-data/p/nba/401909098.json
 data/p/nba/401909099.json
 data/p/nba/401909100.json
 data/p/nba/401909101.json
