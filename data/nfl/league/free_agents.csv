@@ -72,7 +72,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3924327,Drew Lock,QB,SEA,FA,IR,LA,9,0,0,0,0,10.4,0,62.4,2.59
 ,3930086,Dawson Knox,TE,BUF,FA,,DEN,28,0,0,3.8,0,2.8,3.9,39.3,2.41
 ,4429939,Jawhar Jordan,RB,HOU,FA,,PHI,15,0,1,8.4,0,6.9,8.4,20.6,2.38
-,4819231,Kaleb Johnson,RB,GB,FA,,CHI,16,0,0,1.0,0,2.8,1.0,33.1,2.36
+,4819231,Kaleb Johnson,RB,GB,FA,OUT,CHI,16,0,0,1.0,0,2.8,1.0,33.1,2.36
 ,4426386,Roschon Johnson,RB,CHI,FA,,GB,26,0,0,0.0,0,2.5,0.0,31.9,2.21
 ,3051876,Evan Engram,TE,DEN,FA,,BUF,16,0,0,4.1,0,4.9,4.1,68.1,2.18
 ,4241464,Mac Jones,QB,SF,FA,,KC,3,0,0,0,0,2.3,0,16.2,2.16
@@ -167,7 +167,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4685522,Ty Simpson,QB,LA,FA,,SEA,4,0,0,0,0,0,0,0,0.22
 ,5081508,Eli Heidenreich,RB,PIT,FA,,CAR,30,0,0,0,0,0,0,0,0.21
 ,4426948,Luke McCaffrey,WR,WAS,FA,IR,MIN,3,0,0,0,0,0.2,0,1.6,0.21
-,15168,Case Keenum,QB,CHI,FA,,GB,7,0,0,0,0,8.4,0,25.2,0.21
+,15168,Case Keenum,QB,CHI,FA,OUT,GB,7,0,0,0,0,8.4,0,25.2,0.21
 ,4685526,Adam Randall,RB,BAL,FA,,CLE,12,0,0,0,0,0,0,0,0.19
 ,4036131,Noah Fant,TE,NO,FA,,ARI,30,0,0,4.1,0,4.5,4.1,59.1,0.19
 ,4683153,Skyler Bell,WR,BUF,FA,,DEN,4,0,0,0,0,0,0,0,0.19
