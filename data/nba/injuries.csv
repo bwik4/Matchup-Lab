@@ -1,33 +1,50 @@
 team,player,position,status,label,detail,return_date,updated,season_out,comment,practice,game,player_id,source
-BOS,Amari Williams,,out,Out,Wisdom Teeth Extraction,,2026-12-25_04_15PM,0,,,MIA@BOS,,NBA official report
-PHI,Joel Embiid,,out,Out,Left Ankle Sprain/Bone Bruise,,2026-12-25_04_15PM,0,,,PHI@LAL,,NBA official report
-PHI,Ariel Hukporti,,out,Out,Right Achilles Tendon Rupture / Tear,,2026-12-25_04_15PM,0,,,PHI@LAL,,NBA official report
-LAL,Luka Doncic,,out,Out,Right Quadriceps Contusion,,2026-12-25_04_15PM,0,,,PHI@LAL,,NBA official report
-OKC,Chet Holmgren,,out,Out,Right Knee/ Injury Recovery,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-OKC,Ajay Mitchell,,out,Out,Left Knee/ Torn ACL- MCL,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-OKC,Thomas Sorber,,out,Out,Right Knee Surgery,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-OKC,Cason Wallace,,out,Out,Left Shoulder Surgery,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-OKC,Jalen Williams,,out,Out,Left Ankle Surgery,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-OKC,Jaylin Williams,,out,Out,Illness,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Joan Beringer,,out,Out,Left Knee Sprain,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Donte DiVincenzo,,questionable,Questionable,Right Achilles Tendon Repair / Surgery,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Anthony Edwards,,out,Out,Right Knee Arthroscopy,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Bones Hyland,,out,Out,Right Ankle Sprain,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Jonathan Kuminga,,out,Out,Right Foot / Heel Injury Management,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-MIN,Terrence Shannon Jr,,out,Out,Left Wrist Contusion,,2026-12-25_04_15PM,0,,,OKC@MIN,,NBA official report
-DEN,Trevon Brazile,,out,Out,Right Thumb Sprain,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-DEN,DeMar DeRozan,,out,Out,Personal Reasons,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-DEN,Rui Hachimura,,out,Out,Illness,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-DEN,Spencer Jones,,out,Out,Left Thumb Sprain,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,Jimmy Butler III,,out,Out,Right ACL Repair / Surgery,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,Stephen Curry,,questionable,Questionable,Right Elbow Injury Management,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,Draymond Green,,probable,Probable,Left Abdominal Injury Management,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,De'Anthony Melton,,out,Out,Left Knee Injury Management,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,Moses Moody,,out,Out,Left Patellar Tendon Repair / Surgery,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-GS,Kristaps Porzingis,,out,Out,Not With Team,,2026-12-25_04_15PM,0,,,DEN@GSW,,NBA official report
-SA,De'Aaron Fox,,out,Out,Right Hamstring Strain,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
-SA,Keldon Johnson,,out,Out,Right Hamstring Strain,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
-SA,Jayden Quaintance,,out,Out,Right Knee Surgery,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
-NY,Mohamed Diawara,,out,Out,Left Calf Strain,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
-NY,Miles McBride,,out,Out,Left Athletic Pubalgia,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
-NY,Landry Shamet,,out,Out,Right Calf Strain,,2026-12-25_04_15PM,0,,,SAS@NYK,,NBA official report
+BOS,Amari Williams,,out,Out,Wisdom Teeth Extraction,,2026-12-25_04_45PM,0,,,MIA@BOS,,NBA official report
+PHI,Joel Embiid,,out,Out,Left Ankle Sprain/Bone Bruise,,2026-12-25_04_45PM,0,,,PHI@LAL,,NBA official report
+PHI,Ariel Hukporti,,out,Out,Right Achilles Tendon Rupture / Tear,,2026-12-25_04_45PM,0,,,PHI@LAL,,NBA official report
+LAL,Luka Doncic,,out,Out,Right Quadriceps Contusion,,2026-12-25_04_45PM,0,,,PHI@LAL,,NBA official report
+OKC,Chet Holmgren,,out,Out,Right Knee/ Injury Recovery,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+OKC,Ajay Mitchell,,out,Out,Left Knee/ Torn ACL- MCL,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+OKC,Thomas Sorber,,out,Out,Right Knee Surgery,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+OKC,Cason Wallace,,out,Out,Left Shoulder Surgery,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+OKC,Jalen Williams,,out,Out,Left Ankle Surgery,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+OKC,Jaylin Williams,,out,Out,Illness,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Joan Beringer,,out,Out,Left Knee Sprain,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Donte DiVincenzo,,questionable,Questionable,Right Achilles Tendon Repair / Surgery,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Anthony Edwards,,out,Out,Right Knee Arthroscopy,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Bones Hyland,,out,Out,Right Ankle Sprain,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Jonathan Kuminga,,out,Out,Right Foot / Heel Injury Management,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+MIN,Terrence Shannon Jr,,out,Out,Left Wrist Contusion,,2026-12-25_04_45PM,0,,,OKC@MIN,,NBA official report
+DEN,Trevon Brazile,,out,Out,Right Thumb Sprain,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+DEN,DeMar DeRozan,,out,Out,Personal Reasons,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+DEN,Rui Hachimura,,out,Out,Illness,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+DEN,Spencer Jones,,out,Out,Left Thumb Sprain,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,Jimmy Butler III,,out,Out,Right ACL Repair / Surgery,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,Stephen Curry,,questionable,Questionable,Right Elbow Injury Management,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,Draymond Green,,probable,Probable,Left Abdominal Injury Management,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,De'Anthony Melton,,out,Out,Left Knee Injury Management,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,Moses Moody,,out,Out,Left Patellar Tendon Repair / Surgery,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+GS,Kristaps Porzingis,,out,Out,Not With Team,,2026-12-25_04_45PM,0,,,DEN@GSW,,NBA official report
+SA,De'Aaron Fox,,out,Out,Right Hamstring Strain,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+SA,Keldon Johnson,,out,Out,Right Hamstring Strain,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+SA,Jayden Quaintance,,out,Out,Right Knee Surgery,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+NY,Mohamed Diawara,,out,Out,Left Calf Strain,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+NY,Miles McBride,,out,Out,Left Athletic Pubalgia,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+NY,Landry Shamet,,out,Out,Right Calf Strain,,2026-12-25_04_45PM,0,,,SAS@NYK,,NBA official report
+WSH,Justin Champagnie,,out,Out,Right Foot Surgery,,2026-12-25_04_45PM,0,,,POR@WAS,,NBA official report
+WSH,Anthony Davis,,questionable,Questionable,Mid back soreness,,2026-12-25_04_45PM,0,,,POR@WAS,,NBA official report
+WSH,Kyshawn George,,questionable,Questionable,Right Groin Soreness,,2026-12-25_04_45PM,0,,,POR@WAS,,NBA official report
+WSH,Tristan Vukcevic,,out,Out,Left Hip Impingement,,2026-12-25_04_45PM,0,,,POR@WAS,,NBA official report
+WSH,Jamir Watkins,,out,Out,Left ACL Repair / Surgery,,2026-12-25_04_45PM,0,,,POR@WAS,,NBA official report
+TOR,Scottie Barnes,,out,Out,Right Knee Hyperextension,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+TOR,Jamison Battle,,questionable,Questionable,Left Ankle Sprain,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+TOR,Trayce Jackson-Davis,,out,Out,Left Ankle Sprain,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+TOR,Kawhi Leonard,,out,Out,Left Knee Surgery,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+TOR,Jakob Poeltl,,questionable,Questionable,Right Oblique Strain,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Paolo Banchero,,out,Out,Right High Ankle Sprain,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Goga Bitadze,,out,Out,Left Ruptured pectoral tendon,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Jonathan Isaac,,out,Out,Left Knee Injury Management,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Izaiyah Nelson,,out,Out,Left Ankle injury recovery,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Noah Penda,,out,Out,Right Partially torn hamstring,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Jase Richardson,,questionable,Questionable,Concussion Protocol,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
+ORL,Franz Wagner,,out,Out,Left Ankle Sprain,,2026-12-25_04_45PM,0,,,TOR@ORL,,NBA official report
