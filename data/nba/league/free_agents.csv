@@ -166,7 +166,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,5060701,Christian Anderson,CHA,PG,,ACTIVE,
 ,3150844,Moritz Wagner,BKN,C,,ACTIVE,
 ,5107157,Ryan Conwell,MIA,SG,,ACTIVE,
-,5105637,Adem Bona,PHI,C,,ACTIVE,
+,5105637,Adem Bona,PHI,C,,DAY_TO_DAY,
 ,4432907,Justin Champagnie,WSH,SF/PF,,OUT,
 ,2995706,Mario Hezonja,CLE,SF,,ACTIVE,
 ,4702177,Keon Ellis,BKN,SG/SF,,ACTIVE,
