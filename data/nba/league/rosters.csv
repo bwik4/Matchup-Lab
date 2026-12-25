@@ -115,7 +115,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 11,5037871,Dylan Harper,SA,PG/SG,SG,ACTIVE,
 11,4397002,Ayo Dosunmu,MIN,PG/SG,G,ACTIVE,
 11,4432639,Jabari Smith Jr.,HOU,PF/C,BE,OUT,
-11,5174563,Kyshawn George,WSH,SG/SF,UT,ACTIVE,
+11,5174563,Kyshawn George,WSH,SG/SF,UT,DAY_TO_DAY,
 11,4397189,Jalen Smith,CHI,PF/C,BE,OUT,
 11,4903027,Cedric Coward,MEM,SG/SF,F,ACTIVE,
 11,3202,Kevin Durant,HOU,SF/PF,PF,ACTIVE,
