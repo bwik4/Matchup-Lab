@@ -3,7 +3,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4571557,Spencer Shrader,K,IND,FA,,CIN,18,0,0,9.9,0,9.7,9.3,136.0,68.1
 ,12483,Matthew Stafford,QB,LA,FA,,SEA,4,0,0,10.5,1.2,13.2,5.7,197.7,67.8
 ,4832800,Denzel Boston,WR,CLE,FA,,BAL,22,0,0,11.6,0,8.8,11.6,114.0,63.97
-,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.8,10.0,6.5,1.4,97.0,62.39
+,-16014,Rams D/ST,D/ST,LA,FA,,SEA,17,0,0,6.8,9.0,6.4,1.4,96.0,62.39
 ,4572680,Tucker Kraft,TE,GB,FA,IR,CHI,5,0,1,0,0,8.4,0,109.1,52.19
 ,4035538,David Montgomery,RB,HOU,FA,IR,PHI,15,0,1,0,0,9.5,0,75.7,49.19
 ,4870795,Makai Lemon,WR,PHI,FA,,HOU,12,0,1,7.5,7.4,8.2,7.8,122.7,40.25
@@ -48,7 +48,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,DET,13,0,0,7.4,0,5.2,8.4,47.2,5.36
 ,4242512,Malik Willis,QB,MIA,FA,,LAC,14,0,0,15.2,0,13.0,7.0,117.2,5.25
 ,4831959,Eli Raridon,TE,NE,FA,,NYJ,21,0,0,7.3,0,7.1,7.2,92.6,5.25
-,3116385,Joe Mixon,RB,SEA,FA,,LA,4,0,0,6.4,0,0,6.4,0,4.85
+,3116385,Joe Mixon,RB,SEA,FA,,LA,4,0,0,6.4,0.1,0.1,6.4,0.1,4.85
 ,3050478,Jake Elliott,K,PHI,FA,,HOU,19,0,1,4.8,9.0,6.4,5.2,96.0,4.77
 ,4360423,Michael Penix Jr.,QB,ATL,FA,IR,TB,5,0,0,0,0,11.5,0,115.3,4.72
 ,4367209,Greg Dulcich,TE,MIA,FA,,LAC,13,0,0,7.7,0,6.5,7.4,90.6,4.63
