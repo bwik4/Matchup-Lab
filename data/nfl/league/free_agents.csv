@@ -234,7 +234,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4426875,Sam Howell,QB,DAL,FA,,JAX,8,0,0,0,0,0.8,0,0.8,0.08
 ,3911853,Adam Trautman,TE,DEN,FA,,BUF,16,0,1,3.4,0,2.4,3.4,36.5,0.08
 ,4241263,Charlie Kolar,TE,LAC,FA,,MIA,17,0,0,4.1,0,4.1,3.8,49.2,0.08
-,5092508,Colbie Young,WR,CIN,FA,QUESTIONABLE,IND,15,0,0,2.1,0,2.1,3.1,25.0,0.08
+,5092508,Colbie Young,WR,CIN,FA,OUT,IND,15,0,0,2.1,0,2.1,3.1,25.0,0.08
 ,3044720,Joshua Dobbs,QB,DET,FA,,NYG,26,0,0,0,0,0.0,0,0.1,0.08
 ,4426485,Jonathan Mingo,WR,DAL,FA,,JAX,26,0,0,0,0,0.9,0,9.3,0.08
 ,3127586,Jeremy McNichols,RB,WAS,FA,IR,MIN,5,0,0,0,0,2.5,0,5.1,0.08

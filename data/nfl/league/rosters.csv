@@ -96,7 +96,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,5082424,Dominic Zvada,K,NYG,K,,DET,1,0,0,0,0,0,0,0,-1
 15,4032473,Rashid Shaheed,WR,SEA,BE,,LA,5,0,1,5.0,4.0,0,0,0,-1
 15,2573401,Tyler Higbee,TE,LA,TE,,SEA,10,0,1,5.8,4.4,0,0,0,-1
-1,4362238,Chase Brown,RB,CIN,BE,QUESTIONABLE,IND,18,0,0,15.1,0,0,0,0,-1
+1,4362238,Chase Brown,RB,CIN,BE,OUT,IND,18,0,0,15.1,0,0,0,0,-1
 1,4890973,Ashton Jeanty,RB,LV,RB,,TEN,19,0,0,19.0,0,0,0,0,-1
 1,4372016,Jaylen Waddle,WR,DEN,WR,,BUF,21,0,1,9.8,9.9,0,0,0,-1
 1,4047650,DK Metcalf,WR,PIT,RB/WR/TE,,CAR,29,0,0,10.7,0,0,0,0,-1
