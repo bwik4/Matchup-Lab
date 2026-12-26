@@ -172,7 +172,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4702177,Keon Ellis,BKN,SG/SF,,ACTIVE,
 ,4397475,AJ Green,MIL,SG,,ACTIVE,
 ,2995706,Mario Hezonja,CLE,SF,,ACTIVE,
-,5164559,Nate Ament,MIL,SF,,OUT,
+,5164559,Nate Ament,MIL,SF,,DAY_TO_DAY,
 ,5106262,Zuby Ejiofor,ATL,PF,,ACTIVE,
 ,5175647,Hugo Gonzalez,BOS,SF,,ACTIVE,
 ,5281370,Hannes Steinbach,CHA,PF,,ACTIVE,
