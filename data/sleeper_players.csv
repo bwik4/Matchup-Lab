@@ -310,7 +310,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 11959,,Bryce Oliver,HOU,WR,,,Active,
 13424,,Seth McGowan,IND,RB,RB,2,Active,
 8253,,Deven Thompkins,LV,WR,,,Active,
-8861,,Irvin Charles,SEA,WR,LWR,5,Active,Questionable
+8861,,Irvin Charles,SEA,WR,LWR,5,Active,Out
 4351,00-0033375,Tim Patrick,NYJ,WR,LWR,5,Active,
 13335,,Cole Payton,PHI,QB,QB,4,Active,
 9220,,Evan Hull,ARI,RB,RB,4,Active,
@@ -441,7 +441,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 12511,,Will Howard,PIT,QB,QB,1,Active,
 8002,,Shane Buechele,IND,QB,QB,2,Active,
 8207,,Tyler Goodson,DAL,RB,RB,4,Inactive,IR
-12490,,Bhayshul Tuten,JAX,RB,RB,1,Active,Questionable
+12490,,Bhayshul Tuten,JAX,RB,RB,1,Active,
 1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,Questionable
 12457,,Jaydon Blue,NO,RB,,,Active,
 7039,,Cody White,MIN,WR,SWR,5,Active,
@@ -508,7 +508,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13545,,Trey Smack,GB,K,K,1,Active,
 12539,,Arian Smith,NYJ,WR,,8,Inactive,IR
 6147, 00-0035283,Clayton Thorson,NYG,QB,,,Active,
-13275,,Ty Simpson,LA,QB,QB,3,Active,
+13275,,Ty Simpson,LA,QB,QB,3,Active,Out
 12969,,Lan Larison,NE,RB,RB,3,Active,
 8423,,Brittain Brown,CHI,RB,RB,6,Inactive,IR
 11653,,Charlie Smyth,NO,K,K,1,Active,
@@ -673,7 +673,7 @@ SF,,San Francisco 49ers,SF,DEF,,,,
 12817,,Jake Briningstool,KC,TE,TE,3,Active,
 5857, 00-0035644,Noah Fant,NO,TE,TE,2,Active,
 13066,,Ben Sauls,NYG,K,,,Active,
-12500,,Quinn Ewers,JAX,QB,QB,3,Active,Questionable
+12500,,Quinn Ewers,JAX,QB,QB,3,Active,
 5154,00-0034487,Trent Sherfield,BUF,WR,,,Active,
 9224,,Chase Brown,CIN,RB,RB,1,Active,Questionable
 12520,,Xavier Restrepo,TEN,WR,SWR,3,Active,
@@ -724,7 +724,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 13315,,Dean Connors,LA,RB,RB,5,Inactive,IR
 6039, 00-0035537,Ty Johnson,BUF,RB,RB,2,Active,
 6803,,Brandon Aiyuk,WAS,WR,,,Active,Questionable
-12544,,LeQuint Allen Jr.,JAX,RB,RB,5,Active,Questionable
+12544,,LeQuint Allen Jr.,JAX,RB,RB,5,Active,Out
 9997,,Zay Flowers,BAL,WR,SWR,1,Active,
 8172,,Greg Dulcich,MIA,TE,TE,1,Active,
 12506,,Harold Fannin Jr.,CLE,TE,TE,1,Active,
@@ -815,8 +815,8 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 6149, 00-0035535,Darius Slayton,MIN,WR,,,Active,
 8214,,Cole Turner,MIA,TE,TE,4,Inactive,IR
 4017,00-0033537,Deshaun Watson,CLE,QB,QB,2,Inactive,IR
-4464,00-0033319,Nick Mullens,SEA,QB,QB,2,Active,
-13011,,Brennan Presley,LA,WR,RWR,5,Active,
+4464,00-0033319,Nick Mullens,SEA,QB,QB,2,Active,Out
+13011,,Brennan Presley,LA,WR,RWR,5,Active,Out
 13329,,Malik Benson,LV,WR,RWR,6,Active,
 8139,,Zamir White,NO,RB,,,Active,
 11588,,Jawhar Jordan,HOU,RB,,,Active,
