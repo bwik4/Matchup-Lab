@@ -34,7 +34,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4697745,Tyler Loop,K,BAL,FA,,CLE,9,0,0,7.8,0,8.3,7.6,75.0,13.71
 ,4569682,Audric Estime,RB,NO,FA,,ARI,24,0,0,5.8,0,8.5,5.4,59.5,13.59
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,LV,25,0,0,0,0,4.4,0,30.9,13.51
-,2985659,Wil Lutz,K,DEN,FA,,BUF,11,0,0,8.7,6.0,8.1,8.8,121.0,13.45
+,2985659,Wil Lutz,K,DEN,FA,,BUF,11,0,0,8.7,10.0,8.3,8.8,125.0,13.45
 ,15683,Justin Tucker,K,KC,FA,,SF,15,0,0,8.8,0,8.7,9.3,26.0,11.77
 ,4869461,Trey Smack,K,GB,FA,,CHI,4,0,1,8.0,8.0,7.8,8.3,117.0,10.92
 ,4569603,Malik Washington,WR,MIA,FA,IR,LAC,16,0,0,0,0,9.1,0,99.6,10.74
@@ -156,7 +156,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,15835,Zach Ertz,TE,PHI,FA,,HOU,6,0,1,1.4,0,1.8,1.4,16.4,0.27
 ,4685307,Kevin Coleman Jr.,WR,MIA,FA,,LAC,16,0,0,7.1,0,4.3,6.8,59.8,0.26
 ,4240472,Noah Gray,TE,KC,FA,,SF,22,0,0,4.8,0,4.6,5.0,63.9,0.26
-,4431280,Troy Franklin,WR,DEN,FA,,BUF,21,0,0,3.0,3.7,3.1,3.0,46.0,0.26
+,4431280,Troy Franklin,WR,DEN,FA,,BUF,21,0,0,3.0,5.7,3.2,3.0,48.0,0.26
 ,4239934,AJ Dillon,RB,PHI,FA,,HOU,13,0,1,6.9,7.8,2.8,3.4,17.0,0.25
 ,4242433,Joshua Palmer,WR,BUF,FA,IR,DEN,4,0,0,0,0,4.6,0,27.7,0.24
 ,4035886,Khalil Herbert,RB,ATL,FA,,TB,7,0,0,7.0,0,2.7,2.6,21.7,0.24
@@ -165,7 +165,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,11252,Joe Flacco,QB,CIN,FA,,IND,16,0,0,0,0,0.2,0,1.4,0.23
 ,4431574,Eli Stowers,TE,PHI,FA,,HOU,6,0,1,1.3,0,2.3,1.4,20.8,0.23
 ,4429299,Tahj Brooks,RB,CIN,FA,,IND,18,0,0,0,0,0.3,0,3.9,0.22
-,4685522,Ty Simpson,QB,LA,FA,,SEA,4,0,0,0,0,0,0,0,0.22
+,4685522,Ty Simpson,QB,LA,FA,OUT,SEA,4,0,0,0,0,0,0,0,0.22
 ,5081508,Eli Heidenreich,RB,PIT,FA,,CAR,30,0,0,0,0,0,0,0,0.21
 ,4426948,Luke McCaffrey,WR,WAS,FA,IR,MIN,3,0,0,0,0,0.2,0,1.6,0.21
 ,15168,Case Keenum,QB,CHI,FA,OUT,GB,7,0,1,0,0,8.4,0,25.2,0.21
@@ -233,7 +233,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4432734,Jalen Milroe,QB,SEA,FA,,LA,9,0,0,0,0,0,0,0,0.09
 ,4808759,Camden Brown,WR,DAL,FA,QUESTIONABLE,JAX,26,0,0,0,0,0.4,0,2.9,0.09
 ,4426875,Sam Howell,QB,DAL,FA,,JAX,8,0,0,0,0,0.8,0,0.8,0.08
-,3911853,Adam Trautman,TE,DEN,FA,,BUF,16,0,0,3.4,0,2.6,3.4,36.5,0.08
+,3911853,Adam Trautman,TE,DEN,FA,,BUF,16,0,0,3.4,0,2.4,3.4,36.5,0.08
 ,4241263,Charlie Kolar,TE,LAC,FA,,MIA,17,0,0,4.1,0,4.1,3.8,49.2,0.08
 ,5092508,Colbie Young,WR,CIN,FA,QUESTIONABLE,IND,15,0,0,2.1,0,2.1,3.1,25.0,0.08
 ,3044720,Joshua Dobbs,QB,DET,FA,,NYG,26,0,0,0,0,0.0,0,0.1,0.08
