@@ -19,7 +19,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4361579,Javonte Williams,RB,DAL,RB,,JAX,1,0,0,16.4,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,,DEN,4,0,1,12.7,14.0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,GB,19,0,1,13.2,5.2,0,0,0,-1
-8,3912547,Sam Darnold,QB,SEA,BE,,LA,9,0,0,12.9,2.1,0,0,0,-1
+8,3912547,Sam Darnold,QB,SEA,BE,,LA,9,0,0,12.9,2.5,0,0,0,-1
 8,3117256,Dalton Schultz,TE,HOU,BE,,PHI,4,0,1,7.7,0,0,0,0,-1
 8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,NORMAL,ATL,29,0,0,7.3,0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,BE,NORMAL,KC,3,0,0,5.2,0,0,0,0,-1
@@ -27,7 +27,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4567156,Treylon Burks,WR,WAS,BE,OUT,MIN,3,0,0,0,0,0,0,0,-1
 8,4869645,Caleb Douglas,WR,MIA,BE,,LAC,16,0,0,10.4,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,BAL,25,0,0,14.9,0,0,0,0,-1
-8,4887558,Emanuel Wilson,RB,SEA,RB/WR/TE,,LA,4,0,0,13.3,8.0,0,0,0,-1
+8,4887558,Emanuel Wilson,RB,SEA,RB/WR/TE,,LA,4,0,0,13.3,10.3,0,0,0,-1
 8,4429084,Anthony Richardson Sr.,QB,IND,QB,,CIN,23,0,0,17.6,0,0,0,0,-1
 8,4258620,Andre Szmyt,K,CLE,K,,BAL,27,0,0,8.9,0,0,0,0,-1
 8,4372780,Tommy Tremble,TE,CAR,TE,,PIT,7,0,0,9.8,0,0,0,0,-1
@@ -146,7 +146,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,3917232,Tyler Bass,K,BUF,K,,DEN,17,0,1,9.0,6.0,0,0,0,-1
 6,4360797,Tutu Atwell,WR,LA,BE,,SEA,2,0,0,3.9,0,0,0,0,-1
 6,-16028,Commanders D/ST,D/ST,WAS,D/ST,NORMAL,MIN,27,0,0,6.1,0,0,0,0,-1
-5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,LA,5,0,0,19.9,4.7,0,0,0,-1
+5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,LA,5,0,0,19.9,6.8,0,0,0,-1
 5,4430737,Kyren Williams,RB,LA,RB,,SEA,2,0,0,9.4,2.8,0,0,0,-1
 5,4685702,Quinshon Judkins,RB,CLE,RB,,BAL,8,0,0,12.2,0,0,0,0,-1
 5,4871023,Carnell Tate,WR,TEN,IR,OUT,LV,28,0,0,0,0,0,0,0,-1
