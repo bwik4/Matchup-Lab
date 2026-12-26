@@ -101,7 +101,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4372016,Jaylen Waddle,WR,DEN,WR,,BUF,21,0,1,9.8,9.9,0,0,0,-1
 1,4047650,DK Metcalf,WR,PIT,RB/WR/TE,,CAR,29,0,0,10.7,0,0,0,0,-1
 1,2577417,Dak Prescott,QB,DAL,QB,,JAX,8,0,0,18.0,0,0,0,0,-1
-1,4385690,Dalton Kincaid,TE,BUF,BE,,DEN,28,0,1,7.7,18.1,0,0,0,-1
+1,4385690,Dalton Kincaid,TE,BUF,BE,QUESTIONABLE,DEN,28,0,1,7.7,18.1,0,0,0,-1
 1,4701936,Matthew Golden,WR,GB,WR,,CHI,20,0,1,16.5,16.5,0,0,0,-1
 1,2991662,Mack Hollins,WR,NE,BE,,NYJ,6,0,0,9.5,0,0,0,0,-1
 1,14880,Kirk Cousins,QB,MIN,BE,,WAS,24,0,0,14.4,0,0,0,0,-1
