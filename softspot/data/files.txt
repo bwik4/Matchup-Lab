@@ -52,7 +52,6 @@ data/p/cfb/401874321.json
 data/p/cfb/401874342.json
 data/p/cfb/401874395.json
 data/p/cfb/401874396.json
-data/p/cfb/401874418.json
 data/p/cfb/401874419.json
 data/p/cfb/401874420.json
 data/p/cfb/401874422.json
