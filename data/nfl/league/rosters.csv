@@ -95,7 +95,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,-16006,Cowboys D/ST,D/ST,DAL,BE,NORMAL,JAX,5,0,0,2.7,0,0,0,0,-1
 15,5082424,Dominic Zvada,K,NYG,K,,DET,1,0,0,0,0,0,0,0,-1
 15,4032473,Rashid Shaheed,WR,SEA,BE,,LA,5,0,0,5.0,2.0,0,0,0,-1
-15,2573401,Tyler Higbee,TE,LA,TE,,SEA,10,0,0,5.8,2.6,0,0,0,-1
+15,2573401,Tyler Higbee,TE,LA,TE,,SEA,10,0,0,5.8,4.4,0,0,0,-1
 1,4362238,Chase Brown,RB,CIN,BE,QUESTIONABLE,IND,18,0,0,15.1,0,0,0,0,-1
 1,4890973,Ashton Jeanty,RB,LV,RB,,TEN,19,0,0,18.9,0,0,0,0,-1
 1,4372016,Jaylen Waddle,WR,DEN,WR,,BUF,21,0,1,9.8,9.9,0,0,0,-1
@@ -147,7 +147,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,4360797,Tutu Atwell,WR,LA,BE,,SEA,2,0,0,3.9,0,0,0,0,-1
 6,-16028,Commanders D/ST,D/ST,WAS,D/ST,NORMAL,MIN,27,0,0,6.1,0,0,0,0,-1
 5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,LA,5,0,0,19.9,4.7,0,0,0,-1
-5,4430737,Kyren Williams,RB,LA,RB,,SEA,2,0,0,9.4,0.7,0,0,0,-1
+5,4430737,Kyren Williams,RB,LA,RB,,SEA,2,0,0,9.4,2.8,0,0,0,-1
 5,4685702,Quinshon Judkins,RB,CLE,RB,,BAL,8,0,0,12.2,0,0,0,0,-1
 5,4871023,Carnell Tate,WR,TEN,IR,OUT,LV,28,0,0,0,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,CAR,29,0,0,3.3,0,0,0,0,-1
@@ -202,7 +202,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 16,2976212,Stefon Diggs,WR,WAS,WR,,MIN,3,0,0,10.4,0,0,0,0,-1
 16,3042519,Aaron Jones Sr.,RB,MIN,RB,,WAS,9,0,0,10.5,0,0,0,0,-1
 16,3139477,Patrick Mahomes,QB,KC,BE,,SF,12,0,0,14.9,0,0,0,0,-1
-16,4429096,Blake Corum,RB,LA,RB,,SEA,2,0,0,16.4,10.8,0,0,0,-1
+16,4429096,Blake Corum,RB,LA,RB,,SEA,2,0,0,16.4,12.2,0,0,0,-1
 16,15818,Keenan Allen,WR,SF,BE,,KC,1,0,0,11.7,0,0,0,0,-1
 16,3046439,Hunter Henry,TE,NE,BE,,NYJ,21,0,0,8.2,0,0,0,0,-1
 16,2971573,Ka'imi Fairbairn,K,HOU,BE,,PHI,32,0,1,9.4,4.0,0,0,0,-1
