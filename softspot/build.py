@@ -14,10 +14,9 @@ Each file:
   stats        {position: [[stat key, label], ...]} for that sport
   games        [{id, t (ISO time), a, h, an, hn, sp (home spread, + = home favored), tot, aml, hml}]
   players      [{n, tm, op, g, p, home, gp, s: {stat: [season avg, L5 avg]}, pj: {stat: proj},
-                 r: {stat: opp rank}, e: [edge stats], f: fantasy proj, fs: fantasy season avg, inj}]
+                 r: {stat: opp rank}, e: [edge stats, best first], es: score of the best one, f: fantasy proj, fs: fantasy season avg, inj}]
 
-Edges (same idea as Matchup Lab): the opponent ranks in the easiest ~28% against his position in a stat,
-he is in the top 40% of his position in it, and he isn't trending down (L5 >= 90% of his season).
+Edges: see edges_for.
 Projection: (65% season + 35% L5) x (what the opponent allows his position / league average),
 kept between 0.8x and 1.25x.
 
@@ -148,27 +147,58 @@ def summarize(pl, stats, D, lg, n, opp, home, inj_st):
     return s, pj, rk
 
 
-def edges_for(players, stats_by_pos, n):
-    """Mark each player's edge stats (soft defense + he's good at it + not trending down)."""
-    pool = defaultdict(list)
-    for p in players:
-        for key, v in p["s"].items():
-            pool[(p["p"], key)].append(v[0])
-    cut = {k: sorted(v)[int(len(v) * 0.6)] if v else 0 for k, v in pool.items()}
-    soft = n - round(n * 0.28)
-    tough = round(n * 0.28)
+# How much each stat says about a player's job. Main stats lead; side stats (a QB's rushing) need a clearer role.
+EDGE_W = {"QB|passing_yards": 1, "QB|completions": 0.85, "QB|passing_tds": 0.8, "QB|rushing_yards": 0.55,
+          "RB|rushing_yards": 1, "RB|carries": 0.85, "RB|receiving_yards": 0.6, "RB|receptions": 0.6,
+          "WR|receiving_yards": 1, "WR|receptions": 0.9, "WR|targets": 0.8, "TE|receiving_yards": 1, "TE|receptions": 0.9, "TE|targets": 0.8,
+          **{f"{p}|{k}": w for p in ("G", "F", "C") for k, w in (("pts", 1), ("reb", 0.9), ("ast", 0.9), ("pra", 0.9), ("fg3m", 0.75))}}
+
+
+def edge_cuts(raw, stats_by_pos):
+    """{"POS|stat": average that puts him in the top 40% of his position}, among every team's 12 busiest players."""
+    teams, pool = defaultdict(list), defaultdict(list)
+    for pl in raw:
+        if pl["p"] in stats_by_pos:
+            av = {k: mean([x[2].get(k) for x in pl["games"]]) for k, _ in stats_by_pos[pl["p"]]}
+            size = sum(v or 0 for v in av.values()) * (0.4 if pl["p"] == "QB" else 1)
+            teams[pl["tm"]].append((size, pl["p"], av))
+    for v in teams.values():
+        for _, pos, av in sorted(v, key=lambda x: -x[0])[:12]:
+            for k, x in av.items():
+                if x is not None:
+                    pool[f"{pos}|{k}"].append(x)
+    return {k: round(sorted(v)[int(len(v) * 0.6)], 2) for k, v in sorted(pool.items())}
+
+
+def edges_for(players, n, D, lg, cut):
+    """Each player's edges, best first (mkP in index.html uses the same rules for games off the slate):
+      - the defense is in the easiest 28% against his position in the stat
+      - he produces enough in it: his season average, or season and L5 together, reaches the position cutoff.
+        The softer the defense the lower that bar goes (down to 75%); side stats need 120% of it
+      - he isn't trending down (L5 at least 90% of his season)
+    Score = stat weight x (rank softness and how far above average the defense allows). Top three are kept."""
+    soft, tough = n - round(n * 0.28), round(n * 0.28)
     for p in players:
         e, t = [], []
         for key, v in p["s"].items():
-            r = p["r"].get(key)
-            if r is None or not v[0]:
+            r, pk = p["r"].get(key), f'{p["p"]}|{key}'
+            w, c = EDGE_W.get(pk), cut.get(pk)
+            if r is None or not v[0] or not w or c is None:
                 continue
-            good = v[0] >= cut.get((p["p"], key), 0) and v[0] > 0
-            if good and r > soft and v[1] >= 0.9 * v[0]:
-                e.append(key)
-            elif good and r <= tough:
-                t.append(key)
-        p["e"], p["t"] = e, t
+            level = max(v[0], (v[0] + v[1]) / 2)
+            if r > soft:
+                s_ = (r - soft) / (n - soft)
+                need = c * (1 - 0.25 * s_) * (1.2 if w < 0.7 else 1)
+                if level >= need and v[1] >= 0.9 * v[0]:
+                    a = lg.get((p["p"], key)) or 0
+                    over = min(1, max(0, (D[(p["op"], p["p"], key)][0] / a - 1) / 0.3)) if a else 0
+                    e.append((round(w * (0.4 + 0.35 * s_ + 0.25 * over), 3), key))
+            elif r <= tough and v[0] >= c:
+                t.append((round(w * (1 + (tough - r) / tough), 3), key))
+        e.sort(key=lambda x: (-x[0], x[1]))
+        t.sort(key=lambda x: (-x[0], x[1]))
+        p["e"], p["t"] = [k for _, k in e[:3]], [k for _, k in t[:3]]
+        p["es"] = e[0][0] if e else 0
 
 
 def upcoming(games, now=None):
@@ -437,16 +467,19 @@ PROF = {
     "nfl": {"cols": [["attempts", "Att"], ["completions", "Cmp"], ["passing_yards", "Pass Yds"], ["passing_tds", "Pass TD"], ["passing_interceptions", "INT"],
                      ["carries", "Rush Att"], ["rushing_yards", "Rush Yds"], ["ypc", "YPC"], ["rushing_tds", "Rush TD"], ["long_rush", "Long Rush"],
                      ["targets", "Tgts"], ["target_share", "Tgt %"], ["receptions", "Rec"], ["receiving_yards", "Rec Yds"], ["receiving_tds", "Rec TD"],
-                     ["long_reception", "Long Rec"], ["rz_carries", "RZ Att"], ["rz_targets", "RZ Tgts"], ["rush_rec_yds", "Rush + Rec Yds"], ["pass_rush_yds", "Pass + Rush Yds"]],
-            "show": {"QB": ["attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds"],
+                     ["long_reception", "Long Rec"], ["rz_carries", "RZ Att"], ["rz_targets", "RZ Tgts"], ["rush_rec_yds", "Rush + Rec Yds"], ["pass_rush_yds", "Pass + Rush Yds"],
+                     ["k_pts", "Kicking Pts"], ["fg_made", "FG Made"], ["fg_att", "FG Att"], ["fg_long", "Long FG"], ["pat_made", "XP Made"]],
+            "show": {"K": ["k_pts", "fg_made", "fg_att", "fg_long", "pat_made"],
+                     "QB": ["attempts", "completions", "passing_yards", "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds"],
                      "RB": ["carries", "rushing_yards", "ypc", "rushing_tds", "long_rush", "targets", "target_share", "receptions", "receiving_yards", "rz_carries"],
                      "WR": ["targets", "target_share", "receptions", "receiving_yards", "receiving_tds", "long_reception", "rz_targets"],
                      "TE": ["targets", "target_share", "receptions", "receiving_yards", "receiving_tds", "long_reception", "rz_targets"]},
-            "pick": {"QB": ["passing_yards", "completions", "attempts", "passing_tds", "rushing_yards", "pass_rush_yds"],
+            "pick": {"K": ["k_pts", "fg_made", "pat_made"],
+                     "QB": ["passing_yards", "completions", "attempts", "passing_tds", "rushing_yards", "pass_rush_yds"],
                      "RB": ["rushing_yards", "carries", "receptions", "receiving_yards", "rush_rec_yds", "rushing_tds"],
                      "WR": ["receiving_yards", "receptions", "targets", "receiving_tds", "long_reception"],
                      "TE": ["receiving_yards", "receptions", "targets", "receiving_tds", "long_reception"]},
-            "vol": {"QB": "attempts", "RB": "carries", "WR": "targets", "TE": "targets"}},
+            "vol": {"QB": "attempts", "RB": "carries", "WR": "targets", "TE": "targets", "K": "k_pts"}},
     "cfb": {"cols": [["attempts", "Att"], ["completions", "Cmp"], ["passing_yards", "Pass Yds"], ["passing_tds", "Pass TD"], ["passing_interceptions", "INT"],
                      ["carries", "Rush Att"], ["rushing_yards", "Rush Yds"], ["rushing_tds", "Rush TD"], ["long_rush", "Long Rush"],
                      ["receptions", "Rec"], ["receiving_yards", "Rec Yds"], ["receiving_tds", "Rec TD"], ["long_reception", "Long Rec"],
@@ -468,66 +501,186 @@ for _sp in ("nba", "cbb"):
 DERIVED = {"pra": ("pts", "reb", "ast"), "pr": ("pts", "reb"), "pa": ("pts", "ast"), "ra": ("reb", "ast"), "sb": ("stl", "blk")}
 
 
-def profiles(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True, book=None):
-    """Write {sport}_p.json: game logs (this + last season) for slate players, the opponent ranks for those
-    games, and every game players at each position had against the slate defenses."""
+def log_vals(r, keys):
+    vals = []
+    for k in keys:
+        v = num(r.get(k))
+        vals.append(None if v is None else (round(v, 1) if v != int(v) else int(v)))
+    return vals
+
+
+def log_row(r, cur, order):
+    """[1 = this season, week or date, opponent, 1 home / 0 away / None]"""
+    return [1 if r["season"] == cur else 0, r[order] if order != "week" else int(num(r["week"]) or 0), r["opp"],
+            1 if r.get("home") in ("1", "1.0", "True", "true") else (0 if r.get("home") not in (None, "") else None)]
+
+
+def by_time(x):
+    return (x[0], str(x[1]).zfill(12))
+
+
+def trim(v):
+    """Drop empty columns off the end of a log row (the page reads a missing column as no value)."""
+    while v and v[-1] is None:
+        v.pop()
+    return v
+
+
+def slate_trends(sport, logs_all, cur, P, D, order, keep, ok=lambda r: True, book=None):
+    """Game logs (this + last season) for the slate players -> {sport}_trends.json."""
     cfg = PROF[sport]
     keys = [c[0] for c in cfg["cols"]]
-    seasons = sorted({r["season"] for r in logs_all})
-    keep_s = {cur, str(int(cur) - 1)} if cur else set(seasons[-2:])
-    ids = {o["id"] for o in P}
-    pl, dg = defaultdict(list), defaultdict(lambda: defaultdict(list))
-    grp = defaultdict(list)
+    keep_s, ids = {cur, str(int(cur) - 1)}, {o["id"] for o in P}
+    pl = defaultdict(list)
     for r in logs_all:
-        if r["season"] not in keep_s or not ok(r):
-            continue
-        row = [1 if r["season"] == cur else 0, r[order] if order != "week" else int(num(r["week"]) or 0), r["opp"],
-               1 if r.get("home") in ("1", "1.0", "True", "true") else (0 if r.get("home") not in (None, "") else None)]
-        vals = []
-        for k in keys:
-            v = num(r.get(k))
-            vals.append(None if v is None else (round(v, 1) if v != int(v) else int(v)))
-        if r["player_id"] in ids:
-            pl[r["player_id"]].append(row + vals)
-        if r["opp"] in keep and r["position"] in cfg["vol"]:
-            grp[(r["season"], r.get("game_id") or f'{r["week"]}|{r["team"]}', r["team"], r["position"], r["opp"])].append((r, row, vals))
-    vi = {p: keys.index(k) for p, k in cfg["vol"].items()}
-    for (season, gid, team, pos, opp), rs in grp.items():
-        rs.sort(key=lambda x: -(x[2][vi[pos]] or 0))
-        for role, (r, row, vals) in enumerate(rs[:3], 1):
-            if not (vals[vi[pos]] or 0):
-                continue
-            dg[opp][pos].append([row[0], row[1], team, r["player"].strip(), role] + vals)
+        if r["season"] in keep_s and r["player_id"] in ids and ok(r):
+            pl[r["player_id"]].append(log_row(r, cur, order) + log_vals(r, keys))
     for v in pl.values():
-        v.sort(key=lambda x: (x[0], str(x[1]).zfill(12)))
-    for d in dg.values():
-        for v in d.values():
-            v.sort(key=lambda x: (x[0], str(x[1]).zfill(12)), reverse=True)
-    # opponent rank vs position for each pickable stat (this season), for every defense
-    picks = {k for v in cfg["pick"].values() for k in v}
-    dr = defaultdict(dict)
+        v.sort(key=by_time)
+    trends(sport, cfg, keys, pl, P, D, keep, book)
+
+
+# ---------------------------------------------------------------- every team and every player (search, team pages, profiles, any matchup)
+K_STATS = [["k_pts", "Kicking Pts"], ["fg_made", "FG Made"], ["pat_made", "XP Made"]]
+
+
+def nkey(name):
+    """'Tre' Harris', 'Joshua Palmer Jr.' -> letters only, no suffix, so names from different sources match."""
+    w = "".join(c for c in name.lower().replace("-", " ") if c.isalnum() or c == " ").split()
+    while len(w) > 2 and w[-1] in ("jr", "sr", "ii", "iii", "iv", "v"):
+        w.pop()
+    return "".join(w)
+
+
+def save(path, obj):
+    """Write only when something changed, so an update with nothing new has nothing to commit."""
+    txt = json.dumps(obj, separators=(",", ":"))
+    if os.path.exists(path) and open(path).read() == txt:
+        return
+    with open(path, "w") as f:
+        f.write(txt)
+
+
+def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us, games, tinfo, inj_rows, weight,
+               cut, ok=lambda r: True, roster=None, min_avg=None):
+    """Everything about every team, whether or not it plays this week and whether or not a player is hurt:
+      data/t/{sport}/{TEAM}.json   record, ranks, past games, schedule, what its defense allows, and all its players' game logs
+      data/{sport}_m.json          shared settings: teams, stat columns, league averages, edge cutoffs
+      data/{sport}_x.json          the search list: [id, name, position, team, injury, prominence 0-99]
+    roster: {player_id: (name, position, team, on the roster now)} when there is a real roster list (NFL)."""
+    cfg = PROF[sport]
+    keys = [c[0] for c in cfg["cols"]]
+    prev = str(int(cur) - 1)
+    stats = dict(stats, K=K_STATS) if sport == "nfl" else stats
+    roster = roster or {}
+    picks = {k for v in cfg["pick"].values() for k in v} | {r[2] for r in dv_rows} | {k for v in stats.values() for k, _ in v}
+    dk = sorted(f"{p}|{st}" for p, st in {(k[1], k[2]) for k in D if k[2] in picks})
+    allow = defaultdict(dict)
     for (dfn, pos, st), (pg, rk) in D.items():
         if st in picks:
-            dr[dfn][f"{pos}|{st}"] = rk
-    # one small file per game so a profile only downloads its own game
-    import shutil
-    pdir = os.path.join(OUT, "p", sport)
-    shutil.rmtree(pdir, ignore_errors=True)
-    os.makedirs(pdir, exist_ok=True)
-    by_g = defaultdict(list)
-    for o in P:
-        by_g[o["g"]].append(o)
-    for gid, ps in by_g.items():
-        teams = {o["tm"] for o in ps} | {o["op"] for o in ps}
-        logs = {o["id"]: pl.get(o["id"], []) for o in ps}
-        opps = {x[2] for v in logs.values() for x in v} | teams
-        obj = {"cols": cfg["cols"], "show": cfg["show"], "pick": cfg["pick"], "derived": DERIVED, "p": logs,
-               "dg": {t: dg.get(t, {}) for t in teams}, "dr": {t: dr.get(t, {}) for t in opps if t in dr},
-               "allow": {t: {f"{pos}|{st}": [r2(pg), rk] for (dfn, pos, st), (pg, rk) in D.items() if dfn == t and st in picks} for t in teams}}
-        with open(os.path.join(pdir, f"{gid}.json"), "w") as f:
-            json.dump(obj, f, separators=(",", ":"))
-    print(f"softspot {sport} profiles: {len(by_g)} game files")
-    trends(sport, cfg, keys, pl, P, D, keep, book)
+            allow[dfn][f"{pos}|{st}"] = [r2(pg), rk]
+    # players
+    by, grp = defaultdict(list), defaultdict(list)
+    for r in logs_all:
+        if r["season"] not in (cur, prev) or not ok(r):
+            continue
+        by[r["player_id"]].append(r)
+        if r["position"] in cfg["vol"]:
+            grp[(r["season"], r.get("game_id") or f'{r["week"]}|{r["team"]}', r["team"], r["position"], r["opp"])].append(r)
+    inj = {}
+    for r in inj_rows:
+        if (r.get("status") or "") and (r.get("position") or "") not in ("DB", "LB", "DL", "OL", "CB", "S", "DE", "DT"):
+            inj.setdefault(nkey(r["player"]), []).append(r)
+    pls, gone = defaultdict(list), defaultdict(list)
+    when = lambda r: (r["season"], str(r[order]).zfill(12))
+    for pid in list(by) + [p for p in roster if p not in by]:
+        rs = sorted(by.get(pid, []), key=when)
+        now = [r for r in rs if r["season"] == cur]
+        if not now and sport in ("cbb", "cfb"):
+            continue  # last year's college players: graduated or transferred, no way to tell where they are
+        last = rs[-1] if rs else None
+        name, pos = (last["player"].strip(), last["position"]) if last else roster[pid][:2]
+        if pos not in cfg["show"]:
+            continue
+        team, on = (last["team"], bool(now)) if last else (None, False)
+        if pid in roster:
+            team, on = roster[pid][2], roster[pid][3]
+        hurt = [i for i in inj.get(nkey(name), []) if i["team"] == team] or ([i for i in inj.get(nkey(name), [])] if not now and len(inj.get(nkey(name), [])) == 1 else [])
+        if hurt:
+            team, on = hurt[0]["team"], True
+        sm, l5 = {}, now[-5:]
+        for k, _ in stats.get(pos, []):
+            f = (lambda r: sum(num(r.get(c)) or 0 for c in DERIVED[k])) if k in DERIVED else (lambda r: num(r.get(k)))
+            v = [x for x in map(f, now) if x is not None]
+            v5 = [x for x in map(f, l5) if x is not None]
+            if v:
+                sm[k] = [r1(sum(v) / len(v)), r1(sum(v5) / len(v5) if v5 else sum(v) / len(v))]
+        o = {"id": pid, "n": name, "p": pos, "gp": len(now), "s": sm, "log": [log_row(r, cur, order) + trim(log_vals(r, keys)) for r in rs]}
+        if hurt:
+            o["inj"] = [hurt[0]["status"].lower(), hurt[0].get("label") or "", (hurt[0].get("detail") or "")[:40]]
+        if not on:
+            o["off"] = 1
+        if len(now) >= 3 and (not min_avg or mean([num(r.get(min_avg[0])) or 0 for r in l5]) >= min_avg[1]):
+            o["q"] = 1  # enough of a role to project and to call an edge
+        els = defaultdict(list)
+        for r in now:
+            if r["team"] != team:
+                els[r["team"]].append(r)
+        if els:
+            o["ot"] = {str(log_row(r, cur, order)[1]): t for t, v in els.items() for r in v}
+            for t, v in els.items():
+                gone[t].append([pid, name, pos, [log_row(r, cur, order) + trim(log_vals(r, keys)) for r in v]])
+        o["_w"] = sum(weight(r) or 0 for r in now) or 0.3 * sum(weight(r) or 0 for r in rs)
+        pls[team].append(o)
+    order_w = sorted((o["_w"] for v in pls.values() for o in v))
+    import bisect
+    # the top three at each position in every game against each defense
+    dg = defaultdict(lambda: defaultdict(list))
+    for (season, gid, team, pos, opp), rs in grp.items():
+        vk = cfg["vol"][pos]
+        rs.sort(key=lambda r: -(num(r.get(vk)) or 0))
+        for role, r in enumerate(rs[:3], 1):
+            if num(r.get(vk)):
+                x = log_row(r, cur, order)
+                dg[opp][pos].append([x[0], x[1], team, r["player"].strip(), role] + trim(log_vals(r, keys)))
+    # past games and schedule
+    teams = sorted({r["team"] for r in logs_all if r["season"] == cur} | {t for t in pls if t})
+    lines = lines_hist(games, teams, order)
+    up = defaultdict(list)
+    for g in sorted((g for g in games if g.get("status") != "final"), key=lambda g: iso(g["gameday"], g.get("gametime")) or ""):
+        for t, opp, home in ((g["away_team"], g["home_team"], 0), (g["home_team"], g["away_team"], 1)):
+            x = [g["game_id"], g.get("week") or g["gameday"], iso(g["gameday"], g.get("gametime")), opp, None if g.get("neutral") in ("1", "1.0", "True") else home, home]
+            if num(g.get("spread_line")) is not None or num(g.get("total_line")) is not None:
+                x += [num(g.get("spread_line")), num(g.get("total_line")), num(g.get("away_moneyline")), num(g.get("home_moneyline"))]
+            up[t].append(x)
+    rec, info = records(games), {r["team"]: r for r in tinfo}
+    tdir = os.path.join(OUT, "t", sport)
+    os.makedirs(tdir, exist_ok=True)
+    search = []
+    for t in teams:
+        ps = sorted(pls.get(t, []), key=lambda o: (-o["_w"], o["n"]))
+        for o in ps:
+            w = int(99 * bisect.bisect_left(order_w, o.pop("_w")) / max(1, len(order_w) - 1))
+            search.append([o["id"], o["n"], o["p"], t, o["inj"][0] if o.get("inj") else "", w])
+        opps = {r[2] for o in ps for r in o["log"]}
+        save(os.path.join(tdir, f"{t}.json"), {
+            "tc": tc["t"].get(t), "fs": fs["t"].get(t), "us": (us or {}).get(t), "lines": lines.get(t, []), "up": up.get(t, []), "allow": allow.get(t, {}),
+            "dr": {x: [(allow[x].get(k) or [0, None])[1] for k in dk] for x in sorted(opps) if x in allow},
+            "dg": {p: sorted(sorted(v, key=lambda x: (x[2], x[4])), key=by_time, reverse=True) for p, v in sorted(dg.get(t, {}).items())},
+            "pl": ps, "gone": gone.get(t, [])})
+    for f in os.listdir(tdir):
+        if f[:-5] not in teams:
+            os.remove(os.path.join(tdir, f))
+    save(os.path.join(OUT, f"{sport}_m.json"), {
+        "season": int(cur), "teams": {t: [info.get(t, {}).get("name") or t, info.get(t, {}).get("nick") or t, info.get(t, {}).get("color") or "#3a4656", rec.get(t, "")] for t in teams},
+        "cols": cfg["cols"], "show": cfg["show"], "pick": cfg["pick"], "derived": DERIVED, "stats": stats, "dk": dk,
+        "lg": {f"{p}|{k}": round(v, 3) for (p, k), v in sorted(lg.items()) if f"{p}|{k}" in dk}, "cut": cut, "w": {k: w for k, w in EDGE_W.items() if k in cut}})
+    save(os.path.join(OUT, f"{sport}_x.json"), search)
+    print(f"softspot {sport} teams: {len(teams)}, players: {len(search)}")
+
+
+def subset(x, keep):
+    return dict(x, t={t: v for t, v in x["t"].items() if t in keep})
 
 
 TR_STATS = {
@@ -662,7 +815,8 @@ def nfl():
                             min_games=3, recent=last_wk - 3)
     P = attach(raw, G, NFL_STATS, D, lg, 32, injuries(os.path.join(DATA, "injuries.csv")), fant="fp_ppr",
                per_team=lambda o: (o.get("fs") or 0))
-    edges_for(P, NFL_STATS, 32)
+    cut = edge_cuts(raw, NFL_STATS)
+    edges_for(P, 32, D, lg, cut)
     keep = {x for g in G for x in (g["a"], g["h"])}
     global BOOK
     BOOK = book_lines(os.path.join(DATA, "props.csv"), {g["id"] for g in G})
@@ -683,7 +837,7 @@ def nfl():
            ("Pass Yds", lambda g: g["off_pass_yds"], lambda g: g["def_pass_yds"]), ("Rush Yds", lambda g: g["off_rush_yds"], lambda g: g["def_rush_yds"]),
            ("Pass TDs", lambda g: g["off_pass_td"], lambda g: g["def_pass_td"]), ("Rush TDs", lambda g: g["off_rush_td"], lambda g: g["def_rush_td"]),
            ("Points", lambda g: g["pf"], lambda g: g["pa"])]
-    tc = team_compare(tgs, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], keep)
+    tc = team_compare(tgs, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], list(tgs))
     rec = records(games)
     def sm(gs, k):
         return sum(z(g[k]) for g in gs)
@@ -701,11 +855,23 @@ def nfl():
                  pct(sm(gs, "off_third_conv"), sm(gs, "off_third_conv") + sm(gs, "off_third_fail")),
                  pct(sm(gs, "def_third_conv"), sm(gs, "def_third_conv") + sm(gs, "def_third_fail")),
                  pct(sm(gs, "off_rz_tds"), sm(gs, "off_rz_drives")), pct(sm(gs, "def_rz_tds"), sm(gs, "def_rz_drives"))]
+    fs, us = season_table(fs_cfg, st, list(st)), usage(logs, set(tgs))
     write("nfl", {"built": built(), "label": f"Week {wks[0]}" if wks else "", "n": 32, "stats": NFL_STATS, "games": G, "players": P,
                   "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
-                  "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
-                  "lines": lines_hist(games, keep, "week"), "us": usage(logs, keep)})
-    profiles("nfl", rd(os.path.join(DATA, "logs.csv")), season, P, D, "week", keep, book=BOOK)
+                  "tc": subset(tc, keep), "dv": dv_table(D, FB_DV, keep), "fs": subset(fs, keep),
+                  "lines": lines_hist(games, keep, "week"), "us": {t: v for t, v in us.items() if t in keep}})
+    every = rd(os.path.join(DATA, "logs.csv"))
+    slate_trends("nfl", every, season, P, D, "week", keep, book=BOOK)
+    # weekly rosters: who is on which team now, including players who haven't played
+    ros, POS = {}, {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE", "K": "K"}
+    for r in rd(os.path.join(DATA, "avail.csv")):
+        w = max([int(x) for x in (r.get("rost") or "").split()] or [0])
+        if r["season"] == season and r["position"] in POS and w >= ros.get(r["player_id"], (0,))[0]:
+            ros[r["player_id"]] = (w, r["player"].strip(), POS[r["position"]], r["team"])
+    lastw = max((v[0] for v in ros.values()), default=0)
+    team_files("nfl", every, season, D, lg, 32, NFL_STATS, "week", tc, FB_DV, fs, us, games, rd(os.path.join(DATA, "team_info.csv")),
+               rd(os.path.join(DATA, "injuries.csv")), lambda r: num(r.get("fp_ppr")), cut,
+               roster={k: (v[1], v[2], v[3], v[0] >= lastw - 2) for k, v in ros.items()})
 
 
 def espn_fp(r):
@@ -740,7 +906,8 @@ def basketball(sport, fantasy):
     raw = [pl for pl in raw if pl["mpg"] >= 15]
     P = attach(raw, G, BB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")), fant="pra" if fantasy else None,
                per_team=lambda o: o["s"].get("pra", [0])[0] or 0)
-    edges_for(P, BB_STATS, n)
+    cut = edge_cuts(raw, BB_STATS)
+    edges_for(P, n, D, lg, cut)
     keep = {x for g in G for x in (g["a"], g["h"])}
     games_raw = rd(os.path.join(base, "games.csv"))
     add_game_extras(G, games_raw, records(games_raw))
@@ -753,7 +920,7 @@ def basketball(sport, fantasy):
         cfg = [("Points", lambda r: r["pf"] if r["pf"] is not None else r["o_pts"], lambda r: r["pa"] if r["pa"] is not None else r["d_pts"])]
         for lab, k in (("Rebounds", "reb"), ("Assists", "ast"), ("3PM", "fg3m"), ("Steals", "stl"), ("Blocks", "blk")):
             cfg.append((lab, (lambda k: lambda r: r["o_" + k])(k), (lambda k: lambda r: r["d_" + k])(k)))
-        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], keep)
+        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], list(by))
         eff = {r["team"]: r for r in rd(os.path.join(base, "team_eff.csv"))}
         fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Off Rating", True, 1), ("Def Rating", False, 1),
                   ("Pace", True, 1), ("Rebounds", True, 1), ("Rebounds Allowed", False, 1), ("Assists", True, 1), ("3PM", True, 1),
@@ -783,7 +950,7 @@ def basketball(sport, fantasy):
         cfg = [("Points", lambda r: r["pf"], lambda r: r["pa"]), ("Pts per 100 Poss", lambda r: r["off_eff"], lambda r: r["def_eff"]),
                ("Effective FG%", efg, lambda r: efg(r.get("o"))), ("3PM", lambda r: r["fg3m"], lambda r: o_(r, "fg3m")),
                ("FT Attempts", lambda r: r["fta"], lambda r: o_(r, "fta")), ("Off Rebounds", lambda r: r["orb"], lambda r: o_(r, "orb"))]
-        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], keep)
+        tc = team_compare(by, cfg, [["l5", "L5"], ["l10", "L10"], ["season", "Season"]], list(by))
         rt = {r["team"]: r for r in rd(os.path.join(base, "ratings.csv"))}
         fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Adj Offense", True, 1), ("Adj Defense", False, 1),
                   ("Adj Tempo", True, 1), ("Effective FG%", True, 1), ("Opp Effective FG%", False, 1), ("3PM", True, 1), ("3PM Allowed", False, 1),
@@ -795,10 +962,14 @@ def basketball(sport, fantasy):
             st[t] = [rec.get(t, ""), mn(cfg[0][1]), mn(cfg[0][2]), num(e.get("adj_o")), num(e.get("adj_d")), num(e.get("adj_t")),
                      mn(efg), mn(lambda r: efg(r.get("o"))), mn(lambda r: r["fg3m"]), mn(lambda r: o_(r, "fg3m")),
                      mn(lambda r: r["fta"]), mn(lambda r: r["orb"]), mn(lambda r: r["tov"])]
+    fs = season_table(fs_cfg, st, list(st))
     write(sport, {"built": built(), "label": "Today", "n": n, "stats": BB_STATS, "games": G, "players": P,
                   "fantasy": "ESPN points" if fantasy else None, "colors": team_colors(teams, keep),
-                  "tc": tc, "dv": dv_table(D, BB_DV, keep), "fs": season_table(fs_cfg, st, keep), "lines": lines_hist(games_raw, keep)})
-    profiles(sport, rd(os.path.join(base, "logs.csv")), season, P, D, "date", keep, ok=lambda r: (num(r.get("min")) or 0) > 0)
+                  "tc": subset(tc, keep), "dv": dv_table(D, BB_DV, keep), "fs": subset(fs, keep), "lines": lines_hist(games_raw, keep)})
+    every, ok = rd(os.path.join(base, "logs.csv")), lambda r: (num(r.get("min")) or 0) > 0
+    slate_trends(sport, every, season, P, D, "date", keep, ok=ok)
+    team_files(sport, every, season, D, lg, n, BB_STATS, "date", tc, BB_DV, fs, None, games_raw, teams, rd(os.path.join(base, "injuries.csv")),
+               lambda r: sum(num(r.get(k)) or 0 for k in ("pts", "reb", "ast")), cut, ok=ok, min_avg=("min", 15))
 
 
 def cfb():
@@ -817,7 +988,8 @@ def cfb():
     raw = players_from_logs(logs, lambda r: r["date"], lambda r: {k: num(r.get(k)) for k in keys}, min_games=3)
     P = attach(raw, G, CFB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")),
                per_team=lambda o: sum((v[0] or 0) for v in o["s"].values()))
-    edges_for(P, CFB_STATS, n)
+    cut = edge_cuts(raw, CFB_STATS)
+    edges_for(P, n, D, lg, cut)
     keep = {x for g in G for x in (g["a"], g["h"])}
     rec = records(games)
     add_game_extras(G, games, rec)
@@ -830,7 +1002,7 @@ def cfb():
            ("Pass Yds", lambda r: r["o_passing_yards"], lambda r: r["d_passing_yards"]), ("Rush Yds", lambda r: r["o_rushing_yards"], lambda r: r["d_rushing_yards"]),
            ("Pass TDs", lambda r: r["o_passing_tds"], lambda r: r["d_passing_tds"]), ("Rush TDs", lambda r: r["o_rushing_tds"], lambda r: r["d_rushing_tds"]),
            ("Points", lambda r: r["pf"], lambda r: r["pa"])]
-    tc = team_compare(by, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], keep)
+    tc = team_compare(by, cfg, [["l3", "L3"], ["l5", "L5"], ["season", "Season"]], list(by))
     fs_cfg = [("Record", None, 0), ("Points", True, 1), ("Points Allowed", False, 1), ("Total Yds", True, 1), ("Yds Allowed", False, 1),
               ("Pass Yds", True, 1), ("Pass Yds Allowed", False, 1), ("Rush Yds", True, 1), ("Rush Yds Allowed", False, 1),
               ("Pass TDs", True, 1), ("Rush TDs", True, 1), ("TDs Allowed", False, 1)]
@@ -840,10 +1012,14 @@ def cfb():
         st[t] = [rec.get(t, ""), mn(cfg[5][1]), mn(cfg[5][2]), mn(cfg[0][1]), mn(cfg[0][2]), mn(cfg[1][1]), mn(cfg[1][2]),
                  mn(cfg[2][1]), mn(cfg[2][2]), mn(cfg[3][1]), mn(cfg[4][1]),
                  mn(lambda r: None if r["d_passing_tds"] is None else r["d_passing_tds"] + r["d_rushing_tds"])]
+    fs = season_table(fs_cfg, st, list(st))
     write("cfb", {"built": built(), "label": "Bowls" if G else "", "n": n, "stats": CFB_STATS, "games": G, "players": P, "fantasy": None,
-                  "colors": team_colors(tinfo, keep), "tc": tc, "dv": dv_table(D, FB_DV, keep), "fs": season_table(fs_cfg, st, keep),
+                  "colors": team_colors(tinfo, keep), "tc": subset(tc, keep), "dv": dv_table(D, FB_DV, keep), "fs": subset(fs, keep),
                   "lines": lines_hist(games, keep, "week")})
-    profiles("cfb", rd(os.path.join(base, "logs.csv")), season, P, D, "week", keep, ok=lambda r: not r["player"].strip().endswith("Team"))
+    every, ok = rd(os.path.join(base, "logs.csv")), lambda r: not r["player"].strip().endswith("Team")
+    slate_trends("cfb", every, season, P, D, "week", keep, ok=ok)
+    team_files("cfb", every, season, D, lg, n, CFB_STATS, "week", tc, FB_DV, fs, None, games, tinfo, rd(os.path.join(base, "injuries.csv")),
+               lambda r: 0.4 * (num(r.get("passing_yards")) or 0) + (num(r.get("rushing_yards")) or 0) + (num(r.get("receiving_yards")) or 0), cut, ok=ok)
 
 
 def file_list():
@@ -868,4 +1044,6 @@ if __name__ == "__main__":
             fn()
         except Exception as e:  # one sport failing never breaks the others or the daily update
             print("softspot build error:", repr(e))
+    import shutil
+    shutil.rmtree(os.path.join(OUT, "p"), ignore_errors=True)  # old per-game profile files, replaced by data/t
     file_list()
