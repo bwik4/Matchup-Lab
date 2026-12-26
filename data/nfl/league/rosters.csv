@@ -53,16 +53,16 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4426385,Zach Charbonnet,RB,SEA,BE,OUT,LA,4,0,1,0,0,0,0,0,-1
 2,4685247,Braelon Allen,RB,NYJ,RB,,NE,20,0,0,11.5,0,0,0,0,-1
 2,4880281,Jordyn Tyson,WR,NO,BE,,ARI,14,0,0,8.1,0,0,0,0,-1
-2,4597500,Adonai Mitchell,WR,NYJ,BE,,NE,24,0,0,8.4,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,WAS,14,0,0,7.1,0,0,0,0,-1
 2,4688380,Cam Ward,QB,TEN,QB,,LV,30,0,0,20.8,0,0,0,0,-1
 2,4600981,Pat Bryant,WR,DEN,WR,,BUF,21,0,1,12.7,27.1,0,0,0,-1
 2,4699354,Harrison Wallace III,WR,ARI,BE,,NO,7,0,0,10.2,0,0,0,0,-1
 2,4249087,Matt Gay,K,LV,K,,TEN,30,0,0,10.8,0,0,0,0,-1
-2,4361411,Pat Freiermuth,TE,PIT,TE,OUT,CAR,11,0,0,7.4,0,0,0,0,-1
+2,4361411,Pat Freiermuth,TE,PIT,BE,OUT,CAR,11,0,0,7.4,0,0,0,0,-1
 2,4431353,Xavier Restrepo,WR,TEN,BE,,LV,28,0,0,11.1,0,0,0,0,-1
 2,4429013,Tank Bigsby,RB,PHI,BE,,HOU,13,0,1,11.6,13.7,0,0,0,-1
 2,5123663,Isaac TeSlaa,WR,DET,BE,,NYG,13,0,0,4.9,0,0,0,0,-1
+2,4831959,Eli Raridon,TE,NE,TE,,NYJ,21,0,0,7.3,0,0,0,0,-1
 14,4429795,Jahmyr Gibbs,RB,DET,RB,,NYG,11,0,0,26.5,0,0,0,0,-1
 14,4239996,Travis Etienne Jr.,RB,NO,RB,,ARI,24,0,0,14.9,0,0,0,0,-1
 14,4241478,DeVonta Smith,WR,PHI,WR,,HOU,12,0,1,15.1,7.4,0,0,0,-1
