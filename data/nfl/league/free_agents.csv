@@ -22,6 +22,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4429025,Quentin Johnston,WR,LAC,FA,,MIA,10,0,0,9.0,0,7.2,7.8,93.3,24.39
 ,4710855,Konata Mumpfield,WR,LA,FA,,SEA,2,0,1,9.0,13.3,6.8,7.4,101.4,23.35
 ,4040715,Jalen Hurts,QB,PHI,FA,IR,HOU,10,0,1,0,0,16.0,0,80.0,23.21
+,4601080,Raheim Sanders,RB,CLE,FA,,BAL,8,0,0,0.5,0,6.5,0.5,58.9,22.84
 ,5081432,Antonio Williams,WR,WAS,FA,,MIN,3,0,0,9.3,0,9.6,10.0,115.6,22.27
 ,5081335,Drew Stevens,K,WAS,FA,IR,MIN,5,0,0,0,0,9.1,0,128.0,22.26
 ,4685415,Travis Hunter,WR,JAX,FA,QUESTIONABLE,DAL,30,0,0,2.9,0,2.3,4.0,32.8,21.9
@@ -62,7 +63,6 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,3.43
 ,4808766,Mason Taylor,TE,NYJ,FA,,NE,9,0,0,7.2,0,7.4,7.0,88.3,3.35
 ,4599739,Kendre Miller,RB,DAL,FA,,JAX,1,0,0,0,0,5.8,0,40.4,3.33
-,5123663,Isaac TeSlaa,WR,DET,FA,,NYG,13,0,0,4.9,0,4.0,4.8,55.3,3.1
 ,16339,Brandon McManus,K,LA,FA,,SEA,2,0,1,7.6,9.0,8.7,8.0,78.0,3.0
 ,4429022,Kayshon Boutte,WR,HOU,FA,,PHI,31,0,1,6.8,0,6.8,6.8,74.9,2.94
 ,4685504,Sam Roush,TE,CHI,FA,,GB,3,0,1,1.5,3.5,2.3,1.5,34.1,2.86
