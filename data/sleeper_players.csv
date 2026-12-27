@@ -4,7 +4,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 6918,,Salvon Ahmed,CHI,RB,RB,4,Active,Out
 6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,
 11584,,Bucky Irving,TB,RB,RB,5,Active,Out
-11649,,Kendall Milton,CIN,RB,RB,4,Active,
+11649,,Kendall Milton,CIN,RB,RB,3,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
 13600,,Tyren Montgomery,TEN,WR,RWR,10,Active,
 11616,,Jacob Cowing,SF,WR,SWR,5,Active,
@@ -48,7 +48,7 @@ NE,,New England Patriots,NE,DEF,,,,
 8119,,Jahan Dotson,ATL,WR,RWR,1,Active,
 8194,,Jashaun Corbin,DAL,RB,,,Active,
 11145,,Tanner Brown,NO,K,,,Active,
-13418,,Robert Henry Jr.,WAS,RB,RB,4,Active,Out
+13418,,Robert Henry Jr.,WAS,RB,RB,6,Active,Out
 12542,,Efton Chism III,NE,WR,SWR,5,Active,
 8136,,Rachaad White,WAS,RB,RB,3,Active,
 11610,,Malik Washington,MIA,WR,,6,Inactive,IR
@@ -154,7 +154,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 7048,,Benny LeMay,CLE,RB,,,Active,
 3239,00-0033117,Bronson Kaufusi,GB,TE,,,Active,
 1339,00-0030061,Zach Ertz,PHI,TE,TE,3,Active,
-11280,,Brady Russell,SEA,RB,RB,4,Active,
+11280,,Brady Russell,SEA,RB,RB,3,Active,
 11589,,Trey Benson,ARI,RB,RB,7,Inactive,IR
 13173,,Jimmy Holiday,KC,WR,RWR,9,Inactive,IR
 10867,,Jake Bobo,SEA,WR,,6,Inactive,IR
@@ -202,7 +202,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 13349,,Eli Stowers,PHI,TE,TE,2,Active,
 11618,,Jalen McMillan,TB,WR,LWR,5,Active,
 13430,,RJ Maryland,PIT,TE,,,Active,
-4219,00-0033955,Jeremy McNichols,WAS,RB,RB,5,Inactive,IR
+4219,00-0033955,Jeremy McNichols,WAS,RB,RB,4,Inactive,IR
 10983,,Sean Clifford,CIN,QB,,,Active,
 2133,00-0031381,Davante Adams,LA,WR,LWR,5,Inactive,IR
 5872, 00-0035719,Deebo Samuel Sr.,SF,WR,SWR,9,Active,Out
@@ -272,7 +272,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 9511,,Keaton Mitchell,LAC,RB,RB,3,Active,
 13311,,Chris Bell,MIA,WR,LWR,2,Active,
 7521,,Chris Blair,ATL,WR,LWR,3,Active,
-12543,,Tahj Brooks,CIN,RB,RB,3,Active,
+12543,,Tahj Brooks,CIN,RB,RB,2,Active,
 13299,,Nate Boerkircher,JAX,TE,TE,2,Active,
 8208,,Tyler Badie,DEN,RB,RB,3,Active,
 1604,00-0029848,Nick Williams,DEN,WR,,,Active,
@@ -301,7 +301,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 8254,,Julius Chestnut,TEN,RB,RB,3,Active,
 8107,,Nikola Kalinic,CHI,TE,TE,7,Inactive,IR
 12489,,RJ Harvey,DEN,RB,RB,2,Active,
-8223,,Velus Jones Jr.,SEA,WR,RB,3,Active,
+8223,,Velus Jones Jr.,SEA,WR,RB,2,Active,
 7535,,Hunter Long,ARI,TE,TE,3,Active,
 12482,,Savion Williams,GB,WR,SWR,3,Active,
 8088,,Kalif Jackson,MIA,TE,,,Active,
@@ -546,7 +546,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 13303,,Cade Klubnik,NYJ,QB,QB,3,Active,
 13962,,Cameron Dorner,TEN,WR,,,Active,
 4080,00-0033891,Zay Jones,ARI,WR,,,Active,
-4147,00-0033526,Samaje Perine,CIN,RB,RB,2,Active,
+4147,00-0033526,Samaje Perine,CIN,RB,RB,1,Active,
 12538,,Brady Cook,MIA,QB,QB,2,Active,
 13010,,Jordan Waters,LA,RB,,,Active,
 7720,,Kene Nwangwu,NYJ,RB,RB,5,Active,
@@ -676,10 +676,10 @@ SF,,San Francisco 49ers,SF,DEF,,,,
 13066,,Ben Sauls,NYG,K,,,Active,
 12500,,Quinn Ewers,JAX,QB,QB,3,Active,
 5154,00-0034487,Trent Sherfield,BUF,WR,,,Active,
-9224,,Chase Brown,CIN,RB,RB,1,Active,Out
+9224,,Chase Brown,CIN,RB,RB,4,Active,Out
 12520,,Xavier Restrepo,TEN,WR,SWR,3,Active,
 8204,,Bo Melton,GB,WR,LWR,4,Active,
-13477,,Colbie Young,CIN,WR,LWR,5,Active,Out
+13477,,Colbie Young,CIN,WR,LWR,6,Active,Out
 12521,,Elijah Arroyo,SEA,TE,TE,5,Inactive,IR
 5012,00-0034753,Mark Andrews,BAL,TE,TE,1,Active,
 12484,,Jayden Higgins,HOU,WR,,10,Inactive,IR
@@ -835,7 +835,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 11256,,Tyson Bagent,CHI,QB,QB,3,Active,
 13770,,J. Michael Sturdivant,GB,WR,RWR,5,Active,
 12851,,Rivaldo Fairweather,CHI,TE,,,Active,
-11911,,Jeshaun Jones,MIN,WR,LWR,6,Active,Out
+11911,,Jeshaun Jones,MIN,WR,LWR,9,Active,Out
 1433,00-0029822,Brandon McManus,LA,K,K,1,Active,
 4490,,Wyatt Houston,CAR,TE,TE,40,Active,
 13317,,Ted Hurst III,TB,WR,RWR,2,Active,
@@ -875,7 +875,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 5849, 00-0035228,Kyler Murray,MIN,QB,QB,3,Active,
 5409,00-0034613,Tanner Hudson,CIN,TE,TE,5,Inactive,IR
 13663,,Wesley Grimes,SF,WR,,,Active,
-11068,,Mitch Tinsley,CIN,WR,SWR,6,Active,
+11068,,Mitch Tinsley,CIN,WR,SWR,5,Active,
 6819,,Michael Pittman Jr.,PIT,WR,RWR,4,Active,
 11575,,Ray Davis,BUF,RB,RB,3,Active,
 11245,,Patrick Murtagh,NO,TE,,,Active,
