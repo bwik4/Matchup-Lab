@@ -28,10 +28,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4869645,Caleb Douglas,WR,MIA,BE,,LAC,16,0,0,10.4,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,BAL,25,0,0,14.9,0,0,0,0,-1
 8,4887558,Emanuel Wilson,RB,SEA,RB/WR/TE,,LA,4,0,1,13.3,13.9,0,0,0,-1
-8,4429084,Anthony Richardson Sr.,QB,IND,QB,QUESTIONABLE,CIN,23,0,0,17.6,10.3,0,0,0,-1
+8,4429084,Anthony Richardson Sr.,QB,IND,QB,QUESTIONABLE,CIN,23,0,0,17.6,10.8,0,0,0,-1
 8,4258620,Andre Szmyt,K,CLE,K,,BAL,27,0,0,8.9,0,0,0,0,-1
 8,4372780,Tommy Tremble,TE,CAR,TE,,PIT,7,0,0,9.8,0,0,0,0,-1
-10,4242335,Jonathan Taylor,RB,IND,RB,,CIN,10,0,0,17.6,13.0,0,0,0,-1
+10,4242335,Jonathan Taylor,RB,IND,RB,,CIN,10,0,0,17.6,12.8,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,SF,18,0,0,8.8,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,CLE,8,0,0,14.0,0,0,0,0,-1
 10,4248528,Christian Watson,WR,GB,WR,,CHI,20,0,1,16.3,10.1,0,0,0,-1
