@@ -140,7 +140,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4694237,Max Hurleman,WR,PIT,FA,,CAR,29,0,0,2.3,0,5.2,2.0,25.8,0.38
 ,4240603,Malik Davis,RB,DAL,FA,IR,JAX,1,0,0,0,0,0,0,0,0.37
 ,4613202,Kyle Williams,WR,NE,FA,,NYJ,6,0,0,2.7,0,3.2,2.7,41.3,0.37
-,4722893,Jaleel McLaughlin,RB,None,FA,,,,1,1,0,0,2.7,0,18.6,0.33
+,4722893,Jaleel McLaughlin,RB,LAC,FA,,MIA,27,0,0,0,0,2.7,0,18.6,0.33
 ,4597703,Tory Horton,WR,SEA,FA,,LA,5,0,1,0.8,0,2.2,0.9,31.4,0.32
 ,4258595,Cole Kmet,TE,CHI,FA,IR,GB,3,0,1,0,0,3.5,0,24.7,0.32
 ,4367567,Julius Chestnut,RB,TEN,FA,,LV,25,0,0,0.1,0,0,0.1,0,0.32
