@@ -6,13 +6,13 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11584,,Bucky Irving,TB,RB,RB,5,Active,Out
 11649,,Kendall Milton,CIN,RB,RB,3,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
-13600,,Tyren Montgomery,TEN,WR,RWR,10,Active,
+13600,,Tyren Montgomery,TEN,WR,RWR,5,Active,
 11616,,Jacob Cowing,SF,WR,SWR,5,Active,
 9504,,Kayshon Boutte,HOU,WR,LWR,4,Active,
 12507,,Omarion Hampton,LAC,RB,RB,1,Active,
 11439,,Jaleel McLaughlin,LAC,RB,,,Active,
-13302,,Adam Randall,BAL,RB,RB,4,Active,Out
-11629,,Devontez Walker,BAL,WR,,7,Inactive,IR
+13302,,Adam Randall,BAL,RB,RB,5,Active,Out
+11629,,Devontez Walker,BAL,WR,,8,Inactive,IR
 13295,,Behren Morton,NE,QB,QB,4,Active,
 12493,,Oronde Gadsden,LAC,TE,TE,2,Active,
 12699,,LaJohntay Wester,NYG,WR,,10,Active,Out
@@ -22,7 +22,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 4054,00-0033217,Mo Alie-Cox,IND,TE,TE,5,Inactive,IR
 12848,,Josh Kelly,HOU,WR,,,Active,
 8698,,Jake Tonges,SF,TE,TE,5,Inactive,IR
-12971,,Ke'Shawn Williams,ARI,WR,LWR,4,Active,
+12971,,Ke'Shawn Williams,ARI,WR,LWR,5,Active,
 6016, 00-0035058,Dax Raymond,PIT,TE,,,Active,
 11157,,Brycen Tremayne,CAR,WR,RWR,4,Active,
 8116,,Pierre Strong,PIT,RB,,,Active,
@@ -51,7 +51,7 @@ NE,,New England Patriots,NE,DEF,,,,
 13418,,Robert Henry Jr.,WAS,RB,RB,6,Active,Out
 12542,,Efton Chism III,NE,WR,SWR,5,Active,
 8136,,Rachaad White,WAS,RB,RB,3,Active,
-11610,,Malik Washington,MIA,WR,,6,Inactive,IR
+11610,,Malik Washington,MIA,WR,,7,Inactive,IR
 4943,00-0034869,Sam Darnold,SEA,QB,QB,1,Active,
 10228,,Charlie Jones,NYG,WR,,9,Active,Out
 829,00-0027973,Andy Dalton,ATL,QB,QB,2,Active,
@@ -135,7 +135,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 4574,00-0033662,Cooper Rush,PIT,QB,QB,2,Active,Out
 9998,,Hendon Hooker,TEN,QB,,,Active,
 8500,,John FitzPatrick,KC,TE,,,Active,
-4037,00-0033921,Chris Godwin Jr.,TB,WR,SWR,4,Active,
+4037,00-0033921,Chris Godwin Jr.,TB,WR,SWR,5,Active,
 13516,,Max Bredeson,MIN,RB,RB,4,Active,
 5906, 00-0035689,Dawson Knox,BUF,TE,TE,2,Active,
 7812,,Simi Fehoko,ARI,WR,SWR,3,Active,
@@ -187,7 +187,7 @@ LV,,Las Vegas Raiders,LV,DEF,,,,
 4443,00-0033439,Pharaoh Brown,IND,TE,TE,3,Active,
 11237,,Jacob Saylors,DET,RB,RB,4,Active,
 8414,,Britain Covey,PHI,WR,SWR,4,Active,
-8523,,Nick Muse,ATL,TE,TE,4,Active,
+8523,,Nick Muse,ATL,TE,TE,3,Active,
 9501,,DeMario Douglas,NE,WR,SWR,3,Active,
 8180,,Jalen Nailor,LV,WR,LWR,3,Active,
 1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,Out
@@ -200,7 +200,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 10937,,Jake Moody,ATL,K,K,1,Active,
 13428,,Joey Aguilar,ARI,QB,QB,5,Active,Out
 13349,,Eli Stowers,PHI,TE,TE,2,Active,
-11618,,Jalen McMillan,TB,WR,LWR,5,Active,
+11618,,Jalen McMillan,TB,WR,LWR,4,Active,
 13430,,RJ Maryland,PIT,TE,,,Active,
 4219,00-0033955,Jeremy McNichols,WAS,RB,RB,4,Inactive,IR
 10983,,Sean Clifford,CIN,QB,,,Active,
@@ -211,7 +211,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 827,00-0028118,Tyrod Taylor,GB,QB,QB,2,Active,
 6650, 00-0035358,Chase McLaughlin,TB,K,K,1,Active,
 4892,00-0034855,Baker Mayfield,TB,QB,QB,1,Active,
-4137,00-0033553,James Conner,ARI,RB,RB,5,Inactive,IR
+4137,00-0033553,James Conner,ARI,RB,RB,4,Inactive,IR
 13432,,Khalil Dinkins,SF,TE,,,Active,
 8145,,Jeremy Ruckert,NYJ,TE,TE,3,Active,
 12518,,Tyler Warren,IND,TE,TE,1,Active,
@@ -224,7 +224,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 12897,,Nate Carter,KC,RB,,,Active,
 5223,00-0034243,Caleb Scott,TEN,WR,,,Active,
 9999,,Will Levis,NYJ,QB,,,Active,
-12509,,Tre' Harris,LAC,WR,RWR,7,Active,Out
+12509,,Tre' Harris,LAC,WR,RWR,8,Active,Out
 5947, 00-0034960,Jakobi Meyers,JAX,WR,RWR,2,Active,
 12946,,Dontae Fleming,NYG,WR,,,Active,
 14026,,DJ Herman,MIA,RB,RB,4,Active,
@@ -237,7 +237,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 11638,,Ricky Pearsall,SF,WR,,10,Inactive,IR
 12514,,Emeka Egbuka,TB,WR,LWR,1,Active,
 7605,,Kyle Trask,DAL,QB,,,Active,
-13292,,Lake McRee,ARI,TE,TE,4,Active,Out
+13292,,Lake McRee,ARI,TE,TE,7,Active,Out
 7569,,Nico Collins,HOU,WR,LWR,1,Active,
 13582,,Anthony Smith,DAL,WR,,,Active,
 6659, 00-0035567,Craig Reynolds,TB,RB,RB,3,Active,
@@ -248,12 +248,12 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 5973, 00-0035249,Josh Oliver,MIN,TE,TE,4,Active,IR
 8408,,Jordan Mason,MIN,RB,RB,2,Active,
 12884,,Quincy Skinner Jr.,GB,WR,,,Active,
-13603,,Gregory Desrosiers,LAC,RB,RB,4,Active,Out
+13603,,Gregory Desrosiers,LAC,RB,RB,9,Active,Out
 11650,,Luke McCaffrey,WAS,WR,PR,10,Inactive,IR
 4195,00-0033787,Jake Elliott,PHI,K,K,1,Active,
 13296,,Caleb Douglas,MIA,WR,RWR,1,Active,
 7021,,Rico Dowdle,PIT,RB,RB,2,Active,
-11895,,Mason Tipton,NO,WR,LWR,8,Active,PUP
+11895,,Mason Tipton,NO,WR,LWR,7,Active,PUP
 11630,,Roman Wilson,PIT,WR,LWR,3,Active,
 7083,,Tyler Huntley,BAL,QB,QB,3,Inactive,IR
 12735,,Caleb Lohner,DEN,TE,TE,5,Inactive,IR
@@ -306,14 +306,14 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 12482,,Savion Williams,GB,WR,SWR,3,Active,
 8088,,Kalif Jackson,MIA,TE,,,Active,
 11384,,Owen Wright,LV,RB,,,Active,
-13423,,Eli Heidenreich,PIT,RB,RB,5,Active,Out
+13423,,Eli Heidenreich,PIT,RB,RB,7,Active,Out
 11959,,Bryce Oliver,HOU,WR,,,Active,
 13424,,Seth McGowan,IND,RB,RB,2,Active,
 8253,,Deven Thompkins,LV,WR,,,Active,
 8861,,Irvin Charles,SEA,WR,LWR,5,Active,Out
-4351,00-0033375,Tim Patrick,NYJ,WR,LWR,5,Active,Out
+4351,00-0033375,Tim Patrick,NYJ,WR,LWR,6,Active,Out
 13335,,Cole Payton,PHI,QB,QB,4,Active,
-9220,,Evan Hull,ARI,RB,RB,4,Active,Out
+9220,,Evan Hull,ARI,RB,RB,6,Active,Out
 11596,,Ben Sinnott,WAS,TE,TE,2,Active,
 1706,00-0030181,Jack Doyle,IND,TE,,,Active,
 3198,00-0032764,Derrick Henry,BAL,RB,RB,1,Active,
@@ -329,7 +329,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 10226,,Andrei Iosivas,CIN,WR,SWR,3,Active,
 13116,,Tre Watson,MIA,TE,,,Active,
 12765,,Keleki Latu,BUF,TE,TE,4,Active,Out
-11617,,Malachi Corley,CLE,WR,SWR,6,Active,
+11617,,Malachi Corley,CLE,WR,SWR,5,Active,
 TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 4981,00-0034837,Calvin Ridley,TEN,WR,LWR,2,Active,
 7946,,Jack Stoll,LA,TE,TE,4,Active,
@@ -338,7 +338,7 @@ TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 8160,,Kenny Pickett,CAR,QB,QB,2,Active,
 9479,,Darnell Washington,PIT,TE,TE,1,Active,
 11577,,Will Shipley,PHI,RB,RB,5,Active,Out
-12540,,Chimere Dike,TEN,WR,,8,Inactive,IR
+12540,,Chimere Dike,TEN,WR,,9,Inactive,IR
 CLE,,Cleveland Browns,CLE,DEF,,,,
 13307,,Marlin Klein,HOU,TE,TE,5,Active,Out
 5859, 00-0035676,A.J. Brown,NE,WR,LWR,6,Inactive,IR
@@ -379,7 +379,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 12533,,Jacory Croskey-Merritt,WAS,RB,RB,1,Active,
 3048,00-0031484,Chris Manhertz,NYG,TE,TE,3,Active,
 12787,,Josh Williams,TB,RB,RB,2,Active,
-8227,,Teagan Quitoriano,ARI,TE,TE,5,Inactive,IR
+8227,,Teagan Quitoriano,ARI,TE,TE,4,Inactive,IR
 11565,,J.J. McCarthy,NYG,QB,QB,1,Active,
 8220,,Sincere McCormick,SEA,RB,,,Active,
 8676,,Rashid Shaheed,SEA,WR,RWR,3,Active,
@@ -392,7 +392,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 12527,,Ashton Jeanty,LV,RB,RB,1,Active,
 10225,,Jonathan Mingo,DAL,WR,LWR,5,Active,
 12470,,Riley Leonard,IND,QB,QB,3,Active,
-12473,,Mitchell Evans,CAR,TE,TE,3,Active,
+12473,,Mitchell Evans,CAR,TE,TE,2,Active,
 ATL,,Atlanta Falcons,ATL,DEF,,,,
 10219,,Chris Rodriguez Jr.,JAX,RB,RB,3,Active,
 13277,,CJ Donaldson,NO,RB,RB,7,Inactive,IR
@@ -418,10 +418,10 @@ CAR,,Carolina Panthers,CAR,DEF,,,,
 3357,00-0032434,Brandon Allen,NE,QB,,,Active,
 10229,,Rashee Rice,KC,WR,SWR,1,Active,
 JAX,,Jacksonville Jaguars,JAX,DEF,,,,
-9226,,De'Von Achane,MIA,RB,RB,6,Inactive,IR
+9226,,De'Von Achane,MIA,RB,RB,5,Inactive,IR
 9494,,Marvin Mims Jr.,DEN,WR,SWR,5,Active,
 11559,,Michael Penix Jr.,ATL,QB,QB,3,Inactive,IR
-13279,,Carnell Tate,TEN,WR,RWR,9,Active,Out
+13279,,Carnell Tate,TEN,WR,RWR,10,Active,Out
 4993,00-0034829,Mike Gesicki,CIN,TE,TE,1,Active,
 LAR,,Los Angeles Rams,LA,DEF,,,,
 12928,,Amar Johnson,LAC,RB,,,Active,
@@ -519,7 +519,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 12732,,Dominic Lovett,DET,WR,,,Active,
 7891,,Brock Wright,DET,TE,TE,2,Active,
 13269,,Fernando Mendoza,LV,QB,QB,1,Active,
-13420,,Bryce Lance,NO,WR,RWR,5,Active,Out
+13420,,Bryce Lance,NO,WR,RWR,10,Active,Out
 11593,,Brevyn Spann-Ford,DAL,TE,TE,1,Active,
 12512,,Quinshon Judkins,CLE,RB,RB,1,Active,
 12634,,Jordan Watkins,SF,WR,RWR,2,Active,
@@ -572,11 +572,11 @@ GB,,Green Bay Packers,GB,DEF,,,,
 12217,,Shawn Bowman,ARI,TE,,,Active,
 13804,,Kansei Matsuzawa,LV,K,,,Active,
 6001, 00-0035631,Drew Sample,CIN,TE,TE,2,Active,
-7757,,Ben Skowronek,PIT,WR,RWR,8,Inactive,IR
+7757,,Ben Skowronek,PIT,WR,RWR,7,Inactive,IR
 8583,,Stone Smartt,NO,TE,TE,4,Active,Out
 13343,,Vinny Anthony II,ATL,WR,,,Active,
 12984,,CJ Dippre,TB,TE,,,Active,
-9508,,Tyjae Spears,TEN,RB,RB,5,Inactive,IR
+9508,,Tyjae Spears,TEN,RB,RB,6,Inactive,IR
 11570,,Rasheen Ali,BAL,RB,RB,3,Active,
 12534,,Kyle Monangai,CHI,RB,RB,2,Active,Out
 8195,,Ronnie Rivers,LA,RB,RB,3,Active,
@@ -585,16 +585,16 @@ GB,,Green Bay Packers,GB,DEF,,,,
 1642,00-0030443,Levine Toilolo,NYG,TE,,,Inactive,
 13597,,Matthew Caldwell,LA,QB,QB,4,Inactive,IR
 8849,,Tanner Conner,NE,TE,TE,5,Active,Out
-13533,,Barion Brown,NO,WR,SWR,9,Active,Out
+13533,,Barion Brown,NO,WR,SWR,8,Active,Out
 5189,00-0034173,Eddy Pineiro,SF,K,K,1,Active,
 13337,,Emmett Johnson,KC,RB,RB,2,Active,
-13101,,Gage Larvadain,BAL,WR,LWR,8,Active,
+13101,,Gage Larvadain,BAL,WR,LWR,5,Active,
 11631,,Brian Thomas Jr.,JAX,WR,LWR,4,Active,
 5892, 00-0035685,David Montgomery,HOU,RB,RB,3,Inactive,IR
 2118,00-0031387,Eric Ebron,PIT,TE,,,Inactive,
 6290, 00-0035298,Scotty Miller,CHI,WR,,,Active,
 13150,,Darius Cooper,PHI,WR,RWR,8,Active,Out
-11186,,Carlos Washington Jr.,MIA,RB,RB,5,Active,Out
+11186,,Carlos Washington Jr.,MIA,RB,RB,6,Active,Out
 11583,,Jonathon Brooks,CAR,RB,RB,2,Active,
 5127,00-0034577,Kyle Allen,BUF,QB,QB,2,Active,
 12497,,Tory Horton,SEA,WR,RWR,4,Active,
@@ -607,9 +607,9 @@ GB,,Green Bay Packers,GB,DEF,,,,
 8219,,Jelani Woods,NYJ,TE,TE,4,Active,Out
 MIA,,Miami Dolphins,MIA,DEF,,,,
 13297,,Reggie Virgil,ARI,WR,RWR,2,Active,
-7075,,Charlie Woerner,ATL,TE,TE,3,Active,
+7075,,Charlie Woerner,ATL,TE,TE,2,Active,
 12502,,Gunnar Helm,TEN,TE,TE,1,Active,
-7571,,Rashod Bateman,BAL,WR,,6,Active,NA
+7571,,Rashod Bateman,BAL,WR,,7,Active,NA
 13577,,Dallen Bentley,DEN,TE,TE,6,Active,Out
 13357,,Lance Mason,NE,TE,,,Active,
 8924,,Thomas Odukoya,KC,TE,,,Active,
@@ -618,7 +618,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 4199,00-0033293,Aaron Jones Sr.,MIN,RB,RB,1,Active,
 4950,00-0034775,Christian Kirk,SF,WR,SWR,7,Inactive,IR
 12472,,Raheim Sanders,CLE,RB,RB,3,Active,
-12865,,AJ Henning,MIA,WR,RWR,8,Active,
+12865,,AJ Henning,MIA,WR,RWR,5,Active,
 11646,,Jalen Coker,CAR,WR,SWR,2,Active,
 13316,,Eric Rivers Jr.,TB,WR,,,Active,
 4454,00-0033307,Kendrick Bourne,ARI,WR,,7,Inactive,IR
@@ -661,7 +661,7 @@ PHI,,Philadelphia Eagles,PHI,DEF,,,,
 11729,,Sione Vaki,DET,RB,RB,2,Active,
 8228,,Jaylen Warren,PIT,RB,RB,1,Active,
 11562,,Spencer Rattler,NO,QB,QB,1,Active,
-8230,,Ty Chandler,NO,RB,RB,4,Inactive,IR
+8230,,Ty Chandler,NO,RB,RB,5,Inactive,IR
 6011, 00-0035289,Gardner Minshew II,ARI,QB,QB,3,Inactive,IR
 SF,,San Francisco 49ers,SF,DEF,,,,
 6136, 00-0035264,Jarrett Stidham,DEN,QB,QB,2,Active,
@@ -683,15 +683,15 @@ SF,,San Francisco 49ers,SF,DEF,,,,
 12521,,Elijah Arroyo,SEA,TE,TE,5,Inactive,IR
 5012,00-0034753,Mark Andrews,BAL,TE,TE,1,Active,
 12484,,Jayden Higgins,HOU,WR,,10,Inactive,IR
-7595,,Tylan Wallace,CLE,WR,RWR,5,Active,
+7595,,Tylan Wallace,CLE,WR,RWR,4,Active,
 13645,,Michael Wortham,JAX,WR,,,Active,
 13404,,Garrett Nussmeier,KC,QB,QB,3,Active,Out
 11942,,Colson Yankoff,WAS,TE,TE,4,Active,
 13436,,Kentrel Bullock,CIN,RB,,,Active,
-3202,00-0032392,Austin Hooper,ATL,TE,TE,2,Active,Out
+3202,00-0032392,Austin Hooper,ATL,TE,TE,4,Active,Out
 6794,,Justin Jefferson,MIN,WR,LWR,1,Active,
 11377,,Tyrell Shavers,BUF,WR,RWR,4,Active,
-11600,,Ja'Tavion Sanders,CAR,TE,TE,4,Active,
+11600,,Ja'Tavion Sanders,CAR,TE,TE,3,Active,
 12713,,Andy Borregales,NE,K,K,1,Active,
 9230,,Tanner McKee,PHI,QB,QB,1,Active,
 5008,00-0034798,Durham Smythe,BAL,TE,TE,5,Inactive,IR
@@ -699,7 +699,7 @@ SF,,San Francisco 49ers,SF,DEF,,,,
 NYG,,New York Giants,NYG,DEF,,,,
 13288,,Nicholas Singleton,TEN,RB,RB,2,Active,
 6453, 00-0035045,D.J. Montgomery,IND,WR,,7,Inactive,IR
-12503,,Isaiah Bond,CLE,WR,SWR,4,Active,Out
+12503,,Isaiah Bond,CLE,WR,SWR,8,Active,Out
 TEN,,Tennessee Titans,TEN,DEF,,,,
 13433,,Riley Nowakowski,PIT,RB,RB,3,Active,
 13210,,Drake Dabney,GB,TE,,,Active,
@@ -719,7 +719,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 9500,,Josh Downs,KC,WR,LWR,2,Active,
 11762,,Anthony Gould,IND,WR,SWR,2,Active,
 7602,,Kylen Granson,TEN,TE,TE,4,Active,
-12516,,Kalel Mullings,TEN,RB,RB,6,Active,
+12516,,Kalel Mullings,TEN,RB,RB,4,Active,
 12357,,David Martin-Robinson,TEN,TE,TE,3,Active,
 3668,00-0032599,Joshua Perkins,NYJ,TE,,,Active,
 13315,,Dean Connors,LA,RB,RB,5,Inactive,IR
@@ -733,8 +733,8 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 11421,,Ryan Miller,NE,WR,,,Active,
 7050,,Josiah Deguara,SF,TE,,,Active,
 4144,00-0033858,Jonnu Smith,GB,TE,TE,1,Active,
-13346,,Denzel Boston,CLE,WR,LWR,1,Active,
-8126,,Wan'Dale Robinson,TEN,WR,,6,Inactive,IR
+13346,,Denzel Boston,CLE,WR,LWR,1,Active,Questionable
+8126,,Wan'Dale Robinson,TEN,WR,,7,Inactive,IR
 8249,,Lucas Krull,DEN,TE,,,Active,
 13712,,Hayden Large,CHI,TE,TE,3,Active,
 13345,,Jonah Coleman,DEN,RB,RB,1,Active,
@@ -774,7 +774,7 @@ CIN,,Cincinnati Bengals,CIN,DEF,,,,
 7042,,Tyler Bass,BUF,K,K,1,Active,
 8800,,Malik Davis,DAL,RB,RB,5,Inactive,IR
 13278,,Max Klare,LA,TE,TE,3,Active,
-12803,,Luke Grimm,LAC,WR,RWR,8,Active,
+12803,,Luke Grimm,LAC,WR,RWR,5,Active,
 11558,,Sam Hartman,WAS,QB,,,Active,
 10235,,Roschon Johnson,CHI,RB,RB,3,Active,
 3451,00-0032726,Ka'imi Fairbairn,HOU,K,K,1,Active,
@@ -782,15 +782,15 @@ CIN,,Cincinnati Bengals,CIN,DEF,,,,
 8162,,Sam Howell,DAL,QB,QB,3,Active,
 11560,,Caleb Williams,CHI,QB,QB,1,Active,
 13434,,Will Kacmarek,MIA,TE,TE,2,Active,
-6012, 00-0035594,Travis Homer,PIT,RB,RB,6,Inactive,IR
+6012, 00-0035594,Travis Homer,PIT,RB,RB,5,Inactive,IR
 9490,,Tyler Scott,LA,WR,,,Active,
 4349,00-0033373,Taquan Mizzell,NYG,RB,,,Inactive,
-6798,,Jalen Reagor,MIA,WR,RWR,5,Active,Out
+6798,,Jalen Reagor,MIA,WR,RWR,6,Active,Out
 4035,00-0033906,Alvin Kamara,NO,RB,RB,3,Active,
 8756,,Brandon Johnson,PIT,WR,,,Active,
 11320,,Nikko Remigio,HOU,WR,SWR,5,Active,
 13308,,Bauer Sharp,TB,TE,TE,2,Active,
-11716,,Tip Reiman,ARI,TE,TE,6,Active,PUP
+11716,,Tip Reiman,ARI,TE,TE,5,Active,PUP
 13319,,Oscar Delp,NO,TE,TE,3,Active,
 5113, 00-0034418,Cedrick Wilson Jr.,DET,WR,,,Active,
 11783,,Ryan Flournoy,DAL,WR,SWR,3,Active,
@@ -819,12 +819,12 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 4464,00-0033319,Nick Mullens,SEA,QB,QB,2,Active,Out
 13011,,Brennan Presley,LA,WR,RWR,10,Active,Out
 13329,,Malik Benson,LV,WR,RWR,6,Active,
-8139,,Zamir White,NO,RB,RB,5,Active,
+8139,,Zamir White,NO,RB,RB,4,Active,
 11588,,Jawhar Jordan,HOU,RB,,,Active,
 5095,00-0034161,Daniel Carlson,MIA,K,K,1,Active,
 13630,,Evan Svoboda,NO,TE,,,Active,
 12510,,Jalen Milroe,SEA,QB,QB,4,Active,
-2505,00-0031610,Darren Waller,CAR,TE,TE,2,Active,Out
+2505,00-0031610,Darren Waller,CAR,TE,TE,4,Active,Out
 11034,,Jalen Brooks,ARI,WR,,10,Inactive,IR
 12045,,Jack Westover,NE,TE,TE,4,Active,
 6451, 00-0035039,Stephen Carlson,CHI,TE,TE,5,Inactive,IR
@@ -848,7 +848,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 4314,00-0033246,Johnny Mundt,PHI,TE,TE,4,Active,
 7527,,Mac Jones,SF,QB,QB,2,Active,
 13350,,Joe Fagnano,BAL,QB,QB,6,Active,
-13491,,Kaden Wetjen,PIT,WR,SWR,6,Active,Out
+13491,,Kaden Wetjen,PIT,WR,SWR,11,Active,Out
 13289,,Drew Allar,PIT,QB,QB,4,Active,
 11604,,Brock Bowers,LV,TE,TE,1,Active,
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
@@ -863,12 +863,12 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 12658,,Jackson Hawes,BUF,TE,TE,3,Active,
 13602,,Jack Strand,ATL,QB,QB,4,Active,Out
 12788,,Will Sheppard,MIA,WR,,,Active,
-11506,,Jalen Cropper,NO,WR,SWR,6,Active,
+11506,,Jalen Cropper,NO,WR,SWR,5,Active,
 12797,,Ahmani Marshall,CAR,RB,,,Active,
 5374,00-0034386,Justin Watson,KC,WR,,,Active,
 9756,,Jordan Addison,MIN,WR,SWR,2,Active,
 4033,00-0033885,David Njoku,LAC,TE,TE,1,Active,
-13621,,Dillon Bell,CLE,WR,LWR,7,Active,
+13621,,Dillon Bell,CLE,WR,LWR,6,Active,
 13324,,Matt Hibner,BAL,TE,TE,3,Active,
 13298,,KC Concepcion Jr.,CLE,WR,SWR,2,Active,
 13861,,Daniel Sobkowicz,HOU,WR,,,Active,
@@ -909,7 +909,7 @@ MIN,,Minnesota Vikings,MIN,DEF,,,,
 11599,,Cade Stover,HOU,TE,TE,4,Active,
 8188,,Tyquan Thornton,KC,WR,LWR,7,Inactive,IR
 4936,,Skyler Howard,SEA,QB,,,Active,
-2334,00-0032208,Phillip Dorsett,ARI,WR,RWR,5,Active,
+2334,00-0032208,Phillip Dorsett,ARI,WR,RWR,4,Active,
 6865,,Colby Parkinson,LA,TE,TE,1,Active,
 13294,,Makai Lemon,PHI,WR,SWR,2,Active,
 7922,,Riley Patterson,WAS,K,K,1,Active,
