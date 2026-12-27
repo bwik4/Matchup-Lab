@@ -180,7 +180,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4888725,Ryan Dunn,PHX,SF/PF,,ACTIVE,
 ,5108024,Yanic Konan Niederhauser,LAC,C,,ACTIVE,
 ,4348700,Goga Bitadze,ORL,C,,OUT,
-,4431687,Patrick Williams,CHI,PF,,OUT,
+,4431687,Patrick Williams,CHI,PF,,DAY_TO_DAY,
 ,5105592,Cam Whitmore,DEN,SF/PF,,ACTIVE,
 ,4066421,Lonzo Ball,FA,PG/SG,,ACTIVE,
 ,4684806,Taylor Hendricks,MEM,PF,,ACTIVE,
