@@ -150,7 +150,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4240472,Noah Gray,TE,KC,FA,,SF,22,0,1,4.8,1.6,4.4,5.0,65.5,0.28
 ,4569371,Isaiah Williams,WR,NYJ,FA,,NE,24,0,1,0.3,9.2,4.3,0.3,60.2,0.28
 ,4889929,Quinn Ewers,QB,JAX,FA,,DAL,29,0,0,0,0,0.6,0,2.2,0.28
-,4429676,Tyler Goodson,RB,DAL,FA,,JAX,1,0,0,2.6,0,3.2,4.3,22.6,0.28
+,4429676,Tyler Goodson,RB,DAL,FA,,JAX,1,0,0,2.6,0,2.8,4.3,22.6,0.28
 ,4249417,Jalen Tolbert,WR,MIA,FA,,LAC,16,0,1,4.6,0,3.0,4.4,32.4,0.27
 ,4911851,LeQuint Allen Jr.,RB,JAX,FA,OUT,DAL,32,0,0,0,0,0.7,0.8,9.1,0.27
 ,4685307,Kevin Coleman Jr.,WR,MIA,FA,,LAC,16,0,1,7.1,2.6,4.2,6.8,62.4,0.27
