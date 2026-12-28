@@ -224,7 +224,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4685261,Germie Bernard,WR,PIT,WR,,CAR,29,0,1,7.3,8.3,0,0,0,-1
 4,4685720,Bryce Young,QB,CAR,QB,,PIT,2,0,1,15.1,13.3,0,0,0,-1
 4,4912274,Sione Vaki,RB,DET,BE,,NYG,11,0,0,2.5,0,0,0,0,-1
-4,4242557,Colby Parkinson,TE,LA,BE,,SEA,10,0,1,8.8,7.0,0,0,0,-1
+4,4242557,Colby Parkinson,TE,LA,BE,QUESTIONABLE,SEA,10,0,1,8.8,7.0,0,0,0,-1
 4,4695193,Efton Chism III,WR,NE,BE,,NYJ,6,0,1,1.0,1.3,0,0,0,-1
 4,4362081,Cameron Dicker,K,LAC,K,,MIA,27,0,1,8.3,9.0,0,0,0,-1
 4,4883647,Elic Ayomanor,WR,TEN,WR,,LV,28,0,1,12.0,7.2,0,0,0,-1
