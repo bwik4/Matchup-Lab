@@ -8,7 +8,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,4242355,Jake Ferguson,TE,DAL,BE,IR,JAX,1,0,0,0,0,0,0,0,-1
 13,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,MIN,5,0,1,9.8,21.2,0,0,0,-1
 13,-16026,Seahawks D/ST,D/ST,SEA,D/ST,NORMAL,LA,9,0,1,7.1,9.0,0,0,0,-1
-13,3953687,Brandon Aubrey,K,DAL,K,,JAX,14,0,0,8.4,7.0,0,0,0,-1
+13,3953687,Brandon Aubrey,K,DAL,K,,JAX,14,0,0,8.4,8.0,0,0,0,-1
 13,4360939,Rashod Bateman,WR,BAL,BE,OUT,CLE,8,0,1,0,0,0,0,0,-1
 13,2578570,Jacoby Brissett,QB,BAL,BE,,CLE,6,0,1,12.1,12.0,0,0,0,-1
 13,-16020,Jets D/ST,D/ST,NYJ,BE,NORMAL,NE,20,0,1,6.9,15.0,0,0,0,-1
@@ -16,7 +16,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,4702555,Jonah Coleman,RB,DEN,RB,,BUF,22,0,1,14.8,8.2,0,0,0,-1
 13,3116164,Mike Gesicki,TE,CIN,TE,,IND,20,0,1,6.5,8.1,0,0,0,-1
 8,3117251,Christian McCaffrey,RB,SF,RB,,KC,5,0,1,19.6,9.7,0,0,0,-1
-8,4361579,Javonte Williams,RB,DAL,RB,,JAX,1,0,0,16.4,3.0,0,0,0,-1
+8,4361579,Javonte Williams,RB,DAL,RB,,JAX,1,0,0,16.4,3.6,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,QUESTIONABLE,DEN,4,0,1,12.7,14.0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,GB,19,0,1,13.2,5.2,0,0,0,-1
 8,3912547,Sam Darnold,QB,SEA,BE,,LA,9,0,1,12.9,11.2,0,0,0,-1
@@ -69,11 +69,11 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,4241478,DeVonta Smith,WR,PHI,WR,,HOU,12,0,1,15.1,7.4,0,0,0,-1
 14,3040151,George Kittle,TE,SF,TE,,KC,29,0,1,13.1,4.7,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,BUF,21,0,1,6.3,1.8,0,0,0,-1
-14,4360310,Trevor Lawrence,QB,JAX,QB,,DAL,29,0,0,19.4,8.6,0,0,0,-1
+14,4360310,Trevor Lawrence,QB,JAX,QB,,DAL,29,0,0,19.4,10.5,0,0,0,-1
 14,4432773,Brian Thomas Jr.,WR,JAX,BE,,DAL,30,0,0,5.2,3.5,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,PIT,9,0,1,11.1,14.8,0,0,0,-1
 14,4241474,Brian Robinson Jr.,RB,ATL,BE,,TB,7,0,1,13.9,5.2,0,0,0,-1
-14,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,DAL,5,0,0,5.0,7.0,0,0,0,-1
+14,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,DAL,5,0,0,5.0,5.0,0,0,0,-1
 14,4428718,Tre Tucker,WR,LV,RB/WR/TE,,TEN,32,0,1,10.2,1.8,0,0,0,-1
 14,4360635,Chig Okonkwo,TE,WAS,BE,,MIN,8,0,1,6.8,4.6,0,0,0,-1
 14,2977187,Cooper Kupp,WR,SEA,BE,,LA,5,0,1,7.2,2.2,0,0,0,-1
@@ -101,7 +101,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 1,4890973,Ashton Jeanty,RB,LV,RB,,TEN,19,0,1,19.0,25.7,0,0,0,-1
 1,4372016,Jaylen Waddle,WR,DEN,WR,,BUF,21,0,1,9.8,9.9,0,0,0,-1
 1,4047650,DK Metcalf,WR,PIT,RB/WR/TE,,CAR,29,0,1,10.7,8.7,0,0,0,-1
-1,2577417,Dak Prescott,QB,DAL,QB,,JAX,8,0,0,18.0,11.4,0,0,0,-1
+1,2577417,Dak Prescott,QB,DAL,QB,,JAX,8,0,0,18.0,17.6,0,0,0,-1
 1,4385690,Dalton Kincaid,TE,BUF,BE,QUESTIONABLE,DEN,28,0,1,7.7,18.1,0,0,0,-1
 1,4701936,Matthew Golden,WR,GB,WR,,CHI,20,0,1,16.5,16.5,0,0,0,-1
 1,2991662,Mack Hollins,WR,NE,BE,,NYJ,6,0,1,9.5,0,0,0,0,-1
@@ -117,7 +117,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4429160,De'Von Achane,RB,MIA,IR,IR,LAC,29,0,1,0,0,0,0,0,-1
 9,4426502,Drake London,WR,ATL,RB/WR/TE,OUT,TB,11,0,1,0,0,0,0,0,-1
 9,4723086,Colston Loveland,TE,CHI,TE,,GB,3,0,1,9.9,5.2,0,0,0,-1
-9,4882093,Bhayshul Tuten,RB,JAX,RB,,DAL,32,0,0,18.2,9.6,0,0,0,-1
+9,4882093,Bhayshul Tuten,RB,JAX,RB,,DAL,32,0,0,18.2,10.5,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,WR,,DAL,30,0,0,16.7,1.4,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,KC,3,0,1,19.2,2.6,0,0,0,-1
 9,4683062,Xavier Worthy,WR,KC,WR,,SF,18,0,1,5.0,0.2,0,0,0,-1
@@ -248,7 +248,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4241457,Najee Harris,RB,None,BE,,,,1,1,0,0,0,0,0,-1
 12,4430802,Darnell Washington,TE,PIT,BE,,CAR,11,0,1,7.4,5.9,0,0,0,-1
 11,4362628,Ja'Marr Chase,WR,CIN,WR,,IND,15,0,1,20.2,14.0,0,0,0,-1
-11,4426354,George Pickens,WR,DAL,BE,,JAX,26,0,0,14.5,22.9,0,0,0,-1
+11,4426354,George Pickens,WR,DAL,BE,,JAX,26,0,0,14.5,26.3,0,0,0,-1
 11,4595348,Malik Nabers,WR,NYG,WR,,DET,27,0,0,15.0,0,0,0,0,-1
 11,4569173,Rhamondre Stevenson,RB,NE,RB,,NYJ,23,0,1,17.0,8.4,0,0,0,-1
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,ATL,28,0,1,0,0,0,0,0,-1
