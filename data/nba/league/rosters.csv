@@ -128,7 +128,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 12,4432573,Paolo Banchero,ORL,SF/PF,IR,OUT,
 12,1966,LeBron James,PHI,SF/PF,F,OUT,
 12,4396971,Naz Reid,CHA,PF/C,PF,OUT,
-12,3059318,Joel Embiid,PHI,C,C,OUT,
+12,3059318,Joel Embiid,PHI,C,C,ACTIVE,
 12,3062679,Josh Hart,NY,SG/SF,SF,ACTIVE,
 12,4395724,Immanuel Quickley,TOR,PG/SG,BE,ACTIVE,
 12,4395651,Coby White,CHA,PG/SG,SG,OUT,
