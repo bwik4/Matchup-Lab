@@ -2,7 +2,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11533,,Brandon Aubrey,DAL,K,K,1,Active,
 9487,,Parker Washington,JAX,WR,SWR,1,Active,
 6918,,Salvon Ahmed,CHI,RB,RB,4,Active,Out
-6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,
+6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,Questionable
 11584,,Bucky Irving,TB,RB,RB,5,Active,Out
 11649,,Kendall Milton,CIN,RB,RB,3,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
@@ -589,7 +589,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 5189,00-0034173,Eddy Pineiro,SF,K,K,1,Active,
 13337,,Emmett Johnson,KC,RB,RB,2,Active,
 13101,,Gage Larvadain,BAL,WR,LWR,5,Active,
-11631,,Brian Thomas Jr.,JAX,WR,LWR,4,Active,
+11631,,Brian Thomas Jr.,JAX,WR,LWR,4,Active,Questionable
 5892, 00-0035685,David Montgomery,HOU,RB,RB,3,Inactive,IR
 2118,00-0031387,Eric Ebron,PIT,TE,,,Inactive,
 6290, 00-0035298,Scotty Miller,CHI,WR,,,Active,
