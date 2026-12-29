@@ -63,7 +63,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4429013,Tank Bigsby,RB,PHI,BE,,SF,4,0,0,5.4,0,0,0,0,-1
 2,5123663,Isaac TeSlaa,WR,DET,BE,,CHI,24,0,0,4.8,0,0,0,0,-1
 2,4831959,Eli Raridon,TE,NE,TE,,DEN,29,0,0,6.9,0,0,0,0,-1
-2,4433970,J.J. McCarthy,QB,NYG,BE,DOUBTFUL,DAL,29,0,0,0,0,0,0,0,-1
+2,4433970,J.J. McCarthy,QB,NYG,BE,OUT,DAL,29,0,0,0,0,0,0,0,-1
 14,4429795,Jahmyr Gibbs,RB,DET,RB,QUESTIONABLE,CHI,12,0,0,24.5,0,0,0,0,-1
 14,4239996,Travis Etienne Jr.,RB,NO,RB,,ATL,29,0,0,13.1,0,0,0,0,-1
 14,4241478,DeVonta Smith,WR,PHI,WR,,SF,19,0,0,15.0,0,0,0,0,-1
