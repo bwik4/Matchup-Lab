@@ -153,7 +153,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4871023,Carnell Tate,WR,TEN,IR,QUESTIONABLE,PIT,11,0,0,15.3,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,TEN,32,0,0,2.5,0,0,0,0,-1
 5,4431611,Caleb Williams,QB,CHI,QB,,DET,31,0,0,18.3,0,0,0,0,-1
-5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,DOUBTFUL,DET,11,0,0,0,0,0,0,0,-1
+5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,OUT,DET,11,0,0,0,0,0,0,0,-1
 5,4036133,T.J. Hockenson,TE,MIN,TE,,NYJ,20,0,0,12.1,0,0,0,0,-1
 5,4366031,Tank Dell,WR,HOU,WR,QUESTIONABLE,GB,17,0,0,7.8,0,0,0,0,-1
 5,4686658,Mike Washington Jr.,RB,LV,BE,QUESTIONABLE,ARI,25,0,0,7.1,0,0,0,0,-1
