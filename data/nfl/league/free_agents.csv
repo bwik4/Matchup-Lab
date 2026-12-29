@@ -45,7 +45,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,8439,Aaron Rodgers,QB,None,FA,,,,1,1,0,0,14.9,0,148.7,7.21
 ,4426339,Spencer Rattler,QB,NO,FA,,ARI,27,0,1,17.4,24.5,11.8,7.7,82.3,7.11
 ,3124084,Joey Slye,K,TEN,FA,,LV,8,0,1,9.2,6.0,8.0,7.5,120.0,6.56
-,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,DET,13,0,0,7.4,2.1,4.9,8.6,49.3,5.95
+,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,DET,13,0,0,7.4,5.3,5.2,8.6,52.5,5.95
 ,2576336,Ameer Abdullah,RB,JAX,FA,,DAL,32,0,1,0.0,7.7,2.4,0.1,36.1,5.72
 ,4242512,Malik Willis,QB,MIA,FA,OUT,LAC,14,0,1,15.2,5.3,12.3,6.8,122.6,5.28
 ,3116385,Joe Mixon,RB,SEA,FA,,LA,4,0,1,6.4,2.7,2.7,0,2.7,4.85
@@ -114,7 +114,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4695404,Isaiah Davis,RB,NYJ,FA,,NE,20,0,1,0.0,0,1.1,0.0,16.2,0.71
 ,2576980,Marcus Mariota,QB,WAS,FA,,MIN,1,0,1,0,0,9.1,0,54.6,0.7
 ,16733,Odell Beckham Jr.,WR,MIN,FA,,WAS,25,0,1,0,0,0,0,0,0.7
-,4566158,Ben Sauls,K,NYG,FA,,DET,1,0,0,8.5,0,2.0,9.0,2.0,0.66
+,4566158,Ben Sauls,K,NYG,FA,,DET,1,0,0,8.5,-1.0,0.5,9.0,1.0,0.66
 ,4912218,Cyrus Allen,WR,KC,FA,,SF,18,0,1,4.9,3.0,3.5,4.8,52.7,0.64
 ,3054212,Jonnu Smith,TE,GB,FA,,CHI,5,0,1,5.5,8.5,1.9,7.0,27.2,0.63
 ,4433971,Kyle McCord,QB,MIA,FA,,LAC,14,0,1,0,0,10.9,0,54.4,0.61
