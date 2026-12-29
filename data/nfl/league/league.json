@@ -2,7 +2,7 @@
  "name": "Banjo Fantasy ",
  "league_id": 456190046,
  "season": 2026,
- "week": 16,
+ "week": 17,
  "teams": 16,
  "scoring_type": "H2H_POINTS",
  "slots": {
@@ -19,5 +19,5 @@
  "rec": 1.0,
  "my_team_id": 2,
  "reg_weeks": 13,
- "built_at": "2026-12-29T07:30:46+00:00"
+ "built_at": "2026-12-29T08:00:37+00:00"
 }
