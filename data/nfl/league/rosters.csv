@@ -120,7 +120,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4882093,Bhayshul Tuten,RB,JAX,RB,,WAS,9,0,0,12.8,0,0,0,0,-1
 9,4432620,Parker Washington,WR,JAX,WR,,WAS,21,0,0,15.1,0,0,0,0,-1
 9,4361741,Brock Purdy,QB,SF,QB,,PHI,27,0,0,21.9,0,0,0,0,-1
-9,4683062,Xavier Worthy,WR,KC,WR,,LAC,18,0,0,4.8,0,0,0,0,-1
+9,4683062,Xavier Worthy,WR,KC,WR,QUESTIONABLE,LAC,18,0,0,4.8,0,0,0,0,-1
 9,3054850,Alvin Kamara,RB,NO,BE,,ATL,29,0,0,2.9,0,0,0,0,-1
 9,4373626,Tyler Allgeier,RB,ARI,RB,,LV,24,0,0,8.0,0,0,0,0,-1
 9,-16008,Lions D/ST,D/ST,DET,D/ST,NORMAL,CHI,8,0,0,4.4,0,0,0,0,-1
