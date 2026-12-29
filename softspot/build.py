@@ -50,6 +50,13 @@ CFB_STATS = {
 BB = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["fg3m", "3PM"], ["pra", "PRA"]]
 BB_STATS = {"G": BB, "F": BB, "C": BB}
 
+# College has no injury feed, so players done for the year are listed by hand: (sport, season, player id).
+# They come off the slate, edges, trends, team page and search. An entry only counts for its own season.
+SEASON_OUT = {
+    ("cfb", "2026", "4870921"),  # Dante Moore, ORE QB (concussion)
+    ("cfb", "2026", "4685574"),  # Conner Weigman, HOU QB (shoulder)
+}
+
 
 def rd(path):
     if not os.path.exists(path):
@@ -594,6 +601,8 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
     pls, gone = defaultdict(list), defaultdict(list)
     when = lambda r: (r["season"], str(r[order]).zfill(12))
     for pid in list(by) + [p for p in roster if p not in by]:
+        if (sport, cur, pid) in SEASON_OUT:
+            continue
         rs = sorted(by.get(pid, []), key=when)
         now = [r for r in rs if r["season"] == cur]
         if not now and sport in ("cbb", "cfb"):
@@ -986,7 +995,7 @@ def cfb():
     season = max((r["season"] for r in logs), default=None)
     logs = [r for r in logs if r["season"] == season and not r["player"].strip().endswith("Team")]
     raw = players_from_logs(logs, lambda r: r["date"], lambda r: {k: num(r.get(k)) for k in keys}, min_games=3)
-    P = attach(raw, G, CFB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")),
+    P = attach([p for p in raw if ("cfb", season, p["id"]) not in SEASON_OUT], G, CFB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")),
                per_team=lambda o: sum((v[0] or 0) for v in o["s"].values()))
     cut = edge_cuts(raw, CFB_STATS)
     edges_for(P, n, D, lg, cut)
