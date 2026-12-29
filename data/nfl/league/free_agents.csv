@@ -128,7 +128,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4430034,Xavier Legette,WR,CAR,FA,IR,PIT,9,0,1,0,0,1.7,0,8.4,0.46
 ,4685555,Nicholas Singleton,RB,TEN,FA,,LV,25,0,1,3.3,0,0.4,1.0,3.4,0.46
 ,16002,Kyle Juszczyk,RB,SF,FA,,KC,5,0,1,2.8,0.9,3.6,2.9,49.9,0.44
-,4427278,Xavier Gipson,WR,NYG,FA,,DET,27,0,0,3.0,0,4.8,1.8,23.8,0.43
+,4427278,Xavier Gipson,WR,NYG,FA,,DET,27,0,0,3.0,0,4.0,1.8,23.8,0.43
 ,2573079,Carson Wentz,QB,MIN,FA,,WAS,24,0,1,0,0,4.8,0,23.9,0.42
 ,4366963,Dylan Laube,RB,LV,FA,,TEN,19,0,1,0.2,1.9,1.3,0.1,20.1,0.41
 ,4035886,Khalil Herbert,RB,ATL,FA,,TB,7,0,1,7.0,3.2,2.8,0.0,24.9,0.41
