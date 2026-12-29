@@ -55,7 +55,21 @@ BB_STATS = {"G": BB, "F": BB, "C": BB}
 SEASON_OUT = {
     ("cfb", "2026", "4870921"),  # Dante Moore, ORE QB (concussion)
     ("cfb", "2026", "4685574"),  # Conner Weigman, HOU QB (shoulder)
+    ("cfb", "2026", "5219834"),  # Drew Mestemaker, OKST QB (opted out, draft)
+    ("cfb", "2026", "5224505"),  # Tre Page III, OKST RB (transfer portal)
+    ("cfb", "2026", "5093141"),  # Jarvis Green, CLEM RB (shoulder)
+    ("cfb", "2026", "5225740"),  # Tristan Smith, CLEM WR (neck)
+    ("cfb", "2026", "5159078"),  # Tait Reynolds, CLEM QB (knee)
+    ("cfb", "2026", "5079438"),  # David Eziomume, CLEM RB (leg)
 }
+# Hand-entered college tags: team, player, position, status, detail, last day it shows (ET).
+CFB_TAGS = [
+    ("ORE", "Dierre Hill Jr.", "RB", "questionable", "Foot", "2026-12-30"),
+    ("CLEM", "Juju Preston", "WR", "questionable", "Groin", "2026-12-30"),
+    ("CLEM", "T.J. Moore", "WR", "questionable", "Concussion", "2026-12-30"),
+    ("CLEM", "Tyler Brown", "WR", "questionable", "Ankle", "2026-12-30"),
+    ("OKST", "Carson Kolb", "TE", "questionable", "Ankle", "2026-12-30"),
+]
 
 
 def rd(path):
@@ -104,9 +118,16 @@ def defense(rows, window=None):
     return d, {k: sum(v) / len(v) for k, v in tot.items() if v}
 
 
-def injuries(path):
+def cfb_inj_rows(path):
+    """The college injury file plus the hand-entered tags that haven't expired."""
+    today = dt.datetime.now(ET).date().isoformat()
+    return rd(path) + [{"team": t, "player": n, "position": p, "status": s, "label": s.title(), "detail": d}
+                       for t, n, p, s, d, until in CFB_TAGS if until >= today]
+
+
+def injuries(path, rows=None):
     out = {}
-    for r in rd(path):
+    for r in rd(path) if rows is None else rows:
         st = (r.get("status") or "").lower()
         if st:
             out[(r.get("team"), (r.get("player") or "").strip().lower())] = st
@@ -995,7 +1016,7 @@ def cfb():
     season = max((r["season"] for r in logs), default=None)
     logs = [r for r in logs if r["season"] == season and not r["player"].strip().endswith("Team")]
     raw = players_from_logs(logs, lambda r: r["date"], lambda r: {k: num(r.get(k)) for k in keys}, min_games=3)
-    P = attach([p for p in raw if ("cfb", season, p["id"]) not in SEASON_OUT], G, CFB_STATS, D, lg, n, injuries(os.path.join(base, "injuries.csv")),
+    P = attach([p for p in raw if ("cfb", season, p["id"]) not in SEASON_OUT], G, CFB_STATS, D, lg, n, injuries(None, cfb_inj_rows(os.path.join(base, "injuries.csv"))),
                per_team=lambda o: sum((v[0] or 0) for v in o["s"].values()))
     cut = edge_cuts(raw, CFB_STATS)
     edges_for(P, n, D, lg, cut)
@@ -1027,7 +1048,7 @@ def cfb():
                   "lines": lines_hist(games, keep, "week")})
     every, ok = rd(os.path.join(base, "logs.csv")), lambda r: not r["player"].strip().endswith("Team")
     slate_trends("cfb", every, season, P, D, "week", keep, ok=ok)
-    team_files("cfb", every, season, D, lg, n, CFB_STATS, "week", tc, FB_DV, fs, None, games, tinfo, rd(os.path.join(base, "injuries.csv")),
+    team_files("cfb", every, season, D, lg, n, CFB_STATS, "week", tc, FB_DV, fs, None, games, tinfo, cfb_inj_rows(os.path.join(base, "injuries.csv")),
                lambda r: 0.4 * (num(r.get("passing_yards")) or 0) + (num(r.get("rushing_yards")) or 0) + (num(r.get("receiving_yards")) or 0), cut, ok=ok)
 
 
