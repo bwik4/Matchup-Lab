@@ -143,7 +143,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 7066,,K.J. Osborn,TEN,WR,RWR,5,Active,
 1979,00-0031407,Blake Bortles,NO,QB,,,Active,
 260, 00-0026300,Josh Johnson,ARI,QB,QB,2,Active,
-13557,,Athan Kaliakmanis,WAS,QB,QB,4,Active,Out
+13557,,Athan Kaliakmanis,WAS,QB,QB,3,Active,Out
 8259,,Cameron Dicker,LAC,K,K,1,Active,
 10220,,Will Mallory,IND,TE,TE,7,Inactive,IR
 13249,,Thomas Gordon,DET,TE,,,Active,
@@ -170,7 +170,7 @@ SEA,,Seattle Seahawks,SEA,DEF,,,,
 8177,,Grant Calcaterra,PHI,TE,TE,5,Active,Out
 8125,,Calvin Austin III,NYG,WR,,8,Inactive,IR
 7746,,Austin Trammell,JAX,WR,,,Active,
-7587,,Dyami Brown,WAS,WR,KR,9,Inactive,IR
+7587,,Dyami Brown,WAS,WR,KR,7,Inactive,IR
 13422,,Jaren Kanak,TEN,TE,TE,6,Inactive,IR
 LV,,Las Vegas Raiders,LV,DEF,,,,
 7839,,Evan McPherson,CIN,K,K,1,Active,
@@ -249,7 +249,7 @@ DAL,,Dallas Cowboys,DAL,DEF,,,,
 8408,,Jordan Mason,MIN,RB,RB,2,Active,
 12884,,Quincy Skinner Jr.,GB,WR,,,Active,
 13603,,Gregory Desrosiers,LAC,RB,RB,4,Active,Out
-11650,,Luke McCaffrey,WAS,WR,PR,11,Inactive,IR
+11650,,Luke McCaffrey,WAS,WR,PR,8,Inactive,IR
 4195,00-0033787,Jake Elliott,PHI,K,K,1,Active,
 13296,,Caleb Douglas,MIA,WR,RWR,1,Active,
 7021,,Rico Dowdle,PIT,RB,RB,2,Active,
@@ -358,7 +358,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 10217,,Clayton Tune,BUF,QB,,,Active,
 12888,,Dalen Cambre,NYG,WR,,,Active,
 13353,,Chris Brazzell II,CAR,WR,,9,Inactive,IR
-12641,,Jaylin Lane,WAS,WR,,12,Inactive,IR
+12641,,Jaylin Lane,WAS,WR,,9,Inactive,IR
 10213,,Tre Tucker,LV,WR,RWR,1,Active,
 13696,,Ja'Mori Maclin,BUF,WR,,,Active,
 8130,,Trey McBride,ARI,TE,TE,1,Active,
@@ -380,7 +380,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 3048,00-0031484,Chris Manhertz,NYG,TE,TE,3,Active,
 12787,,Josh Williams,TB,RB,RB,2,Active,
 8227,,Teagan Quitoriano,ARI,TE,TE,5,Inactive,IR
-11565,,J.J. McCarthy,NYG,QB,QB,1,Active,Questionable
+11565,,J.J. McCarthy,NYG,QB,QB,1,Active,Out
 8220,,Sincere McCormick,SEA,RB,,,Active,
 8676,,Rashid Shaheed,SEA,WR,RWR,3,Active,
 13285,,Malachi Fields,NYG,WR,RWR,2,Active,
@@ -852,7 +852,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 13289,,Drew Allar,PIT,QB,QB,1,Active,
 11604,,Brock Bowers,LV,TE,TE,1,Active,
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
-6588, 00-0035544,Tom Kennedy,DET,WR,,6,Inactive,IR
+6588, 00-0035544,Tom Kennedy,DET,WR,,5,Inactive,IR
 13338,,Kevin Coleman Jr.,MIA,WR,SWR,3,Active,
 13322,,Sam Roush,CHI,TE,TE,2,Active,
 12185,,Spencer Shrader,IND,K,K,1,Active,
@@ -916,4 +916,4 @@ MIN,,Minnesota Vikings,MIN,DEF,,,,
 12505,,Jalen Royals,KC,WR,KR,8,Inactive,IR
 12501,,Matthew Golden,GB,WR,RWR,2,Active,
 3309,00-0032782,Wendell Smallwood,WAS,RB,,,Active,
-13412,,Kendrick Law,DET,WR,,9,Inactive,IR
+13412,,Kendrick Law,DET,WR,,6,Inactive,IR
