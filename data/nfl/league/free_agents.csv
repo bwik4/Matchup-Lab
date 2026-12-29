@@ -104,7 +104,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4595342,Oronde Gadsden,TE,LAC,FA,,KC,27,0,0,2.4,0,4.1,2.5,60.9,0.96
 ,4429955,Will Howard,QB,PIT,FA,,TEN,32,0,0,0,0,-3.4,0,-3.4,0.95
 ,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,DAL,30,0,0,6.3,0,3.8,11.9,49.1,0.92
-,3123052,Michael Badgley,K,PIT,FA,,TEN,29,0,0,0,0,7.0,0,7.0,0.92
+,3123052,Michael Badgley,K,None,FA,,,,1,1,0,0,7.0,0,7.0,0.92
 ,3895856,Christian Kirk,WR,SF,FA,IR,PHI,31,0,0,0,0,0,0,0,0.9
 ,4430841,Carson Beck,QB,ARI,FA,,LV,28,0,0,15.0,0,4.3,6.1,13.0,0.87
 ,4685201,Tanner McKee,QB,PHI,FA,,SF,12,0,0,10.1,0,6.3,5.5,38.0,0.81
