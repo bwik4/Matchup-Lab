@@ -79,7 +79,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,5174983,Aday Mara,OKC,C,UT,ACTIVE,
 7,3147657,Mikal Bridges,NY,SG/SF,G,ACTIVE,
 7,5093267,Collin Murray-Boyles,TOR,PF,BE,ACTIVE,
-7,4433192,Tari Eason,HOU,SF/PF,F,OUT,
+7,4433192,Tari Eason,HOU,SF/PF,F,DAY_TO_DAY,
 8,4278073,Shai Gilgeous-Alexander,OKC,PG,PG,ACTIVE,
 8,4432816,LaMelo Ball,MIN,PG,UT,ACTIVE,
 8,4871144,Alperen Sengun,HOU,C,UT,ACTIVE,
