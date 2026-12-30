@@ -16,7 +16,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 13295,,Behren Morton,NE,QB,QB,4,Active,
 12493,,Oronde Gadsden,LAC,TE,TE,2,Active,
 12699,,LaJohntay Wester,NYG,WR,,10,Active,Out
-7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,
+7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,Questionable
 11304,,E.J. Jenkins,ATL,TE,,,Active,
 19,00-0026158,Joe Flacco,CIN,QB,QB,2,Active,
 4054,00-0033217,Mo Alie-Cox,IND,TE,TE,5,Inactive,IR
@@ -208,7 +208,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 2133,00-0031381,Davante Adams,LA,WR,LWR,6,Inactive,IR
 5872, 00-0035719,Deebo Samuel Sr.,SF,WR,SWR,2,Active,Questionable
 9480,,Brenton Strange,JAX,TE,TE,1,Active,
-12545,,Tyler Shough,NO,QB,QB,3,Active,Out
+12545,,Tyler Shough,NO,QB,QB,3,Active,IR
 827,00-0028118,Tyrod Taylor,GB,QB,QB,2,Active,
 6650, 00-0035358,Chase McLaughlin,TB,K,K,1,Active,
 4892,00-0034855,Baker Mayfield,TB,QB,QB,1,Active,
@@ -434,7 +434,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 6869,,Adam Trautman,DEN,TE,TE,2,Active,
 13830,,Kyle Dixon,NE,WR,,,Active,
 13923,,Joshua Pitsenberger,HOU,RB,,,Active,
-9509,,Bijan Robinson,ATL,RB,RB,1,Active,Questionable
+9509,,Bijan Robinson,ATL,RB,RB,1,Active,
 7525,,DeVonta Smith,PHI,WR,LWR,1,Active,
 11292,,Tommy DeVito,NE,QB,QB,1,Active,
 12476,,Devin Neal,WAS,RB,,,Active,
@@ -454,7 +454,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 8250,,Tay Martin,DET,WR,LWR,4,Active,
 13662,,Will Pauling,SF,WR,,,Active,
 12715,,Thomas Fidone II,NYG,TE,TE,3,Active,
-10857,,Stetson Bennett IV,LA,QB,QB,2,Active,
+10857,,Stetson Bennett IV,LA,QB,QB,2,Active,Sus
 9229,,Anthony Richardson Sr.,IND,QB,QB,1,Active,
 6770,,Joe Burrow,CIN,QB,QB,1,Active,
 11624,,Xavier Worthy,KC,WR,RWR,3,Active,Questionable
