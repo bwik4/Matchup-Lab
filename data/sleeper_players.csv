@@ -138,7 +138,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 8500,,John FitzPatrick,KC,TE,,,Active,
 4037,00-0033921,Chris Godwin Jr.,TB,WR,SWR,3,Active,
 13516,,Max Bredeson,MIN,RB,RB,4,Active,
-5906, 00-0035689,Dawson Knox,BUF,TE,TE,2,Active,
+5906, 00-0035689,Dawson Knox,BUF,TE,TE,2,Active,Questionable
 7812,,Simi Fehoko,ARI,WR,SWR,3,Active,
 12908,,Chandler Brayboy,NE,WR,,,Active,
 7066,,K.J. Osborn,TEN,WR,RWR,5,Active,
@@ -208,7 +208,7 @@ NYJ,,New York Jets,NYJ,DEF,,,,
 2133,00-0031381,Davante Adams,LA,WR,LWR,6,Inactive,IR
 5872, 00-0035719,Deebo Samuel Sr.,SF,WR,SWR,2,Active,Questionable
 9480,,Brenton Strange,JAX,TE,TE,1,Active,
-12545,,Tyler Shough,NO,QB,QB,3,Active,IR
+12545,,Tyler Shough,NO,QB,QB,3,Inactive,IR
 827,00-0028118,Tyrod Taylor,GB,QB,QB,2,Active,
 6650, 00-0035358,Chase McLaughlin,TB,K,K,1,Active,
 4892,00-0034855,Baker Mayfield,TB,QB,QB,1,Active,
@@ -404,8 +404,8 @@ CAR,,Carolina Panthers,CAR,DEF,,,,
 13414,,Kaelon Black,SF,RB,RB,2,Active,
 11082,,Ben Sims,SEA,TE,,,Active,
 8755,,Kaden Davis,CHI,WR,,,Active,
-12495,,Ollie Gordon II,MIA,RB,RB,1,Active,
-4602,00-0033757,Robert Tonyan,PIT,TE,TE,3,Active,
+12495,,Ollie Gordon II,MIA,RB,RB,1,Active,Questionable
+4602,00-0033757,Robert Tonyan,PIT,TE,TE,3,Active,Questionable
 4189,00-0033576,Eric Saubert,SEA,TE,TE,2,Active,
 12863,,Andrew Armstrong,KC,WR,RWR,5,Active,
 5133,00-0034439,Tyler Conklin,DET,TE,TE,3,Active,
@@ -442,7 +442,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 8002,,Shane Buechele,IND,QB,QB,2,Active,
 8207,,Tyler Goodson,DAL,RB,RB,2,Active,
 12490,,Bhayshul Tuten,JAX,RB,RB,1,Active,
-1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,
+1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,Questionable
 12457,,Jaydon Blue,NO,RB,,,Active,
 7039,,Cody White,MIN,WR,SWR,4,Active,
 8112,,Drake London,ATL,WR,LWR,1,Active,Questionable
