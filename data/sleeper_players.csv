@@ -30,7 +30,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 2359,00-0032104,Ameer Abdullah,JAX,RB,RB,4,Active,
 5854, 00-0035704,Drew Lock,SEA,QB,QB,3,Inactive,IR
 7593,,Trey Sermon,ATL,RB,RB,5,Inactive,IR
-11579,,Audric Estime,NO,RB,RB,2,Active,
+11579,,Audric Estime,NO,RB,RB,2,Active,Questionable
 HOU,,Houston Texans,HOU,DEF,,,,
 3294,00-0033077,Dak Prescott,DAL,QB,QB,1,Active,
 13301,,Antonio Williams,WAS,WR,LWR,2,Active,
@@ -148,7 +148,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 8259,,Cameron Dicker,LAC,K,K,1,Active,
 10220,,Will Mallory,IND,TE,TE,7,Inactive,IR
 13249,,Thomas Gordon,DET,TE,,,Active,
-8205,,Isiah Pacheco,DET,RB,RB,3,Active,Questionable
+8205,,Isiah Pacheco,DET,RB,RB,3,Active,
 1166,00-0029604,Kirk Cousins,MIN,QB,QB,1,Active,
 8110,,Jake Ferguson,DAL,TE,TE,3,Inactive,IR
 7842,,Luke Farrell,SF,TE,TE,2,Active,
@@ -360,7 +360,7 @@ CLE,,Cleveland Browns,CLE,DEF,,,,
 12641,,Jaylin Lane,WAS,WR,,11,Inactive,IR
 10213,,Tre Tucker,LV,WR,RWR,1,Active,
 13696,,Ja'Mori Maclin,BUF,WR,,,Active,
-8130,,Trey McBride,ARI,TE,TE,1,Active,
+8130,,Trey McBride,ARI,TE,TE,1,Active,Questionable
 13286,,Jadarian Price,SEA,RB,RB,10,Inactive,IR
 7536,,Quintin Morris,JAX,TE,TE,4,Active,
 13339,,Davon Booth,IND,RB,,,Active,
@@ -583,7 +583,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 1642,00-0030443,Levine Toilolo,NYG,TE,,,Inactive,
 13597,,Matthew Caldwell,LA,QB,QB,4,Inactive,IR
 8849,,Tanner Conner,NE,TE,TE,5,Active,Out
-13533,,Barion Brown,NO,WR,SWR,5,Active,Doubtful
+13533,,Barion Brown,NO,WR,SWR,5,Active,Questionable
 5189,00-0034173,Eddy Pineiro,SF,K,K,1,Active,
 13337,,Emmett Johnson,KC,RB,RB,2,Active,
 13101,,Gage Larvadain,BAL,WR,,,Active,
@@ -656,7 +656,7 @@ PHI,,Philadelphia Eagles,PHI,DEF,,,,
 10212,,Josh Whyle,GB,TE,TE,6,Inactive,IR
 11381,,Travis Vokolek,ARI,TE,,,Active,
 8161,,Malik Willis,MIA,QB,QB,2,Inactive,IR
-11729,,Sione Vaki,DET,RB,RB,2,Active,
+11729,,Sione Vaki,DET,RB,RB,2,Active,Questionable
 8228,,Jaylen Warren,PIT,RB,RB,1,Active,
 11562,,Spencer Rattler,NO,QB,QB,1,Active,
 8230,,Ty Chandler,NO,RB,RB,4,Inactive,IR
