@@ -58,7 +58,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4360238,Dameon Pierce,RB,PHI,FA,,SF,4,0,0,0,0,10.0,0,30.0,4.32
 ,4686468,Seth McGowan,RB,IND,FA,,CLE,13,0,0,4.5,0,4.9,4.3,63.8,4.23
 ,3925357,Calvin Ridley,WR,TEN,FA,,PIT,11,0,0,3.7,0,3.8,3.5,53.1,4.21
-,4240391,Tommy DeVito,QB,NE,FA,,DEN,20,0,0,14.6,0,7.4,7.3,67.0,3.83
+,4240391,Tommy DeVito,QB,NE,FA,QUESTIONABLE,DEN,20,0,0,14.6,0,7.4,7.3,67.0,3.83
 ,3116385,Joe Mixon,RB,SEA,FA,,CAR,28,0,0,0,0,2.7,0,2.7,3.65
 ,3116406,Tyreek Hill,WR,None,FA,SUSPENSION,,,1,1,0,0,0,0,0,3.37
 ,4599739,Kendre Miller,RB,DAL,FA,,NYG,16,0,0,0,0,5.8,0,40.4,3.29
