@@ -140,7 +140,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 6,3046779,Jared Goff,QB,DET,QB,,CHI,22,0,0,15.8,0,0,0,0,-1
 6,4429205,Jordan Addison,WR,MIN,RB/WR/TE,,NYJ,6,0,0,11.1,0,0,0,0,-1
 6,4430834,Jalen McMillan,WR,TB,IR,,LA,5,0,0,2.5,0,0,0,0,-1
-6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,,WAS,9,0,0,1.4,0,0,0,0,-1
+6,4362619,Chris Rodriguez Jr.,RB,JAX,BE,QUESTIONABLE,WAS,9,0,0,1.4,0,0,0,0,-1
 6,4432577,C.J. Stroud,QB,HOU,BE,,GB,6,0,0,16.4,0,0,0,0,-1
 6,4686612,Tre' Harris,WR,LAC,BE,QUESTIONABLE,KC,1,0,0,4.8,0,0,0,0,-1
 6,4427095,DeMario Douglas,WR,NE,BE,,DEN,4,0,0,7.3,0,0,0,0,-1
