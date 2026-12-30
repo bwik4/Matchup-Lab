@@ -50,7 +50,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4351852,Mitchell Robinson,BOS,C,,ACTIVE,
 ,4066372,Kevin Huerter,DET,SG/SF,,ACTIVE,
 ,3134907,Kyle Kuzma,MIL,SF/PF,,DAY_TO_DAY,
-,3936099,Derrick Jones Jr.,DEN,SF/PF,,DAY_TO_DAY,
+,3936099,Derrick Jones Jr.,DEN,SF/PF,,OUT,
 ,4066262,Malik Monk,SAC,PG/SG,,ACTIVE,
 ,3032979,Dennis Schroder,CHA,PG,,ACTIVE,
 ,3064482,Bobby Portis,MIA,PF/C,,ACTIVE,
