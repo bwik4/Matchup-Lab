@@ -23,14 +23,15 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,3117256,Dalton Schultz,TE,HOU,BE,,GB,1,0,0,7.1,0,0,0,0,-1
 8,-16027,Buccaneers D/ST,D/ST,TB,BE,NORMAL,LA,10,0,0,4.9,0,0,0,0,-1
 8,-16025,49ers D/ST,D/ST,SF,D/ST,NORMAL,PHI,26,0,0,7.8,0,0,0,0,-1
-8,4429086,Michael Mayer,TE,LV,BE,IR,ARI,30,0,0,0,0,0,0,0,-1
+8,4429086,Michael Mayer,TE,LV,IR,IR,ARI,30,0,0,0,0,0,0,0,-1
 8,4567156,Treylon Burks,WR,WAS,BE,QUESTIONABLE,JAX,27,0,0,5.4,0,0,0,0,-1
-8,4869645,Caleb Douglas,WR,MIA,BE,,BUF,23,0,0,12.2,0,0,0,0,-1
+8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,BUF,23,0,0,12.2,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,IND,19,0,0,16.4,0,0,0,0,-1
-8,4887558,Emanuel Wilson,RB,SEA,RB/WR/TE,,CAR,28,0,0,9.1,0,0,0,0,-1
+8,4887558,Emanuel Wilson,RB,SEA,BE,,CAR,28,0,0,9.1,0,0,0,0,-1
 8,4429084,Anthony Richardson Sr.,QB,IND,BE,,CLE,7,0,0,15.2,0,0,0,0,-1
 8,4258620,Andre Szmyt,K,CLE,K,,IND,23,0,0,9.3,0,0,0,0,-1
-8,4372780,Tommy Tremble,TE,CAR,TE,,SEA,10,0,0,6.2,0,0,0,0,-1
+8,3054212,Jonnu Smith,TE,GB,TE,,HOU,6,0,0,6.7,0,0,0,0,-1
+8,4569682,Audric Estime,RB,NO,BE,,ATL,29,0,0,10.5,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,CLE,13,0,0,14.7,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,LAC,18,0,0,10.6,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,CIN,14,0,0,15.0,0,0,0,0,-1
