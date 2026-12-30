@@ -435,8 +435,8 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 13830,,Kyle Dixon,NE,WR,,,Active,
 13923,,Joshua Pitsenberger,HOU,RB,,,Active,
 9509,,Bijan Robinson,ATL,RB,RB,1,Active,
-7525,,DeVonta Smith,PHI,WR,LWR,1,Active,
-11292,,Tommy DeVito,NE,QB,QB,1,Active,
+7525,,DeVonta Smith,PHI,WR,LWR,1,Active,Questionable
+11292,,Tommy DeVito,NE,QB,QB,1,Active,Questionable
 12476,,Devin Neal,WAS,RB,,,Active,
 12511,,Will Howard,PIT,QB,QB,4,Active,
 8002,,Shane Buechele,IND,QB,QB,2,Active,
@@ -624,7 +624,7 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 12481,,Cam Skattebo,NYG,RB,RB,1,Active,
 10218,,Xavier Hutchinson,HOU,WR,SWR,3,Active,
 6154, 00-0035359,David Sills V,TB,WR,,,Active,
-6931,,DeeJay Dallas,MIN,RB,RB,3,Active,
+6931,,DeeJay Dallas,MIN,RB,RB,3,Active,Questionable
 11623,,Jordan Whittington,LA,WR,KR,10,Inactive,IR
 4995,00-0034365,Ian Thomas,LV,TE,TE,2,Active,Questionable
 9225,,Tank Bigsby,PHI,RB,RB,1,Active,
