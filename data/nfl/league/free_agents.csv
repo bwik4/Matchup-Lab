@@ -65,7 +65,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4808766,Mason Taylor,TE,NYJ,FA,,MIN,7,0,0,5.7,0,7.1,6.1,91.8,3.26
 ,16339,Brandon McManus,K,LA,FA,,TB,26,0,0,7.9,0,8.7,7.8,78.0,2.94
 ,4429022,Kayshon Boutte,WR,HOU,FA,,GB,17,0,0,0,0,6.8,0,74.9,2.91
-,4685504,Sam Roush,TE,CHI,FA,,DET,32,0,0,2.0,0,2.3,1.9,34.1,2.78
+,4685504,Sam Roush,TE,CHI,FA,QUESTIONABLE,DET,32,0,0,2.0,0,2.3,1.9,34.1,2.78
 ,4431492,Roman Wilson,WR,PIT,FA,,TEN,32,0,0,2.5,0,6.2,2.3,67.7,2.74
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,GB,17,0,0,0,0,9.5,0,66.7,2.65
 ,3924327,Drew Lock,QB,SEA,FA,IR,CAR,15,0,0,0,0,10.4,0,62.4,2.54
