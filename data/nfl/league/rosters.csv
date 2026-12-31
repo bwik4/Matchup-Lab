@@ -71,7 +71,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 14,3040151,George Kittle,TE,SF,TE,,PHI,4,0,0,12.3,0,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,NE,28,0,0,4.6,0,0,0,0,-1
 14,4360310,Trevor Lawrence,QB,JAX,QB,,WAS,24,0,0,16.0,0,0,0,0,-1
-14,4432773,Brian Thomas Jr.,WR,JAX,BE,QUESTIONABLE,WAS,21,0,0,4.5,0,0,0,0,-1
+14,4432773,Brian Thomas Jr.,WR,JAX,BE,OUT,WAS,21,0,0,4.5,0,0,0,0,-1
 14,4695883,Jalen Coker,WR,CAR,WR,,SEA,2,0,0,11.3,0,0,0,0,-1
 14,4241474,Brian Robinson Jr.,RB,ATL,BE,,NO,31,0,0,5.2,0,0,0,0,-1
 14,-16030,Jaguars D/ST,D/ST,JAX,D/ST,NORMAL,WAS,15,0,0,7.3,0,0,0,0,-1
@@ -130,7 +130,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 9,4686422,Xavier Hutchinson,WR,HOU,BE,,GB,17,0,0,8.9,0,0,0,0,-1
 9,4568263,Ryan Fitzgerald,K,CAR,BE,,SEA,3,0,0,7.0,0,0,0,0,-1
 9,3122840,Deshaun Watson,QB,CLE,BE,IR,IND,19,0,0,0,0,0,0,0,-1
-9,4879194,Josh Cameron,WR,JAX,BE,QUESTIONABLE,WAS,21,0,0,4.1,0,0,0,0,-1
+9,4879194,Josh Cameron,WR,JAX,BE,,WAS,21,0,0,4.1,0,0,0,0,-1
 9,3149687,Chris Brooks,RB,GB,BE,,HOU,15,0,0,4.9,0,0,0,0,-1
 6,3929630,Saquon Barkley,RB,PHI,BE,IR,SF,4,0,0,0,0,0,0,0,-1
 6,4258173,Nico Collins,WR,HOU,WR,,GB,17,0,0,12.4,0,0,0,0,-1

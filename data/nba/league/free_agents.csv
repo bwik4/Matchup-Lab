@@ -6,7 +6,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,4711272,Reed Sheppard,HOU,PG/SG,,ACTIVE,
 ,4432848,Jaime Jaquez Jr.,MIL,SG/SF,,OUT,
 ,3978,DeMar DeRozan,FA,SF/PF,,ACTIVE,
-,3134908,Jakob Poeltl,TOR,C,,ACTIVE,
+,3134908,Jakob Poeltl,TOR,C,,DAY_TO_DAY,
 ,4592479,Julian Champagnie,SA,SF/PF,,ACTIVE,
 ,4397136,Saddiq Bey,NO,SF/PF,,DAY_TO_DAY,
 ,4278067,Nic Claxton,CHI,C,,ACTIVE,
