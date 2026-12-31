@@ -229,6 +229,7 @@ table.lg td.sel, table.lg th.sel { background: rgba(143,193,255,.07); }
 .v-strong, .v-edge { color: var(--good); } .v-mixed { color: var(--mid); } .v-tough { color: var(--bad); }
 .pill { font-size: .76rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; white-space: nowrap; background: var(--card2); } .pill.v-strong, .pill.v-edge { background: var(--good-bg); } .pill.v-tough { background: var(--bad-bg); }
 .el { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line2); color: inherit; text-decoration: none; } .el:first-child { border-top: 0; } .el small { color: var(--mut); font-size: .8rem; display: block; }
+.el.wtm { grid-template-columns: 44px minmax(0, 1fr) auto; }  .el.wtm b + .sm, .el.wtm .inj + .sm { white-space: nowrap; }
 .rq { width: 100%; font: inherit; font-size: 1rem; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; -webkit-appearance: none; } .rq::placeholder { color: var(--mut); } .rq:focus { outline: 0; border-color: var(--acc); }
 @media (min-width: 1000px) { .vrs { display: grid; grid-template-columns: 1fr 1fr; } }
 /* advanced stats */
@@ -660,7 +661,7 @@ const readHref = (d, id) => `#/${d.rs}/edges/${encodeURIComponent(id)}`;
 const readBox = (q) => `<input class="rq" id="rq" type="search" placeholder="Look up any player's Matchup Read" aria-label="Look up any player's Matchup Read" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(q || '')}"><div id="rqres"></div>`;
 function readRow(d, r, k) {
   const R = d.reads[r.id], x = R && pickRead(R, k);
-  return `<a class="el" href="${readHref(d, r.id)}"><span><b>${esc(r.n)}</b>${r.inj ? ` <span class="inj">${esc(String(r.inj).slice(0, 1).toUpperCase())}</span>` : ''} <span class="mut sm">${esc(r.p)} · ${esc(r.tm)}${R ? ` ${R.h ? 'vs' : '@'} ${esc(R.op)}` : ''}</span><small>${x ? `${esc(d.labels[x[0]] || x[0])} · ${esc(readText(d, r.p, R, x))}` : 'No read yet'}</small></span>${x ? `<span class="pill v-${x[1]}">${VN[x[1]]}</span>` : ''}</a>`;
+  return `<a class="el wtm" href="${readHref(d, r.id)}">${badge(d, r.tm)}<span><b>${esc(r.n)}</b>${r.inj ? ` <span class="inj">${esc(String(r.inj).slice(0, 1).toUpperCase())}</span>` : ''} <span class="mut sm">${esc(r.p)}${R ? ` · ${R.h ? 'vs' : '@'} ${esc(R.op)}` : ''}</span><small>${x ? `${esc(d.labels[x[0]] || x[0])} · ${esc(readText(d, r.p, R, x))}` : 'No read yet'}</small></span>${x ? `<span class="pill v-${x[1]}">${VN[x[1]]}</span>` : ''}</a>`;
 }
 function readRes(d, x, q) {
   if (!norm(q)) return '';
