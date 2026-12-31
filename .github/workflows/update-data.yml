@@ -41,6 +41,9 @@ jobs:
         run: python props.py --out data ${{ inputs.force_props && '--force' || '' }}
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Save line history (adds rows to data/history, uses no credits)
+        run: python save_lines.py
+        continue-on-error: true
       - name: SoftSpot public site data (general stats only; a failure never blocks the update)
         run: python softspot/build.py
         continue-on-error: true
