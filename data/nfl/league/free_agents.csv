@@ -221,7 +221,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,5160110,Jahdae Walker,WR,CHI,FA,,DET,22,0,0,1.1,0,0.9,1.1,14.2,0.1
 ,3115293,Kyle Allen,QB,BUF,FA,,MIA,21,0,0,0,0,-0.1,0,-0.7,0.1
 ,5081338,Kaden Wetjen,WR,PIT,FA,,TEN,32,0,0,0,0,0,0,0,0.1
-,4372716,Nikko Remigio,WR,HOU,FA,,GB,17,0,0,0.1,0,-0.1,0.1,-0.8,0.1
+,4372716,Nikko Remigio,WR,HOU,FA,QUESTIONABLE,GB,17,0,0,0.1,0,-0.1,0.1,-0.8,0.1
 ,4433959,Ben Yurosek,TE,MIN,FA,,NYJ,20,0,0,1.6,0,1.6,1.6,18.1,0.1
 ,4427834,Erick All Jr.,TE,CIN,FA,IR,BAL,26,0,0,0,0,2.3,0,13.6,0.09
 ,4429275,Trey Benson,RB,ARI,FA,IR,LV,24,0,0,0,0,0,0,0,0.09

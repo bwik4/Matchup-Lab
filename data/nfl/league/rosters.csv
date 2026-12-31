@@ -15,7 +15,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3068267,Austin Ekeler,RB,WAS,BE,,JAX,1,0,0,5.6,0,0,0,0,-1
 13,4702555,Jonah Coleman,RB,DEN,RB,,NE,20,0,0,12.6,0,0,0,0,-1
 13,3116164,Mike Gesicki,TE,CIN,TE,,BAL,26,0,0,6.6,0,0,0,0,-1
-8,3117251,Christian McCaffrey,RB,SF,RB,,PHI,14,0,0,21.8,0,0,0,0,-1
+8,3117251,Christian McCaffrey,RB,SF,RB,QUESTIONABLE,PHI,14,0,0,21.8,0,0,0,0,-1
 8,4361579,Javonte Williams,RB,DAL,RB,,NYG,16,0,0,17.2,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,QUESTIONABLE,MIA,10,0,0,14.4,0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,DET,22,0,0,12.7,0,0,0,0,-1
