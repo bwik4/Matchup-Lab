@@ -105,7 +105,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4428512,Kedon Slovis,QB,ARI,FA,QUESTIONABLE,LV,28,0,0,0,0,10.3,0,30.9,1.0
 ,4595342,Oronde Gadsden,TE,LAC,FA,,KC,27,0,0,2.4,0,4.1,2.5,60.9,0.96
 ,4869748,Zavion Thomas,WR,CHI,FA,,DET,22,0,0,2.5,0,2.5,2.4,37.6,0.95
-,4040655,Darnell Mooney,WR,NYG,FA,,DAL,30,0,0,6.3,0,3.8,6.0,49.1,0.92
+,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,DAL,30,0,0,6.3,0,3.8,6.0,49.1,0.92
 ,3895856,Christian Kirk,WR,SF,FA,IR,PHI,31,0,0,0,0,0,0,0,0.9
 ,3123052,Michael Badgley,K,None,FA,,,,1,1,0,0,7.0,0,7.0,0.84
 ,4685201,Tanner McKee,QB,PHI,FA,,SF,12,0,0,10.1,0,6.3,5.5,38.0,0.81
@@ -121,7 +121,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4429955,Will Howard,QB,PIT,FA,,TEN,32,0,0,0,0,-3.4,0,-3.4,0.62
 ,3051909,Daniel Carlson,K,MIA,FA,,BUF,14,0,0,7.5,0,6.8,7.4,89.0,0.56
 ,4429684,Anthony Gould,WR,IND,FA,,CLE,8,0,0,7.5,0,4.0,7.5,48.0,0.56
-,4686248,Nate Boerkircher,TE,JAX,FA,QUESTIONABLE,WAS,31,0,0,2.1,0,3.1,4.3,47.0,0.53
+,4686248,Nate Boerkircher,TE,JAX,FA,,WAS,31,0,0,2.1,0,3.1,4.3,47.0,0.53
 ,3051889,Laquon Treadwell,WR,IND,FA,,CLE,8,0,0,6.1,0,4.6,6.1,69.2,0.53
 ,14012,Andy Dalton,QB,ATL,FA,,NO,14,0,0,0,0,10.1,0,50.7,0.53
 ,4686472,Marvin Mims Jr.,WR,DEN,FA,,NE,28,0,0,2.3,0,2.7,2.4,35.0,0.51
