@@ -5,6 +5,7 @@ Writes softspot/data/a/nfl/{TEAM}.json = {"wk": last week counted, "season": ..,
   m   3x3 field map, deep to short then left to right: players [yards, plays], defenses [yards per attempt, rank]
   g   seven run gaps, left end to right end: [yards per carry, carries or rank]
   c   last season's yards per target vs man, zone, middle closed, middle open: [value, targets] (coverage is only published after a season ends)
+  rm  running backs: targets in each spot of the 3x3 map, used by the Matchup Read (build.py)
   pa  yards per attempt with and without play action: [value, attempts]
 Sources, all through nflverse: play-by-play, NFL Next Gen Stats, Pro Football Reference, FTN Data (CC BY-SA 4.0).
 If any download fails nothing is written and the site keeps the last good files."""
@@ -188,7 +189,10 @@ def main():
     ranked, rn = set(R.index[R.carries >= 5 * wk]), dict(tuple(runs.groupby("rusher_player_id")))
     for pid in R.index[R.carries >= max(8, 1.5 * wk)]:
         s, pct = rows(R, pid, ranked, spec)
-        keep(pid, s, pct, words, **({"g": [[None if y is None else round(y, 1), k] for y, k in gaps(rn[pid]).values()]} if pid in rn else {}))
+        x = {"g": [[None if y is None else round(y, 1), k] for y, k in gaps(rn[pid]).values()]} if pid in rn else {}
+        if pid in tg:
+            x["rm"] = [k for _, k in field(tg[pid], "receiving_yards").values()]  # where he's targeted, for the Matchup Read
+        keep(pid, s, pct, words, **x)
 
     # quarterbacks
     n, ps = ngs("passing"), pfr("pass").groupby("id")[["times_pressured", "passing_bad_throws"]].sum()

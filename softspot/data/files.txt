@@ -44,6 +44,7 @@ data/nba_trends.json
 data/nba_x.json
 data/nfl.json
 data/nfl_m.json
+data/nfl_reads.json
 data/nfl_trends.json
 data/nfl_x.json
 data/t/cbb/AAMU.json

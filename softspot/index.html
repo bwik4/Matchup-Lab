@@ -218,6 +218,19 @@ table.lg td.sel, table.lg th.sel { background: rgba(143,193,255,.07); }
 .opp { display: inline-flex; align-items: center; gap: 6px; }
 .rkc { display: inline-block; min-width: 30px; text-align: center; font-size: .7rem; font-weight: 700; padding: 2px 5px; border-radius: 6px; background: var(--card2); color: var(--mut); }
 .rkc.good { background: var(--good-bg); color: var(--good); } .rkc.bad { background: var(--bad-bg); color: var(--bad); }
+/* matchup read */
+.vd { padding: 0; overflow: hidden; margin-top: 10px; } .vh { padding: 13px 14px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.vh small { display: block; color: var(--mut); font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; } .vh b { display: block; font-size: 1.32rem; line-height: 1.3; }
+.vh .sc { display: flex; gap: 4px; flex: none; } .vh .sc i { width: 12px; height: 22px; border-radius: 4px; background: var(--line); } .vh .sc .up { background: var(--good); } .vh .sc .dn { background: var(--bad); }
+.vd .seg { margin: 0; padding: 12px 14px 0; } .vt { margin: 0; padding: 0 14px 13px; font-size: .95rem; }
+.vr { display: grid; grid-template-columns: 24px 1fr; gap: 0 10px; padding: 9px 14px; border-top: 1px solid var(--line2); font-size: .88rem; }
+.vr em { font-style: normal; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: .74rem; font-weight: 800; margin-top: 1px; background: var(--card2); color: var(--mut); }
+.vr em.up { background: var(--good-bg); color: var(--good); } .vr em.dn { background: var(--bad-bg); color: var(--bad); } .vr b { display: block; font-size: .92rem; } .vr span { color: var(--mut); }
+.v-strong, .v-edge { color: var(--good); } .v-mixed { color: var(--mid); } .v-tough { color: var(--bad); }
+.pill { font-size: .76rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; white-space: nowrap; background: var(--card2); } .pill.v-strong, .pill.v-edge { background: var(--good-bg); } .pill.v-tough { background: var(--bad-bg); }
+.el { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line2); color: inherit; text-decoration: none; } .el:first-child { border-top: 0; } .el small { color: var(--mut); font-size: .8rem; display: block; }
+.rq { width: 100%; font: inherit; font-size: 1rem; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; -webkit-appearance: none; } .rq::placeholder { color: var(--mut); } .rq:focus { outline: 0; border-color: var(--acc); }
+@media (min-width: 1000px) { .vrs { display: grid; grid-template-columns: 1fr 1fr; } }
 /* advanced stats */
 .adv { padding: 0; overflow: hidden; margin-top: 14px; }
 .adv summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; cursor: pointer; list-style: none; }
@@ -372,6 +385,7 @@ async function load(sport) {
   const r = await fetch(`data/${sport}.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = await r.json();
+  if (sport === 'nfl') { try { d.reads = await getJ('data/nfl_reads.json', {}); } catch (e) { d.reads = {}; } }
   // games that tipped off more than 3 hours ago are over: drop them and their players
   const cut = Date.now() - 3 * 3600 * 1000;
   d.games = d.games.filter((g) => !g.t || Date.parse(g.t) > cut);
@@ -607,7 +621,75 @@ function posSeg(d, s, key) {
   return `<div class="seg" role="group" aria-label="Position">${['All', ...Object.keys(d.stats)].map((p) => `<button data-pos="${p}" aria-pressed="${p === cur}">${p}</button>`).join('')}</div>`;
 }
 
+// ---------- Matchup Read (NFL): five checks behind every edge ----------
+const VN = { strong: 'Strong Edge', edge: 'Edge', mixed: 'Mixed', tough: 'Tough Spot' }, VOL = { QB: 'attempts', RB: 'carries', WR: 'targets', TE: 'targets' };
+const readUnit = (k) => (k === 'receptions' ? 'catches' : 'yards');
+const readVol = (pos, k) => (pos === 'RB' && k === 'receiving_yards' ? 'targets' : VOL[pos]);
+const pickRead = (R, k) => R.r.find((x) => x[0] === k) || R.r.slice().sort((a, b) => a[12] - b[12] || Math.abs(b[2]) - Math.abs(a[2]))[0];
+// what each check says in a sentence: [when it's up, when it's down]
+function readWords(d, pos, R, x) {
+  const v = readVol(pos, x[0]), grp = POSN[pos] || pos, who = tmNick(d, R.op), act = x[0] === 'rushing_yards' ? 'he runs' : pos === 'QB' ? 'he throws' : 'he gets the ball';
+  return [['he\'s producing more lately', 'his production is down lately'], [`his ${v} are up`, `his ${v} are down`],
+    [`the ${who} are soft against ${grp}`, `the ${who} are tough on ${grp}`], [`they're weak where ${act}`, `they're strong where ${act}`], null];
+}
+function readText(d, pos, R, x) {
+  const W = readWords(d, pos, R, x), ord4 = [2, 1, 3, 0], up = ord4.filter((i) => x[3][i] > 0).map((i) => W[i][0]), dn = ord4.filter((i) => x[3][i] < 0).map((i) => W[i][1]);
+  const j = (a) => a.join(' and '), cap1 = (t) => t[0].toUpperCase() + t.slice(1);
+  const own = (a) => a.map((t) => (a.some((q) => q.startsWith('the ')) ? t : t.replace(/^they're/, `the ${tmNick(d, R.op)} are`)));
+  let t;
+  if (up.length && dn.length) t = x[1] === 'tough' ? `${own(up.slice(0, 1))[0]}, but ${j(own(dn.slice(0, 2)))}` : `${j(own(up.slice(0, 2)))}, but ${own(dn.slice(0, 1))[0]}`;
+  else if (up.length || dn.length) t = j(own((up.length ? up : dn).slice(0, 2)));
+  else return 'Nothing stands out either way in this matchup.';
+  return `${cap1(t)}.`;
+}
+function readCard(d, p, R) {
+  const x = pickRead(R, (ui.rdk || {})[p.id]), [k, v, , c, m, l5, v3, va, al, rk, fit, pj, low] = x, u = readUnit(k), vol = readVol(p.p, k), grp = POSN[p.p] || p.p;
+  const cl = (n) => (n > 0 ? 'up' : n < 0 ? 'dn' : ''), ic = (n) => (n > 0 ? '▲' : n < 0 ? '▼' : '–');
+  const diff = pj / m - 1, rows = [['Production', `${f1(l5)} ${u} in L5, ${f1(m)} on the season`], ['Role', `${f1(v3)} ${vol} in L3, ${f1(va)} on the season`],
+    ['Matchup', `${esc(R.op)} allows ${f1(al)} ${u} to ${esc(grp)}, ${ord(rk)} of 32`],
+    ['Where He Wins', fit == null ? 'Not enough plays to tell' : `${esc(R.op)} ranks ${ord(fit)} on average in the ${k === 'rushing_yards' ? 'gaps he runs' : p.p === 'QB' ? 'spots he throws to' : 'spots he\'s targeted'}`],
+    ['Projection', `${f1(pj)} ${u}, ${Math.abs(diff) < 0.05 ? 'near' : diff > 0 ? 'up from' : 'down from'} his ${f1(m)} average`]];
+  return `<div class="card vd">${R.r.length > 1 ? `<div class="seg" role="group" aria-label="Stat">${R.r.map((r) => `<button data-rdk="${esc(p.id)}|${r[0]}" aria-pressed="${r[0] === k}">${esc(d.labels[r[0]] || r[0])}</button>`).join('')}</div>` : ''}
+    <div class="vh"><div><small>Matchup Read · ${esc(d.labels[k] || k)}</small><b class="v-${v}">${VN[v]}</b></div><div class="sc" aria-label="${c.filter((n) => n > 0).length} checks up, ${c.filter((n) => n < 0).length} down">${c.slice().sort((a, b) => b - a).map((n) => `<i class="${cl(n)}"></i>`).join('')}</div></div>
+    <p class="vt">${esc(readText(d, p.p, R, x))}${low ? ' <span class="mut">Small role, so this is less reliable.</span>' : ''}</p>
+    <div class="vrs">${rows.map(([a, b], i) => `<div class="vr"><em class="${cl(c[i])}">${ic(c[i])}</em><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div>`;
+}
+const readHref = (id) => `#/nfl/edges/${encodeURIComponent(id)}`;
+const readBox = (q) => `<input class="rq" id="rq" type="search" placeholder="Look up any player's Matchup Read" aria-label="Look up any player's Matchup Read" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(q || '')}"><div id="rqres"></div>`;
+function readRow(d, r, k) {
+  const R = d.reads[r.id], x = R && pickRead(R, k);
+  return `<a class="el" href="${readHref(r.id)}"><span><b>${esc(r.n)}</b>${r.inj ? ` <span class="inj">${esc(String(r.inj).slice(0, 1).toUpperCase())}</span>` : ''} <span class="mut sm">${esc(r.p)} · ${esc(r.tm)}${R ? ` ${R.h ? 'vs' : '@'} ${esc(R.op)}` : ''}</span><small>${x ? `${esc(d.labels[x[0]] || x[0])} · ${esc(readText(d, r.p, R, x))}` : 'No read yet'}</small></span>${x ? `<span class="pill v-${x[1]}">${VN[x[1]]}</span>` : ''}</a>`;
+}
+function readRes(d, x, q) {
+  if (!norm(q)) return '';
+  const ok = (r) => VOL[r.p.p];
+  let L = findPlayers(x, q).filter(ok); if (!L.length) L = findPlayers(x, q, true).filter(ok);
+  return `<div class="card">${L.length ? L.slice(0, 8).map((r) => readRow(d, r.p)).join('') : '<div class="mut sm">No QB, RB, WR or TE matches that.</div>'}</div>`;
+}
+// one player's read on its own, opened from the Edges page
+function vRead(d, x, id) {
+  const p = x.players.find((r) => String(r.id) === String(id)), R = p && d.reads[p.id];
+  if (!p) return `<a class="back" href="#/nfl/edges">‹ Edges</a>${readBox()}<div class="empty">Couldn't find that player.</div>`;
+  const g = R && d.byGame[R.g];
+  return `<a class="back" href="#/nfl/edges">‹ Edges</a>${readBox()}
+  <div class="card"><div class="ph">${badge(d, p.tm, 'lg')}<div><h1>${esc(p.n)}${p.inj ? ` <span class="inj" style="font-size:.8rem">${esc(cap(p.inj))}</span>` : ''}</h1>
+    <div class="sub">${esc(p.p)} · ${esc(tmNick(d, p.tm))}${R ? ` · ${R.h ? 'vs' : '@'} ${esc(R.op)}${g ? ` · ${when(g.t)}` : ''}` : ''} · <a href="#/nfl/player/${encodeURIComponent(p.id)}/${encodeURIComponent(p.tm)}">Full profile ›</a></div></div></div></div>
+  ${R ? readCard(d, p, R) : `<div class="card mut sm">${VOL[p.p] ? 'No read for this player. He needs at least four games this season and a game coming up.' : 'Reads cover QBs, RBs, WRs and TEs.'}</div>`}`;
+}
+function vReads(d) {
+  const pos = ui.pos.nfl || 'All', best = ui.side !== 'tough';
+  const ps = d.players.filter((p) => (best ? p.e : p.t).length && d.reads[p.id] && (pos === 'All' || p.p === pos))
+    .sort((a, b) => (best ? b.es - a.es : d.reads[a.id].r.find((x) => x[0] === a.t[0])[2] - d.reads[b.id].r.find((x) => x[0] === b.t[0])[2] || (b.fs || 0) - (a.fs || 0)));
+  const key = `${pos}|${best}`, all = ui.rdAll === key, show = all ? ps : ps.slice(0, 25);
+  return `${readBox()}<div class="seg" role="group" aria-label="Matchup type"><button data-side="best" aria-pressed="${best}">Edges</button><button data-side="tough" aria-pressed="${!best}">Tough Spots</button></div>
+  ${posSeg(d, 'nfl')}
+  <div class="sec"><h2>${best ? 'Edges' : 'Tough Spots'} · ${esc(d.label)}</h2><small>${ps.length} players</small></div>
+  <div class="card">${show.map((p) => readRow(d, p, (best ? p.e : p.t)[0])).join('') || `<div class="mut sm">No ${best ? 'edges' : 'tough spots'} on this slate.</div>`}
+    ${ps.length > show.length ? `<button class="more" data-rdall="${esc(key)}">Show all ${ps.length}</button>` : ''}</div>
+  <p class="note">Each read counts five checks: production, role, matchup, where he wins, and projection. In a test on 2026 games, Strong Edges beat the player's usual game 54% of the time and Tough Spots 42%. The average was 45%.</p>`;
+}
 function vEdges(d, s) {
+  if (s === 'nfl' && d.reads) return vReads(d);
   const pos = ui.pos[s] || 'All', best = ui.side !== 'tough';
     let ps = d.players.filter((p) => (best ? p.e : p.t).length && (pos === 'All' || p.p === pos));
   ps = ps.map((p) => ({ p, k: (best ? p.e : p.t)[0], n: (best ? p.e : p.t).length }))
@@ -679,6 +761,13 @@ function mkP(d, M, x, tm, g, opA) {
     } else if (r <= tough && sa >= c) H.push([w * (1 + (tough - r) / tough), k]);
   }
   const top = (l) => l.sort((a, b) => b[0] - a[0]).slice(0, 3);
+  if (d.reads) { // NFL: edges, tough spots and projections come from his Matchup Read, which covers his next game
+    const R = d.reads[x.id], rs = R && R.op === op && !isOut(p.inj) ? R.r.filter((q) => !q[12]) : [];
+    if (R && R.op === op) R.r.forEach((q) => { p.pj[q[0]] = q[11]; });
+    const good = rs.filter((q) => q[2] >= 2).sort((a, b) => b[2] - a[2]);
+    p.es = good.length ? good[0][2] : 0; p.e = good.map((q) => q[0]); p.t = rs.filter((q) => q[1] === 'tough').map((q) => q[0]);
+    return p;
+  }
   p.es = E.length ? top(E)[0][0] : 0; p.e = top(E).map((v) => v[1]); p.t = top(H).map((v) => v[1]);
   return p;
 }
@@ -1042,7 +1131,8 @@ function vPlayer(d, s, R) {
   const l5 = vals.slice(-5), l3 = vals.slice(-3), wv = win.map((x) => x.v);
   const al = (P.allow[opp] || {})[`${pos}|${k}`];
   // edge tiles (edges first, then tough spots)
-  const tiles = [...p.e.map((x) => [x, '']), ...p.t.map((x) => [x, ' t'])].map(([x, c]) => {
+  const read = d.reads && d.reads[p.id] && d.reads[p.id].op === opp ? d.reads[p.id] : null;
+  const tiles = d.reads ? '' : [...p.e.map((x) => [x, '']), ...p.t.map((x) => [x, ' t'])].map(([x, c]) => {
     const a = (P.allow[opp] || {})[`${pos}|${x}`];
     return `<div class="et${c}"><small>${c ? 'Tough' : 'Edge'} · ${esc(d.labels[x] || statName(P, x))}</small><b>${a ? f1(a[0]) : f1(p.pj[x])}</b><span>${a ? `${esc(opp)} allows · ${ord(a[1])} of ${d.n}` : `Proj`}</span></div>`;
   }).join('');
@@ -1077,6 +1167,7 @@ function vPlayer(d, s, R) {
   const roles = [['1', `${pos}1`], ['2', `${pos}2`], ['all', `All ${POSN[pos] || pos}`]];
   const tbl = (cls, pre, rows) => `<div class="tw"><table class="lg">${pre}${rows}</table></div>`;
   return `${profileCard(tiles)}
+  ${read ? readCard(d, p, read) : ''}
   <div class="card" style="margin-top:10px">
     <div class="pctl">
       <select class="sel" id="pstat" aria-label="Stat">${picks.map((x) => `<option value="${x}" ${x === k ? 'selected' : ''}>${esc(statName(P, x))}</option>`).join('')}</select>
@@ -1260,6 +1351,15 @@ async function render() {
     } catch (e) { fail(view === 'final' ? 'game' : view); }
     return;
   }
+  if (sport === 'nfl' && view === 'edges') {
+    let x = null;
+    try { if (id) x = await prepX('nfl'); addTeams(d, await loadM('nfl')); } catch (e) { fail('player'); return; }
+    if (!same()) return;
+    app.innerHTML = (id ? vRead(d, x, id) : vReads(d)) + `<div class="upd">Updated ${new Date(d.built).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>`;
+    const q = $('#rq'), out = $('#rqres');
+    q.addEventListener('input', async () => { const X = await prepX('nfl').catch(() => null); if (X && out.isConnected) out.innerHTML = readRes(d, X, q.value); });
+    return;
+  }
   const V = { games: vGames, game: (dd, s) => vGame(dd, s, id, route().tab), edges: vEdges, fantasy: vFantasy }[view] || vGames;
   app.innerHTML = V(d, sport) + `<div class="upd">Updated ${new Date(d.built).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>`;
 }
@@ -1286,6 +1386,8 @@ document.addEventListener('click', (e) => {
   if (t.dataset.ust) { ui.ust = t.dataset.ust; render(); return; }
   if (t.dataset.usz != null && t.hasAttribute('data-usz')) { ui.usz = t.dataset.usz; render(); return; }
   if (t.dataset.glall) { ui.glAll[t.dataset.glall] = !ui.glAll[t.dataset.glall]; render(); return; }
+  if (t.dataset.rdk) { const [i, k] = t.dataset.rdk.split('|'); (ui.rdk = ui.rdk || {})[i] = k; render(); return; }
+  if (t.dataset.rdall) { ui.rdAll = t.dataset.rdall; render(); return; }
   if (t.dataset.pl) { searching = false; go(`/${sport}/player/${encodeURIComponent(t.dataset.pl)}`); return; }
   if (t.hasAttribute('data-back')) { if (history.length > 1) history.back(); else go(`/${sport}/games`); return; }
   if (t.dataset.trw) { trState(sport).win = t.dataset.trw; ui.trShown = 40; trSave(sport); render(); return; }

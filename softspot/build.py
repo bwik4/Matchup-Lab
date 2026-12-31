@@ -860,6 +860,85 @@ def built():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
 
+# ---------------------------------------------------------------- Matchup Read (NFL edges)
+# stat: (what he does to earn it, lowest average that counts as a real role)
+READ_STATS = {"QB": {"passing_yards": ("attempts", 140)}, "RB": {"rushing_yards": ("carries", 25), "receiving_yards": ("targets", 12)},
+              "WR": {"receiving_yards": ("targets", 25), "receptions": ("targets", 2.2)}, "TE": {"receiving_yards": ("targets", 25), "receptions": ("targets", 2.2)}}
+
+
+def nfl_reads(logs, games, D, lg, team_now):
+    """{player_id: {tm, op, h, g, r: [[stat, verdict, score, checks, avg, L5, L3 role, season role, allowed, rank, fit, projection, small role]]}}
+    for every player with 4+ games and a game coming up. Five checks, each +1, 0 or -1, all counted the same:
+      production  L5 vs his season average (10% either way)
+      role        L3 targets, carries or attempts vs his season (10% up, 13% down)
+      matchup     defense vs his position in the stat (24th or softer, 9th or tougher)
+      fit         the defense's average rank in the spots he's targeted or the gaps he runs (19+ soft, 14 or less tough), from advanced.py
+      projection  recent-weighted role x his yards per chance x a fifth of the matchup, vs his average (5% either way)
+    4-5 = strong, 2-3 = edge, -1 to 1 = mixed, -2 or lower = tough. Tested on Weeks 6-17 of 2025 and 2026: strong beat a player's own median
+    61% and 54% of the time, edge 55% and 47%, tough 40% and 42%, everyone 47% and 45%."""
+    nxt = {}
+    for g in upcoming(games):
+        for t, o, h in ((g["away_team"], g["home_team"], 0), (g["home_team"], g["away_team"], 1)):
+            nxt.setdefault(t, (o, h, g["game_id"]))
+    spots, defs = {}, {}
+    for t in nxt:
+        try:
+            with open(os.path.join(OUT, "a", "nfl", f"{t}.json")) as f:
+                a = json.load(f)
+        except (OSError, ValueError):
+            continue
+        defs[t] = a["d"]
+        spots.update(a["p"])
+    by = defaultdict(list)
+    for r in logs:
+        if r["position"] in READ_STATS:
+            by[r["player_id"]].append(r)
+    out = {}
+    for pid, rs in by.items():
+        rs.sort(key=lambda r: int(r["week"]))
+        pos, tm = rs[-1]["position"], team_now.get(pid) or rs[-1]["team"]
+        if len(rs) < 4 or tm not in nxt:
+            continue
+        opp, home, gid = nxt[tm]
+        sp, dd, reads = spots.get(pid, {}), defs.get(opp, {}), []
+        for st, (vol, floor) in READ_STATS[pos].items():
+            x, v = [num(r.get(st)) or 0 for r in rs], [num(r.get(vol)) or 0 for r in rs]
+            dv, avg = D.get((opp, pos, st)), lg.get((pos, st))
+            m, va = sum(x) / len(x), sum(v) / len(v)
+            if m <= 0 or va <= 0 or not dv or not avg:
+                continue
+            l5, v3 = sum(x[-5:]) / len(x[-5:]), sum(v[-3:]) / len(v[-3:])
+            w = [0.5 ** ((len(v) - 1 - i) / 5) for i in range(len(v))]
+            pj = sum(a * b for a, b in zip(v, w)) / sum(w) * sum(x) / sum(v) * (dv[0] / avg) ** 0.2
+            if st == "rushing_yards":
+                n, rk = [c[1] for c in sp.get("g", [])], dd.get("g", [])
+            else:
+                n, rk = sp.get("rm") or [c[1] for c in sp.get("m", [])], dd.get("m", [])
+            fit = sum(a * (b[1] or 16) for a, b in zip(n, rk)) / sum(n) if sum(n) and len(n) == len(rk) else None
+            mark = lambda val, hi, lo: 0 if val is None else 1 if val >= hi else -1 if val <= lo else 0
+            c = [mark(l5 / m, 1.1, 0.9), mark(v3 / va, 1.1, 0.87), mark(dv[1], 24, 9), mark(fit, 19, 14), mark(pj / m, 1.05, 0.95)]
+            sc = sum(c)
+            reads.append([st, "strong" if sc >= 4 else "edge" if sc >= 2 else "tough" if sc <= -2 else "mixed", sc, c, r1(m), r1(l5), r1(v3), r1(va),
+                          r1(dv[0]), dv[1], None if fit is None else round(fit), r1(pj), 1 if m < floor else 0])
+        if reads:
+            out[pid] = {"tm": tm, "op": opp, "h": home, "g": gid, "r": reads}
+    return out
+
+
+def use_reads(players, reads):
+    """The slate's edges, tough spots and projections come from the Matchup Reads."""
+    for p in players:
+        R = reads.get(p["id"], {}).get("r", [])
+        p["e"], p["t"], p["es"] = [], [], 0
+        for r in R:
+            p["pj"][r[0]] = r[11]
+        real = [r for r in R if not r[12]]
+        good = sorted((r for r in real if r[1] in ("strong", "edge")), key=lambda r: (-r[2], -r[11] / r[4]))
+        p["e"], p["t"] = [r[0] for r in good], [r[0] for r in sorted((r for r in real if r[1] == "tough"), key=lambda r: r[2])]
+        if good:
+            p["es"] = round(max(r[2] for r in good) + min(0.99, (p.get("fs") or 0) / 40), 3)  # same score: the bigger producer first
+
+
 def nfl():
     m = meta(os.path.join(DATA, "meta.txt"))
     season = m.get("season")
@@ -876,7 +955,14 @@ def nfl():
     P = attach(raw, G, NFL_STATS, D, lg, 32, injuries(os.path.join(DATA, "injuries.csv")), fant="fp_ppr",
                per_team=lambda o: (o.get("fs") or 0))
     cut = edge_cuts(raw, NFL_STATS)
-    edges_for(P, 32, D, lg, cut)
+    # weekly rosters: who is on which team now, including players who haven't played
+    ros, POS = {}, {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE", "K": "K"}
+    for r in rd(os.path.join(DATA, "avail.csv")):
+        w = max([int(x) for x in (r.get("rost") or "").split()] or [0])
+        if r["season"] == season and r["position"] in POS and w >= ros.get(r["player_id"], (0,))[0]:
+            ros[r["player_id"]] = (w, r["player"].strip(), POS[r["position"]], r["team"])
+    reads = nfl_reads(logs, games, D, lg, {k: v[3] for k, v in ros.items()})
+    use_reads(P, reads)
     keep = {x for g in G for x in (g["a"], g["h"])}
     global BOOK
     BOOK = book_lines(os.path.join(DATA, "props.csv"), {g["id"] for g in G})
@@ -916,18 +1002,14 @@ def nfl():
                  pct(sm(gs, "def_third_conv"), sm(gs, "def_third_conv") + sm(gs, "def_third_fail")),
                  pct(sm(gs, "off_rz_tds"), sm(gs, "off_rz_drives")), pct(sm(gs, "def_rz_tds"), sm(gs, "def_rz_drives"))]
     fs, us = season_table(fs_cfg, st, list(st)), usage(logs, set(tgs))
+    with open(os.path.join(OUT, "nfl_reads.json"), "w") as f:
+        json.dump(reads, f, separators=(",", ":"), sort_keys=True)
     write("nfl", {"built": built(), "label": f"Week {wks[0]}" if wks else "", "n": 32, "stats": NFL_STATS, "games": G, "players": P,
                   "fantasy": "PPR", "colors": team_colors(rd(os.path.join(DATA, "team_info.csv")), keep),
                   "tc": subset(tc, keep), "dv": dv_table(D, FB_DV, keep), "fs": subset(fs, keep),
                   "lines": lines_hist(games, keep, "week"), "us": {t: v for t, v in us.items() if t in keep}})
     every = rd(os.path.join(DATA, "logs.csv"))
     slate_trends("nfl", every, season, P, D, "week", keep, book=BOOK)
-    # weekly rosters: who is on which team now, including players who haven't played
-    ros, POS = {}, {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE", "K": "K"}
-    for r in rd(os.path.join(DATA, "avail.csv")):
-        w = max([int(x) for x in (r.get("rost") or "").split()] or [0])
-        if r["season"] == season and r["position"] in POS and w >= ros.get(r["player_id"], (0,))[0]:
-            ros[r["player_id"]] = (w, r["player"].strip(), POS[r["position"]], r["team"])
     lastw = max((v[0] for v in ros.values()), default=0)
     team_files("nfl", every, season, D, lg, 32, NFL_STATS, "week", tc, FB_DV, fs, us, games, rd(os.path.join(DATA, "team_info.csv")),
                rd(os.path.join(DATA, "injuries.csv")), lambda r: num(r.get("fp_ppr")), cut,
