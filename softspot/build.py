@@ -614,7 +614,7 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
       data/{sport}_x.json          the search list: [id, name, position, team, injury, prominence 0-99]
     roster: {player_id: (name, position, team, on the roster now)} when there is a real roster list (NFL).
     fant: fantasy points for a game, for the Fantasy side of player profiles. Players get fl = [points, finish at his position that week]
-      for every game in log (finish is NFL only) and fk = rank at his position by average, among players with at least half a season."""
+      for every game in log (dgf holds the same for the rows in dg; finish is NFL only) and fk = rank at his position by average, among players with at least half a season."""
     cfg = PROF[sport]
     keys = [c[0] for c in cfg["cols"]]
     prev = str(int(cur) - 1)
@@ -698,7 +698,9 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
         for role, r in enumerate(rs[:3], 1):
             if num(r.get(vk)):
                 x = log_row(r, cur, order)
-                dg[opp][pos].append([x[0], x[1], team, r["player"].strip(), role] + trim(log_vals(r, keys)))
+                fp = fant(r) if fant else None
+                dg[opp][pos].append(([x[0], x[1], team, r["player"].strip(), role] + trim(log_vals(r, keys)),
+                                     None if fp is None else [r2(fp)] + ([finish[id(r)]] if id(r) in finish else [])))
     # past games and schedule
     teams = sorted({r["team"] for r in logs_all if r["season"] == cur} | {t for t in pls if t})
     lines = lines_hist(games, teams, order)
@@ -719,10 +721,12 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
             w = int(99 * bisect.bisect_left(order_w, o.pop("_w")) / max(1, len(order_w) - 1))
             search.append([o["id"], o["n"], o["p"], t, o["inj"][0] if o.get("inj") else "", w])
         opps = {r[2] for o in ps for r in o["log"]}
+        faced = {p: sorted(sorted(v, key=lambda x: (x[0][2], x[0][4])), key=lambda x: by_time(x[0]), reverse=True) for p, v in sorted(dg.get(t, {}).items())}
         save(os.path.join(tdir, f"{t}.json"), {
             "tc": tc["t"].get(t), "fs": fs["t"].get(t), "us": (us or {}).get(t), "lines": lines.get(t, []), "up": up.get(t, []), "allow": allow.get(t, {}),
             "dr": {x: [(allow[x].get(k) or [0, None])[1] for k in dk] for x in sorted(opps) if x in allow},
-            "dg": {p: sorted(sorted(v, key=lambda x: (x[2], x[4])), key=by_time, reverse=True) for p, v in sorted(dg.get(t, {}).items())},
+            "dg": {p: [x[0] for x in v] for p, v in faced.items()},
+            **({"dgf": {p: [x[1] for x in v] for p, v in faced.items() if any(x[1] for x in v)}} if fant else {}),
             "pl": ps, "gone": gone.get(t, [])})
     for f in os.listdir(tdir):
         if f[:-5] not in teams:

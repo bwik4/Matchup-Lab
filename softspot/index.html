@@ -881,7 +881,7 @@ async function loadP(d, s, id, tm) {
   if (!p) p = mkP(d, M, x, tm, g, B.allow);
   else p = Object.assign({ injx: x && x.inj, hm: p.home }, p);
   const dr = Object.fromEntries(Object.entries(A.dr).map(([t, v]) => [t, Object.fromEntries(M.dk.map((k, i) => [k, v[i]]))]));
-  return { p, g, P: { cols: M.cols, show: M.show, pick: M.pick, derived: M.derived, season: M.season, lg: M.lg, fl: (x && x.fl) || null, fk: x && x.fk, p: { [p.id]: x ? x.log : [] }, dg: { [op]: B.dg }, dr, allow: { [op]: B.allow } } };
+  return { p, g, P: { cols: M.cols, show: M.show, pick: M.pick, derived: M.derived, season: M.season, lg: M.lg, fl: (x && x.fl) || null, fk: x && x.fk, p: { [p.id]: x ? x.log : [] }, dg: { [op]: B.dg }, dgf: { [op]: B.dgf || {} }, dr, allow: { [op]: B.allow } } };
 }
 ui.pp = { stat: {}, line: {}, win: 'season', both: false, role: '1', view: 'stats' };
 const med = (a) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
@@ -931,6 +931,16 @@ function vPlayerFantasy(d, s, R, both, out) {
   const when = (r) => (r[0] ? '' : `<span class="mut">’${String(P.season - 1).slice(2)} </span>`) + (nfl ? r[1] : gameLbl(s, r[1]));
   const log = all.slice().reverse().map(({ r, v, fin }) => `<tr><td class="l">${when(r)}</td><td class="l"><span class="opp">${r[3] === 0 ? '@' : r[3] === 1 ? 'vs' : ''} ${esc(r[2])} ${rk(r[2])}</span></td><td class="sel hi">${small(v)}</td>${nfl ? `<td>${pos}${fin}</td>` : ''}${cols.map((c) => { const x = pval(P, r, c, 4); return `<td>${x == null ? '–' : x}</td>`; }).join('')}</tr>`).join('');
   const hits = win.filter(good).length;
+  // how others at his position did against this defense, in fantasy points
+  const role = ui.pp.role, df = (P.dgf[opp] || {})[pos] || [];
+  const faced = ((P.dg[opp] || {})[pos] || []).map((r, i) => ({ r, v: (df[i] || [])[0], fin: (df[i] || [])[1] })).filter((x) => x.v != null && (both || x.r[0] === 1) && (role === 'all' || String(x.r[4]) === role));
+  const fv = faced.map((x) => x.v);
+  const vsD = !opp ? '' : `<div class="sec"><h2>${esc(POSN[pos] || pos)} vs ${esc(opp)} Defense</h2><small>Fantasy points</small></div>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Role">${[['1', `${pos}1`], ['2', `${pos}2`], ['all', `All ${POSN[pos] || pos}`]].map(([v, l]) => `<button data-prole="${v}" aria-pressed="${v === role}">${l}</button>`).join('')}</div>
+    ${fv.length ? `<p class="sum" style="margin:2px 0 8px">${nfl ? `Top ${topN} ${pos}` : '30+ points'} in <b class="g">${faced.filter(good).length} of ${fv.length}</b> ${role === 'all' ? 'performances' : 'games'} · avg ${f1(avg(fv))} · median ${f1(med(fv))}</p>
+    <div class="tw"><table class="lg"><tr><th class="l">Game</th><th class="l">Team</th><th class="l">Player</th><th class="sel">Fan Pts</th>${nfl ? '<th>Finish</th>' : ''}${cols.map((c) => `<th>${esc(colL(c))}</th>`).join('')}</tr>${faced.map((x) => `<tr><td class="l">${when(x.r)}</td><td class="l">${esc(x.r[2])}</td><td class="l">${esc(x.r[3])}</td><td class="sel hi${good(x) ? ' ov' : ''}">${small(x.v)}</td>${nfl ? `<td>${pos}${x.fin}</td>` : ''}${cols.map((c) => { const v = pval(P, x.r, c, 5); return `<td>${v == null ? '–' : v}</td>`; }).join('')}</tr>`).join('')}</table></div>` : '<div class="mut sm">No games yet.</div>'}
+  </div>`;
   return `
   <div class="card" style="margin-top:10px">
     <div class="pctl"><b>Fantasy Points <span class="mut sm" style="font-weight:500">${nfl ? 'PPR' : 'ESPN'}</span></b>
@@ -953,7 +963,8 @@ function vPlayerFantasy(d, s, R, both, out) {
   <div class="card"><div class="brk">${parts.map((x, i) => `<span style="width:${100 * x[1] / tot}%;background:${COL[i]}"></span>`).join('')}</div>
     <div class="bk">${parts.map((x, i) => `<div><b>${f1(x[1])}</b><i class="key" style="background:${COL[i]}"></i>${x[0]}</div>`).join('')}</div></div>` : ''}
   <div class="sec"><h2>Fantasy Game Log</h2><small>Opp rank vs ${esc(POSN[pos] || pos)} in ${nfl ? 'fantasy points' : 'PRA'}</small></div>
-  <div class="card">${log ? `<div class="tw"><table class="lg"><tr><th class="l">${nfl ? 'Wk' : 'Date'}</th><th class="l">Opp</th><th class="sel">Fan Pts</th>${nfl ? '<th>Finish</th>' : ''}${cols.map((c) => `<th>${esc(colL(c))}</th>`).join('')}</tr>${log}</table></div>` : '<div class="mut sm">No games yet.</div>'}</div>`;
+  <div class="card">${log ? `<div class="tw"><table class="lg"><tr><th class="l">${nfl ? 'Wk' : 'Date'}</th><th class="l">Opp</th><th class="sel">Fan Pts</th>${nfl ? '<th>Finish</th>' : ''}${cols.map((c) => `<th>${esc(colL(c))}</th>`).join('')}</tr>${log}</table></div>` : '<div class="mut sm">No games yet.</div>'}</div>
+  ${vsD}`;
 }
 
 function vPlayer(d, s, R) {
