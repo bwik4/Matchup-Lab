@@ -589,19 +589,40 @@ def save(path, obj):
         f.write(txt)
 
 
+def fantasy_ranks(by, cur, fant, weekly):
+    """({id(log row): finish at his position that week}, {player_id: rank at his position by season average})"""
+    wk, av, most = defaultdict(list), defaultdict(list), 0
+    for pid, rs in by.items():
+        now = [fant(r) for r in rs if r["season"] == cur and fant(r) is not None]
+        most = max(most, len(now))
+        for r in rs:
+            if weekly and fant(r) is not None:
+                wk[(r["season"], r["week"], r["position"])].append((fant(r), id(r)))
+    for pid, rs in by.items():
+        now = [fant(r) for r in rs if r["season"] == cur and fant(r) is not None]
+        if now and len(now) >= most / 2:
+            av[rs[-1]["position"]].append((sum(now) / len(now), pid))
+    place = lambda groups: {k: 1 + sum(1 for x, _ in v if x > p) for v in groups.values() for p, k in v}
+    return place(wk), place(av)
+
+
 def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us, games, tinfo, inj_rows, weight,
-               cut, ok=lambda r: True, roster=None, min_avg=None):
+               cut, ok=lambda r: True, roster=None, min_avg=None, fant=None):
     """Everything about every team, whether or not it plays this week and whether or not a player is hurt:
       data/t/{sport}/{TEAM}.json   record, ranks, past games, schedule, what its defense allows, and all its players' game logs
       data/{sport}_m.json          shared settings: teams, stat columns, league averages, edge cutoffs
       data/{sport}_x.json          the search list: [id, name, position, team, injury, prominence 0-99]
-    roster: {player_id: (name, position, team, on the roster now)} when there is a real roster list (NFL)."""
+    roster: {player_id: (name, position, team, on the roster now)} when there is a real roster list (NFL).
+    fant: fantasy points for a game, for the Fantasy side of player profiles. Players get fl = [points, finish at his position that week]
+      for every game in log (finish is NFL only) and fk = rank at his position by average, among players with at least half a season."""
     cfg = PROF[sport]
     keys = [c[0] for c in cfg["cols"]]
     prev = str(int(cur) - 1)
     stats = dict(stats, K=K_STATS) if sport == "nfl" else stats
     roster = roster or {}
     picks = {k for v in cfg["pick"].values() for k in v} | {r[2] for r in dv_rows} | {k for v in stats.values() for k, _ in v}
+    if fant and sport == "nfl":
+        picks.add("fp_ppr")
     dk = sorted(f"{p}|{st}" for p, st in {(k[1], k[2]) for k in D if k[2] in picks})
     allow = defaultdict(dict)
     for (dfn, pos, st), (pg, rk) in D.items():
@@ -615,6 +636,7 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
         by[r["player_id"]].append(r)
         if r["position"] in cfg["vol"]:
             grp[(r["season"], r.get("game_id") or f'{r["week"]}|{r["team"]}', r["team"], r["position"], r["opp"])].append(r)
+    finish, frank = fantasy_ranks(by, cur, fant, order == "week") if fant else ({}, {})
     inj = {}
     for r in inj_rows:
         if (r.get("status") or "") and (r.get("position") or "") not in ("DB", "LB", "DL", "OL", "CB", "S", "DE", "DT"):
@@ -646,6 +668,10 @@ def team_files(sport, logs_all, cur, D, lg, n, stats, order, tc, dv_rows, fs, us
             if v:
                 sm[k] = [r1(sum(v) / len(v)), r1(sum(v5) / len(v5) if v5 else sum(v) / len(v))]
         o = {"id": pid, "n": name, "p": pos, "gp": len(now), "s": sm, "log": [log_row(r, cur, order) + trim(log_vals(r, keys)) for r in rs]}
+        if fant and any(fant(r) is not None for r in now):
+            o["fl"] = [[r2(fant(r)) if fant(r) is not None else None] + ([finish[id(r)]] if id(r) in finish else []) for r in rs]
+            if pid in frank:
+                o["fk"] = frank[pid]
         if hurt:
             o["inj"] = [hurt[0]["status"].lower(), hurt[0].get("label") or "", (hurt[0].get("detail") or "")[:40]]
         if not on:
@@ -901,7 +927,8 @@ def nfl():
     lastw = max((v[0] for v in ros.values()), default=0)
     team_files("nfl", every, season, D, lg, 32, NFL_STATS, "week", tc, FB_DV, fs, us, games, rd(os.path.join(DATA, "team_info.csv")),
                rd(os.path.join(DATA, "injuries.csv")), lambda r: num(r.get("fp_ppr")), cut,
-               roster={k: (v[1], v[2], v[3], v[0] >= lastw - 2) for k, v in ros.items()})
+               roster={k: (v[1], v[2], v[3], v[0] >= lastw - 2) for k, v in ros.items()},
+               fant=lambda r: num(r.get("fp_ppr")) if r["position"] in NFL_STATS else None)
 
 
 def espn_fp(r):
@@ -999,7 +1026,7 @@ def basketball(sport, fantasy):
     every, ok = rd(os.path.join(base, "logs.csv")), lambda r: (num(r.get("min")) or 0) > 0
     slate_trends(sport, every, season, P, D, "date", keep, ok=ok)
     team_files(sport, every, season, D, lg, n, BB_STATS, "date", tc, BB_DV, fs, None, games_raw, teams, rd(os.path.join(base, "injuries.csv")),
-               lambda r: sum(num(r.get(k)) or 0 for k in ("pts", "reb", "ast")), cut, ok=ok, min_avg=("min", 15))
+               lambda r: sum(num(r.get(k)) or 0 for k in ("pts", "reb", "ast")), cut, ok=ok, min_avg=("min", 15), fant=espn_fp if fantasy else None)
 
 
 def cfb():
