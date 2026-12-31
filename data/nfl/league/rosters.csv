@@ -37,7 +37,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 10,4429615,Zay Flowers,WR,BAL,WR,,CIN,14,0,0,15.0,0,0,0,0,-1
 10,4248528,Christian Watson,WR,GB,WR,,HOU,9,0,0,14.7,0,0,0,0,-1
 10,4361050,Isaiah Likely,TE,NYG,TE,,DAL,15,0,0,15.8,0,0,0,0,-1
-10,4429059,Woody Marks,RB,HOU,RB,,GB,27,0,0,9.9,0,0,0,0,-1
+10,4429059,Woody Marks,RB,HOU,RB,QUESTIONABLE,GB,27,0,0,9.9,0,0,0,0,-1
 10,-16007,Broncos D/ST,D/ST,DEN,BE,NORMAL,NE,21,0,0,7.2,0,0,0,0,-1
 10,2473037,Jason Myers,K,SEA,K,,CAR,7,0,0,9.5,0,0,0,0,-1
 10,4569559,Devaughn Vele,WR,NO,BE,,ATL,25,0,0,6.0,0,0,0,0,-1
