@@ -385,7 +385,7 @@ async function load(sport) {
   const r = await fetch(`data/${sport}.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = await r.json();
-  if (sport === 'nfl') { try { d.reads = await getJ('data/nfl_reads.json', {}); } catch (e) { d.reads = {}; } }
+  if (sport === 'nfl' || sport === 'nba') { d.rs = sport; try { d.reads = await getJ(`data/${sport}_reads.json`, {}); } catch (e) { d.reads = {}; } }
   // games that tipped off more than 3 hours ago are over: drop them and their players
   const cut = Date.now() - 3 * 3600 * 1000;
   d.games = d.games.filter((g) => !g.t || Date.parse(g.t) > cut);
@@ -621,19 +621,20 @@ function posSeg(d, s, key) {
   return `<div class="seg" role="group" aria-label="Position">${['All', ...Object.keys(d.stats)].map((p) => `<button data-pos="${p}" aria-pressed="${p === cur}">${p}</button>`).join('')}</div>`;
 }
 
-// ---------- Matchup Read (NFL): five checks behind every edge ----------
-const VN = { strong: 'Strong Edge', edge: 'Edge', mixed: 'Mixed', tough: 'Tough Spot' }, VOL = { QB: 'attempts', RB: 'carries', WR: 'targets', TE: 'targets' };
-const readUnit = (k) => (k === 'receptions' ? 'catches' : 'yards');
+// ---------- Matchup Read (NFL and NBA): five checks behind every edge ----------
+const VN = { strong: 'Strong Edge', edge: 'Edge', mixed: 'Mixed', tough: 'Tough Spot' }, VOL = { QB: 'attempts', RB: 'carries', WR: 'targets', TE: 'targets', G: 'minutes', F: 'minutes', C: 'minutes' };
+const BBU = { pts: 'points', reb: 'rebounds', ast: 'assists', fg3m: 'threes', pra: 'PRA' }, shotK = (k) => k === 'pts' || k === 'fg3m';
+const readUnit = (k) => BBU[k] || (k === 'receptions' ? 'catches' : 'yards');
 const readVol = (pos, k) => (pos === 'RB' && k === 'receiving_yards' ? 'targets' : VOL[pos]);
 const pickRead = (R, k) => R.r.find((x) => x[0] === k) || R.r.slice().sort((a, b) => a[12] - b[12] || Math.abs(b[2]) - Math.abs(a[2]))[0];
 // what each check says in a sentence: [when it's up, when it's down]
 function readWords(d, pos, R, x) {
-  const v = readVol(pos, x[0]), grp = POSN[pos] || pos, who = tmNick(d, R.op), act = x[0] === 'rushing_yards' ? 'he runs' : pos === 'QB' ? 'he throws' : 'he gets the ball';
+  const v = readVol(pos, x[0]), grp = BBU[x[0]] ? POSN[pos].toLowerCase() : POSN[pos] || pos, who = tmNick(d, R.op), act = BBU[x[0]] ? 'he shoots' : x[0] === 'rushing_yards' ? 'he runs' : pos === 'QB' ? 'he throws' : 'he gets the ball';
   return [['he\'s producing more lately', 'his production is down lately'], [`his ${v} are up`, `his ${v} are down`],
-    [`the ${who} are soft against ${grp}`, `the ${who} are tough on ${grp}`], [`they're weak where ${act}`, `they're strong where ${act}`], null];
+    [`the ${who} are soft against ${grp}`, `the ${who} are tough on ${grp}`], BBU[x[0]] && !shotK(x[0]) ? ['they\'re a fast-paced team', 'they\'re a slow-paced team'] : [`they're weak where ${act}`, `they're strong where ${act}`], ['his projection is up', 'his projection is down']];
 }
 function readText(d, pos, R, x) {
-  const W = readWords(d, pos, R, x), ord4 = [2, 1, 3, 0], up = ord4.filter((i) => x[3][i] > 0).map((i) => W[i][0]), dn = ord4.filter((i) => x[3][i] < 0).map((i) => W[i][1]);
+  const W = readWords(d, pos, R, x), ord4 = [2, 1, 3, 0, 4], up = ord4.filter((i) => x[3][i] > 0).map((i) => W[i][0]), dn = ord4.filter((i) => x[3][i] < 0).map((i) => W[i][1]);
   const j = (a) => a.join(' and '), cap1 = (t) => t[0].toUpperCase() + t.slice(1);
   const own = (a) => a.map((t) => (a.some((q) => q.startsWith('the ')) ? t : t.replace(/^they're/, `the ${tmNick(d, R.op)} are`)));
   let t;
@@ -643,53 +644,54 @@ function readText(d, pos, R, x) {
   return `${cap1(t)}.`;
 }
 function readCard(d, p, R) {
-  const x = pickRead(R, (ui.rdk || {})[p.id]), [k, v, , c, m, l5, v3, va, al, rk, fit, pj, low] = x, u = readUnit(k), vol = readVol(p.p, k), grp = POSN[p.p] || p.p;
+  const x = pickRead(R, (ui.rdk || {})[p.id]), [k, v, , c, m, l5, v3, va, al, rk, fit, pj, low] = x, u = readUnit(k), vol = readVol(p.p, k), bb = !!BBU[k], grp = bb ? POSN[p.p].toLowerCase() : POSN[p.p] || p.p, near = bb ? 0.04 : 0.05;
   const cl = (n) => (n > 0 ? 'up' : n < 0 ? 'dn' : ''), ic = (n) => (n > 0 ? '▲' : n < 0 ? '▼' : '–');
-  const diff = pj / m - 1, rows = [['Production', `${f1(l5)} ${u} in L5, ${f1(m)} on the season`], ['Role', `${f1(v3)} ${vol} in L3, ${f1(va)} on the season`],
-    ['Matchup', `${esc(R.op)} allows ${f1(al)} ${u} to ${esc(grp)}, ${ord(rk)} of 32`],
-    ['Where He Wins', fit == null ? 'Not enough plays to tell' : `${esc(R.op)} ranks ${ord(fit)} on average in the ${k === 'rushing_yards' ? 'gaps he runs' : p.p === 'QB' ? 'spots he throws to' : 'spots he\'s targeted'}`],
-    ['Projection', `${f1(pj)} ${u}, ${Math.abs(diff) < 0.05 ? 'near' : diff > 0 ? 'up from' : 'down from'} his ${f1(m)} average`]];
+  const diff = pj / m - 1, rows = [['Production', `${f1(l5)} ${u} in L5, ${f1(m)} on the season`], ['Role', `${f1(v3)} ${vol} in ${bb ? 'L5' : 'L3'}, ${f1(va)} on the season`],
+    ['Matchup', `${esc(R.op)} allows ${f1(al)} ${u} to ${esc(grp)}, ${ord(rk)} of ${d.n || 32}`],
+    bb && !shotK(k) ? ['Pace', fit == null ? 'No pace data yet' : `${esc(R.op)} plays at the ${fit === 1 ? '' : `${ord(fit)} `}fastest pace of ${d.n || 30}`] :
+    ['Where He Wins', fit == null ? 'Not enough plays to tell' : `${esc(R.op)} ranks ${ord(fit)} on average in the ${bb ? (k === 'fg3m' ? 'three-point spots he shoots from' : 'zones he shoots from') : k === 'rushing_yards' ? 'gaps he runs' : p.p === 'QB' ? 'spots he throws to' : 'spots he\'s targeted'}`],
+    ['Projection', `${f1(pj)} ${u}, ${Math.abs(diff) < near ? 'near' : diff > 0 ? 'up from' : 'down from'} his ${f1(m)} average`]];
   return `<div class="card vd">${R.r.length > 1 ? `<div class="seg" role="group" aria-label="Stat">${R.r.map((r) => `<button data-rdk="${esc(p.id)}|${r[0]}" aria-pressed="${r[0] === k}">${esc(d.labels[r[0]] || r[0])}</button>`).join('')}</div>` : ''}
     <div class="vh"><div><small>Matchup Read · ${esc(d.labels[k] || k)}</small><b class="v-${v}">${VN[v]}</b></div><div class="sc" aria-label="${c.filter((n) => n > 0).length} checks up, ${c.filter((n) => n < 0).length} down">${c.slice().sort((a, b) => b - a).map((n) => `<i class="${cl(n)}"></i>`).join('')}</div></div>
     <p class="vt">${esc(readText(d, p.p, R, x))}${low ? ' <span class="mut">Small role, so this is less reliable.</span>' : ''}</p>
     <div class="vrs">${rows.map(([a, b], i) => `<div class="vr"><em class="${cl(c[i])}">${ic(c[i])}</em><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div>`;
 }
-const readHref = (id) => `#/nfl/edges/${encodeURIComponent(id)}`;
+const readHref = (d, id) => `#/${d.rs}/edges/${encodeURIComponent(id)}`;
 const readBox = (q) => `<input class="rq" id="rq" type="search" placeholder="Look up any player's Matchup Read" aria-label="Look up any player's Matchup Read" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(q || '')}"><div id="rqres"></div>`;
 function readRow(d, r, k) {
   const R = d.reads[r.id], x = R && pickRead(R, k);
-  return `<a class="el" href="${readHref(r.id)}"><span><b>${esc(r.n)}</b>${r.inj ? ` <span class="inj">${esc(String(r.inj).slice(0, 1).toUpperCase())}</span>` : ''} <span class="mut sm">${esc(r.p)} · ${esc(r.tm)}${R ? ` ${R.h ? 'vs' : '@'} ${esc(R.op)}` : ''}</span><small>${x ? `${esc(d.labels[x[0]] || x[0])} · ${esc(readText(d, r.p, R, x))}` : 'No read yet'}</small></span>${x ? `<span class="pill v-${x[1]}">${VN[x[1]]}</span>` : ''}</a>`;
+  return `<a class="el" href="${readHref(d, r.id)}"><span><b>${esc(r.n)}</b>${r.inj ? ` <span class="inj">${esc(String(r.inj).slice(0, 1).toUpperCase())}</span>` : ''} <span class="mut sm">${esc(r.p)} · ${esc(r.tm)}${R ? ` ${R.h ? 'vs' : '@'} ${esc(R.op)}` : ''}</span><small>${x ? `${esc(d.labels[x[0]] || x[0])} · ${esc(readText(d, r.p, R, x))}` : 'No read yet'}</small></span>${x ? `<span class="pill v-${x[1]}">${VN[x[1]]}</span>` : ''}</a>`;
 }
 function readRes(d, x, q) {
   if (!norm(q)) return '';
   const ok = (r) => VOL[r.p.p];
   let L = findPlayers(x, q).filter(ok); if (!L.length) L = findPlayers(x, q, true).filter(ok);
-  return `<div class="card">${L.length ? L.slice(0, 8).map((r) => readRow(d, r.p)).join('') : '<div class="mut sm">No QB, RB, WR or TE matches that.</div>'}</div>`;
+  return `<div class="card">${L.length ? L.slice(0, 8).map((r) => readRow(d, r.p)).join('') : `<div class="mut sm">${d.rs === 'nba' ? 'No player matches that.' : 'No QB, RB, WR or TE matches that.'}</div>`}</div>`;
 }
 // one player's read on its own, opened from the Edges page
 function vRead(d, x, id) {
   const p = x.players.find((r) => String(r.id) === String(id)), R = p && d.reads[p.id];
-  if (!p) return `<a class="back" href="#/nfl/edges">‹ Edges</a>${readBox()}<div class="empty">Couldn't find that player.</div>`;
+  if (!p) return `<a class="back" href="#/${d.rs}/edges">‹ Edges</a>${readBox()}<div class="empty">Couldn't find that player.</div>`;
   const g = R && d.byGame[R.g];
-  return `<a class="back" href="#/nfl/edges">‹ Edges</a>${readBox()}
+  return `<a class="back" href="#/${d.rs}/edges">‹ Edges</a>${readBox()}
   <div class="card"><div class="ph">${badge(d, p.tm, 'lg')}<div><h1>${esc(p.n)}${p.inj ? ` <span class="inj" style="font-size:.8rem">${esc(cap(p.inj))}</span>` : ''}</h1>
-    <div class="sub">${esc(p.p)} · ${esc(tmNick(d, p.tm))}${R ? ` · ${R.h ? 'vs' : '@'} ${esc(R.op)}${g ? ` · ${when(g.t)}` : ''}` : ''} · <a href="#/nfl/player/${encodeURIComponent(p.id)}/${encodeURIComponent(p.tm)}">Full profile ›</a></div></div></div></div>
-  ${R ? readCard(d, p, R) : `<div class="card mut sm">${VOL[p.p] ? 'No read for this player. He needs at least four games this season and a game coming up.' : 'Reads cover QBs, RBs, WRs and TEs.'}</div>`}`;
+    <div class="sub">${esc(p.p)} · ${esc(tmNick(d, p.tm))}${R ? ` · ${R.h ? 'vs' : '@'} ${esc(R.op)}${g ? ` · ${when(g.t)}` : ''}` : ''} · <a href="#/${d.rs}/player/${encodeURIComponent(p.id)}/${encodeURIComponent(p.tm)}">Full profile ›</a></div></div></div></div>
+  ${R ? readCard(d, p, R) : `<div class="card mut sm">${d.rs === 'nba' ? 'No read for this player. He needs 10 games this season, 15 or more minutes a night lately, and a game coming up.' : VOL[p.p] ? 'No read for this player. He needs at least four games this season and a game coming up.' : 'Reads cover QBs, RBs, WRs and TEs.'}</div>`}`;
 }
 function vReads(d) {
-  const pos = ui.pos.nfl || 'All', best = ui.side !== 'tough';
+  const pos = ui.pos[d.rs] || 'All', best = ui.side !== 'tough';
   const ps = d.players.filter((p) => (best ? p.e : p.t).length && d.reads[p.id] && (pos === 'All' || p.p === pos))
     .sort((a, b) => (best ? b.es - a.es : d.reads[a.id].r.find((x) => x[0] === a.t[0])[2] - d.reads[b.id].r.find((x) => x[0] === b.t[0])[2] || (b.fs || 0) - (a.fs || 0)));
-  const key = `${pos}|${best}`, all = ui.rdAll === key, show = all ? ps : ps.slice(0, 25);
+  const key = `${d.rs}|${pos}|${best}`, all = ui.rdAll === key, show = all ? ps : ps.slice(0, 25);
   return `${readBox()}<div class="seg" role="group" aria-label="Matchup type"><button data-side="best" aria-pressed="${best}">Edges</button><button data-side="tough" aria-pressed="${!best}">Tough Spots</button></div>
-  ${posSeg(d, 'nfl')}
+  ${posSeg(d, d.rs)}
   <div class="sec"><h2>${best ? 'Edges' : 'Tough Spots'} · ${esc(d.label)}</h2><small>${ps.length} players</small></div>
   <div class="card">${show.map((p) => readRow(d, p, (best ? p.e : p.t)[0])).join('') || `<div class="mut sm">No ${best ? 'edges' : 'tough spots'} on this slate.</div>`}
     ${ps.length > show.length ? `<button class="more" data-rdall="${esc(key)}">Show all ${ps.length}</button>` : ''}</div>
-  <p class="note">Each read counts five checks: production, role, matchup, where he wins, and projection. In a test on 2026 games, Strong Edges beat the player's usual game 54% of the time and Tough Spots 42%. The average was 45%.</p>`;
+  <p class="note">${d.rs === 'nba' ? 'Each read counts five checks: production, minutes, matchup, where he shoots (or pace), and projection. In a test on this season\'s games, Strong Edges beat the player\'s usual game 61% of the time and Tough Spots 43%. The average was 50%.' : 'Each read counts five checks: production, role, matchup, where he wins, and projection. In a test on 2026 games, Strong Edges beat the player\'s usual game 54% of the time and Tough Spots 42%. The average was 45%.'}</p>`;
 }
 function vEdges(d, s) {
-  if (s === 'nfl' && d.reads) return vReads(d);
+  if (d.reads) return vReads(d);
   const pos = ui.pos[s] || 'All', best = ui.side !== 'tough';
     let ps = d.players.filter((p) => (best ? p.e : p.t).length && (pos === 'All' || p.p === pos));
   ps = ps.map((p) => ({ p, k: (best ? p.e : p.t)[0], n: (best ? p.e : p.t).length }))
@@ -761,7 +763,7 @@ function mkP(d, M, x, tm, g, opA) {
     } else if (r <= tough && sa >= c) H.push([w * (1 + (tough - r) / tough), k]);
   }
   const top = (l) => l.sort((a, b) => b[0] - a[0]).slice(0, 3);
-  if (d.reads) { // NFL: edges, tough spots and projections come from his Matchup Read, which covers his next game
+  if (d.reads) { // NFL and NBA: edges, tough spots and projections come from his Matchup Read, which covers his next game
     const R = d.reads[x.id], rs = R && R.op === op && !isOut(p.inj) ? R.r.filter((q) => !q[12]) : [];
     if (R && R.op === op) R.r.forEach((q) => { p.pj[q[0]] = q[11]; });
     const good = rs.filter((q) => q[2] >= 2).sort((a, b) => b[2] - a[2]);
@@ -1351,13 +1353,13 @@ async function render() {
     } catch (e) { fail(view === 'final' ? 'game' : view); }
     return;
   }
-  if (sport === 'nfl' && view === 'edges') {
+  if (d.reads && view === 'edges') {
     let x = null;
-    try { if (id) x = await prepX('nfl'); addTeams(d, await loadM('nfl')); } catch (e) { fail('player'); return; }
+    try { if (id) x = await prepX(sport); addTeams(d, await loadM(sport)); } catch (e) { fail('player'); return; }
     if (!same()) return;
     app.innerHTML = (id ? vRead(d, x, id) : vReads(d)) + `<div class="upd">Updated ${new Date(d.built).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>`;
     const q = $('#rq'), out = $('#rqres');
-    q.addEventListener('input', async () => { const X = await prepX('nfl').catch(() => null); if (X && out.isConnected) out.innerHTML = readRes(d, X, q.value); });
+    q.addEventListener('input', async () => { const X = await prepX(sport).catch(() => null); if (X && out.isConnected) out.innerHTML = readRes(d, X, q.value); });
     return;
   }
   const V = { games: vGames, game: (dd, s) => vGame(dd, s, id, route().tab), edges: vEdges, fantasy: vFantasy }[view] || vGames;

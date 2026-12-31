@@ -40,6 +40,7 @@ data/cfb_trends.json
 data/cfb_x.json
 data/nba.json
 data/nba_m.json
+data/nba_reads.json
 data/nba_trends.json
 data/nba_x.json
 data/nfl.json

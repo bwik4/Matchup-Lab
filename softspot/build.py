@@ -925,6 +925,67 @@ def nfl_reads(logs, games, D, lg, team_now):
     return out
 
 
+NBA_READ = {"pts": 8, "reb": 3.5, "ast": 2.5, "fg3m": 1.2, "pra": 14}  # stat: season average below this = small role
+
+
+def nba_reads(base, logs, games, D, lg, today):
+    """The NBA version of nfl_reads, same row layout. For players with 10+ games who average 15+ minutes lately and have a game coming up:
+      production  L5 vs his season average (12% either way)
+      role        L5 minutes vs his season (7% either way)
+      matchup     defense vs his position in the stat (23rd or softer, 8th or tougher)
+      fit         points and 3PM: the defense's average rank in the zones he shoots from (18+ soft, 13 or less tough);
+                  rebounds, assists and PRA: the opponent's pace rank (8th or faster helps, 23rd or slower hurts)
+      projection  recent-weighted minutes x his rate per minute x a fifth of the matchup, vs his average (4% either way)
+    Tested on 2025-26 and 2026-27 through Dec 30: strong beat a player's own median 63% and 61% of the time, edge 56% and 55%,
+    mixed 48% and 49%, tough 40% and 43%, everyone 49% and 50%."""
+    nxt = {}
+    for g in upcoming(games):
+        for t, o, h in ((g["away_team"], g["home_team"], 0), (g["home_team"], g["away_team"], 1)):
+            nxt.setdefault(t, (o, h, g["game_id"]))
+    zone, mix = {}, defaultdict(dict)
+    for r in rd(os.path.join(base, "shot_team.csv")):
+        if r["side"] == "def" and r["position"] == "ALL":
+            zone[(r["team"], r["zone"])] = num(r["rank_fgm"])
+    for r in rd(os.path.join(base, "shot_player.csv")):
+        mix[r["player_id"]][r["zone"]] = num(r["fga"]) or 0
+    pace = {r["team"]: num(r["pace_rk"]) for r in rd(os.path.join(base, "team_eff.csv"))}
+    by, old = defaultdict(list), (dt.date.fromisoformat(today) - dt.timedelta(days=14)).isoformat()
+    for r in logs:
+        if (num(r.get("min")) or 0) > 0:
+            by[r["player_id"]].append(r)
+    mark = lambda val, hi, lo: 0 if val is None else 1 if val >= hi else -1 if val <= lo else 0
+    out = {}
+    for pid, rs in by.items():
+        rs.sort(key=lambda r: r["date"])
+        pos, tm, mn = rs[-1]["position"], rs[-1]["team"], [num(r["min"]) for r in rs]
+        m5 = sum(mn[-5:]) / len(mn[-5:])
+        if len(rs) < 10 or tm not in nxt or m5 < 15 or rs[-1]["date"] < old:
+            continue
+        opp, home, gid = nxt[tm]
+        ms, w = sum(mn) / len(mn), [0.5 ** ((len(mn) - 1 - i) / 8) for i in range(len(mn))]
+        em, reads = sum(a * b for a, b in zip(mn, w)) / sum(w), []
+        for st, floor in NBA_READ.items():
+            x = [sum(num(r.get(k)) or 0 for k in ("pts", "reb", "ast")) if st == "pra" else num(r.get(st)) or 0 for r in rs]
+            m, dv, avg = sum(x) / len(x), D.get((opp, pos, st)), lg.get((pos, st))
+            if m < floor / 2 or not dv or not avg:
+                continue
+            l5, pj = sum(x[-5:]) / len(x[-5:]), em * sum(x) / sum(mn) * (dv[0] / avg) ** 0.2
+            if st in ("pts", "fg3m"):
+                z = {k: v for k, v in mix.get(pid, {}).items() if zone.get((opp, k)) and (st == "pts" or k in ("ab3", "c3"))}
+                fit = sum(v * zone[(opp, k)] for k, v in z.items()) / sum(z.values()) if sum(z.values()) else None
+                fc = mark(fit, 18, 13)
+            else:
+                fit = pace.get(opp)
+                fc = -mark(fit, 23, 8)
+            c = [mark(l5 / m, 1.12, 0.88), mark(m5 / ms, 1.07, 0.93), mark(dv[1], 23, 8), fc, mark(pj / m, 1.04, 0.96)]
+            sc = sum(c)
+            reads.append([st, "strong" if sc >= 4 else "edge" if sc >= 2 else "tough" if sc <= -2 else "mixed", sc, c, r1(m), r1(l5), r1(m5), r1(ms),
+                          r1(dv[0]), dv[1], None if fit is None else round(fit), r1(pj), 1 if m < floor else 0])
+        if reads:
+            out[pid] = {"tm": tm, "op": opp, "h": home, "g": gid, "r": reads}
+    return out
+
+
 def use_reads(players, reads):
     """The slate's edges, tough spots and projections come from the Matchup Reads."""
     for p in players:
@@ -1051,8 +1112,13 @@ def basketball(sport, fantasy):
                per_team=lambda o: o["s"].get("pra", [0])[0] or 0)
     cut = edge_cuts(raw, BB_STATS)
     edges_for(P, n, D, lg, cut)
-    keep = {x for g in G for x in (g["a"], g["h"])}
     games_raw = rd(os.path.join(base, "games.csv"))
+    if sport == "nba":
+        reads = nba_reads(base, logs, games_raw, D, lg, today)
+        use_reads(P, reads)
+        with open(os.path.join(OUT, "nba_reads.json"), "w") as f:
+            json.dump(reads, f, separators=(",", ":"), sort_keys=True)
+    keep = {x for g in G for x in (g["a"], g["h"])}
     add_game_extras(G, games_raw, records(games_raw))
     rec = records(games_raw)
     extra = {}
