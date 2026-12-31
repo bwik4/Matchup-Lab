@@ -218,6 +218,24 @@ table.lg td.sel, table.lg th.sel { background: rgba(143,193,255,.07); }
 .opp { display: inline-flex; align-items: center; gap: 6px; }
 .rkc { display: inline-block; min-width: 30px; text-align: center; font-size: .7rem; font-weight: 700; padding: 2px 5px; border-radius: 6px; background: var(--card2); color: var(--mut); }
 .rkc.good { background: var(--good-bg); color: var(--good); } .rkc.bad { background: var(--bad-bg); color: var(--bad); }
+/* advanced stats */
+.adv { padding: 0; overflow: hidden; margin-top: 14px; }
+.adv summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; cursor: pointer; list-style: none; }
+.adv summary::-webkit-details-marker { display: none; }
+.adv summary b { display: block; font-size: 1.02rem; } .adv summary small { color: var(--mut); font-size: .8rem; }
+.adv summary i { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--card2); display: grid; place-items: center; color: var(--acc); font-style: normal; font-weight: 700; }
+.adv summary i::before { content: '+'; } .adv[open] summary i::before { content: '–'; }
+.adb { border-top: 2px solid var(--line); padding: 14px; } .adb .take { margin: 0 0 14px; font-size: .95rem; }
+.sr { display: grid; grid-template-columns: 1fr auto 46px; gap: 3px 10px; align-items: center; margin-bottom: 11px; font-size: .9rem; }
+.sr .rkc { justify-self: end; } .sr .t { grid-column: 1 / -1; height: 6px; border-radius: 9px; background: var(--card2); overflow: hidden; }
+.sr .t span { display: block; height: 100%; border-radius: 9px; background: #8fa0b5; } .sr .t .good { background: var(--good); } .sr .t .bad { background: var(--bad); }
+.stit { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 18px 0 9px; font-weight: 700; font-size: .92rem; } .stit span { white-space: nowrap; } .stit small { color: var(--mut); font-weight: 500; font-size: .76rem; text-align: right; }
+.g3 { display: grid; grid-template-columns: 44px repeat(3, 1fr); gap: 5px; font-size: .78rem; color: var(--mut); text-align: center; align-items: center; }
+.g3 .c { border-radius: 9px; padding: 8px 2px; color: var(--fg); } .g3 .c b { display: block; font-size: 1.02rem; } .g3 .c small { color: var(--mid); font-size: .7rem; }
+.gp { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; } .gp .c { border-radius: 8px; padding: 9px 0; } .gp .c b { display: block; font-size: .95rem; }
+.gp small { color: var(--mid); font-size: .62rem; display: block; line-height: 1.2; margin-top: 2px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .g2 div { background: var(--card2); border-radius: 11px; padding: 9px 12px; font-size: .78rem; color: var(--mut); } .g2 b { display: block; color: var(--fg); font-size: 1.1rem; }
+@media (min-width: 1000px) { .adc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; } .adc .stit:first-child { margin-top: 0; } }
 .pl { cursor: pointer; }
 @media (min-width: 1000px) { .ht { grid-template-columns: repeat(8, 1fr); }  }
 /* trends */
@@ -805,7 +823,7 @@ function tStats(d, s, t, T) {
     ${R ? `<div class="sec"><h2>Offense and Defense</h2><small>Rank of ${tc.n}</small></div><div class="card tw"><div class="seg" role="group" aria-label="Games">${tc.wins.map(([k, l]) => `<button data-tcw="${k}" aria-pressed="${k === wk}">${l}</button>`).join('')}</div>
       <table class="cmp"><tr><th>Per game</th><th colspan="2">Offense</th><th colspan="2">Allowed</th></tr>${tc.rows.map((l, i) => `<tr><td>${esc(l)}</td>${cell(R[i][0], R[i][1])}${cell(R[i][2], R[i][3])}</tr>`).join('')}</table></div>` : ''}
     ${fsr ? `<div class="sec"><h2>Full Season</h2><small>Rank of ${d.fs.n}</small></div><div class="card tw"><table class="cmp">${fsr}</table></div>` : ''}</div>
-  <div>${dvr ? `<div class="sec"><h2>Defense vs Position</h2><small>1st = toughest</small></div><div class="card tw"><table class="cmp"><tr><th>Vs</th><th>Allows</th><th>Rank of ${d.n}</th></tr>${dvr}</table></div>` : ''}</div></div>`;
+  <div>${dvr ? `<div class="sec"><h2>Defense vs Position</h2><small>1st = toughest</small></div><div class="card tw"><table class="cmp"><tr><th>Vs</th><th>Allows</th><th>Rank of ${d.n}</th></tr>${dvr}</table></div>` : ''}</div></div>${T.adv ? advCard(T.adv.d, 'D', T.adv) : ''}`;
 }
 function tPlayers(d, s, t, T, M) {
   const ps = T.pl.filter((x) => !x.off), pos = Object.keys(M.stats).filter((p) => ps.some((x) => x.p === p));
@@ -865,6 +883,31 @@ function mkMatchup(d, s, a, h, A, H, M) {
     tc: Object.assign({}, d.tc, { t: t2('tc') }), dv: Object.assign({}, d.dv, { t: t2('allow') }), fs: Object.assign({}, d.fs, { t: t2('fs') }), lines: t2('lines'), us: s === 'nfl' ? t2('us') : undefined }) };
 }
 
+// ---------- advanced stats (NFL players and defenses) ----------
+const loadAdv = async (s, t) => { if (s !== 'nfl' || !t) return null; try { return await getJ(`data/a/nfl/${encodeURIComponent(t)}.json`, null); } catch (e) { return null; } };
+const ADVSUB = { WR: 'Separation, depth, drops, coverage', TE: 'Separation, depth, drops, coverage', RB: 'Contact, blocking, run direction', FB: 'Contact, blocking, run direction', QB: 'Depth, pressure, risky throws', D: 'Pressure, tackling, run gaps' };
+function advCard(a, pos, A) {
+  if (!a || !a.s || !a.s.length) return '';
+  const D = pos === 'D', sm = (v) => (v == null ? '–' : f1(v)), one = (v) => (v == null ? '–' : String(v));
+  const bars = a.s.map(([l, v, rk, n, t]) => `<div class="sr"><span>${esc(l)}</span><b>${esc(v)}</b><span class="rkc ${t}">${rk ? ord(rk) : '–'}</span>${rk ? `<div class="t"><span class="${t}" style="width:${Math.max(4, 100 * (1 - (rk - 1) / Math.max(1, n - 1)))}%"></span></div>` : ''}</div>`).join('');
+  const heat = (v, lo, hi) => `rgba(111,220,156,${(0.06 + 0.42 * Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)))).toFixed(2)})`;
+  const rkBg = (r) => (r == null ? 'var(--card2)' : r <= 9 ? 'var(--bad-bg)' : r >= 24 ? 'var(--good-bg)' : 'var(--card2)');
+  const tit = (h, sub) => `<div class="stit"><span>${h}</span><small>${sub}</small></div>`;
+  let x = '';
+  if (a.m) {
+    const mx = Math.max(1, ...a.m.map((c) => c[0] || 0));
+    x += tit(D ? 'Where They Get Thrown On' : pos === 'QB' ? 'Where He Throws' : 'Where He\'s Targeted', D ? 'Yds per att, rank' : pos === 'QB' ? 'Pass yards' : 'Rec yards')
+      + `<div class="g3"><span></span><span>Left</span><span>Middle</span><span>Right</span>${['Deep', 'Mid', 'Short'].map((r, i) => `<span>${r}</span>${a.m.slice(i * 3, i * 3 + 3).map((c) => `<div class="c" style="background:${D ? rkBg(c[1]) : heat(c[0], 0, mx)}"><b>${D ? sm(c[0]) : one(c[0])}</b><small>${D ? (c[1] ? ord(c[1]) : '') : `${c[1]} ${pos === 'QB' ? 'att' : c[1] === 1 ? 'tgt' : 'tgts'}`}</small></div>`).join('')}`).join('')}</div>`;
+  }
+  if (a.c) x += tit('By Coverage', `${A.season - 1} season, yards per target`) + `<div class="g2">${['vs man', 'vs zone', 'middle closed', 'middle open'].map((l, i) => `<div><b>${sm(a.c[i][0])}</b>${l} · ${a.c[i][1]} ${a.c[i][1] === 1 ? 'tgt' : 'tgts'}</div>`).join('')}</div>`;
+  if (a.pa) x += tit('Play Action', 'Yards per attempt') + `<div class="g2">${['with', 'without'].map((l, i) => `<div><b>${sm(a.pa[i][0])}</b>${l} · ${a.pa[i][1]} att</div>`).join('')}</div>`;
+  if (a.g) x += tit(D ? 'Where They Get Run On' : 'Where He Runs', D ? 'Yds per carry, rank' : 'Yards per carry') + `<div class="gp">${['L End', 'L Tackle', 'L Guard', 'Middle', 'R Guard', 'R Tackle', 'R End'].map((l, i) => `<div class="c" style="background:${D ? rkBg(a.g[i][1]) : a.g[i][0] == null ? 'var(--card2)' : heat(a.g[i][0], 3, 7)}"><b>${sm(a.g[i][0])}</b><small>${l}</small><small>${D ? (a.g[i][1] ? ord(a.g[i][1]) : '') : `${a.g[i][1]} att`}</small></div>`).join('')}</div>`;
+  const ranked = a.s.some((r) => r[2]), n = Math.max(...a.s.map((r) => r[3] || 0));
+  return `<details class="card adv"${ui.adv ? ' open' : ''}><summary><span><b>Advanced Stats</b><small>${ADVSUB[pos] || ''}</small></span><i aria-hidden="true"></i></summary>
+  <div class="adb">${a.t ? `<p class="take">${esc(a.t)}</p>` : ''}<div class="adc"><div>${bars}</div><div>${x}</div></div>
+  <div class="mut xs" style="margin-top:14px">Through Week ${A.wk}. ${D ? '1st = toughest.' : ranked ? `Ranked among ${n} ${esc(POSN[pos] || pos)} with enough plays.` : 'Not enough plays to rank.'} Data: nflverse, NFL Next Gen Stats, Pro Football Reference, FTN Data via nflverse.</div></div></details>`;
+}
+document.addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('adv')) ui.adv = e.target.open; }, true);
 // ---------- player profile ----------
 // a player from his team's file and his opponent's, whether or not he's on the slate or healthy
 async function loadP(d, s, id, tm) {
@@ -877,11 +920,11 @@ async function loadP(d, s, id, tm) {
   let g = p ? d.byGame[p.g] : null;
   if (!p) { const u = x.off ? null : nextUp(A); g = u ? d.byGame[u[0]] || upGame(d, tm, u) : null; }
   const op = p ? p.op : g ? (g.a === tm ? g.h : g.a) : null;
-  const B = await loadTm(s, op);
+  const [B, AD] = await Promise.all([loadTm(s, op), loadAdv(s, p ? p.tm : tm)]);
   if (!p) p = mkP(d, M, x, tm, g, B.allow);
   else p = Object.assign({ injx: x && x.inj, hm: p.home }, p);
   const dr = Object.fromEntries(Object.entries(A.dr).map(([t, v]) => [t, Object.fromEntries(M.dk.map((k, i) => [k, v[i]]))]));
-  return { p, g, P: { cols: M.cols, show: M.show, pick: M.pick, derived: M.derived, season: M.season, lg: M.lg, fl: (x && x.fl) || null, fk: x && x.fk, p: { [p.id]: x ? x.log : [] }, dg: { [op]: B.dg }, dgf: { [op]: B.dgf || {} }, dr, allow: { [op]: B.allow } } };
+  return { p, g, adv: AD && AD.p[p.id] ? [AD.p[p.id], AD] : null, P: { cols: M.cols, show: M.show, pick: M.pick, derived: M.derived, season: M.season, lg: M.lg, fl: (x && x.fl) || null, fk: x && x.fk, p: { [p.id]: x ? x.log : [] }, dg: { [op]: B.dg }, dgf: { [op]: B.dgf || {} }, dr, allow: { [op]: B.allow } } };
 }
 ui.pp = { stat: {}, line: {}, win: 'season', both: false, role: '1', view: 'stats' };
 const med = (a) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
@@ -1063,7 +1106,7 @@ function vPlayer(d, s, R) {
     <div class="seg" role="group" aria-label="Role">${roles.map(([v, l]) => `<button data-prole="${v}" aria-pressed="${v === role}">${l}</button>`).join('')}</div>
     ${dv.length ? `<p class="sum" style="margin:2px 0 8px">Went over ${line} ${esc(name.toLowerCase())} in <b class="g">${dv.filter((v) => v > line).length} of ${dv.length}</b> games · avg ${f1(avg(dv))} · median ${f1(med(dv))}</p>` : ''}
     ${dgr.length ? tbl('', head(`<th class="l">Game</th><th class="l">Team</th><th class="l">Player</th>`), dgr.map((r) => `<tr><td class="l">${when(r)}</td><td class="l">${esc(r[2])}</td><td class="l">${esc(r[3])}</td>${showK.map((c) => cell(r, c, 5)).join('')}</tr>`).join('')) : `<div class="mut sm">No games yet.</div>`}
-  </div>`}`;
+  </div>`}${R.adv ? advCard(R.adv[0], pos, R.adv[1]) : ''}`;
 }
 function when2g(g) { return g ? when(g.t) : ''; }
 
@@ -1198,7 +1241,7 @@ async function render() {
       const M = await loadM(sport), sub = route().tab;
       addTeams(d, M);
       let html;
-      if (view === 'team') html = vTeam(d, sport, id, sub, await loadTm(sport, id), M);
+      if (view === 'team') { const [T, AD] = await Promise.all([loadTm(sport, id), loadAdv(sport, id)]); html = vTeam(d, sport, id, sub, AD ? { ...T, adv: AD } : T, M); }
       else if (view === 'final') {
         const A = await loadTm(sport, sub), r = A.lines.find((x) => String(x[0]) === String(id));
         html = vFinal(d, sport, id, sub, A, r ? await loadTm(sport, r[2]) : NOTEAM, M);
