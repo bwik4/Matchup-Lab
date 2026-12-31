@@ -1099,6 +1099,7 @@ function vPlayer(d, s, R) {
   </div>
   <div class="sec"><h2>Game Log</h2><small>Opp rank vs ${esc(POSN[pos] || pos)} in ${esc(name)}</small></div>
   <div class="card">${logRows ? tbl('', head('<th class="l">' + (fb ? 'Wk' : 'Date') + '</th><th class="l">Opp</th>'), logRows) : '<div class="mut sm">No games yet.</div>'}</div>
+  ${R.adv ? advCard(R.adv[0], pos, R.adv[1]) : ''}
   ${!opp ? '' : `<div class="sec"><h2>History vs ${esc(opp)}</h2><small>Last two seasons</small></div>
   <div class="card">${hist.length ? tbl('', head('<th class="l">' + (fb ? 'Wk' : 'Date') + '</th>'), hist.slice().reverse().map((r) => `<tr><td class="l">${when(r)}</td>${showK.map((c) => cell(r, c, 4)).join('')}</tr>`).join('')) : `<div class="mut sm">No games against ${esc(opp)} in the last two seasons.</div>`}</div>
   <div class="sec"><h2>${esc(POSN[pos] || pos)} vs ${esc(opp)} Defense</h2></div>
@@ -1106,7 +1107,7 @@ function vPlayer(d, s, R) {
     <div class="seg" role="group" aria-label="Role">${roles.map(([v, l]) => `<button data-prole="${v}" aria-pressed="${v === role}">${l}</button>`).join('')}</div>
     ${dv.length ? `<p class="sum" style="margin:2px 0 8px">Went over ${line} ${esc(name.toLowerCase())} in <b class="g">${dv.filter((v) => v > line).length} of ${dv.length}</b> games · avg ${f1(avg(dv))} · median ${f1(med(dv))}</p>` : ''}
     ${dgr.length ? tbl('', head(`<th class="l">Game</th><th class="l">Team</th><th class="l">Player</th>`), dgr.map((r) => `<tr><td class="l">${when(r)}</td><td class="l">${esc(r[2])}</td><td class="l">${esc(r[3])}</td>${showK.map((c) => cell(r, c, 5)).join('')}</tr>`).join('')) : `<div class="mut sm">No games yet.</div>`}
-  </div>`}${R.adv ? advCard(R.adv[0], pos, R.adv[1]) : ''}`;
+  </div>`}`;
 }
 function when2g(g) { return g ? when(g.t) : ''; }
 
