@@ -249,13 +249,13 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 12,4241457,Najee Harris,RB,None,BE,,,,1,1,0,0,0,0,0,-1
 12,4430802,Darnell Washington,TE,PIT,BE,,TEN,21,0,0,4.0,0,0,0,0,-1
 11,4362628,Ja'Marr Chase,WR,CIN,WR,,BAL,20,0,0,20.9,0,0,0,0,-1
-11,4426354,George Pickens,WR,DAL,BE,,NYG,15,0,0,16.2,0,0,0,0,-1
+11,4426354,George Pickens,WR,DAL,RB/WR/TE,,NYG,15,0,0,16.2,0,0,0,0,-1
 11,4595348,Malik Nabers,WR,NYG,WR,,DAL,30,0,0,15.9,0,0,0,0,-1
 11,4569173,Rhamondre Stevenson,RB,NE,RB,QUESTIONABLE,DEN,18,0,0,15.7,0,0,0,0,-1
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,LA,3,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,,SF,22,0,0,6.6,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,NYJ,19,0,0,8.2,0,0,0,0,-1
-11,3126486,Deebo Samuel Sr.,WR,SF,RB/WR/TE,QUESTIONABLE,PHI,31,0,0,13.6,0,0,0,0,-1
+11,3126486,Deebo Samuel Sr.,WR,SF,BE,QUESTIONABLE,PHI,31,0,0,13.6,0,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,HOU,8,0,0,16.9,0,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,MIN,7,0,0,5.3,0,0,0,0,-1
 11,4711533,Ollie Gordon II,RB,MIA,RB,QUESTIONABLE,BUF,23,0,0,13.2,0,0,0,0,-1

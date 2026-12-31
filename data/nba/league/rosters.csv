@@ -82,7 +82,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,4433192,Tari Eason,HOU,SF/PF,F,OUT,
 8,4278073,Shai Gilgeous-Alexander,OKC,PG,PG,ACTIVE,
 8,4432816,LaMelo Ball,MIN,PG,UT,ACTIVE,
-8,4871144,Alperen Sengun,HOU,C,UT,DAY_TO_DAY,
+8,4871144,Alperen Sengun,HOU,C,UT,ACTIVE,
 8,3078576,Derrick White,BOS,PG/SG,SG,ACTIVE,
 8,4066259,De'Aaron Fox,SA,PG/SG,IR,OUT,
 8,5095151,Caleb Wilson,CHI,SF,F,ACTIVE,
