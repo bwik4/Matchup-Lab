@@ -48,7 +48,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 4,4066320,Desmond Bane,ORL,SG/SF,SF,ACTIVE,
 4,4397688,Trey Murphy III,BKN,SG/SF,F,ACTIVE,
 4,5041935,Cameron Boozer,MEM,PF,PF,ACTIVE,
-4,4709138,Brandin Podziemski,GS,PG/SG,G,ACTIVE,
+4,4709138,Brandin Podziemski,GS,PG/SG,G,DAY_TO_DAY,
 4,2991230,Fred VanVleet,HOU,PG/SG,SG,OUT,
 4,4431680,Onyeka Okongwu,ATL,C,UT,ACTIVE,
 4,5105623,Kel'el Ware,MIL,C,BE,ACTIVE,
