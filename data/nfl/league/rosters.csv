@@ -230,7 +230,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 4,4883647,Elic Ayomanor,WR,TEN,WR,,PIT,11,0,0,6.9,0,0,0,0,-1
 4,4427728,Bam Knight,RB,ARI,BE,,LV,24,0,0,0,0,0,0,0,-1
 4,-16018,Saints D/ST,D/ST,NO,D/ST,NORMAL,ATL,30,0,0,6.7,0,0,0,0,-1
-12,4241389,CeeDee Lamb,WR,DAL,BE,QUESTIONABLE,NYG,15,0,0,19.5,0,0,0,0,-1
+12,4241389,CeeDee Lamb,WR,DAL,BE,DOUBTFUL,NYG,15,0,0,19.5,0,0,0,0,-1
 12,4870808,Jeremiyah Love,RB,ARI,IR,,LV,24,0,0,13.2,0,0,0,0,-1
 12,4239993,Tee Higgins,WR,CIN,RB/WR/TE,,BAL,20,0,1,14.3,17.6,0,0,0,-1
 12,4431459,Tyler Warren,TE,IND,TE,,CLE,17,0,0,9.9,0,0,0,0,-1
