@@ -66,7 +66,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,5081432,Antonio Williams,WR,WAS,RB/WR/TE,,JAX,27,0,0,10.9,0,0,0,0,-1
 14,4429795,Jahmyr Gibbs,RB,DET,RB,QUESTIONABLE,CHI,12,0,0,24.6,0,0,0,0,-1
 14,4239996,Travis Etienne Jr.,RB,NO,RB,,ATL,29,0,0,13.1,0,0,0,0,-1
-14,4241478,DeVonta Smith,WR,PHI,WR,QUESTIONABLE,SF,19,0,0,14.5,0,0,0,0,-1
+14,4241478,DeVonta Smith,WR,PHI,WR,OUT,SF,19,0,0,14.5,0,0,0,0,-1
 14,3040151,George Kittle,TE,SF,TE,,PHI,4,0,0,13.1,0,0,0,0,-1
 14,3128429,Courtland Sutton,WR,DEN,BE,,NE,28,0,0,4.6,0,0,0,0,-1
 14,4360310,Trevor Lawrence,QB,JAX,QB,,WAS,24,0,0,16.0,0,0,0,0,-1
@@ -164,7 +164,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4430871,Sean Tucker,RB,TB,BE,,LA,3,0,0,17.0,0,0,0,0,-1
 5,4434153,Tyson Bagent,QB,CHI,BE,,DET,31,0,0,0,0,0,0,0,-1
 7,3043078,Derrick Henry,RB,BAL,RB,,CIN,10,0,1,12.6,24.7,0,0,0,-1
-7,4361307,Trey McBride,TE,ARI,RB/WR/TE,QUESTIONABLE,LV,24,0,0,14.7,0,0,0,0,-1
+7,4361307,Trey McBride,TE,ARI,RB/WR/TE,,LV,24,0,0,14.7,0,0,0,0,-1
 7,16800,Davante Adams,WR,LA,IR,IR,TB,12,0,0,0,0,0,0,0,-1
 7,4426388,Jameson Williams,WR,DET,WR,,CHI,24,0,0,12.7,0,0,0,0,-1
 7,5083076,Harold Fannin Jr.,TE,CLE,TE,,IND,19,0,0,12.2,0,0,0,0,-1
