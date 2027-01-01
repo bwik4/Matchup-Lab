@@ -140,7 +140,7 @@ IND,,Indianapolis Colts,IND,DEF,,,,
 8500,,John FitzPatrick,KC,TE,,,Active,
 4037,00-0033921,Chris Godwin Jr.,TB,WR,SWR,3,Active,
 13516,,Max Bredeson,MIN,RB,RB,4,Active,
-5906, 00-0035689,Dawson Knox,BUF,TE,TE,2,Active,Questionable
+5906, 00-0035689,Dawson Knox,BUF,TE,TE,2,Active,Out
 7812,,Simi Fehoko,ARI,WR,SWR,3,Active,
 12908,,Chandler Brayboy,NE,WR,,,Active,
 7066,,K.J. Osborn,TEN,WR,RWR,5,Active,
@@ -331,7 +331,7 @@ LAC,,Los Angeles Chargers,LAC,DEF,,,,
 13968,,Drew Stevens,WAS,K,K,2,Inactive,IR
 10226,,Andrei Iosivas,CIN,WR,SWR,3,Active,
 13116,,Tre Watson,MIA,TE,TE,3,Active,
-12765,,Keleki Latu,BUF,TE,TE,3,Active,Questionable
+12765,,Keleki Latu,BUF,TE,TE,3,Active,Out
 11617,,Malachi Corley,CLE,WR,SWR,6,Active,
 TB,,Tampa Bay Buccaneers,TB,DEF,,,,
 4981,00-0034837,Calvin Ridley,TEN,WR,LWR,4,Active,
@@ -398,7 +398,7 @@ ATL,,Atlanta Falcons,ATL,DEF,,,,
 10219,,Chris Rodriguez Jr.,JAX,RB,RB,3,Active,
 13277,,CJ Donaldson,NO,RB,RB,7,Inactive,IR
 5917, 00-0035140,Mecole Hardman Jr.,IND,WR,,,Active,
-4983,00-0034827,DJ Moore,BUF,WR,LWR,1,Active,Questionable
+4983,00-0034827,DJ Moore,BUF,WR,LWR,1,Active,Out
 12460,,Antwane Wells Jr.,ATL,WR,,,Active,
 5022,00-0034351,Dallas Goedert,PHI,TE,TE,1,Active,
 CAR,,Carolina Panthers,CAR,DEF,,,,
@@ -468,7 +468,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 6037, 00-0034955,Brett Rypien,LV,QB,,,Active,
 12499,,Elic Ayomanor,TEN,WR,LWR,2,Active,
 13013,,Mark Redman,GB,TE,TE,2,Active,
-11201,,Blake Whiteheart,CLE,TE,TE,2,Active,
+11201,,Blake Whiteheart,CLE,TE,TE,2,Active,Questionable
 11299,,Zavier Scott,CHI,RB,RB,6,Inactive,IR
 9221,,Jahmyr Gibbs,DET,RB,RB,1,Active,Questionable
 13779,,Al-Jay Henderson,NYJ,RB,,,Active,
@@ -734,7 +734,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 11421,,Ryan Miller,NE,WR,,,Active,
 7050,,Josiah Deguara,SF,TE,,,Active,
 4144,00-0033858,Jonnu Smith,GB,TE,TE,1,Active,
-13346,,Denzel Boston,CLE,WR,LWR,1,Active,Questionable
+13346,,Denzel Boston,CLE,WR,LWR,1,Active,
 8126,,Wan'Dale Robinson,TEN,WR,,7,Inactive,IR
 8249,,Lucas Krull,DEN,TE,,,Active,
 13712,,Hayden Large,CHI,TE,TE,3,Active,
