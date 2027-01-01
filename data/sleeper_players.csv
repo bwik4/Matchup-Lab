@@ -2,7 +2,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 11533,,Brandon Aubrey,DAL,K,K,1,Active,
 9487,,Parker Washington,JAX,WR,SWR,1,Active,
 6918,,Salvon Ahmed,CHI,RB,RB,2,Active,
-6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,Questionable
+6786,,CeeDee Lamb,DAL,WR,LWR,1,Active,Doubtful
 11584,,Bucky Irving,TB,RB,RB,5,Active,Out
 11649,,Kendall Milton,CIN,RB,,,Active,
 6783,,Jerry Jeudy,CLE,WR,RWR,3,Active,
@@ -422,7 +422,7 @@ JAX,,Jacksonville Jaguars,JAX,DEF,,,,
 9226,,De'Von Achane,MIA,RB,RB,5,Inactive,IR
 9494,,Marvin Mims Jr.,DEN,WR,SWR,5,Active,
 11559,,Michael Penix Jr.,ATL,QB,QB,3,Inactive,IR
-13279,,Carnell Tate,TEN,WR,RWR,1,Active,Questionable
+13279,,Carnell Tate,TEN,WR,RWR,1,Active,Out
 4993,00-0034829,Mike Gesicki,CIN,TE,TE,1,Active,
 LAR,,Los Angeles Rams,LA,DEF,,,,
 12928,,Amar Johnson,LAC,RB,,,Active,
@@ -647,7 +647,6 @@ BUF,,Buffalo Bills,BUF,DEF,,,,
 PHI,,Philadelphia Eagles,PHI,DEF,,,,
 8121,,Romeo Doubs,NE,WR,LWR,1,Active,
 8123,,Hassan Haskins,CLE,RB,,,Active,
-3161,00-0032950,Carson Wentz,MIN,QB,,,Active,
 12705,,Graham Mertz,HOU,QB,QB,3,Inactive,IR
 7600,,Pat Freiermuth,PIT,TE,TE,1,Active,Questionable
 8527,,Dareke Young,LV,WR,LWR,5,Active,
@@ -857,7 +856,7 @@ DEN,,Denver Broncos,DEN,DEF,,,,
 11566,,Jayden Daniels,WAS,QB,QB,1,Active,
 6588, 00-0035544,Tom Kennedy,DET,WR,,6,Inactive,IR
 13338,,Kevin Coleman Jr.,MIA,WR,SWR,3,Active,
-13322,,Sam Roush,CHI,TE,TE,2,Active,Questionable
+13322,,Sam Roush,CHI,TE,TE,2,Active,Out
 12185,,Spencer Shrader,IND,K,K,1,Active,
 13314,,Luke Altmyer,DET,QB,,,Active,
 5001,00-0034383,Dalton Schultz,HOU,TE,TE,1,Active,
