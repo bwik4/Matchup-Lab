@@ -1,7 +1,7 @@
 team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,proj,pts,avg,proj_avg,total,owned
 ,-16023,Steelers D/ST,D/ST,PIT,FA,,TEN,17,0,0,6.8,0,8.7,0.9,131.0,84.54
 ,12483,Matthew Stafford,QB,LA,FA,,TB,5,0,0,11.8,0,13.3,5.6,200.1,66.24
-,4832800,Denzel Boston,WR,CLE,FA,QUESTIONABLE,IND,13,0,0,12.0,0,9.5,23.9,132.9,65.82
+,4832800,Denzel Boston,WR,CLE,FA,,IND,13,0,0,12.0,0,9.5,23.9,132.9,65.82
 ,4571557,Spencer Shrader,K,IND,FA,,CLE,11,0,0,8.6,0,9.4,8.6,141.0,63.01
 ,4688380,Cam Ward,QB,TEN,FA,,PIT,4,0,0,13.6,0,16.1,7.0,241.2,59.67
 ,4572680,Tucker Kraft,TE,GB,FA,IR,HOU,6,0,0,0,0,8.4,0,109.1,50.62
@@ -73,7 +73,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4586312,Jaylin Noel,WR,HOU,FA,IR,GB,17,0,0,0,0,9.5,0,66.7,2.65
 ,3924327,Drew Lock,QB,SEA,FA,IR,CAR,15,0,0,0,0,10.4,0,62.4,2.52
 ,-16010,Titans D/ST,D/ST,TEN,FA,,PIT,23,0,0,6.0,0,2.4,0.5,36.0,2.48
-,3930086,Dawson Knox,TE,BUF,FA,QUESTIONABLE,MIA,18,0,0,3.5,0,2.6,7.0,39.3,2.36
+,3930086,Dawson Knox,TE,BUF,FA,OUT,MIA,18,0,0,3.5,0,2.6,7.0,39.3,2.36
 ,3116407,Mason Rudolph,QB,PIT,FA,OUT,TEN,32,0,0,0,0,4.8,0,48.5,2.31
 ,4819231,Kaleb Johnson,RB,GB,FA,,HOU,15,0,0,0,0,2.8,0,33.1,2.3
 ,4426386,Roschon Johnson,RB,CHI,FA,,DET,11,0,0,0.0,0,2.3,0.0,31.9,2.2

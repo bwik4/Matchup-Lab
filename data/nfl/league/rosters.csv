@@ -17,7 +17,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3116164,Mike Gesicki,TE,CIN,TE,,BAL,26,0,1,6.6,5.5,0,0,0,-1
 8,3117251,Christian McCaffrey,RB,SF,BE,DOUBTFUL,PHI,14,0,0,0,0,0,0,0,-1
 8,4361579,Javonte Williams,RB,DAL,RB,,NYG,16,0,0,17.7,0,0,0,0,-1
-8,3915416,DJ Moore,WR,BUF,WR,QUESTIONABLE,MIA,10,0,0,14.4,0,0,0,0,-1
+8,3915416,DJ Moore,WR,BUF,WR,OUT,MIA,10,0,0,14.4,0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,DET,22,0,0,12.7,0,0,0,0,-1
 8,3912547,Sam Darnold,QB,SEA,QB,,CAR,15,0,0,14.5,0,0,0,0,-1
 8,3117256,Dalton Schultz,TE,HOU,BE,,GB,1,0,0,7.1,0,0,0,0,-1
