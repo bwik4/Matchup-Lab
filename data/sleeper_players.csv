@@ -192,7 +192,7 @@ LV,,Las Vegas Raiders,LV,DEF,,,,
 8414,,Britain Covey,PHI,WR,SWR,5,Active,
 8523,,Nick Muse,ATL,TE,TE,4,Active,
 9501,,DeMario Douglas,NE,WR,SWR,3,Active,
-8180,,Jalen Nailor,LV,WR,LWR,3,Active,
+8180,,Jalen Nailor,LV,WR,LWR,3,Active,Questionable
 1737,00-0028986,Case Keenum,CHI,QB,QB,2,Active,
 12519,,Luther Burden III,CHI,WR,RWR,2,Active,
 9486,,Dontayvion Wicks,PHI,WR,RWR,6,Inactive,IR
@@ -517,7 +517,7 @@ GB,,Green Bay Packers,GB,DEF,,,,
 11653,,Charlie Smyth,NO,K,K,1,Active,
 8183,,Brock Purdy,SF,QB,QB,1,Active,
 13320,,Zachariah Branch,ATL,WR,SWR,3,Active,
-12541,,Dont'e Thornton Jr.,LV,WR,SWR,4,Active,
+12541,,Dont'e Thornton Jr.,LV,WR,SWR,4,Active,Out
 12732,,Dominic Lovett,DET,WR,,,Active,
 7891,,Brock Wright,DET,TE,TE,2,Active,
 13269,,Fernando Mendoza,LV,QB,QB,1,Active,
@@ -627,9 +627,9 @@ MIA,,Miami Dolphins,MIA,DEF,,,,
 12481,,Cam Skattebo,NYG,RB,RB,1,Active,
 10218,,Xavier Hutchinson,HOU,WR,SWR,3,Active,
 6154, 00-0035359,David Sills V,TB,WR,,,Active,
-6931,,DeeJay Dallas,MIN,RB,RB,3,Active,Questionable
+6931,,DeeJay Dallas,MIN,RB,RB,3,Active,
 11623,,Jordan Whittington,LA,WR,KR,10,Inactive,IR
-4995,00-0034365,Ian Thomas,LV,TE,TE,2,Active,Questionable
+4995,00-0034365,Ian Thomas,LV,TE,TE,2,Active,Out
 9225,,Tank Bigsby,PHI,RB,RB,1,Active,
 DET,,Detroit Lions,DET,DEF,,,,
 4018,00-0033897,Joe Mixon,SEA,RB,,,Active,
@@ -711,7 +711,7 @@ TEN,,Tennessee Titans,TEN,DEF,,,,
 12467,,Jordan James,SF,RB,RB,3,Active,
 8114,,Erik Ezukanma,PHI,WR,,,Active,
 8144,,Chris Olave,NO,WR,LWR,1,Active,
-13305,,Mike Washington Jr.,LV,RB,RB,2,Active,Questionable
+13305,,Mike Washington Jr.,LV,RB,RB,2,Active,Out
 6529, 00-0035345,Chris Myarick,LV,TE,,,Active,
 4984,00-0034857,Josh Allen,BUF,QB,QB,1,Active,
 12938,,Jackson Meeks,DET,TE,,,Active,
