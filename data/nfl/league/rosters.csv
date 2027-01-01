@@ -27,7 +27,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4567156,Treylon Burks,WR,WAS,BE,OUT,JAX,27,0,0,0,0,0,0,0,-1
 8,4869645,Caleb Douglas,WR,MIA,RB/WR/TE,,BUF,23,0,0,12.2,0,0,0,0,-1
 8,4432762,Shedeur Sanders,QB,CLE,BE,,IND,19,0,0,16.4,0,0,0,0,-1
-8,4887558,Emanuel Wilson,RB,SEA,BE,QUESTIONABLE,CAR,28,0,0,9.1,0,0,0,0,-1
+8,4887558,Emanuel Wilson,RB,SEA,BE,,CAR,28,0,0,9.1,0,0,0,0,-1
 8,4429084,Anthony Richardson Sr.,QB,IND,BE,,CLE,7,0,0,15.2,0,0,0,0,-1
 8,4258620,Andre Szmyt,K,CLE,K,,IND,23,0,0,9.3,0,0,0,0,-1
 8,3054212,Jonnu Smith,TE,GB,TE,,HOU,6,0,0,6.7,0,0,0,0,-1
