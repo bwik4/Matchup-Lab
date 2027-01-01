@@ -12,7 +12,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,-16009,Packers D/ST,D/ST,GB,FA,,HOU,9,0,0,5.0,0,6.7,0.5,100.0,34.42
 ,4597500,Adonai Mitchell,WR,NYJ,FA,,MIN,3,0,0,5.4,0,8.3,5.8,91.9,33.25
 ,3116165,Chris Godwin Jr.,WR,TB,FA,,LA,5,0,0,7.4,0,6.1,7.5,85.3,31.81
-,4360234,Evan McPherson,K,CIN,FA,,BAL,27,0,0,9.0,16.0,10.1,8.9,162.0,30.7
+,4360234,Evan McPherson,K,CIN,FA,,BAL,27,0,0,9.0,15.0,10.1,8.9,161.0,30.7
 ,4034949,Eddy Pineiro,K,SF,FA,,PHI,30,0,0,9.0,0,7.1,9.1,106.0,30.36
 ,4360761,Michael Wilson,WR,ARI,FA,IR,LV,26,0,0,0,0,13.4,0,120.7,29.11
 ,4569587,Wan'Dale Robinson,WR,TEN,FA,IR,PIT,11,0,0,0,0,9.0,0,81.3,28.3
@@ -37,7 +37,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,2985659,Wil Lutz,K,DEN,FA,,NE,11,0,0,9.2,0,8.5,9.5,128.0,14.57
 ,4682745,Jaylen Wright,RB,MIA,FA,,BUF,23,0,0,2.8,0,2.4,2.8,31.7,14.53
 ,4574716,Harrison Mevis,K,None,FA,,,,1,1,0,0,5.6,0,28.0,14.19
-,4697745,Tyler Loop,K,BAL,FA,,CIN,18,0,0,8.1,6.0,8.6,7.9,95.0,13.64
+,4697745,Tyler Loop,K,BAL,FA,,CIN,18,0,0,8.1,14.0,9.4,7.9,103.0,13.64
 ,4428557,Tyjae Spears,RB,TEN,FA,IR,PIT,17,0,0,0,0,4.4,0,30.9,13.35
 ,4869461,Trey Smack,K,GB,FA,,HOU,19,0,0,8.1,0,7.8,8.3,117.0,10.65
 ,4360516,Tyrone Tracy Jr.,RB,NYG,FA,,DAL,32,0,0,9.9,0,5.4,9.5,54.0,10.52
