@@ -3,7 +3,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3918298,Josh Allen,QB,BUF,QB,,MIA,21,0,0,23.4,0,0,0,0,-1
 13,4685472,Tetairoa McMillan,WR,CAR,WR,,SEA,2,0,0,14.9,0,0,0,0,-1
 13,4432710,TreVeyon Henderson,RB,NE,BE,IR,DEN,18,0,0,0,0,0,0,0,-1
-13,16737,Mike Evans,WR,SF,WR,QUESTIONABLE,PHI,31,0,0,13.2,0,0,0,0,-1
+13,16737,Mike Evans,WR,SF,WR,OUT,PHI,31,0,0,13.2,0,0,0,0,-1
 13,4241416,Chuba Hubbard,RB,CAR,RB,,SEA,2,0,0,19.0,0,0,0,0,-1
 13,4242355,Jake Ferguson,TE,DAL,BE,IR,NYG,16,0,0,0,0,0,0,0,-1
 13,4575131,Jacory Croskey-Merritt,RB,WAS,RB/WR/TE,,JAX,1,0,0,9.6,0,0,0,0,-1
@@ -15,7 +15,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3068267,Austin Ekeler,RB,WAS,BE,,JAX,1,0,0,5.7,0,0,0,0,-1
 13,4702555,Jonah Coleman,RB,DEN,RB,,NE,20,0,0,12.6,0,0,0,0,-1
 13,3116164,Mike Gesicki,TE,CIN,TE,,BAL,26,0,1,6.6,5.5,0,0,0,-1
-8,3117251,Christian McCaffrey,RB,SF,BE,DOUBTFUL,PHI,14,0,0,0,0,0,0,0,-1
+8,3117251,Christian McCaffrey,RB,SF,BE,OUT,PHI,14,0,0,0,0,0,0,0,-1
 8,4361579,Javonte Williams,RB,DAL,RB,,NYG,16,0,0,17.7,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,OUT,MIA,10,0,0,14.4,0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,DET,22,0,0,12.7,0,0,0,0,-1
@@ -51,7 +51,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 2,4374302,Amon-Ra St. Brown,WR,DET,WR,,CHI,24,0,0,18.2,0,0,0,0,-1
 2,4567048,Kenneth Walker III,RB,KC,RB,,LAC,30,0,0,21.2,0,0,0,0,-1
 2,4612826,Ladd McConkey,WR,LAC,BE,,KC,1,0,0,10.8,0,0,0,0,-1
-2,4426385,Zach Charbonnet,RB,SEA,RB,QUESTIONABLE,CAR,28,0,0,16.3,0,0,0,0,-1
+2,4426385,Zach Charbonnet,RB,SEA,RB,,CAR,28,0,0,16.3,0,0,0,0,-1
 2,4685247,Braelon Allen,RB,NYJ,BE,,MIN,8,0,0,10.9,0,0,0,0,-1
 2,4880281,Jordyn Tyson,WR,NO,BE,,ATL,25,0,0,9.8,0,0,0,0,-1
 2,-16016,Vikings D/ST,D/ST,MIN,D/ST,NORMAL,NYJ,14,0,0,5.0,0,0,0,0,-1
@@ -254,7 +254,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 11,4371733,Kenny Gainwell,RB,TB,IR,IR,LA,3,0,0,0,0,0,0,0,-1
 11,3121023,Dallas Goedert,TE,PHI,BE,,SF,22,0,0,6.6,0,0,0,0,-1
 11,4360569,Jordan Mason,RB,MIN,BE,,NYJ,19,0,0,8.2,0,0,0,0,-1
-11,3126486,Deebo Samuel Sr.,WR,SF,BE,QUESTIONABLE,PHI,31,0,0,13.8,0,0,0,0,-1
+11,3126486,Deebo Samuel Sr.,WR,SF,BE,OUT,PHI,31,0,0,13.8,0,0,0,0,-1
 11,4036378,Jordan Love,QB,GB,QB,,HOU,8,0,0,16.9,0,0,0,0,-1
 11,5083315,Kenyon Sadiq,TE,NYJ,BE,,MIN,7,0,0,5.8,0,0,0,0,-1
 11,4711533,Ollie Gordon II,RB,MIA,RB,,BUF,23,0,0,13.2,0,0,0,0,-1
