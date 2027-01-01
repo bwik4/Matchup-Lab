@@ -15,7 +15,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 13,3068267,Austin Ekeler,RB,WAS,BE,,JAX,1,0,0,5.7,0,0,0,0,-1
 13,4702555,Jonah Coleman,RB,DEN,RB,,NE,20,0,0,12.6,0,0,0,0,-1
 13,3116164,Mike Gesicki,TE,CIN,TE,,BAL,26,0,0,6.6,0,0,0,0,-1
-8,3117251,Christian McCaffrey,RB,SF,RB,DOUBTFUL,PHI,14,0,0,0,0,0,0,0,-1
+8,3117251,Christian McCaffrey,RB,SF,BE,DOUBTFUL,PHI,14,0,0,0,0,0,0,0,-1
 8,4361579,Javonte Williams,RB,DAL,RB,,NYG,16,0,0,17.2,0,0,0,0,-1
 8,3915416,DJ Moore,WR,BUF,WR,QUESTIONABLE,MIA,10,0,0,14.4,0,0,0,0,-1
 8,4685278,Luther Burden III,WR,CHI,WR,,DET,22,0,0,12.7,0,0,0,0,-1
@@ -31,7 +31,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 8,4429084,Anthony Richardson Sr.,QB,IND,BE,,CLE,7,0,0,15.2,0,0,0,0,-1
 8,4258620,Andre Szmyt,K,CLE,K,,IND,23,0,0,9.3,0,0,0,0,-1
 8,3054212,Jonnu Smith,TE,GB,TE,,HOU,6,0,0,6.7,0,0,0,0,-1
-8,4569682,Audric Estime,RB,NO,BE,QUESTIONABLE,ATL,29,0,0,10.5,0,0,0,0,-1
+8,4569682,Audric Estime,RB,NO,RB,QUESTIONABLE,ATL,29,0,0,10.5,0,0,0,0,-1
 10,4242335,Jonathan Taylor,RB,IND,RB,,CLE,13,0,0,14.7,0,0,0,0,-1
 10,4428331,Rashee Rice,WR,KC,RB/WR/TE,,LAC,18,0,0,10.6,0,0,0,0,-1
 10,4429615,Zay Flowers,WR,BAL,WR,,CIN,14,0,0,15.0,0,0,0,0,-1
