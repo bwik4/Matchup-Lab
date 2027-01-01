@@ -150,7 +150,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 5,4430878,Jaxon Smith-Njigba,WR,SEA,WR,,CAR,29,0,0,21.4,0,0,0,0,-1
 5,4430737,Kyren Williams,RB,LA,RB,,TB,6,0,0,11.0,0,0,0,0,-1
 5,4685702,Quinshon Judkins,RB,CLE,RB,,IND,22,0,0,12.2,0,0,0,0,-1
-5,4871023,Carnell Tate,WR,TEN,IR,QUESTIONABLE,PIT,11,0,0,14.7,0,0,0,0,-1
+5,4871023,Carnell Tate,WR,TEN,IR,OUT,PIT,11,0,0,14.7,0,0,0,0,-1
 5,4035687,Michael Pittman Jr.,WR,PIT,BE,,TEN,32,0,0,2.5,0,0,0,0,-1
 5,4431611,Caleb Williams,QB,CHI,QB,,DET,31,0,0,18.3,0,0,0,0,-1
 5,4608686,Kyle Monangai,RB,CHI,RB/WR/TE,OUT,DET,11,0,0,0,0,0,0,0,-1
