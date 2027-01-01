@@ -16,7 +16,7 @@ sleeper_id,gsis_id,player,team,position,depth_pos,depth,status,injury
 13295,,Behren Morton,NE,QB,QB,4,Active,
 12493,,Oronde Gadsden,LAC,TE,TE,2,Active,
 12699,,LaJohntay Wester,NYG,WR,,10,Active,Out
-7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,Questionable
+7553,,Kyle Pitts Sr.,ATL,TE,TE,1,Active,
 11304,,E.J. Jenkins,ATL,TE,,,Active,
 19,00-0026158,Joe Flacco,CIN,QB,QB,2,Active,
 4054,00-0033217,Mo Alie-Cox,IND,TE,TE,5,Inactive,IR
@@ -73,7 +73,7 @@ NE,,New England Patriots,NE,DEF,,,,
 13273,,Josh Cuevas,BAL,TE,TE,2,Active,
 13282,,Jack Endries,CIN,TE,TE,3,Active,
 7608,,Khalil Herbert,ATL,RB,RB,3,Active,
-4227,00-0033303,Harrison Butker,KC,K,K,2,Active,
+4227,00-0033303,Harrison Butker,KC,K,K,2,Active,Out
 8484,,Ko Kieft,TB,TE,TE,4,Active,
 9488,,Jaxon Smith-Njigba,SEA,WR,LWR,1,Active,
 9510,,Lew Nichols,PIT,RB,RB,3,Active,
@@ -447,7 +447,7 @@ LAR,,Los Angeles Rams,LA,DEF,,,,
 1945,00-0031136,Chris Boswell,PIT,K,K,1,Active,Questionable
 12457,,Jaydon Blue,NO,RB,,,Active,
 7039,,Cody White,MIN,WR,SWR,4,Active,
-8112,,Drake London,ATL,WR,LWR,1,Active,Questionable
+8112,,Drake London,ATL,WR,LWR,1,Active,
 11632,,Malik Nabers,NYG,WR,LWR,1,Active,
 4177,00-0033555,Mack Hollins,NE,WR,RWR,2,Active,
 13850,,Octavian Smith Jr.,BAL,WR,,,Active,
