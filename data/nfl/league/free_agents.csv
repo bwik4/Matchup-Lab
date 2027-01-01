@@ -103,10 +103,10 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4430841,Carson Beck,QB,ARI,FA,,LV,28,0,0,15.0,0,4.3,6.1,13.0,1.11
 ,4869961,Chris Bell,WR,MIA,FA,,BUF,23,0,0,7.6,0,4.8,7.6,67.9,1.07
 ,3123076,David Njoku,TE,LAC,FA,,KC,27,0,0,6.0,0,5.0,6.2,44.9,1.0
-,4428512,Kedon Slovis,QB,ARI,FA,QUESTIONABLE,LV,28,0,0,0,0,10.3,0,30.9,0.98
+,4428512,Kedon Slovis,QB,ARI,FA,OUT,LV,28,0,0,0,0,10.3,0,30.9,0.98
 ,4595342,Oronde Gadsden,TE,LAC,FA,,KC,27,0,0,2.4,0,4.1,2.5,60.9,0.96
 ,4869748,Zavion Thomas,WR,CHI,FA,,DET,22,0,0,2.5,0,2.5,2.4,37.6,0.95
-,4040655,Darnell Mooney,WR,NYG,FA,QUESTIONABLE,DAL,30,0,0,6.3,0,3.8,11.9,49.1,0.92
+,4040655,Darnell Mooney,WR,NYG,FA,,DAL,30,0,0,6.3,0,3.8,11.9,49.1,0.92
 ,3895856,Christian Kirk,WR,SF,FA,IR,PHI,31,0,0,0,0,0,0,0,0.9
 ,4685201,Tanner McKee,QB,PHI,FA,,SF,12,0,0,10.1,0,6.3,5.5,38.0,0.81
 ,3123052,Michael Badgley,K,None,FA,,,,1,1,0,0,7.0,0,7.0,0.79
@@ -151,7 +151,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 ,4367567,Julius Chestnut,RB,TEN,FA,,PIT,17,0,0,0.0,0,0,0.1,0,0.29
 ,4685350,Trevor Etienne,RB,CAR,FA,,SEA,2,0,0,0.1,0,1.0,0.1,10.6,0.29
 ,4240472,Noah Gray,TE,KC,FA,,LAC,12,0,0,4.4,0,4.4,4.5,65.5,0.28
-,4429676,Tyler Goodson,RB,DAL,FA,QUESTIONABLE,NYG,16,0,0,5.4,0,3.3,9.6,26.2,0.28
+,4429676,Tyler Goodson,RB,DAL,FA,,NYG,16,0,0,5.4,0,3.3,9.6,26.2,0.28
 ,4596602,Brashard Smith,RB,KC,FA,IR,LAC,30,0,0,0,0,0.3,0,1.4,0.27
 ,4249417,Jalen Tolbert,WR,MIA,FA,,BUF,23,0,0,2.4,0,3.0,2.4,32.4,0.27
 ,4911851,LeQuint Allen Jr.,RB,JAX,FA,QUESTIONABLE,WAS,9,0,0,0.8,0,0.7,1.7,9.1,0.27

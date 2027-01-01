@@ -91,7 +91,7 @@ team_id,espn_id,player,position,pro_team,slot,injury,opp,opp_rank,bye,played,pro
 15,4360689,Tyler Shough,QB,NO,BE,IR,ATL,18,0,0,0,0,0,0,0,-1
 15,-16034,Texans D/ST,D/ST,HOU,D/ST,NORMAL,GB,12,0,0,4.9,0,0,0,0,-1
 15,4570037,Terrance Ferguson,TE,LA,IR,IR,TB,25,0,0,0,0,0,0,0,-1
-15,2576925,Darren Waller,TE,CAR,BE,QUESTIONABLE,SEA,10,0,0,6.2,0,0,0,0,-1
+15,2576925,Darren Waller,TE,CAR,BE,OUT,SEA,10,0,0,6.2,0,0,0,0,-1
 15,4715355,Darius Cooper,WR,PHI,BE,QUESTIONABLE,SF,19,0,0,6.7,0,0,0,0,-1
 15,-16006,Cowboys D/ST,D/ST,DAL,BE,NORMAL,NYG,19,0,0,5.2,0,0,0,0,-1
 15,5082424,Dominic Zvada,K,NYG,K,,DAL,30,0,0,0,0,0,0,0,-1
