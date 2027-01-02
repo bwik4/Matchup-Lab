@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,13414,382844,Kaelon Black,SF,RB,,
-add,11783,223368,Ryan Flournoy,DAL,WR,,
-add,11637,118863,Keon Coleman,BUF,WR,,
-add,3286,118278,Demarcus Robinson,SF,WR,00-0032775,
-add,12482,90524,Savion Williams,GB,WR,,
-add,12718,74295,Konata Mumpfield,LA,WR,,
-add,8205,73216,Isiah Pacheco,DET,RB,,
-add,1479,58068,Keenan Allen,SF,WR,00-0030279,
-add,11562,56928,Spencer Rattler,NO,QB,,
-add,8134,52911,Khalil Shakir,BUF,WR,,
-add,11729,50526,Sione Vaki,DET,RB,,Questionable
-add,CLE,46200,CLE,CLE,DEF,,
-add,13269,29544,Fernando Mendoza,LV,QB,,
-add,1264,25926,Justin Tucker,KC,K,00-0029597,
-add,13296,24296,Caleb Douglas,MIA,WR,,
-add,13289,24273,Drew Allar,PIT,QB,,
-add,4981,23580,Calvin Ridley,TEN,WR,00-0034837,
-add,11579,22797,Audric Estime,NO,RB,,Questionable
-add,LV,21828,LV,LV,DEF,,
-add,12492,18520,Pat Bryant,DEN,WR,,
-add,13281,18184,Jordyn Tyson,NO,WR,,
-add,2747,17800,Jason Myers,SEA,K,00-0031492,
-add,11655,16448,Tyrone Tracy Jr.,NYG,RB,,
-add,12467,16320,Jordan James,SF,RB,,
-add,JAX,15810,JAX,JAX,DEF,,
-drop,7525,72152,DeVonta Smith,PHI,WR,,Out
-drop,8154,67506,Brian Robinson Jr.,ATL,RB,,
-drop,11435,65232,Emanuel Wilson,SEA,RB,,
-drop,4983,52004,DJ Moore,BUF,WR,00-0034827,Out
-drop,11729,47929,Sione Vaki,DET,RB,,Questionable
-drop,8205,38624,Isiah Pacheco,DET,RB,,
-drop,NO,38135,NO,NO,DEF,,
-drop,12472,36192,Raheim Sanders,CLE,RB,,
-drop,9225,32284,Tank Bigsby,PHI,RB,,
-drop,TB,30880,TB,TB,DEF,,
-drop,12787,30708,Josh Williams,TB,RB,,
-drop,HOU,27855,HOU,HOU,DEF,,
-drop,13337,27684,Emmett Johnson,KC,RB,,
-drop,12534,26868,Kyle Monangai,CHI,RB,,Out
-drop,2133,26776,Davante Adams,LA,WR,00-0031381,IR
-drop,2216,26004,Mike Evans,SF,WR,00-0031408,Out
-drop,DET,25659,DET,DET,DEF,,
-drop,4147,23656,Samaje Perine,CIN,RB,00-0033526,
-drop,12482,22988,Savion Williams,GB,WR,,
-drop,12502,22925,Gunnar Helm,TEN,TE,,
-drop,7694,22644,Tommy Tremble,CAR,TE,,
-drop,2505,20898,Darren Waller,CAR,TE,00-0031610,Out
-drop,1166,19448,Kirk Cousins,MIN,QB,00-0029604,
-drop,12499,18892,Elic Ayomanor,TEN,WR,,
-drop,11539,18888,Jake Bates,DET,K,,
+add,13414,384083,Kaelon Black,SF,RB,,
+add,11783,224384,Ryan Flournoy,DAL,WR,,
+add,11637,119799,Keon Coleman,BUF,WR,,
+add,3286,118860,Demarcus Robinson,SF,WR,00-0032775,
+add,12482,90762,Savion Williams,GB,WR,,
+add,12718,74547,Konata Mumpfield,LA,WR,,
+add,8205,73440,Isiah Pacheco,DET,RB,,
+add,1479,58384,Keenan Allen,SF,WR,00-0030279,
+add,11562,57248,Spencer Rattler,NO,QB,,
+add,8134,53253,Khalil Shakir,BUF,WR,,
+add,11729,50596,Sione Vaki,DET,RB,,Questionable
+add,CLE,46403,CLE,CLE,DEF,,
+add,13269,29720,Fernando Mendoza,LV,QB,,
+add,1264,26034,Justin Tucker,KC,K,00-0029597,
+add,13289,24444,Drew Allar,PIT,QB,,
+add,13296,24384,Caleb Douglas,MIA,WR,,
+add,4981,23720,Calvin Ridley,TEN,WR,00-0034837,
+add,11579,22944,Audric Estime,NO,RB,,Questionable
+add,LV,21900,LV,LV,DEF,,
+add,12492,18616,Pat Bryant,DEN,WR,,
+add,13281,18256,Jordyn Tyson,NO,WR,,
+add,2747,17915,Jason Myers,SEA,K,00-0031492,
+add,11655,16514,Tyrone Tracy Jr.,NYG,RB,,
+add,12467,16410,Jordan James,SF,RB,,
+add,JAX,15864,JAX,JAX,DEF,,
+drop,7525,72624,DeVonta Smith,PHI,WR,,Out
+drop,8154,67704,Brian Robinson Jr.,ATL,RB,,
+drop,11435,65601,Emanuel Wilson,SEA,RB,,
+drop,4983,52272,DJ Moore,BUF,WR,00-0034827,Out
+drop,11729,48139,Sione Vaki,DET,RB,,Questionable
+drop,8205,38776,Isiah Pacheco,DET,RB,,
+drop,NO,38300,NO,NO,DEF,,
+drop,12472,36376,Raheim Sanders,CLE,RB,,
+drop,9225,32382,Tank Bigsby,PHI,RB,,
+drop,TB,30995,TB,TB,DEF,,
+drop,12787,30906,Josh Williams,TB,RB,,
+drop,HOU,27980,HOU,HOU,DEF,,
+drop,13337,27810,Emmett Johnson,KC,RB,,
+drop,12534,27024,Kyle Monangai,CHI,RB,,Out
+drop,2133,26888,Davante Adams,LA,WR,00-0031381,IR
+drop,2216,26156,Mike Evans,SF,WR,00-0031408,Out
+drop,DET,25767,DET,DET,DEF,,
+drop,4147,23724,Samaje Perine,CIN,RB,00-0033526,
+drop,12482,23093,Savion Williams,GB,WR,,
+drop,12502,23009,Gunnar Helm,TEN,TE,,
+drop,7694,22764,Tommy Tremble,CAR,TE,,
+drop,2505,21033,Darren Waller,CAR,TE,00-0031610,Out
+drop,1166,19552,Kirk Cousins,MIN,QB,00-0029604,
+drop,12499,18984,Elic Ayomanor,TEN,WR,,
+drop,11539,18936,Jake Bates,DET,K,,
