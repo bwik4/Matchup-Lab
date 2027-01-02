@@ -77,7 +77,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 7,4278049,Daniel Gafford,DAL,C,C,OUT,
 7,5174983,Aday Mara,OKC,C,BE,ACTIVE,
 7,3147657,Mikal Bridges,NY,SG/SF,G,ACTIVE,
-7,5093267,Collin Murray-Boyles,TOR,PF,PF,ACTIVE,
+7,5093267,Collin Murray-Boyles,TOR,PF,PF,DAY_TO_DAY,
 7,4433192,Tari Eason,HOU,SF/PF,F,ACTIVE,
 7,5149077,Kingston Flemings,ATL,SG/PG,BE,ACTIVE,
 8,4278073,Shai Gilgeous-Alexander,OKC,PG,PG,ACTIVE,
