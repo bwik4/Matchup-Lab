@@ -15,6 +15,7 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,6478,Nikola Vucevic,ORL,C,,ACTIVE,
 ,3059319,Andrew Wiggins,MIA,SF/PF,,ACTIVE,
 ,4600663,Zach Edey,MEM,C,,ACTIVE,
+,4397424,Neemias Queta,BOS,C,,ACTIVE,
 ,4278585,Collin Gillespie,PHX,PG,,ACTIVE,
 ,4576087,Peyton Watson,CLE,SF/PF,,ACTIVE,
 ,4593803,Jalen Williams,OKC,SF/PF,,OUT,
@@ -198,4 +199,3 @@ team_id,espn_id,player,pro_team,positions,slot,injury,return_date
 ,3146557,Jock Landale,ATL,C,,OUT,
 ,5258459,Ebuka Okorie,DET,SG/PG,,ACTIVE,
 ,4277843,Gary Trent Jr.,POR,SG/SF,,ACTIVE,
-,3195,Mike Conley,BOS,PG,,ACTIVE,
