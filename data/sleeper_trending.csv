@@ -1,51 +1,51 @@
 type,sleeper_id,count,player,team,position,gsis_id,injury
-add,13414,375410,Kaelon Black,SF,RB,,
-add,11783,226880,Ryan Flournoy,DAL,WR,,
-add,11637,123183,Keon Coleman,BUF,WR,,
-add,3286,120282,Demarcus Robinson,SF,WR,00-0032775,
-add,12482,89992,Savion Williams,GB,WR,,
-add,12718,74898,Konata Mumpfield,LA,WR,,
-add,8205,72136,Isiah Pacheco,DET,RB,,
-add,1479,59220,Keenan Allen,SF,WR,00-0030279,
-add,11562,57168,Spencer Rattler,NO,QB,,
-add,8134,53766,Khalil Shakir,BUF,WR,,
-add,11729,48993,Sione Vaki,DET,RB,,Questionable
-add,CLE,45850,CLE,CLE,DEF,,
-add,13269,29856,Fernando Mendoza,LV,QB,,
-add,1264,25986,Justin Tucker,KC,K,00-0029597,
-add,13296,24536,Caleb Douglas,MIA,WR,,
-add,13289,24480,Drew Allar,PIT,QB,,
-add,4981,24088,Calvin Ridley,TEN,WR,00-0034837,
-add,11579,22974,Audric Estime,NO,RB,,Questionable
-add,LV,21738,LV,LV,DEF,,
-add,12492,18584,Pat Bryant,DEN,WR,,
-add,13281,18304,Jordyn Tyson,NO,WR,,
-add,2747,17925,Jason Myers,SEA,K,00-0031492,
-add,11655,16460,Tyrone Tracy Jr.,NYG,RB,,
-add,12467,16260,Jordan James,SF,RB,,
-add,13324,16030,Matt Hibner,BAL,TE,,
-drop,7525,74216,DeVonta Smith,PHI,WR,,Out
-drop,8154,67284,Brian Robinson Jr.,ATL,RB,,
-drop,11435,65664,Emanuel Wilson,SEA,RB,,
-drop,4983,53204,DJ Moore,BUF,WR,00-0034827,Out
-drop,11729,48209,Sione Vaki,DET,RB,,Questionable
-drop,8205,38944,Isiah Pacheco,DET,RB,,
-drop,NO,38125,NO,NO,DEF,,
-drop,12472,36064,Raheim Sanders,CLE,RB,,
-drop,9225,32039,Tank Bigsby,PHI,RB,,
-drop,12787,30915,Josh Williams,TB,RB,,
-drop,TB,30730,TB,TB,DEF,,
-drop,HOU,27670,HOU,HOU,DEF,,
-drop,13337,27549,Emmett Johnson,KC,RB,,
-drop,2133,26976,Davante Adams,LA,WR,00-0031381,IR
-drop,12534,26850,Kyle Monangai,CHI,RB,,Out
-drop,2216,26520,Mike Evans,SF,WR,00-0031408,Out
-drop,DET,25740,DET,DET,DEF,,
-drop,4147,23264,Samaje Perine,CIN,RB,00-0033526,
-drop,12502,22890,Gunnar Helm,TEN,TE,,
-drop,12482,22876,Savion Williams,GB,WR,,
-drop,7694,22560,Tommy Tremble,CAR,TE,,
-drop,2505,21177,Darren Waller,CAR,TE,00-0031610,Out
-drop,1166,19584,Kirk Cousins,MIN,QB,00-0029604,
-drop,11539,18888,Jake Bates,DET,K,,
-drop,9758,18676,C.J. Stroud,HOU,QB,,
+add,13414,367164,Kaelon Black,SF,RB,,
+add,11783,227272,Ryan Flournoy,DAL,WR,,
+add,11637,124065,Keon Coleman,BUF,WR,,
+add,3286,120330,Demarcus Robinson,SF,WR,00-0032775,
+add,12482,89005,Savion Williams,GB,WR,,
+add,12718,74502,Konata Mumpfield,LA,WR,,
+add,8205,70720,Isiah Pacheco,DET,RB,,
+add,1479,59288,Keenan Allen,SF,WR,00-0030279,
+add,11562,56448,Spencer Rattler,NO,QB,,
+add,8134,53703,Khalil Shakir,BUF,WR,,
+add,11729,47747,Sione Vaki,DET,RB,,Questionable
+add,CLE,45192,CLE,CLE,DEF,,
+add,13269,29648,Fernando Mendoza,LV,QB,,
+add,1264,25590,Justin Tucker,KC,K,00-0029597,
+add,13296,24504,Caleb Douglas,MIA,WR,,
+add,13289,24309,Drew Allar,PIT,QB,,
+add,4981,24196,Calvin Ridley,TEN,WR,00-0034837,
+add,11579,22827,Audric Estime,NO,RB,,Questionable
+add,LV,21384,LV,LV,DEF,,
+add,12492,18472,Pat Bryant,DEN,WR,,
+add,13281,18264,Jordyn Tyson,NO,WR,,
+add,2747,17745,Jason Myers,SEA,K,00-0031492,
+add,11655,16320,Tyrone Tracy Jr.,NYG,RB,,
+add,12467,16040,Jordan James,SF,RB,,
+add,13324,15953,Matt Hibner,BAL,TE,,
+drop,7525,74464,DeVonta Smith,PHI,WR,,Out
+drop,8154,66510,Brian Robinson Jr.,ATL,RB,,
+drop,11435,65052,Emanuel Wilson,SEA,RB,,
+drop,4983,53400,DJ Moore,BUF,WR,00-0034827,Out
+drop,11729,48118,Sione Vaki,DET,RB,,Questionable
+drop,8205,38864,Isiah Pacheco,DET,RB,,
+drop,NO,37650,NO,NO,DEF,,
+drop,12472,35648,Raheim Sanders,CLE,RB,,
+drop,9225,31717,Tank Bigsby,PHI,RB,,
+drop,12787,30474,Josh Williams,TB,RB,,
+drop,TB,30335,TB,TB,DEF,,
+drop,HOU,27230,HOU,HOU,DEF,,
+drop,13337,27180,Emmett Johnson,KC,RB,,
+drop,2133,26712,Davante Adams,LA,WR,00-0031381,IR
+drop,12534,26556,Kyle Monangai,CHI,RB,,Out
+drop,2216,26544,Mike Evans,SF,WR,00-0031408,Out
+drop,DET,25317,DET,DET,DEF,,
+drop,4147,22808,Samaje Perine,CIN,RB,00-0033526,
+drop,12502,22617,Gunnar Helm,TEN,TE,,
+drop,12482,22575,Savion Williams,GB,WR,,
+drop,7694,22308,Tommy Tremble,CAR,TE,,
+drop,2505,21096,Darren Waller,CAR,TE,00-0031610,Out
+drop,1166,19440,Kirk Cousins,MIN,QB,00-0029604,
+drop,11539,18696,Jake Bates,DET,K,,
+drop,9758,18396,C.J. Stroud,HOU,QB,,
